@@ -60,6 +60,7 @@ image: /public/wolverines/comic.jpg
           "ninja understand invisibility is a matter of patience and agility",
           "all warfare is based on deception",
           "bow to your sensei",
+          "just a derangement of the tear duct Mr Bond. Nothing sinister",
           "scroll up"
         ];
         var el = document.getElementById("wolverine-saying");
@@ -177,7 +178,7 @@ image: /public/wolverines/comic.jpg
   function fetchDetails(videos) {
     if (videos.length === 0) return videos;
     var ids = videos.map(function (v) { return v.videoId; });
-    var url = VIDEOS_API + "?part=contentDetails,recordingDetails,snippet,status&id=" +
+    var url = VIDEOS_API + "?part=contentDetails,recordingDetails,snippet,statistics,status&id=" +
       ids.map(encodeURIComponent).join(",") + "&key=" + encodeURIComponent(API_KEY);
     return fetch(url)
       .then(function (res) {
@@ -233,6 +234,13 @@ image: /public/wolverines/comic.jpg
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "";
     return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  }
+
+  function formatViews(count) {
+    if (count === undefined || count === null) return "";
+    var n = parseInt(count, 10);
+    if (isNaN(n)) return "";
+    return n.toLocaleString() + (n === 1 ? " view" : " views");
   }
 
   // YouTube reports a block as contentDetails.regionRestriction, which is
@@ -292,6 +300,7 @@ image: /public/wolverines/comic.jpg
     var duration = formatDuration(item.contentDetails && item.contentDetails.duration);
     var date = formatDate((item.recordingDetails && item.recordingDetails.recordingDate) ||
       (item.snippet && item.snippet.publishedAt));
+    var views = formatViews(item.statistics && item.statistics.viewCount);
     // playlistItems can serve a stale "Deleted video" stub with no
     // thumbnail for a video that is alive and public; videos.list is
     // the source of truth, so the card takes its title and thumbnail.
@@ -308,6 +317,7 @@ image: /public/wolverines/comic.jpg
     }
     if (duration) els.durationEl.textContent = duration;
     if (date) els.dateEl.textContent = date;
+    if (views) els.viewsEl.textContent = views;
 
     var status = blockStatus(item.contentDetails && item.contentDetails.regionRestriction);
     if (status) markBlocked(els, status);
@@ -343,6 +353,7 @@ image: /public/wolverines/comic.jpg
           '<h3 class="wolverine-title mt-3">' + escapeHtml(video.title) + '</h3>' +
           '<p class="wolverine-blocked-note" hidden></p>' +
           '<div class="wolverine-meta">' +
+            '<span class="wolverine-views"></span>' +
             '<span class="sw-home__label wolverine-date"></span>' +
           '</div>' +
         '</div>';
@@ -357,6 +368,7 @@ image: /public/wolverines/comic.jpg
       var els = {
         durationEl: col.querySelector(".wolverine-duration"),
         dateEl: col.querySelector(".wolverine-date"),
+        viewsEl: col.querySelector(".wolverine-views"),
         cardEl: col.querySelector(".wolverine-card"),
         linkEl: col.querySelector(".wolverine-thumb"),
         badgeEl: col.querySelector(".wolverine-blocked"),
@@ -475,9 +487,15 @@ image: /public/wolverines/comic.jpg
   }
   .wolverine-meta {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
+  }
+  .wolverine-views {
+    font-size: 0.8rem;
+    color: #9aa0a6;
+  }
+  .wolverine-views:empty {
+    display: none;
   }
   /* Glow lives on the <a>, not .video-container: that class is
      overflow:hidden + height:0 (padding-bottom 16:9 hack), which
