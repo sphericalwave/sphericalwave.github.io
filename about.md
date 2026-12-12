@@ -88,6 +88,16 @@ image: /public/aaron/2023-12-12 small_headshot.JPG
     <a href="/apps/" class="sw-home__btn sw-home__btn--ghost">See the apps</a>
   </div>
 
+  <div class="sw-home__glass sw-home__panel sw-enter-2 mt-4">
+    <span class="sw-home__label">Math toys</span>
+    <p class="sw-home__panel-title">Number patterns you can turn</p>
+    <p>Interactive drawings of the digit patterns behind "vortex math", and the plain mod-9 arithmetic that explains them.</p>
+    <div class="sw-home__cta justify-content-start">
+      <a href="/digital-roots/" class="sw-home__btn sw-home__btn--ghost">Digital Root Circles</a>
+      <a href="/rodin-torus/" class="sw-home__btn sw-home__btn--ghost">Rodin Number Torus</a>
+    </div>
+  </div>
+
   <hr class="sw-home__wave-line">
 
   <section class="sw-home__cta-band sw-enter-2">

@@ -1,0 +1,283 @@
+// Math toys — /digital-roots/ and /rodin-torus/.
+// Both pages sit inside .sw-home (tokens, hero, panels, buttons come from
+// _home.scss). This file only adds what the canvases and their controls need,
+// shared by both pages so they read as a pair.
+
+.sw-math {
+  --m-acc: #{$link-color};                 // strokes and highlights on dark
+  --m-fill: var(--sw-primary-container);   // filled / pressed states, white text
+  --m-pair: #{$yellow};                    // second series (mirror pairs)
+  --m-line: var(--sw-outline);
+  --m-soft: var(--sw-surface-container);
+  --m-bg: var(--sw-surface-lowest);
+  --m-ink: var(--sw-on-surface);
+  --m-mute: #9a9db0;
+  --m-hand: 'Caveat', cursive;
+
+  h2 {
+    font-family: var(--sw-font-display);
+    font-weight: 600;
+    font-size: clamp(24px, 4vw, 34px);
+    letter-spacing: 0;
+    line-height: 1.15;
+    color: var(--sw-on-surface);
+    margin: 0 0 0.75rem;
+  }
+
+  h3 {
+    font-family: var(--sw-font-display);
+    font-weight: 500;
+    font-size: 19px;
+    letter-spacing: 0;
+    line-height: 1.3;
+    color: var(--sw-on-surface);
+    margin: 0 0 0.4rem;
+  }
+
+  p { max-width: 68ch; margin: 0 0 0.9rem; }
+  figure { margin: 0; }
+
+  // The site styles every <button> blue with !important; these are toggles.
+  button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(180, 197, 255, 0.25) !important;
+    border-radius: 6px;
+    background-color: var(--m-soft) !important;
+    color: var(--m-ink) !important;
+    font-family: var(--sw-font-mono);
+    font-size: 15px !important;
+    font-weight: 500;
+    line-height: 1;
+    touch-action: manipulation;
+
+    &:hover { background-color: rgba(180, 197, 255, 0.1) !important; }
+  }
+
+  button[aria-pressed=true] {
+    background-color: var(--m-fill) !important;
+    border-color: var(--m-fill) !important;
+    color: #fff !important;
+  }
+
+  // --- layout ----------------------------------------------------------------
+
+  &__band { margin: 2.5rem 0; }
+
+  // figure + controls, side by side from tablet up
+  &__stage {
+    display: grid;
+    gap: 20px 40px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+
+    @media (min-width: 860px) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  }
+
+  &__ctl { display: grid; gap: 14px; align-content: start; }
+  &__grp { display: grid; gap: 6px; }
+
+  &__seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__view {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(30, 86, 208, 0.18) 0%, transparent 65%),
+      var(--m-bg);
+    border: 1px solid rgba(180, 197, 255, 0.08);
+
+    &:active { cursor: grabbing; }
+    canvas { display: block; width: 100%; height: 100%; }
+  }
+
+  &__hint {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    font-family: var(--sw-font-mono);
+    font-size: 12px;
+    color: var(--m-mute);
+    pointer-events: none;
+  }
+
+  &__cols {
+    display: grid;
+    gap: 24px 48px;
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (min-width: 760px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  &__ex {
+    font-family: var(--sw-font-mono);
+    font-size: 15px;
+    color: var(--sw-on-surface) !important;
+    border-left: 3px solid var(--m-fill);
+    padding: 6px 12px;
+  }
+
+  &__muted { color: var(--m-mute) !important; font-size: 15px; }
+
+  label.sw-math__tog {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+
+    input { width: 22px; height: 22px; accent-color: var(--m-pair); }
+  }
+
+  input[type=range] { width: 100%; height: 44px; accent-color: var(--m-acc); }
+
+  // hidden spans whose colour the canvas code reads, so canvas uses the tokens
+  .sw-math__probe { display: none; }
+  #pc { color: var(--m-acc); }
+  #pp { color: var(--m-pair); }
+  #pi { color: var(--m-ink); }
+  #pm { color: var(--m-mute); }
+  #pl { color: var(--m-line); }
+}
+
+// --- Digital Root Circles ------------------------------------------------------
+
+.sw-dr {
+  &__chips {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+
+    button { padding: 0 4px; font-size: 17px !important; }
+    button:last-child { font-size: 13px !important; }
+  }
+
+  &__fig svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+
+  &__eq {
+    font-family: var(--sw-font-display);
+    font-weight: 600;
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 1.1;
+    color: var(--sw-on-surface);
+
+    b { color: var(--m-acc); }
+  }
+
+  &__seq {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 5px;
+    max-width: 420px;
+
+    li { text-align: center; border-radius: 6px; background: var(--m-soft); padding: 4px 0 6px; }
+    small { display: block; font-family: var(--sw-font-mono); font-size: 11px; color: var(--m-mute); }
+    span { font-family: var(--sw-font-display); font-weight: 600; font-size: 20px; line-height: 1; }
+    li.on { background: var(--m-fill); color: #fff; }
+    li.on small { color: #fff; }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 760px;
+
+    button {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 8px 6px 10px;
+      text-align: center;
+      background-color: var(--m-bg) !important;
+    }
+    button[aria-pressed=true] {
+      background-color: var(--m-soft) !important;
+      border-color: var(--m-acc) !important;
+    }
+    svg { display: block; width: 100%; height: auto; }
+    b { font-family: var(--sw-font-display); font-weight: 600; font-size: 20px; display: block; margin-top: 4px; }
+    small { font-size: 12px; color: var(--m-mute); display: block; margin-top: 4px; }
+  }
+
+  &__view { aspect-ratio: 1 / 1; max-height: 72vh; }
+}
+
+// --- Rodin Number Torus --------------------------------------------------------
+
+.sw-torus {
+  &__view { height: min(62vh, 640px); min-height: 340px; }
+
+  &__loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    text-align: center;
+    background: var(--m-bg);
+
+    &[hidden] { display: none; }
+  }
+
+  &__dig button {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    font-family: var(--m-hand);
+    font-size: 24px !important;
+  }
+
+  &__sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 8px; vertical-align: -2px; }
+
+  &__readout { font-size: 15px; color: var(--m-mute) !important; min-height: 3em; margin: 0; }
+
+  &__unit { display: grid; gap: 4px; margin: 12px 0 18px; overflow-x: auto; }
+
+  &__row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+
+    b { font-weight: 600; font-size: 14px; width: 8.5em; flex: none; }
+    span {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1px solid var(--m-line);
+      background: var(--m-soft);
+      font: 600 24px var(--m-hand);
+    }
+    &--hlf span { background: #e0344d; border-color: #e0344d; color: #fff; }
+  }
+
+  &__loop {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font: 600 28px var(--m-hand);
+    color: var(--sw-on-surface);
+    margin: 0 0 1em;
+
+    i { font-style: normal; color: var(--m-mute); font-size: 16px; }
+  }
+
+  &__note { border-left: 3px solid #e0344d; padding: 2px 0 2px 14px; }
+}
