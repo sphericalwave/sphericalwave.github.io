@@ -1,0 +1,232 @@
+---
+layout: page
+title: Digital Root Circles
+permalink: /digital-roots/
+description: "Digital roots of multiples drawn on a nine-point circle: pick a number from 1 to 9 or doubling, compare all nine patterns, overlay the mirror pairs and turn a 3D spiral. Plain mod-9 arithmetic."
+---
+
+<div class="sw-home sw-math">
+
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label">Math toy</span>
+    </span>
+    <h1 class="sw-home__title">Digital Root Circles</h1>
+    <p class="sw-home__lead">Write the digits 1 to 9 round a circle, with 9 at the top. Take the multiples of a number, reduce each to its digital root, and join the dots in order.</p>
+  </section>
+
+  <section class="sw-math__band sw-math__stage">
+    <figure class="sw-dr__fig"><svg id="drMain" viewBox="0 0 420 420" role="img" aria-label="Circle of digits 1 to 9 with lines joining the digital roots of successive multiples"></svg></figure>
+    <div class="sw-math__ctl">
+      <div class="sw-math__grp">
+        <span class="sw-home__label">Multiply by</span>
+        <div class="sw-dr__chips" id="chips1" role="group" aria-label="Number to multiply"></div>
+      </div>
+      <div>
+        <div class="sw-dr__eq" id="eq">7 × 4 = 28</div>
+        <p id="ch" class="sw-math__muted"></p>
+        <ol class="sw-dr__seq" id="seq" aria-label="One full cycle of digital roots"></ol>
+        <p id="shape"></p>
+      </div>
+      <div class="sw-math__seg">
+        <button id="play" aria-pressed="false">Pause</button>
+        <button id="step">Step</button>
+        <label class="sw-math__tog"><input type="checkbox" id="mir">Mirror pairs</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>All nine at once</h2>
+    <p>Tap one to draw it above. Numbers that add to 9 draw the same shape, flipped left to right.</p>
+    <div class="sw-dr__grid" id="grid"></div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage">
+    <div class="sw-math__view sw-dr__view"><canvas id="cv" aria-label="3D spiral of the digital roots of the multiples; drag to rotate"></canvas><div class="sw-math__hint">Drag to turn</div></div>
+    <div class="sw-math__ctl">
+      <div>
+        <h2>The same walk as a spiral</h2>
+        <p>Each multiple sits above its digit on the circle, one step higher than the last. Every turn round the axis is one cycle, so the pattern repeats as a tower. Drag to turn it.</p>
+      </div>
+      <div class="sw-dr__chips" id="chips2" role="group" aria-label="Number to multiply"></div>
+      <div class="sw-math__seg"><button id="sTower" aria-pressed="true">Tower</button><button id="sCone" aria-pressed="false">Cone</button><button id="sReset">Reset view</button></div>
+      <div>
+        <label class="sw-math__muted" for="cyc">Cycles shown: <b id="cycv">4</b></label>
+        <input type="range" id="cyc" min="2" max="6" value="4">
+        <p class="sw-math__muted" id="info3"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>Why the circle works</h2>
+    <div class="sw-math__cols">
+      <div><h3>The digital root is the remainder after dividing by 9</h3>
+        <p>Since 10 leaves remainder 1 when divided by 9, every power of 10 does too. So a number and the sum of its digits always leave the same remainder, and summing digits until one is left gives that remainder, written as 9 instead of 0.</p>
+        <p class="sw-math__ex">28 = 3 × 9 + 1, and 2 + 8 = 10, 1 + 0 = 1</p></div>
+      <div><h3>Multiples go round a 9-slot clock</h3>
+        <p>Each new multiple of n adds n, which moves n slots round the circle. After 9 ÷ gcd(n, 9) steps you are back where you started, so the pattern must repeat. For 1, 2, 4, 5, 7 and 8 that is all nine slots; for 3 and 6 it is three; for 9 it is one.</p>
+        <p class="sw-math__ex">7, 14, 21, 28 → 7, 5, 3, 1: two slots back each step</p></div>
+      <div><h3>Pairs that add to 9 are mirror images</h3>
+        <p>(9 − n) × k = 9k − nk, and 9k changes nothing, so the walk of 9 − n is the walk of n run in the opposite direction. On the circle that is a flip across the vertical line through 9. That is why 1 and 8, 2 and 7, 4 and 5, 3 and 6 draw the same shapes.</p>
+        <p class="sw-math__ex">1 + 8 = 2 + 7 = 3 + 6 = 4 + 5 = 9</p></div>
+      <div><h3>3, 6, 9 form a closed triangle; 9 acts as zero</h3>
+        <p>A multiple of 3 always has a root of 3, 6 or 9, so 3 and 6 can never leave that triangle. Adding 9 never moves you round the circle, which is why 9 plays the part of 0 and every multiple of 9 sits at the top.</p>
+        <p class="sw-math__ex">Doubling gives 1, 2, 4, 8, 7, 5 and repeats, because 2⁶ = 64 → 1. Powers of 2 are never multiples of 3, so 3, 6 and 9 are never reached.</p></div>
+    </div>
+    <p class="sw-math__muted">All of this comes from counting in base 10. In base b the same circle has b − 1 slots and different shapes appear.</p>
+  </section>
+
+  <section class="sw-home__cta-band">
+    <h2>Wrap it round a donut</h2>
+    <p>The same doubling loop, laid out as a grid of digital roots and rolled into Marko Rodin's number torus.</p>
+    <div class="sw-home__cta">
+      <a href="{{ site.baseurl }}/rodin-torus/" class="sw-home__btn sw-home__btn--ghost">Rodin Number Torus</a>
+    </div>
+  </section>
+
+  <span class="sw-math__probe" id="pc"></span><span class="sw-math__probe" id="pp"></span><span class="sw-math__probe" id="pi"></span><span class="sw-math__probe" id="pm"></span><span class="sw-math__probe" id="pl"></span>
+</div>
+
+{% raw %}
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const dr=x=>1+(x-1)%9;
+const ang=d=>(d%9)*40*Math.PI/180;
+const pt=(d,r,c)=>[c+r*Math.sin(ang(d)),c-r*Math.cos(ang(d))];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FONT='Sora, sans-serif';
+const SHAPES={1:'Visits all nine in order: a nonagon.',2:'Jumps 2 slots each step: a nine-point star.',3:'Only 3, 6 and 9: a triangle.',4:'Jumps 4 slots each step: a sharper nine-point star.',5:'Jumps 4 slots backwards: the star of 4, mirrored.',6:'The triangle of 3, run backwards.',7:'Jumps 2 slots backwards: the star of 2, mirrored.',8:'All nine, backwards: the nonagon of 1, mirrored.',9:'Every multiple of 9 has root 9: a single point.',d:'Six steps that never touch 3, 6 or 9.'};
+const len=m=>m==='d'?6:9/gcd(m,9);
+// item i (0-based): multiple k=i+1 of m, or 2^i for doubling
+const item=(m,i)=>{const k=m==='d'?i:i+1,v=m==='d'?2**k:m*k;return{k,v,d:dr(v)}};
+
+let sel=7;try{const s=localStorage.getItem('drc-sel');if(s)sel=s==='d'?'d':+s}catch(e){}
+if(!(sel==='d'||(sel>=1&&sel<=9)))sel=7;
+let step=0,playing=!reduce,timer=null,mirror=false;
+
+// ---------- main circle ----------
+const svg=$('drMain'),C=210,R=160;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+el('circle',{cx:C,cy:C,r:R,fill:'none',stroke:'var(--m-line)','stroke-width':2});
+const gMir=el('g',{});
+const gGhost=el('g',{});
+const gPath=el('g',{fill:'none',stroke:'var(--m-acc)','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'});
+const gNodes=el('g',{});
+const nodes={};
+for(let d=1;d<=9;d++){const[x,y]=pt(d,R,C);const g=el('g',{},gNodes);
+ const c=el('circle',{cx:x,cy:y,r:22,fill:'var(--m-bg)',stroke:'var(--m-line)','stroke-width':2},g);
+ const t=el('text',{x,y:y+8,'text-anchor':'middle','font-size':22,'font-weight':600,'font-family':FONT,fill:'var(--m-ink)'},g);t.textContent=d;
+ nodes[d]={c,t}}
+const multLbl=el('text',{x:C,y:C+10,'text-anchor':'middle','font-size':28,'font-weight':600,'font-family':FONT,fill:'var(--m-mute)'});
+
+// mirror chords
+[[1,8],[2,7],[3,6],[4,5]].forEach(([a,b])=>{const[x1,y1]=pt(a,R,C),[x2,y2]=pt(b,R,C);
+ el('line',{x1,y1,x2,y2,stroke:'var(--m-pair)','stroke-width':2,'stroke-dasharray':'6 6'},gMir);
+ const t=el('text',{x:C,y:y1-6,'text-anchor':'middle','font-size':14,fill:'var(--m-pair)','font-weight':600,'font-family':FONT},gMir);t.textContent=a+' + '+b+' = 9'});
+
+function pathPts(m){const L=len(m),a=[];for(let i=0;i<=L;i++)a.push(item(m,i%L).d);return a}
+
+function drawMain(){
+ const m=sel,L=len(m),ps=pathPts(m);
+ gPath.innerHTML='';gGhost.innerHTML='';
+ gMir.style.display=mirror?'':'none';
+ if(mirror&&m!=='d'&&m!==9){const q=pathPts(9-m);
+  el('polyline',{points:q.map(d=>pt(d,R,C).join(',')).join(' '),fill:'none',stroke:'var(--m-pair)','stroke-width':2.5,'stroke-opacity':.55,'stroke-linejoin':'round'},gGhost)}
+ const shown=ps.slice(0,step+1);
+ if(shown.length>1)el('polyline',{points:shown.map(d=>pt(d,R,C).join(',')).join(' ')},gPath);
+ const visited=new Set(shown),cur=ps[step];
+ for(let d=1;d<=9;d++){const n=nodes[d],on=d===cur,v=visited.has(d);
+  n.c.setAttribute('fill',on?'var(--m-fill)':'var(--m-bg)');
+  n.c.setAttribute('stroke',on||v?'var(--m-acc)':'var(--m-line)');
+  n.t.setAttribute('fill',on?'#fff':(v?'var(--m-ink)':'var(--m-mute)'))}
+ const it=item(m,step);
+ multLbl.textContent=m==='d'?'×2':'×'+m;
+ // readout
+ $('eq').innerHTML=(m==='d'?`2<sup>${it.k}</sup> = ${it.v}`:`${m} × ${it.k} = ${it.v}`)+` → <b>${it.d}</b>`;
+ let v=it.v,parts=[];while(v>9){const ds=String(v).split('');const s=ds.reduce((a,b)=>a+ +b,0);parts.push(ds.join(' + ')+' = '+s);v=s}
+ $('ch').textContent=parts.length?'Digit sum: '+parts.join(', then '):'Already a single digit.';
+ if(step===L&&L>1)$('ch').textContent+=' Back to the start: the cycle repeats.';
+ $('seq').innerHTML=Array.from({length:L},(_,i)=>{const t=item(m,i);return`<li class="${i===step%L?'on':''}"><small>${m==='d'?'2^'+t.k:'×'+t.k}</small><span>${t.d}</span></li>`}).join('');
+ $('shape').textContent=`Cycle of ${L}. `+SHAPES[m];
+}
+
+function tick(){const L=len(sel);
+ if(step>=L){step=0}else step++;
+ drawMain();
+ timer=setTimeout(tick,step>=L?1600:700)}
+function setPlay(p){playing=p;clearTimeout(timer);$('play').textContent=p?'Pause':'Play';$('play').setAttribute('aria-pressed',p);if(p)timer=setTimeout(tick,700)}
+
+// ---------- chips ----------
+const OPTS=[1,2,3,4,5,6,7,8,9,'d'];
+function chips(box){$(box).innerHTML=OPTS.map(o=>`<button data-n="${o}" aria-pressed="${o===sel}">${o==='d'?'Doubling':o}</button>`).join('')}
+function select(n){sel=n;try{localStorage.setItem('drc-sel',String(n))}catch(e){}
+ step=reduce?len(n):0;chips('chips1');chips('chips2');markGrid();drawMain();if(playing)setPlay(true);draw3()}
+['chips1','chips2'].forEach(b=>$(b).addEventListener('click',e=>{const t=e.target.closest('button');if(t)select(t.dataset.n==='d'?'d':+t.dataset.n)}));
+$('play').addEventListener('click',()=>{if(!playing&&step>=len(sel))step=0;setPlay(!playing);if(playing)drawMain()});
+$('step').addEventListener('click',()=>{setPlay(false);const L=len(sel);step=step>=L?0:step+1;drawMain()});
+$('mir').addEventListener('change',e=>{mirror=e.target.checked;drawMain()});
+if(reduce)$('play').hidden=true;
+
+// ---------- grid ----------
+function mini(m){const c=50,r=38,ps=pathPts(m);
+ const ring=Array.from({length:9},(_,i)=>{const[x,y]=pt(i+1,r,c);return`<circle cx="${x}" cy="${y}" r="3.2" fill="var(--m-mute)"/>`}).join('');
+ const poly=m===9?`<circle cx="${c}" cy="${c-r}" r="7" fill="var(--m-acc)"/>`:`<polyline points="${ps.map(d=>pt(d,r,c).join(',')).join(' ')}" fill="none" stroke="var(--m-acc)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ return`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--m-line)" stroke-width="1.5"/>${poly}${ring}</svg>`}
+$('grid').innerHTML=[1,2,3,4,5,6,7,8,9].map(m=>{const L=len(m);return`<button data-n="${m}" aria-pressed="false" aria-label="Multiples of ${m}">${mini(m)}<b>×${m}</b><small>${Array.from({length:L},(_,i)=>item(m,i).d).join(' ')}</small></button>`}).join('');
+function markGrid(){for(const b of $('grid').children)b.setAttribute('aria-pressed',String(+b.dataset.n===sel))}
+$('grid').addEventListener('click',e=>{const t=e.target.closest('button');if(t){select(+t.dataset.n);$('drMain').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}});
+
+// ---------- 3D ----------
+const cv=$('cv'),ctx=cv.getContext('2d');
+let yaw=0.5,pitch=0.5,cone=false,cycles=4,drag=null,visible=true,W=0,H=0,dpr=1;
+const col=id=>getComputedStyle($(id)).color;
+const ro3=new ResizeObserver(()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;draw3()});ro3.observe(cv);
+function proj(x,y,z){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x1=x*cy-z*sy,z1=x*sy+z*cy;const y2=y*cp-z1*sp,z2=y*sp+z1*cp;
+ const s=4/(4-z2),k=Math.min(W,H)*0.3;return[W/2+x1*s*k,H/2-y2*s*k,z2,s]}
+const HT=2.2;
+function draw3(){if(!W)return;
+ const ac=col('pc'),ink=col('pi'),mu=col('pm'),ln=col('pl');
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const m=sel,L=len(m),K=Math.max(cycles*L,2);
+ const rad=i=>cone?0.2+0.9*i/(K-1):1;
+ const yy=i=>(i/(K-1)-0.5)*HT;
+ // rings + guides
+ const ring=(r,y,a)=>{ctx.globalAlpha=a;ctx.strokeStyle=ln;ctx.lineWidth=1.5;ctx.beginPath();for(let j=0;j<=72;j++){const t=j/72*Math.PI*2;const[p,q]=proj(r*Math.sin(t),y,-r*Math.cos(t));j?ctx.lineTo(p,q):ctx.moveTo(p,q)}ctx.stroke()};
+ ring(cone?1.1:1,-HT/2,1);ring(cone?1.1:1,HT/2,.5);
+ for(let d=1;d<=9;d++){const a=ang(d),sx=Math.sin(a),sz=-Math.cos(a);
+  ctx.globalAlpha=.6;ctx.strokeStyle=ln;ctx.beginPath();
+  const r0=cone?0.2:1,r1=cone?1.1:1;
+  const[p0,q0]=proj(r0*sx,-HT/2,r0*sz),[p1,q1]=proj(r1*sx,HT/2,r1*sz);ctx.moveTo(p0,q0);ctx.lineTo(p1,q1);ctx.stroke();
+  const[lx,ly]=proj(1.3*sx,-HT/2,1.3*sz);ctx.globalAlpha=1;ctx.fillStyle=mu;ctx.font='600 16px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(d,lx,ly)}
+ // path
+ const P=[];for(let i=0;i<K;i++){const d=item(m,i%L).d,a=ang(d),r=rad(i);P.push(proj(r*Math.sin(a),yy(i),-r*Math.cos(a)).concat(d))}
+ ctx.lineCap='round';ctx.lineWidth=3;ctx.strokeStyle=ac;
+ for(let i=1;i<K;i++){const a=P[i-1],b=P[i];ctx.globalAlpha=0.35+0.65*Math.min(1,Math.max(0,((a[2]+b[2])/2+1.2)/2.4));ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+ const order=P.map((p,i)=>i).sort((a,b)=>P[a][2]-P[b][2]);
+ for(const i of order){const p=P[i];ctx.globalAlpha=1;ctx.fillStyle=i<L?ac:ink;ctx.beginPath();ctx.arc(p[0],p[1],(i<L?5:3.5)*p[3],0,7);ctx.fill()}
+ ctx.globalAlpha=1;
+ $('info3').textContent=m==='d'?`Powers of 2 from 2⁰ to 2^${K-1}: ${cycles} turns of 1 2 4 8 7 5. Larger dots mark the first cycle.`:`Multiples ×1 to ×${K} of ${m}: ${cycles} ${L===1?'repeats':'turns'} of a ${L}-step cycle. Larger dots mark the first cycle.`;
+}
+function loop(){if(!reduce&&!drag&&visible){yaw+=0.004;draw3()}requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*0.01;pitch=Math.max(-0.3,Math.min(1.55,pitch+(e.clientY-drag.y)*0.01));drag={x:e.clientX,y:e.clientY};draw3()});
+const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+const io3=new IntersectionObserver(es=>{visible=es[0].isIntersecting});io3.observe(cv);
+const setShape=c=>{cone=c;$('sTower').setAttribute('aria-pressed',!c);$('sCone').setAttribute('aria-pressed',c);draw3()};
+$('sTower').addEventListener('click',()=>setShape(false));$('sCone').addEventListener('click',()=>setShape(true));
+$('sReset').addEventListener('click',()=>{yaw=0.5;pitch=0.5;draw3()});
+$('cyc').addEventListener('input',e=>{cycles=+e.target.value;$('cycv').textContent=cycles;draw3()});
+if(document.fonts)document.fonts.ready.then(()=>{drawMain();draw3()});
+
+select(sel);
+if(!reduce)requestAnimationFrame(loop);
+}
+</script>
+{% endraw %}
