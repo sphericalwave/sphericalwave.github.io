@@ -19,14 +19,29 @@ permalink: 404.html
 
 </div>
 
-<!-- handle case sensitive 404s -->
-<!-- https://stackoverflow.com/questions/48388057/how-to-make-github-pages-url-case-insensitive -->
-<!-- <script>
-  window.onload = () => {
-      currentURL = window.location.href;
-      lowerCaseURL = currentURL.toLowerCase();
-      if (currentURL != lowerCaseURL) {
-          location.replace(lowerCaseURL);
+<!-- GitHub Pages URLs are case-sensitive. If the requested path matches a real
+     page ignoring case (and trailing slash / .html / index), send the visitor
+     there, e.g. /houseofwolverines -> /houseOfWolverines. -->
+<script>
+  (function () {
+    var urls = [
+      {%- for p in site.html_pages -%}{{ p.url | jsonify }},{%- endfor -%}
+      {%- for p in site.posts -%}{{ p.url | jsonify }},{%- endfor -%}
+    ];
+    function norm(path) {
+      return decodeURIComponent(path).toLowerCase()
+        .replace(/\/index(\.html)?$/, '/')
+        .replace(/\.html$/, '')
+        .replace(/\/+$/, '');
+    }
+    var here = norm(location.pathname);
+    for (var i = 0; i < urls.length; i++) {
+      if (urls[i] !== '/404.html' && norm(urls[i]) === here) {
+        if (urls[i] !== location.pathname) {
+          location.replace(urls[i] + location.search + location.hash);
+        }
+        return;
       }
-  };
-</script> -->
+    }
+  })();
+</script>
