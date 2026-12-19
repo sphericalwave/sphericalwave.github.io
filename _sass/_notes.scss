@@ -105,3 +105,16 @@
 
   &__related { margin: 2.5rem 0; }
 }
+
+// screenshot galleries inside a note
+.sw-note__body .sw-note__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 1.5rem 0;
+
+  figure { margin: 0; }
+  img { display: block; width: 100%; border-radius: 8px; }
+  figcaption { text-align: center; }
+}
+.sw-note__body .sw-note__wide img { display: block; width: 100%; }

@@ -19,7 +19,7 @@ description: "Things Aaron has built: apps, math toys and experiments, each with
     </div>
   </section>
 
-  {% assign builds = site.tags.build %}
+  {% assign builds = site.tags.Build %}
   {% if builds.size > 0 %}
   <div class="sw-home__grid">
     {% for post in builds %}{% include postCard.html %}{% endfor %}
