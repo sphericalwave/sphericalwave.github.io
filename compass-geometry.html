@@ -2,7 +2,7 @@
 layout: page
 title: Compass & Straightedge Polygons
 permalink: /compass-geometry/
-description: "Construct regular polygons from the triangle to the nonagon with only a compass and a straightedge, step by step. Trace the √2, √3, √5 and golden ratio hiding in each one, play with the vesica piscis and grow the root rectangles."
+description: "Construct regular polygons from the triangle to the nonagon with only a compass and a straightedge, step by step. Trace the √2, √3, √5 and golden ratio in each one, play with the vesica piscis, grow Metatron's Cube and turn the Platonic solids in 3D."
 ---
 
 <div class="sw-home sw-math sw-cg">
@@ -85,6 +85,45 @@ description: "Construct regular polygons from the triangle to the nonagon with o
       <div class="sw-cg__read" id="rRead"></div>
       <div class="sw-cg__roots" id="rChips" role="group" aria-label="Rectangle"></div>
       <div class="sw-math__seg"><button id="rPrev">Back</button><button id="rNext" class="sw-cg__go">Swing the diagonal</button></div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage">
+    <figure class="sw-cg__fig"><svg id="mt" viewBox="-5.3 -5.3 10.6 10.6" role="img" aria-label="Seed of Life growing into the Fruit of Life and Metatron's Cube"></svg></figure>
+    <div class="sw-math__ctl">
+      <div>
+        <h2>From seed to Metatron's Cube</h2>
+        <p>Keep stepping the same compass opening round and the Seed of Life grows into the Flower of Life. Pick 13 of its centres, the Fruit of Life, and rule a line between every pair: 78 lines, called Metatron's Cube.</p>
+      </div>
+      <div class="sw-cg__step">
+        <span class="sw-home__label" id="mStepn">Step 1 of 4</span>
+        <div class="sw-cg__bar" id="mBar"></div>
+        <p id="mTxt" aria-live="polite"></p>
+      </div>
+      <div class="sw-math__seg"><button id="mPrev">Back</button><button id="mNext" class="sw-cg__go">Next step</button></div>
+      <div class="sw-math__grp">
+        <span class="sw-home__label">Solids hiding inside</span>
+        <div class="sw-cg__roots" id="mSol" role="group" aria-label="Solid to highlight"></div>
+        <p class="sw-math__muted" id="mSolTxt">Tap a solid to see its shadow in the lines.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage">
+    <div class="sw-math__view sw-cg__view"><canvas id="p3" aria-label="Rotating Platonic solid; drag to turn it"></canvas><div class="sw-math__hint">Drag to turn</div></div>
+    <div class="sw-math__ctl">
+      <div>
+        <h2>The solids in 3D</h2>
+        <p>The same roots come back in three dimensions. Pick a solid, drag it round, and tap a root to trace it through the solid.</p>
+      </div>
+      <div class="sw-cg__roots" id="p3Sol" role="group" aria-label="Solid"></div>
+      <div class="sw-cg__name" id="p3Name"></div>
+      <div class="sw-math__grp">
+        <span class="sw-home__label">Roots inside</span>
+        <div class="sw-cg__roots" id="p3Roots" role="group" aria-label="Roots in this solid"></div>
+        <p class="sw-math__muted" id="p3Txt"></p>
+      </div>
+      <div class="sw-math__seg"><button id="p3Spin" aria-pressed="true">Spinning</button><button id="p3Reset">Reset view</button></div>
     </div>
   </section>
 
@@ -250,7 +289,7 @@ function labelAt(p){if(Math.abs(p[0])<1e-6&&Math.abs(p[1])<1e-6)return[-.12,-.13
   const d=Math.hypot(p[0],p[1]);return[p[0]+p[0]/d*.14,p[1]+p[1]/d*.14]}
 
 const svg=$('cgMain');
-let st={s:0,i:0,r:-1,vd:1,rr:1,tri:true,rect:false,hex:false};
+let st={s:0,i:0,r:-1,vd:1,rr:1,tri:true,rect:false,hex:false,mt:0,ms:-1,p3:1,p3r:-1};
 let playT=0;
 
 function drawOps(g,ops,anim){let n=0;
@@ -370,6 +409,128 @@ $('rNext').addEventListener('click',()=>{if(st.rr<5){st.rr++;rdraw()}});
 $('rPrev').addEventListener('click',()=>{if(st.rr>1){st.rr--;rdraw()}});
 $('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.rr=+b.dataset.k;rdraw()}});
 
+
+// ---------- Metatron's Cube ----------
+const mt=$('mt'), ray=k=>(90+60*k)*PI/180;
+const MI=[0,1,2,3,4,5].map(k=>[2*Math.cos(ray(k)),2*Math.sin(ray(k))]);
+const MO=[0,1,2,3,4,5].map(k=>[4*Math.cos(ray(k)),4*Math.sin(ray(k))]);
+const MF=[0,1,2,3,4,5].map(k=>{const a=ray(k)+PI/6;return[2*S(3)*Math.cos(a),2*S(3)*Math.sin(a)]});
+const M13=[O,...MI,...MO];
+const mSteps=[
+  'Seed of Life: one circle of radius 2 and six more centred round its edge, each through the centre. The hexagon construction ends here too.',
+  'Flower of Life: step the same circles outward once more. Every new centre already sits on one of the seed\'s circles.',
+  'Fruit of Life: on 13 of those centres, the middle, the inner six and the outer six, draw small circles of half the radius. They just touch.',
+  'Metatron\'s Cube: rule a line from every one of the 13 centres to every other. 13 × 12 ÷ 2 = 78 lines.'];
+const hexE=r=>[0,1,2,3,4,5].map(k=>[r[k],r[(k+1)%6]]);
+const tri=(r,o)=>[[r[o],r[o+2]],[r[o+2],r[o+4]],[r[o+4],r[o]]];
+const spokes=(r,ks)=>ks.map(k=>[O,r[k]]);
+const mSolids=[
+  {k:'Cube',front:[...hexE(MO),...spokes(MO,[1,3,5])],back:spokes(MO,[0,2,4]),t:'Looking straight down a cube\'s long diagonal you see a hexagon with a Y inside. Front edges solid, hidden edges dashed. The inner ring gives a smaller cube.'},
+  {k:'Octahedron',front:[...hexE(MO),...tri(MO,0)],back:tri(MO,1),t:'Down its three-fold axis an octahedron is a hexagon holding two crossed triangles: one face towards you, one away.'},
+  {k:'Tetrahedron',front:[...tri(MO,0),...spokes(MO,[0,2,4])],back:[],t:'A triangle with its corners joined to the centre: the tetrahedron seen from above its peak.'},
+  {k:'Star tetrahedron',front:[...tri(MO,0),...spokes(MO,[0,2,4])],back:[...tri(MO,1),...spokes(MO,[1,3,5])],t:'Two tetrahedra through each other, the star tetrahedron. Its eight points are the corners of the cube.'},
+  {k:'Dodecahedron and icosahedron?',front:[],back:[],t:'Often said to be here too, but their corners need golden-ratio positions that none of the 13 centres has. They can only be sketched approximately on this grid; turn them in 3D below.'}];
+function mdraw(){
+  const n=st.mt;mt.textContent='';
+  const circ=(c,r,cls,style='')=>el('circle',{cx:f(c[0]),cy:f(-c[1]),r,class:cls,style},mt);
+  if(n>=1)[...MO,...MF].forEach(c=>circ(c,2,'k',n>1?'opacity:.25':''));
+  if(n>=0)[O,...MI].forEach(c=>circ(c,2,'k',n>1?'opacity:.25':''));
+  if(n>=2)M13.forEach(c=>circ(c,1,'k','stroke-width:.04'));
+  if(n>=3){const g=el('g',{},mt);for(let i=0;i<13;i++)for(let j=i+1;j<13;j++)el('path',{d:`M${sp(M13[i])}L${sp(M13[j])}`,class:'g',style:'stroke-dasharray:none;stroke-width:.025'},g)}
+  if(st.ms>=0&&n>=3){const so=mSolids[st.ms];
+    so.front.forEach(s=>el('path',{d:`M${sp(s[0])}L${sp(s[1])}`,class:'rt',style:'stroke-width:.09'},mt));
+    so.back.forEach(s=>el('path',{d:`M${sp(s[0])}L${sp(s[1])}`,class:'rt',style:'stroke-width:.06;stroke-dasharray:.22 .16'},mt))}
+  (n>=2?M13:[O,...MI]).forEach(c=>circ(c,.09,'dot'));
+  $('mStepn').textContent=`Step ${n+1} of ${mSteps.length}`;
+  $('mBar').innerHTML=mSteps.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('');
+  $('mTxt').textContent=mSteps[n];
+  $('mPrev').disabled=n===0;$('mNext').disabled=n===mSteps.length-1;
+  $('mSol').innerHTML=mSolids.map((m,i)=>`<button aria-pressed="${i===st.ms}" data-m="${i}"><b>${m.k}</b><small>${i<4?'exact shadow':'not exact'}</small></button>`).join('');
+  $('mSolTxt').textContent=st.ms>=0?mSolids[st.ms].t:'Tap a solid to see its shadow in the lines.';
+  save()}
+$('mNext').addEventListener('click',()=>{if(st.mt<3){st.mt++;mdraw()}});
+$('mPrev').addEventListener('click',()=>{if(st.mt>0){st.mt--;if(st.mt<3)st.ms=-1;mdraw()}});
+$('mSol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.m;st.ms=st.ms===i?-1:i;if(st.ms>=0)st.mt=3;mdraw()});
+
+// ---------- Platonic solids in 3D ----------
+const phi=(1+S(5))/2, h=.5;
+const cyc=v=>[v,[v[1],v[2],v[0]],[v[2],v[0],v[1]]];
+const signs=v=>{let o=[[]];for(const x of v)o=o.flatMap(a=>x?[[...a,x],[...a,-x]]:[[...a,0]]);return o};
+const d3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const CUBE=signs([h,h,h]);
+const TET=[[h,h,h],[h,-h,-h],[-h,h,-h],[-h,-h,h]];
+const ICO=cyc([0,h,phi*h]).flatMap(signs);
+const DOD=[...signs([1,1,1]),...cyc([0,1/phi,phi]).flatMap(signs)];
+const CUBO=cyc([1,1,0]).flatMap(signs).map(v=>v.map(x=>x/S(2)));
+const OCT=cyc([1,0,0]).flatMap(signs);
+function edgesOf(v,len){const e=[],m=len||Math.min(...v.flatMap((a,i)=>v.slice(i+1).map(b=>d3(a,b))));
+  v.forEach((a,i)=>v.slice(i+1).forEach(b=>{if(Math.abs(d3(a,b)-m)<1e-6)e.push([a,b])}));return e}
+const ctr=f3=>[0,1,2].map(k=>f3.reduce((s,p)=>s+p[k],0)/f3.length);
+function goldRect(axis){const v=ICO.filter(p=>Math.abs(p[axis])<1e-9);const s=v.slice().sort((p,q)=>Math.atan2(p[(axis+2)%3],p[(axis+1)%3])-Math.atan2(q[(axis+2)%3],q[(axis+1)%3]));
+  const e=s.map((p,i)=>[p,s[(i+1)%4]]).sort((a,b)=>d3(...b)-d3(...a));return[e[0],e[2],e[1],e[3]]}
+const solids3=[
+  {name:'Tetrahedron',v:TET,roots:[
+    {k:'Edge √2',segs:[[TET[0],TET[1]]],ghost:edgesOf(CUBE),t:'Set inside a unit cube, every edge of the tetrahedron runs across a face of the cube: √2.'},
+    {k:'Height ÷ edge',ratio:1,segs:[[TET[0],ctr(TET.slice(1))],[TET[1],TET[2]]],t:'Peak to the middle of the base, over the edge: √(2⁄3) = 0.816.'}]},
+  {name:'Cube',v:CUBE,roots:[
+    {k:'√2',segs:[[[-h,-h,h],[h,h,h]]],t:'Across a face of a unit cube: √2, the square\'s root again.'},
+    {k:'√3',segs:[[[-h,-h,-h],[h,h,h]]],t:'Corner to opposite corner, through the middle: √3. This is the diagonal you look down in Metatron\'s Cube.'},
+    {k:'Star √2',segs:[...edgesOf(TET),...edgesOf(TET.map(p=>p.map(x=>-x)))],t:'Alternate corners make two tetrahedra, edge √2, crossing as the star tetrahedron.'}]},
+  {name:'Octahedron',v:OCT,roots:[
+    {k:'Edge √2',segs:[[OCT[0],OCT[2]]],t:'With corners one unit from the centre, each edge is √2.'},
+    {k:'Square √2',segs:edgesOf(OCT.filter(p=>p[2]===0),S(2)),t:'Three squares cross at right angles inside it; each one\'s diagonal over its side is √2.'},
+    {k:'Diagonal ÷ edge',ratio:1,segs:[[[1,0,0],[-1,0,0]],[OCT[0],OCT[2]]],t:'Corner to opposite corner, 2, over the edge, √2, is √2.'}]},
+  {name:'Icosahedron',v:ICO,roots:[
+    {k:'φ',ratio:1,segs:goldRect(0),t:'Its twelve corners sit on three golden rectangles at right angles. Long side over short side: φ.'},
+    {k:'Three rectangles',ratio:1,segs:[...goldRect(0),...goldRect(1),...goldRect(2)],t:'All three golden rectangles, interlocked like the rings of a puzzle.'}]},
+  {name:'Dodecahedron',v:DOD,roots:[
+    {k:'φ',ratio:1,segs:(c=>[c[0],edgesOf(DOD)[0],...c.slice(1)])(edgesOf(signs([1,1,1]))),t:'Eight of its twenty corners are a cube. Cube edge over dodecahedron edge is φ, and so is any face diagonal over its edge.'},
+    {k:'√3',ratio:1,segs:[[[-1,-1,-1],[1,1,1]],[[1,1,1],[1,1,-1]]],t:'The hidden cube\'s long diagonal over its edge: √3.'}]},
+  {name:'Cuboctahedron',v:CUBO,roots:[
+    {k:'Radius = edge',ratio:1,segs:[[[0,0,0],CUBO[0]],edgesOf(CUBO)[0]],t:'Centre to corner equals the edge, so 12 equal spheres pack round a 13th. Buckminster Fuller called it the vector equilibrium; 13 is also the Fruit of Life\'s count.'},
+    {k:'Hexagon',segs:edgesOf(CUBO).filter(([a,b])=>Math.abs(a[0]+a[1]+a[2])<1e-9&&Math.abs(b[0]+b[1]+b[2])<1e-9),t:'Four flat hexagons pass through its centre. Each is the hexagon from the top of this page.'},
+    {k:'Square √2',segs:[[[1,1,0].map(x=>x/S(2)),[1,-1,0].map(x=>x/S(2))]],t:'Across one of its square faces: √2 × the edge.'}]}];
+solids3.forEach(s=>s.e=edgesOf(s.v));
+const cv=$('p3'), cx=cv.getContext('2d');
+let yaw=.6,pitch=.35,spin=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag3=null,vis=true,raf=0;
+const tok=n=>getComputedStyle(cv).getPropertyValue(n).trim();
+function p3draw(){
+  const w=cv.clientWidth,hh=cv.clientHeight,dpr=devicePixelRatio||1;
+  if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(hh*dpr)}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,hh);
+  const so=solids3[st.p3],R=Math.max(...so.v.map(v=>Math.hypot(...v))),sc=Math.min(w,hh)*.36/R;
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch);
+  const pr=v=>{const x1=v[0]*ca+v[2]*sa,z1=-v[0]*sa+v[2]*ca,y2=v[1]*cb-z1*sb,z2=v[1]*sb+z1*cb;return[w/2+x1*sc,hh/2-y2*sc,z2/R]};
+  const ink=tok('--m-ink')||'#e2e2e8',mute=tok('--m-mute')||'#9a9db0',acc=tok('--m-acc')||'#6ea8fe',root=tok('--m-root')||'#ee9c51';
+  const line=(a,b,col,wd,al,dash)=>{const p=pr(a),q=pr(b);cx.globalAlpha=al;cx.strokeStyle=col;cx.lineWidth=wd;cx.setLineDash(dash||[]);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke()};
+  const r=st.p3r>=0?so.roots[st.p3r]:null;
+  if(r&&r.ghost)r.ghost.forEach(([a,b])=>line(a,b,mute,1,.5,[4,4]));
+  so.e.slice().sort((a,b)=>(pr(a[0])[2]+pr(a[1])[2])-(pr(b[0])[2]+pr(b[1])[2])).forEach(([a,b])=>{const z=(pr(a)[2]+pr(b)[2])/2;line(a,b,z<0?acc:ink,z<0?1.2:2,z<0?.45:.95,z<0?[3,4]:[])});
+  if(r){r.segs.forEach((s,j)=>line(s[0],s[1],root,r.ratio&&j===1?2.5:3.5,1,r.ratio&&j===1?[6,5]:[]));
+    const m=pr(r.segs[0][0].map((x,i)=>(x+r.segs[0][1][i])/2));cx.globalAlpha=1;cx.setLineDash([]);cx.font=`600 17px ${tok('--sw-font-display')||'sans-serif'}`;cx.fillStyle=root;cx.fillText(r.k.split(' ')[0],m[0]+8,m[1]-8)}
+  cx.globalAlpha=1;cx.fillStyle=ink;so.v.forEach(v=>{const p=pr(v);cx.beginPath();cx.arc(p[0],p[1],p[2]<0?1.8:3,0,2*PI);cx.fill()});
+}
+function loop(){raf=0;if(spin&&!drag3&&vis&&!document.hidden){yaw+=.006;p3draw();raf=requestAnimationFrame(loop)}}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+const m3=r=>r.ratio?d3(...r.segs[0])/d3(...r.segs[1]):d3(...r.segs[0]);
+function p3ui(){const so=solids3[st.p3];
+  $('p3Sol').innerHTML=solids3.map((s,i)=>`<button aria-pressed="${i===st.p3}" data-p="${i}"><b>${s.name}</b><small>${s.v.length} corners, ${s.e.length} edges</small></button>`).join('');
+  $('p3Name').textContent=so.name;
+  $('p3Roots').innerHTML=so.roots.map((r,i)=>`<button aria-pressed="${i===st.p3r}" data-r="${i}"><b>${r.k}</b><small>= ${m3(r).toFixed(4)}</small></button>`).join('');
+  $('p3Txt').textContent=st.p3r>=0?so.roots[st.p3r].t:'Tap a root to trace it through the solid.';
+  $('p3Spin').setAttribute('aria-pressed',spin);$('p3Spin').textContent=spin?'Spinning':'Spin';
+  p3draw();kick();save()}
+$('p3Sol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.p3=+b.dataset.p;st.p3r=-1;p3ui()}});
+$('p3Roots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.r;st.p3r=st.p3r===i?-1:i;p3ui()}});
+$('p3Spin').addEventListener('click',()=>{spin=!spin;p3ui()});
+$('p3Reset').addEventListener('click',()=>{yaw=.6;pitch=.35;p3draw()});
+cv.addEventListener('pointerdown',e=>{drag3=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag3)return;yaw+=(e.clientX-drag3[0])*.01;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag3[1])*.01));drag3=[e.clientX,e.clientY];p3draw()});
+cv.addEventListener('pointerup',()=>{drag3=null;kick()});
+const p3ro=new ResizeObserver(()=>p3draw());p3ro.observe(cv);
+const p3io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()});p3io.observe(cv);
+document.addEventListener('visibilitychange',kick);
+
 // constructibility strip
 $('ok').innerHTML=shapes.map(s=>`<span class="${s.exact?'':'no'}">${s.n}<small>${s.exact?'exact':'≈'}</small></span>`).join('');
 
@@ -379,7 +540,8 @@ function start(d){
   try{d=d&&d.s!=null?d:JSON.parse(localStorage.getItem('swCompass')||'null')}catch(e){}
   if(d&&shapes[d.s])Object.assign(st,d,{i:Math.min(d.i|0,shapes[d.s].steps.length-1)});
   $('vTri').checked=st.tri;$('vRect').checked=st.rect;$('vHex').checked=st.hex;
-  ui(false);vdraw();rdraw()}
+  if(!solids3[st.p3])st.p3=1;
+  ui(false);vdraw();rdraw();mdraw();p3ui()}
 window.claude?.hot?.snapshot?.(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
