@@ -1,6 +1,6 @@
 ---
 title: "White to Brown"
-permalink: belt-journey
+permalink: /notes/belt-journey/
 published: true
 description: "Four belts of jiu-jitsu, from getting dominated at white to wondering where to go next at brown, with the photos from each."
 image: /public/jits/brown/brown_belt.jpeg

@@ -1,6 +1,6 @@
 ---
 title: "Florczak Returns"
-permalink: florczak-returns
+permalink: /notes/florczak-returns/
 published: true
 description: "Seminar notes from Cam Florczak at Grants Martial Arts: cross ashi, heavy hands, snapdowns, ankle picks and jousting foot sweeps."
 image: /public/2024-06-15_grants_florzack_seminar.jpg
