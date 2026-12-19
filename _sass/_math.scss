@@ -287,6 +287,8 @@
 .sw-cg {
   --m-root: #{$swift};   // root highlights: one warm accent against the blue construction
 
+  [hidden] { display: none !important; }
+
   &__view { aspect-ratio: 1 / 1; max-height: 72vh; }
 
   &__fig svg { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; aspect-ratio: 1 / 1; touch-action: none; }

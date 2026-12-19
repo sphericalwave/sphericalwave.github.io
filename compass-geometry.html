@@ -27,6 +27,7 @@ description: "Construct regular polygons from the triangle to the nonagon with o
         <div class="sw-cg__name" id="name">Equilateral triangle</div>
         <p class="sw-cg__tag" id="tag"></p>
       </div>
+      <div class="sw-math__seg" id="meth" role="group" aria-label="Method"></div>
       <div class="sw-cg__step">
         <span class="sw-home__label" id="stepn">Step 1</span>
         <div class="sw-cg__bar" id="bar"></div>
@@ -137,6 +138,12 @@ description: "Construct regular polygons from the triangle to the nonagon with o
       <div><h3>Close but never exact: 7 and 9</h3>
         <p>Pierre Wantzel proved in 1837 that nothing else can be done exactly. Seven is prime but not a Fermat prime, and nine uses 3 twice. Both need a cube root, which circles and lines can't make. The drawings here use the best-known approximations and show how far off they land.</p>
         <p class="sw-math__ex">Nonagon = trisecting 120°: a cubic equation, not a square root</p></div>
+      <div><h3>Robert Edward Grant's Vitruvian triangle</h3>
+        <p>In July 2021 Grant drew a heptagon from a 10-24-26 right triangle he reads in Leonardo's Vitruvian Man: one third of its hypotenuse, 13⁄15, is the side. Pick <b>Grant (10-24-26)</b> on the heptagon above to draw it. It lands 0.13% short of the true side, closer than the √3 ÷ 2 method.</p>
+        <p class="sw-math__ex">2.6 ÷ 3 = 0.8667 · true side 0.8678</p></div>
+      <div><h3>His da Vinci box</h3>
+        <p>Grant's later figures label the compass radius to 15 digits, matching the true heptagon and nonagon sides. They don't show how that radius comes out of the template, and the template itself begins with squares of area 100π, 100e and 25π². A square of area π can't be drawn with compass and straightedge (Lindemann, 1882), so these are constructions on a measured template rather than from a bare circle.</p>
+        <p class="sw-math__ex">Heptagon radius 0.867767478235116 = 2 sin(180° ÷ 7)</p></div>
     </div>
   </section>
 
@@ -210,7 +217,8 @@ const [G1,G3]=lc(D8,neg(D8),O,1), [G2,G4]=lc(E8,neg(E8),O,1);
 const dir=[Math.cos(-40*PI/180),Math.sin(-40*PI/180)], u9=.25, K=i=>[Q[0]+i*u9*dir[0],Q[1]+i*u9*dir[1]];
 const D9=ll(K(2),[K(2)[0]+P[0]-K(9)[0],K(2)[1]+P[1]-K(9)[1]],Q,P);
 const E9=lc(X1,D9,O,1)[1], s9=dist(Q,E9), N9=[Q]; for(let i=0;i<9;i++)N9.push(step(N9[i],s9));
-const pct=(a,b)=>((a-b)/b*100).toFixed(1).replace('-','−');
+const GH=[0,1.2],GB=[0,-1.2],GG=[1,-1.2],GK=[1/3,.4],GL=[2/3,-.4],sg=dist(GH,GK),HG=[P];for(let i=0;i<7;i++)HG.push(step(HG[i],sg));
+const pct=(a,b)=>((a-b)/b*100).toFixed(2).replace('-','−');
 
 const shapes=[
  {n:3,name:'Equilateral triangle',exact:1,steps:[...base,
@@ -246,7 +254,7 @@ const shapes=[
    {k:'√3',fam:3,segs:[[P,W],[W,X],[X,P],[U,Q],[Q,V],[V,U]],t:'Every short diagonal is √3. The six together are two triangles, a six-pointed star.'},
    {k:'√3 ÷ 2',fam:3,segs:[[O,mid(P,U)]],t:'Centre to the middle of a side, the apothem, is √3 ÷ 2.'},
    {k:'2 : √3',fam:3,ratio:1,segs:[[P,Q],[P,W]],t:'Long diagonal over short diagonal.'}]},
- {n:7,name:'Heptagon',exact:0,steps:[...base,
+ {n:7,name:'Heptagon',m:'Half triangle (√3 ÷ 2)',exact:0,steps:[...base,
    {t:'Radius 1 again. Draw a circle on P through O: it cuts the first circle at <b>U</b> and <b>V</b>.',ops:[C(P,1,O),pt(U,'U'),pt(V,'V')]},
    {t:'Rule U to V. It crosses the diameter at <b>M</b>.',ops:[L(U,V),pt(M,'M')]},
    {t:`Open the compass from U to M: half the triangle's side, √3 ÷ 2 = ${s7.toFixed(4)}. The true heptagon side is ${(2*Math.sin(PI/7)).toFixed(4)}, ${pct(s7,2*Math.sin(PI/7))}% away.`,ops:[G(U,M)]},
@@ -255,6 +263,15 @@ const shapes=[
   roots:[
    {k:'√3 ÷ 2',fam:3,segs:[[U,M]],t:'The heptagon side is borrowed from the triangle: half of √3.'},
    {k:'√3',fam:3,segs:[[U,V]],t:'The full triangle side, the long axis of the vesica.'}]},
+ {n:7,name:'Heptagon',m:'Grant (10-24-26)',exact:0,steps:[base[0],
+   {t:'Robert Edward Grant\'s template: the Vitruvian square, 2.4 wide, round a circle of radius 1.2. From its top middle <b>H</b>, rule down to <b>G</b>, one unit along the base from the bottom middle <b>B</b>.',ops:[L([-1.2,1.2],[1.2,1.2]),L([1.2,1.2],[1.2,-1.2]),L([1.2,-1.2],[-1.2,-1.2]),L([-1.2,-1.2],[-1.2,1.2]),C(O,1.2,[1.2,0]),L(GH,GB),L(GB,GG),L(GH,GG),pt(GH,'H'),pt(GB,'B'),pt(GG,'G')]},
+   {t:'H, B and G make his Vitruvian triangle: base 1, height 2.4, slope 2.6. That is the 10-24-26 right triangle, the 5-12-13 triple doubled.',ops:[G(GB,GG),G(GH,GB)]},
+   {t:'Lines across at one third and two thirds of the height cut the slope into three equal parts. H to <b>K</b> is 2.6 ÷ 3 = 13⁄15 = 0.8667.',ops:[L([0,.4],GK),L([0,-.4],GL),pt(GK,'K'),pt(GL,'L'),G(GH,GK)]},
+   {t:'Open the compass from H to K and step it round the unit circle from P, six times.',ops:HG.slice(1,7).map((h,i)=>at(HG[i],sg,h,9))},
+   {t:`Rule the seven sides. Grant calls this exact. Each side is ${sg.toFixed(4)} against the true ${(2*Math.sin(PI/7)).toFixed(4)}, ${pct(sg,2*Math.sin(PI/7))}% away, and the last side comes out ${pct(dist(HG[6],P),sg)}% long. Closer than √3 ÷ 2, but not exact.`,ops:[poly(HG.slice(0,7))]}],
+  roots:[
+   {k:'2.6 ÷ 3',fam:0,segs:[[GH,GK]],t:'One third of the 10-24-26 hypotenuse: 13⁄15 = 0.8667, Grant\'s heptagon side.'},
+   {k:'26 : 10',fam:0,ratio:1,segs:[[GH,GG],[GB,GG]],t:'Hypotenuse over base: 2.6. All whole numbers, so no root at all, which is why it can only approximate the heptagon.'}]},
  {n:8,name:'Octagon',exact:1,steps:[...base,...perp,
    {t:'Radius 1. Arcs from P and T cross outside the circle at <b>D</b>; arcs from T and Q cross at <b>E</b>.',ops:[G(P,O),at(P,1,D8,14),at(T,1,D8,14),at(T,1,E8,14),at(Q,1,E8,14),pt(D8,'D'),pt(E8,'E')]},
    {t:'Rule D through O and E through O, right across. They halve the right angles and cut the circle at four new corners.',ops:[L(D8,neg(D8)),L(E8,neg(E8)),pt(G1),pt(G2),pt(G3),pt(G4)]},
@@ -329,19 +346,23 @@ function ui(anim=true){
   $('stepTxt').innerHTML=sh.steps[st.i].t;
   $('prev').disabled=st.i===0; $('next').disabled=st.i===n-1;
   $('next').textContent=st.i===n-1?'Done':'Next step';
-  [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===st.s));
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',shapes[+b.dataset.s].n===sh.n));
+  const ms=shapes.map((x,i)=>[x,i]).filter(([x])=>x.n===sh.n);
+  $('meth').hidden=ms.length<2;$('meth').innerHTML=ms.map(([x,i])=>`<button aria-pressed="${i===st.s}" data-s="${i}">${x.m}</button>`).join('');
   $('roots').innerHTML=sh.roots.map((r,i)=>`<button aria-pressed="${i===st.r}" data-r="${i}"><b>${r.k}</b><small>= ${measure(r).toFixed(4)}</small></button>`).join('');
   $('rootTxt').textContent=st.r>=0?sh.roots[st.r].t:'Tap a root to trace it on the drawing.';
   draw(anim); save();
 }
 
 // polygon tabs with tiny icons
-$('tabs').innerHTML=shapes.map((s,i)=>{const pts=[...Array(s.n)].map((_,k)=>{const a=-PI/2+2*PI*k/s.n;return`${f(50+42*Math.cos(a))},${f(54+42*Math.sin(a))}`});
+const tabsN=[...new Set(shapes.map(s=>s.n))];
+$('tabs').innerHTML=tabsN.map(n=>shapes.find(s=>s.n===n)).map(s=>{const i=shapes.indexOf(s);const pts=[...Array(s.n)].map((_,k)=>{const a=-PI/2+2*PI*k/s.n;return`${f(50+42*Math.cos(a))},${f(54+42*Math.sin(a))}`});
   return`<button data-s="${i}" aria-label="${s.name}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M${pts.join('L')}Z"/></svg>${s.n}${s.exact?'':'≈'}</button>`}).join('');
 
 function setShape(i){stop();st.s=i;st.i=0;st.r=-1;ui()}
 function stop(){clearInterval(playT);playT=0;$('play').setAttribute('aria-pressed','false');$('play').textContent='Play'}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setShape(+b.dataset.s)});
+$('meth').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setShape(+b.dataset.s)});
 $('next').addEventListener('click',()=>{stop();if(st.i<shapes[st.s].steps.length-1){st.i++;ui()}});
 $('prev').addEventListener('click',()=>{stop();if(st.i>0){st.i--;ui(false)}});
 $('redo').addEventListener('click',()=>{stop();st.i=0;st.r=-1;ui()});
@@ -532,7 +553,7 @@ const p3io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()});p3io.
 document.addEventListener('visibilitychange',kick);
 
 // constructibility strip
-$('ok').innerHTML=shapes.map(s=>`<span class="${s.exact?'':'no'}">${s.n}<small>${s.exact?'exact':'≈'}</small></span>`).join('');
+$('ok').innerHTML=tabsN.map(n=>shapes.find(s=>s.n===n)).map(s=>`<span class="${s.exact?'':'no'}">${s.n}<small>${s.exact?'exact':'≈'}</small></span>`).join('');
 
 // ---------- state ----------
 function save(){try{localStorage.setItem('swCompass',JSON.stringify(st))}catch(e){}}
