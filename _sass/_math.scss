@@ -281,3 +281,93 @@
 
   &__note { border-left: 3px solid #e0344d; padding: 2px 0 2px 14px; }
 }
+
+// --- Compass & Straightedge ----------------------------------------------------
+
+.sw-cg {
+  --m-root: #{$swift};   // root highlights: one warm accent against the blue construction
+
+  [hidden] { display: none !important; }
+
+  &__view { aspect-ratio: 1 / 1; max-height: 72vh; }
+
+  &__fig svg { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; aspect-ratio: 1 / 1; touch-action: none; }
+
+  &__tabs {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+
+    button { display: grid; justify-items: center; gap: 2px; height: auto; padding: 6px 2px; font-size: 15px !important; }
+    svg { width: 26px; height: 26px; }
+    svg path { fill: none; stroke: currentColor; stroke-width: 7; }
+  }
+
+  &__name {
+    font-family: var(--sw-font-display);
+    font-weight: 600;
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.1;
+    color: var(--sw-on-surface);
+  }
+
+  &__tag { color: var(--m-mute) !important; font-size: 15px; margin: 4px 0 0; }
+  &__tag b { color: var(--m-root); font-weight: 600; }
+
+  &__bar { display: flex; gap: 4px; margin: 6px 0 10px; }
+  &__bar i { flex: 1; height: 5px; border-radius: 3px; background: var(--m-soft); }
+  &__bar i.on { background: var(--m-acc); }
+
+  &__step p { min-height: 4.8em; color: var(--sw-on-surface) !important; }
+
+  button.sw-cg__go { background-color: var(--m-fill) !important; border-color: var(--m-fill) !important; color: #fff !important; }
+
+  &__roots { display: flex; flex-wrap: wrap; gap: 8px; }
+  &__roots button { display: grid; justify-items: start; gap: 2px; height: auto; padding: 8px 12px; }
+  &__roots b { font-family: var(--sw-font-display); font-size: 20px; color: var(--m-root); font-weight: 600; }
+  &__roots small { font-size: 12px; color: var(--m-mute); }
+  &__roots button[aria-pressed=true] b, &__roots button[aria-pressed=true] small { color: #fff; }
+
+  &__idx { display: grid; gap: 10px; }
+  &__row {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid rgba(180, 197, 255, 0.1);
+
+    > b { font-family: var(--sw-font-display); font-size: 30px; font-weight: 600; color: var(--m-root); line-height: 1; }
+    > b small { display: block; font-family: var(--sw-font-mono); font-size: 12px; color: var(--m-mute); margin-top: 4px; font-weight: 400; }
+  }
+
+  &__read { font-family: var(--sw-font-display); font-size: clamp(24px, 4vw, 34px); font-weight: 600; color: var(--sw-on-surface); line-height: 1.15; }
+  &__read b { color: var(--m-root); }
+
+  &__ok { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0 0 1rem; max-width: 520px; }
+  &__ok span { text-align: center; padding: 8px 0; border-radius: 6px; background: var(--m-soft); font-family: var(--sw-font-display); font-weight: 600; font-size: 20px; }
+  &__ok span small { display: block; font-family: var(--sw-font-mono); font-size: 11px; font-weight: 400; color: var(--m-mute); }
+  &__ok span.no { background: transparent; border: 1px dashed var(--m-line); }
+
+  // svg parts
+  .k { fill: none; stroke: var(--m-acc); stroke-width: .012; stroke-linecap: round; }
+  .old .k, .old .g { opacity: .4; }
+  .g { fill: none; stroke: var(--m-mute); stroke-width: .009; stroke-dasharray: .04 .035; }
+  .pg { fill: rgba(30, 86, 208, .14); stroke: var(--m-ink); stroke-width: .022; stroke-linejoin: round; }
+  .rt { fill: none; stroke: var(--m-root); stroke-width: .03; stroke-linecap: round; }
+  .rl { fill: var(--m-root); font: 600 .15px var(--sw-font-display); paint-order: stroke; stroke: var(--m-bg); stroke-width: .04; }
+  .dot { fill: var(--m-ink); }
+  .lb { fill: var(--m-ink); font: 500 .12px var(--sw-font-mono); }
+  .sh { fill: rgba(110, 168, 254, .1); }
+  .new { stroke-dasharray: 1; stroke-dashoffset: 1; animation: cgDraw .9s ease-in-out forwards; }
+  .newp { opacity: 0; animation: cgFade .4s ease forwards; }
+  .vs.snap .lens { fill: rgba(238, 156, 81, .2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .new, .newp { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  }
+}
+
+@keyframes cgDraw { to { stroke-dashoffset: 0; } }
+@keyframes cgFade { to { opacity: 1; } }
+@keyframes cgFill { to { fill-opacity: 1; } }

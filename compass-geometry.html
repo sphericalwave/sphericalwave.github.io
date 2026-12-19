@@ -1,0 +1,570 @@
+---
+layout: page
+title: Compass & Straightedge Polygons
+permalink: /compass-geometry/
+description: "Construct regular polygons from the triangle to the nonagon with only a compass and a straightedge, step by step. Trace the √2, √3, √5 and golden ratio in each one, play with the vesica piscis, grow Metatron's Cube and turn the Platonic solids in 3D."
+---
+
+<div class="sw-home sw-math sw-cg">
+
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label">Math toy</span>
+    </span>
+    <h1 class="sw-home__title">Triangle to Nonagon</h1>
+    <p class="sw-home__lead">Two tools: a compass that draws a circle round a centre, and a straightedge with no marks. Pick a polygon and build it one stroke at a time, then tap a root to see where √2, √3 and √5 hide inside it.</p>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" id="stage">
+    <figure class="sw-cg__fig"><svg id="cgMain" viewBox="-2 -2 4 4" role="img" aria-label="Compass and straightedge construction of the chosen polygon"></svg></figure>
+    <div class="sw-math__ctl">
+      <div class="sw-math__grp">
+        <span class="sw-home__label">Sides</span>
+        <div class="sw-cg__tabs" id="tabs" role="group" aria-label="Polygon"></div>
+      </div>
+      <div>
+        <div class="sw-cg__name" id="name">Equilateral triangle</div>
+        <p class="sw-cg__tag" id="tag"></p>
+      </div>
+      <div class="sw-math__seg" id="meth" role="group" aria-label="Method"></div>
+      <div class="sw-cg__step">
+        <span class="sw-home__label" id="stepn">Step 1</span>
+        <div class="sw-cg__bar" id="bar"></div>
+        <p id="stepTxt" aria-live="polite"></p>
+      </div>
+      <div class="sw-math__seg">
+        <button id="prev">Back</button>
+        <button id="next" class="sw-cg__go">Next step</button>
+        <button id="play" aria-pressed="false">Play</button>
+        <button id="redo">Start over</button>
+      </div>
+      <div class="sw-math__grp">
+        <span class="sw-home__label">Roots inside</span>
+        <div class="sw-cg__roots" id="roots" role="group" aria-label="Roots in this polygon"></div>
+        <p class="sw-math__muted" id="rootTxt">Tap a root to trace it on the drawing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>Where each root lives</h2>
+    <p>A compass and straightedge can only add, subtract, multiply, divide and take square roots, so every length they make is built from roots like these. Tap a shape to jump to it.</p>
+    <div class="sw-cg__idx" id="idx"></div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage">
+    <figure class="sw-cg__fig"><svg id="vs" class="vs" viewBox="-2.1 -2.1 4.2 4.2" role="img" aria-label="Two overlapping circles; drag to change their overlap"></svg></figure>
+    <div class="sw-math__ctl">
+      <div>
+        <h2>The vesica piscis</h2>
+        <p>Two circles of the same size, each passing through the other's centre. The almond between them is the first shape the compass gives you, and nearly every construction above starts with one.</p>
+      </div>
+      <div class="sw-cg__read" id="vRead"></div>
+      <p class="sw-math__muted" id="vNote"></p>
+      <div>
+        <label class="sw-math__muted" for="vsep">Distance between centres: <b id="vsepv">1.00</b> radius</label>
+        <input type="range" id="vsep" min="0.2" max="1.9" step="0.01" value="1">
+      </div>
+      <div class="sw-math__seg">
+        <button id="vSnap" class="sw-cg__go">Snap to vesica</button>
+        <label class="sw-math__tog"><input type="checkbox" id="vTri" checked>Triangles</label>
+        <label class="sw-math__tog"><input type="checkbox" id="vRect">√3 rectangle</label>
+        <label class="sw-math__tog"><input type="checkbox" id="vHex">Hexagon</label>
+      </div>
+      <p class="sw-math__muted">Drag on the drawing to slide the circles.</p>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage">
+    <figure class="sw-cg__fig"><svg id="rr" viewBox="-0.2 -1.45 2.7 1.75" style="aspect-ratio:2.7/1.75" role="img" aria-label="Root rectangles grown from a unit square by swinging each diagonal down"></svg></figure>
+    <div class="sw-math__ctl">
+      <div>
+        <h2>Growing the roots</h2>
+        <p>Start with a unit square. Swing its diagonal down to the base with the compass and you have a √2 rectangle. Swing that rectangle's diagonal and you get √3, then 2, then √5.</p>
+      </div>
+      <div class="sw-cg__read" id="rRead"></div>
+      <div class="sw-cg__roots" id="rChips" role="group" aria-label="Rectangle"></div>
+      <div class="sw-math__seg"><button id="rPrev">Back</button><button id="rNext" class="sw-cg__go">Swing the diagonal</button></div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage">
+    <figure class="sw-cg__fig"><svg id="mt" viewBox="-5.3 -5.3 10.6 10.6" role="img" aria-label="Seed of Life growing into the Fruit of Life and Metatron's Cube"></svg></figure>
+    <div class="sw-math__ctl">
+      <div>
+        <h2>From seed to Metatron's Cube</h2>
+        <p>Keep stepping the same compass opening round and the Seed of Life grows into the Flower of Life. Pick 13 of its centres, the Fruit of Life, and rule a line between every pair: 78 lines, called Metatron's Cube.</p>
+      </div>
+      <div class="sw-cg__step">
+        <span class="sw-home__label" id="mStepn">Step 1 of 4</span>
+        <div class="sw-cg__bar" id="mBar"></div>
+        <p id="mTxt" aria-live="polite"></p>
+      </div>
+      <div class="sw-math__seg"><button id="mPrev">Back</button><button id="mNext" class="sw-cg__go">Next step</button></div>
+      <div class="sw-math__grp">
+        <span class="sw-home__label">Solids hiding inside</span>
+        <div class="sw-cg__roots" id="mSol" role="group" aria-label="Solid to highlight"></div>
+        <p class="sw-math__muted" id="mSolTxt">Tap a solid to see its shadow in the lines.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage">
+    <div class="sw-math__view sw-cg__view"><canvas id="p3" aria-label="Rotating Platonic solid; drag to turn it"></canvas><div class="sw-math__hint">Drag to turn</div></div>
+    <div class="sw-math__ctl">
+      <div>
+        <h2>The solids in 3D</h2>
+        <p>The same roots come back in three dimensions. Pick a solid, drag it round, and tap a root to trace it through the solid.</p>
+      </div>
+      <div class="sw-cg__roots" id="p3Sol" role="group" aria-label="Solid"></div>
+      <div class="sw-cg__name" id="p3Name"></div>
+      <div class="sw-math__grp">
+        <span class="sw-home__label">Roots inside</span>
+        <div class="sw-cg__roots" id="p3Roots" role="group" aria-label="Roots in this solid"></div>
+        <p class="sw-math__muted" id="p3Txt"></p>
+      </div>
+      <div class="sw-math__seg"><button id="p3Spin" aria-pressed="true">Spinning</button><button id="p3Reset">Reset view</button></div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>Why seven and nine never quite close</h2>
+    <div class="sw-cg__ok" id="ok"></div>
+    <div class="sw-math__cols">
+      <div><h3>Exact: 3, 4, 5, 6 and 8</h3>
+        <p>Carl Friedrich Gauss showed in 1796 that a regular polygon can be drawn exactly when its number of sides is a power of 2 times different Fermat primes: 3, 5, 17, 257 or 65537. So 3, 4, 5, 6 (2 × 3) and 8 (2³) all work, and so, famously, does the 17-gon.</p>
+        <p class="sw-math__ex">6 = 2 × 3 · 8 = 2 × 2 × 2 · 5 is a Fermat prime</p></div>
+      <div><h3>Close but never exact: 7 and 9</h3>
+        <p>Pierre Wantzel proved in 1837 that nothing else can be done exactly. Seven is prime but not a Fermat prime, and nine uses 3 twice. Both need a cube root, which circles and lines can't make. The drawings here use the best-known approximations and show how far off they land.</p>
+        <p class="sw-math__ex">Nonagon = trisecting 120°: a cubic equation, not a square root</p></div>
+      <div><h3>Robert Edward Grant's Vitruvian triangle</h3>
+        <p>In July 2021 Grant drew a heptagon from a 10-24-26 right triangle he reads in Leonardo's Vitruvian Man: one third of its hypotenuse, 13⁄15, is the side. Pick <b>Grant (10-24-26)</b> on the heptagon above to draw it. It lands 0.13% short of the true side, closer than the √3 ÷ 2 method.</p>
+        <p class="sw-math__ex">2.6 ÷ 3 = 0.8667 · true side 0.8678</p></div>
+      <div><h3>His da Vinci box</h3>
+        <p>Grant's later figures label the compass radius to 15 digits, matching the true heptagon and nonagon sides. They don't show how that radius comes out of the template, and the template itself begins with squares of area 100π, 100e and 25π². A square of area π can't be drawn with compass and straightedge (Lindemann, 1882), so these are constructions on a measured template rather than from a bare circle.</p>
+        <p class="sw-math__ex">Heptagon radius 0.867767478235116 = 2 sin(180° ÷ 7)</p></div>
+    </div>
+  </section>
+
+  <section class="sw-home__cta-band">
+    <h2>More number patterns</h2>
+    <p>The nine-point circle again, this time drawn by digital roots.</p>
+    <div class="sw-home__cta">
+      <a href="{{ site.baseurl }}/digital-roots/" class="sw-home__btn sw-home__btn--ghost">Digital Root Circles</a>
+    </div>
+  </section>
+</div>
+
+{% raw %}
+<script>
+{
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id), S=Math.sqrt, PI=Math.PI;
+const f=n=>+n.toFixed(4);
+const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const neg=a=>[-a[0],-a[1]];
+const ang=(c,p)=>Math.atan2(p[1]-c[1],p[0]-c[0])*180/PI;
+const byY=ps=>ps.slice().sort((a,b)=>b[1]-a[1]);
+const byX=ps=>ps.slice().sort((a,b)=>a[0]-b[0]);
+const far=(ps,q)=>dist(ps[0],q)>dist(ps[1],q)?ps[0]:ps[1];
+// circle ∩ circle
+function cc(a,r1,b,r2){const d=dist(a,b),x=(d*d+r1*r1-r2*r2)/(2*d),h=S(Math.max(0,r1*r1-x*x)),ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d,mx=a[0]+ux*x,my=a[1]+uy*x;return[[mx-uy*h,my+ux*h],[mx+uy*h,my-ux*h]]}
+// line pq ∩ circle, ordered along p→q
+function lc(p,q,c,r){const dx=q[0]-p[0],dy=q[1]-p[1],fx=p[0]-c[0],fy=p[1]-c[1],a=dx*dx+dy*dy,b=2*(fx*dx+fy*dy),k=fx*fx+fy*fy-r*r,D=S(Math.max(0,b*b-4*a*k));return[(-b-D)/(2*a),(-b+D)/(2*a)].map(t=>[p[0]+t*dx,p[1]+t*dy])}
+// line ab ∩ line cd
+function ll(a,b,c,d){const r=[b[0]-a[0],b[1]-a[1]],s=[d[0]-c[0],d[1]-c[1]],x=r[0]*s[1]-r[1]*s[0],t=((c[0]-a[0])*s[1]-(c[1]-a[1])*s[0])/x;return[a[0]+t*r[0],a[1]+t*r[1]]}
+// next corner counter-clockwise round the unit circle at chord s
+const step=(h,s)=>cc(h,s,[0,0],1).find(p=>h[0]*p[1]-h[1]*p[0]>0);
+const ext=(a,b,e)=>{const d=dist(a,b),u=[(b[0]-a[0])/d,(b[1]-a[1])/d];return[[a[0]-u[0]*e,a[1]-u[1]*e],[b[0]+u[0]*e,b[1]+u[1]*e]]};
+
+// drawing operations
+const pt=(p,n='')=>({k:'p',p,n});
+const C=(c,r,from)=>({k:'a',c,r,a0:ang(c,from),a1:ang(c,from)+360});
+const A=(c,r,a0,a1)=>({k:'a',c,r,a0,a1});
+const at=(c,r,p,s=14)=>{const a=ang(c,p);return A(c,r,a-s,a+s)};
+const L=(a,b)=>({k:'l',a,b});
+const G=(a,b)=>({k:'g',a,b});
+const poly=pts=>({k:'poly',pts});
+
+// shared points (radius 1, centre O)
+const O=[0,0],P=[1,0],Q=[-1,0];
+const [U,V]=byY(cc(P,1,O,1)), [W,X]=byY(cc(Q,1,O,1));
+const [X1,Y1]=byY(cc(P,2,Q,2));
+const [T,B]=byY(lc(X1,Y1,O,1));
+const M=ll(U,V,Q,P);
+
+const base=[
+  {t:'Choose a centre <b>O</b> and a point <b>P</b>. Open the compass to OP and draw a circle. Its radius is our unit: 1.',ops:[pt(O,'O'),C(O,1,P),pt(P,'P')]},
+  {t:'Lay the straightedge through O and P and rule the diameter. It meets the circle again at <b>Q</b>.',ops:[L(...ext(Q,P,.35)),pt(Q,'Q')]}
+];
+const perp=[
+  {t:'Open the compass to the whole diameter, PQ = 2. From P, swing short arcs above and below the circle.',ops:[G(P,Q),at(P,2,X1,12),at(P,2,Y1,12)]},
+  {t:'Same opening from Q. The arcs cross at <b>X</b> and <b>Y</b>, the tips of a large vesica piscis.',ops:[at(Q,2,X1,12),at(Q,2,Y1,12),pt(X1,'X'),pt(Y1,'Y')]},
+  {t:'Rule X to Y. That is the perpendicular through O, and it cuts the circle at <b>T</b> and <b>B</b>.',ops:[L(X1,Y1),pt(T,'T'),pt(B,'B')]}
+];
+
+// pentagon
+const r5=dist(M,T), N5=lc([-2,0],[2,0],M,r5)[0], s5=dist(T,N5);
+const [L1,R1]=byX(cc(T,s5,O,1)), L2=far(cc(L1,s5,O,1),T), R2=far(cc(R1,s5,O,1),T);
+// heptagon
+const s7=dist(U,M), H=[P]; for(let i=0;i<7;i++)H.push(step(H[i],s7));
+const close7=dist(H[6],P);
+// octagon
+const D8=far(cc(P,1,T,1),O), E8=far(cc(T,1,Q,1),O);
+const [G1,G3]=lc(D8,neg(D8),O,1), [G2,G4]=lc(E8,neg(E8),O,1);
+// nonagon (Renaldini's method)
+const dir=[Math.cos(-40*PI/180),Math.sin(-40*PI/180)], u9=.25, K=i=>[Q[0]+i*u9*dir[0],Q[1]+i*u9*dir[1]];
+const D9=ll(K(2),[K(2)[0]+P[0]-K(9)[0],K(2)[1]+P[1]-K(9)[1]],Q,P);
+const E9=lc(X1,D9,O,1)[1], s9=dist(Q,E9), N9=[Q]; for(let i=0;i<9;i++)N9.push(step(N9[i],s9));
+const GH=[0,1.2],GB=[0,-1.2],GG=[1,-1.2],GK=[1/3,.4],GL=[2/3,-.4],sg=dist(GH,GK),HG=[P];for(let i=0;i<7;i++)HG.push(step(HG[i],sg));
+const pct=(a,b)=>((a-b)/b*100).toFixed(2).replace('-','−');
+
+const shapes=[
+ {n:3,name:'Equilateral triangle',exact:1,steps:[...base,
+   {t:'Keep the compass at radius 1. Put the point on P and draw a second circle through O. Together the circles make a <b>vesica piscis</b>, crossing at <b>U</b> and <b>V</b>.',ops:[C(P,1,O),pt(U,'U'),pt(V,'V')]},
+   {t:'Rule Q to U, U to V and V back to Q. Every side is √3 times the radius.',ops:[poly([Q,U,V])]}],
+  roots:[
+   {k:'√3',fam:3,segs:[[Q,U],[U,V],[V,Q]],t:'Each side of a triangle in a unit circle is √3. The side UV is also the long axis of the vesica.'},
+   {k:'√3 ÷ 2',fam:3,segs:[[U,M]],t:'Half a side, from U down to the diameter.'},
+   {k:'√3 : 1',fam:3,ratio:1,segs:[[U,V],[O,P]],t:'The vesica\'s length UV over its width OP is √3.'}]},
+ {n:4,name:'Square',exact:1,steps:[...base,...perp,
+   {t:'Rule P, T, Q, B. The diagonals are two perpendicular diameters, so the corners are right angles.',ops:[poly([P,T,Q,B])]}],
+  roots:[
+   {k:'√2',fam:2,segs:[[P,T],[T,Q],[Q,B],[B,P]],t:'Each side is √2: the diagonal of the unit square O, P, T.'},
+   {k:'√2 : 1',fam:2,ratio:1,segs:[[P,Q],[P,T]],t:'Diagonal over side. Every square carries √2.'},
+   {k:'√3',fam:3,segs:[[O,X1],[O,Y1]],t:'X and Y sit √3 from O: they are the tips of equilateral triangles on the diameter.'}]},
+ {n:5,name:'Pentagon',exact:1,steps:[...base,...perp,
+   {t:'Back to radius 1. From P, swing arcs that cut the circle at <b>U</b> and <b>V</b>.',ops:[G(P,O),at(P,1,U,14),at(P,1,V,14),pt(U,'U'),pt(V,'V')]},
+   {t:'Rule U to V. It halves OP at <b>M</b>.',ops:[L(U,V),pt(M,'M')]},
+   {t:'Open the compass from M to T, which is √5 ÷ 2. Swing it down to the diameter at <b>N</b>.',ops:[G(M,T),A(M,r5,ang(M,T)-6,ang(M,N5)+8),pt(N5,'N')]},
+   {t:'Open the compass from T to N. That is the side of the pentagon. From T, mark the circle on both sides.',ops:[G(T,N5),at(T,s5,L1,10),at(T,s5,R1,10)]},
+   {t:'Keep the opening and step once more from each new mark. That makes five corners.',ops:[at(L1,s5,L2,10),at(R1,s5,R2,10)]},
+   {t:'Rule the five sides.',ops:[poly([T,L1,L2,R2,R1])]}],
+  roots:[
+   {k:'√5 ÷ 2',fam:5,segs:[[M,T]],t:'M to T spans a right triangle with legs ½ and 1, so it is √(¼ + 1) = √5 ÷ 2. The pentagon is built on √5.'},
+   {k:'φ',fam:5,ratio:1,segs:[[T,L2],[T,L1]],t:'Diagonal ÷ side = φ = (1 + √5) ÷ 2, the golden ratio.'},
+   {k:'1 ÷ φ',fam:5,segs:[[O,N5]],t:'O to N is (√5 − 1) ÷ 2 = 0.618…, the golden cut of the radius.'}]},
+ {n:6,name:'Hexagon',exact:1,poly:4,steps:[...base,
+   {t:'Keep radius 1. Draw a circle on P through O. It cuts the first circle at <b>U</b> and <b>V</b>.',ops:[C(P,1,O),pt(U,'U'),pt(V,'V')]},
+   {t:'Same radius on Q. It cuts at <b>W</b> and <b>X</b>. The radius steps round its own circle exactly six times.',ops:[C(Q,1,O),pt(W,'W'),pt(X,'X')]},
+   {t:'Rule the six sides: P, U, W, Q, X, V.',ops:[poly([P,U,W,Q,X,V])]},
+   {t:'Bonus: circles on U, W, X and V as well give the Seed of Life, seven circles of one radius.',ops:[C(U,1,O),C(W,1,O),C(X,1,O),C(V,1,O)]}],
+  roots:[
+   {k:'√3',fam:3,segs:[[P,W],[W,X],[X,P],[U,Q],[Q,V],[V,U]],t:'Every short diagonal is √3. The six together are two triangles, a six-pointed star.'},
+   {k:'√3 ÷ 2',fam:3,segs:[[O,mid(P,U)]],t:'Centre to the middle of a side, the apothem, is √3 ÷ 2.'},
+   {k:'2 : √3',fam:3,ratio:1,segs:[[P,Q],[P,W]],t:'Long diagonal over short diagonal.'}]},
+ {n:7,name:'Heptagon',m:'Half triangle (√3 ÷ 2)',exact:0,steps:[...base,
+   {t:'Radius 1 again. Draw a circle on P through O: it cuts the first circle at <b>U</b> and <b>V</b>.',ops:[C(P,1,O),pt(U,'U'),pt(V,'V')]},
+   {t:'Rule U to V. It crosses the diameter at <b>M</b>.',ops:[L(U,V),pt(M,'M')]},
+   {t:`Open the compass from U to M: half the triangle's side, √3 ÷ 2 = ${s7.toFixed(4)}. The true heptagon side is ${(2*Math.sin(PI/7)).toFixed(4)}, ${pct(s7,2*Math.sin(PI/7))}% away.`,ops:[G(U,M)]},
+   {t:'Step that opening round the circle from P, six times.',ops:H.slice(1,7).map((h,i)=>at(H[i],s7,h,9))},
+   {t:`Rule the seven sides. The small errors pile up in the last side, which comes out ${pct(close7,s7)}% long. No compass method can make it exact.`,ops:[poly(H.slice(0,7))]}],
+  roots:[
+   {k:'√3 ÷ 2',fam:3,segs:[[U,M]],t:'The heptagon side is borrowed from the triangle: half of √3.'},
+   {k:'√3',fam:3,segs:[[U,V]],t:'The full triangle side, the long axis of the vesica.'}]},
+ {n:7,name:'Heptagon',m:'Grant (10-24-26)',exact:0,steps:[base[0],
+   {t:'Robert Edward Grant\'s template: the Vitruvian square, 2.4 wide, round a circle of radius 1.2. From its top middle <b>H</b>, rule down to <b>G</b>, one unit along the base from the bottom middle <b>B</b>.',ops:[L([-1.2,1.2],[1.2,1.2]),L([1.2,1.2],[1.2,-1.2]),L([1.2,-1.2],[-1.2,-1.2]),L([-1.2,-1.2],[-1.2,1.2]),C(O,1.2,[1.2,0]),L(GH,GB),L(GB,GG),L(GH,GG),pt(GH,'H'),pt(GB,'B'),pt(GG,'G')]},
+   {t:'H, B and G make his Vitruvian triangle: base 1, height 2.4, slope 2.6. That is the 10-24-26 right triangle, the 5-12-13 triple doubled.',ops:[G(GB,GG),G(GH,GB)]},
+   {t:'Lines across at one third and two thirds of the height cut the slope into three equal parts. H to <b>K</b> is 2.6 ÷ 3 = 13⁄15 = 0.8667.',ops:[L([0,.4],GK),L([0,-.4],GL),pt(GK,'K'),pt(GL,'L'),G(GH,GK)]},
+   {t:'Open the compass from H to K and step it round the unit circle from P, six times.',ops:HG.slice(1,7).map((h,i)=>at(HG[i],sg,h,9))},
+   {t:`Rule the seven sides. Grant calls this exact. Each side is ${sg.toFixed(4)} against the true ${(2*Math.sin(PI/7)).toFixed(4)}, ${pct(sg,2*Math.sin(PI/7))}% away, and the last side comes out ${pct(dist(HG[6],P),sg)}% long. Closer than √3 ÷ 2, but not exact.`,ops:[poly(HG.slice(0,7))]}],
+  roots:[
+   {k:'2.6 ÷ 3',fam:0,segs:[[GH,GK]],t:'One third of the 10-24-26 hypotenuse: 13⁄15 = 0.8667, Grant\'s heptagon side.'},
+   {k:'26 : 10',fam:0,ratio:1,segs:[[GH,GG],[GB,GG]],t:'Hypotenuse over base: 2.6. All whole numbers, so no root at all, which is why it can only approximate the heptagon.'}]},
+ {n:8,name:'Octagon',exact:1,steps:[...base,...perp,
+   {t:'Radius 1. Arcs from P and T cross outside the circle at <b>D</b>; arcs from T and Q cross at <b>E</b>.',ops:[G(P,O),at(P,1,D8,14),at(T,1,D8,14),at(T,1,E8,14),at(Q,1,E8,14),pt(D8,'D'),pt(E8,'E')]},
+   {t:'Rule D through O and E through O, right across. They halve the right angles and cut the circle at four new corners.',ops:[L(D8,neg(D8)),L(E8,neg(E8)),pt(G1),pt(G2),pt(G3),pt(G4)]},
+   {t:'Rule the eight sides.',ops:[poly([P,G1,T,G2,Q,G3,B,G4])]}],
+  roots:[
+   {k:'√2',fam:2,segs:[[O,D8],[O,E8]],t:'O to D is the diagonal of the unit square O, P, D, T: √2.'},
+   {k:'Square √2',fam:2,segs:[[P,T],[T,Q],[Q,B],[B,P]],t:'Joining every other corner gives a square of side √2.'},
+   {k:'1 + √2',fam:2,ratio:1,segs:[[mid(P,G1),mid(Q,G3)],[P,G1]],t:'Width across the flats ÷ side = 1 + √2 = 2.414…, the silver ratio.'},
+   {k:'√(2 − √2)',fam:2,segs:[[P,G1]],t:'The side itself is √(2 − √2) = 0.765…, a root inside a root.'}]},
+ {n:9,name:'Nonagon',exact:0,steps:[...base,
+   {t:'Open the compass to the diameter, PQ = 2. Arcs from P and Q cross above at <b>X</b>, so Q, P, X is equilateral.',ops:[G(P,Q),at(P,2,X1,12),at(Q,2,X1,12),pt(X1,'X')]},
+   {t:'To split QP into nine equal parts, rule any slanted ray from Q and step one small opening along it nine times.',ops:[L(Q,K(9.5)),...[1,2,3,4,5,6,7,8,9].map(i=>at(K(i-1),u9,K(i),30)),pt(K(2),'2'),pt(K(9),'9')]},
+   {t:'Rule mark 9 to P. A line through mark 2 parallel to it (copy the angle) lands on <b>D</b>, exactly 2⁄9 of the way from Q to P.',ops:[L(K(9),P),L(K(2),D9),pt(D9,'D')]},
+   {t:'Rule from X through D and on to the circle at <b>E</b>. The arc QE is very nearly one ninth of the circle.',ops:[L(X1,E9),pt(E9,'E')]},
+   {t:'Open the compass to QE and step it round from Q.',ops:N9.slice(1,9).map((h,i)=>at(N9[i],s9,h,9))},
+   {t:`Rule the nine sides. This is Renaldini's method, which works for any number of sides. Here each side is ${pct(s9,2*Math.sin(PI/9))}% long, so the last one comes up short.`,ops:[poly(N9.slice(0,9))]}],
+  roots:[
+   {k:'√3',fam:3,segs:[[O,X1]],t:'X stands √3 above O. The equilateral triangle on the diameter steers the whole construction.'},
+   {k:'Triangle √3',fam:3,segs:[[N9[0],N9[3]],[N9[3],N9[6]],[N9[6],N9[0]]],t:'Every third corner of a nonagon makes an equilateral triangle, side √3. A nonagon is three triangles turned 40° apart. Here it reads a little over √3 because this nonagon is approximate.'},
+   {k:'4 ÷ 9',fam:0,segs:[[Q,D9]],t:'Not a root, a fraction: QD is 4⁄9 of the radius, by the intercept theorem.'}]}
+];
+shapes.forEach(s=>{if(s.poly==null)s.poly=s.steps.findIndex(x=>x.ops.some(o=>o.k==='poly'))});
+
+// ---------- rendering helpers ----------
+const el=(tag,at,parent)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e};
+const sp=p=>`${f(p[0])},${f(-p[1])}`;
+function arcD(c,r,a0,a1){const p=a=>[c[0]+r*Math.cos(a*PI/180),c[1]+r*Math.sin(a*PI/180)];
+  if(a1-a0>=359.9)return`M${sp(p(a0))}A${r} ${r} 0 1 0 ${sp(p(a0+180))}A${r} ${r} 0 1 0 ${sp(p(a0))}`;
+  return`M${sp(p(a0))}A${r} ${r} 0 ${a1-a0>180?1:0} 0 ${sp(p(a1))}`}
+function labelAt(p){if(Math.abs(p[0])<1e-6&&Math.abs(p[1])<1e-6)return[-.12,-.13];
+  if(Math.abs(p[1])<1e-6&&Math.abs(p[0])<.99)return[p[0],-.15];
+  const d=Math.hypot(p[0],p[1]);return[p[0]+p[0]/d*.14,p[1]+p[1]/d*.14]}
+
+const svg=$('cgMain');
+let st={s:0,i:0,r:-1,vd:1,rr:1,tri:true,rect:false,hex:false,mt:0,ms:-1,p3:1,p3r:-1};
+let playT=0;
+
+function drawOps(g,ops,anim){let n=0;
+  for(const o of ops){const delay=anim?`animation-delay:${(n++)*.3}s`:'';const cls=anim?' new':'';
+    if(o.k==='a')el('path',{d:arcD(o.c,o.r,o.a0,o.a1),class:'k'+cls,pathLength:1,style:delay},g);
+    else if(o.k==='l')el('path',{d:`M${sp(o.a)}L${sp(o.b)}`,class:'k'+cls,pathLength:1,style:delay},g);
+    else if(o.k==='g')el('path',{d:`M${sp(o.a)}L${sp(o.b)}`,class:'g'+(anim?' newp':''),style:delay},g);
+    else if(o.k==='poly')el('path',{d:'M'+o.pts.map(sp).join('L')+'Z',class:'pg'+cls,pathLength:1,style:delay+(anim?';fill-opacity:0;animation:cgDraw 1.4s ease forwards, cgFill .6s 1.2s forwards':'')},g);
+    else if(o.k==='p'){const q=el('g',{class:anim?'newp':'',style:delay},g);el('circle',{cx:f(o.p[0]),cy:f(-o.p[1]),r:.028,class:'dot'},q);
+      if(o.n){const l=labelAt(o.p);el('text',{x:f(l[0]),y:f(-l[1]),class:'lb','text-anchor':'middle','dominant-baseline':'central'},q).textContent=o.n}}
+  }}
+
+function draw(anim){
+  const sh=shapes[st.s];svg.textContent='';
+  const old=el('g',{class:'old'},svg), cur=el('g',{},svg), pts=el('g',{},svg), rt=el('g',{},svg);
+  sh.steps.forEach((s,i)=>{if(i>st.i)return;
+    drawOps(i<st.i?old:cur,s.ops.filter(o=>o.k!=='p'),anim===true&&i===st.i);
+    drawOps(pts,s.ops.filter(o=>o.k==='p'),anim===true&&i===st.i)});
+  // polygon above construction lines
+  const pg=svg.querySelectorAll('.pg');pg.forEach(p=>pts.before(p));
+  if(st.r>=0){const r=sh.roots[st.r];
+    r.segs.forEach((s,j)=>{if(r.ratio&&j>0){el('path',{d:`M${sp(s[0])}L${sp(s[1])}`,class:'rt',style:'stroke-dasharray:.05 .04'},rt);return}
+      el('path',{d:`M${sp(s[0])}L${sp(s[1])}`,class:'rt'+(anim===false?'':' new'),pathLength:1},rt)});
+    const m=mid(...r.segs[0]),d=dist(...r.segs[0]),nx=-(r.segs[0][1][1]-r.segs[0][0][1])/d,ny=(r.segs[0][1][0]-r.segs[0][0][0])/d;
+    let lx=m[0]+nx*.16,ly=m[1]+ny*.16; if(Math.hypot(lx,ly)<Math.hypot(m[0],m[1])){lx=m[0]-nx*.16;ly=m[1]-ny*.16}
+    el('text',{x:f(lx),y:f(-ly),class:'rl','text-anchor':'middle','dominant-baseline':'central'},rt).textContent=r.k}
+}
+
+const measure=r=>r.ratio?dist(...r.segs[0])/dist(...r.segs[1]):dist(...r.segs[0]);
+
+function ui(anim=true){
+  const sh=shapes[st.s], n=sh.steps.length;
+  $('name').textContent=sh.name;
+  $('tag').innerHTML=sh.exact?'Exact construction':'<b>Approximate.</b> No exact compass-and-straightedge construction exists.';
+  $('stepn').textContent=`Step ${st.i+1} of ${n}`;
+  $('bar').innerHTML=sh.steps.map((_,i)=>`<i class="${i<=st.i?'on':''}"></i>`).join('');
+  $('stepTxt').innerHTML=sh.steps[st.i].t;
+  $('prev').disabled=st.i===0; $('next').disabled=st.i===n-1;
+  $('next').textContent=st.i===n-1?'Done':'Next step';
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',shapes[+b.dataset.s].n===sh.n));
+  const ms=shapes.map((x,i)=>[x,i]).filter(([x])=>x.n===sh.n);
+  $('meth').hidden=ms.length<2;$('meth').innerHTML=ms.map(([x,i])=>`<button aria-pressed="${i===st.s}" data-s="${i}">${x.m}</button>`).join('');
+  $('roots').innerHTML=sh.roots.map((r,i)=>`<button aria-pressed="${i===st.r}" data-r="${i}"><b>${r.k}</b><small>= ${measure(r).toFixed(4)}</small></button>`).join('');
+  $('rootTxt').textContent=st.r>=0?sh.roots[st.r].t:'Tap a root to trace it on the drawing.';
+  draw(anim); save();
+}
+
+// polygon tabs with tiny icons
+const tabsN=[...new Set(shapes.map(s=>s.n))];
+$('tabs').innerHTML=tabsN.map(n=>shapes.find(s=>s.n===n)).map(s=>{const i=shapes.indexOf(s);const pts=[...Array(s.n)].map((_,k)=>{const a=-PI/2+2*PI*k/s.n;return`${f(50+42*Math.cos(a))},${f(54+42*Math.sin(a))}`});
+  return`<button data-s="${i}" aria-label="${s.name}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M${pts.join('L')}Z"/></svg>${s.n}${s.exact?'':'≈'}</button>`}).join('');
+
+function setShape(i){stop();st.s=i;st.i=0;st.r=-1;ui()}
+function stop(){clearInterval(playT);playT=0;$('play').setAttribute('aria-pressed','false');$('play').textContent='Play'}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setShape(+b.dataset.s)});
+$('meth').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setShape(+b.dataset.s)});
+$('next').addEventListener('click',()=>{stop();if(st.i<shapes[st.s].steps.length-1){st.i++;ui()}});
+$('prev').addEventListener('click',()=>{stop();if(st.i>0){st.i--;ui(false)}});
+$('redo').addEventListener('click',()=>{stop();st.i=0;st.r=-1;ui()});
+$('play').addEventListener('click',()=>{if(playT)return stop();
+  const sh=shapes[st.s];if(st.i>=sh.steps.length-1){st.i=0;st.r=-1;ui()}
+  $('play').setAttribute('aria-pressed','true');$('play').textContent='Pause';
+  playT=setInterval(()=>{if(st.i<shapes[st.s].steps.length-1){st.i++;ui()}else stop()},2200)});
+$('roots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();
+  const i=+b.dataset.r;st.r=st.r===i?-1:i;if(st.r>=0)st.i=Math.max(st.i,shapes[st.s].poly);ui(st.r>=0?'root':false)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
+
+// root index
+const fams=[[2,'√2',S(2)],[3,'√3',S(3)],[5,'√5 and φ',S(5)]];
+$('idx').innerHTML=fams.map(([k,lab,v])=>`<div class="sw-cg__row"><b>${lab}<small>${v.toFixed(5)}</small></b><div class="sw-math__seg">${
+  shapes.flatMap((s,si)=>s.roots.map((r,ri)=>r.fam===k?`<button data-s="${si}" data-r="${ri}">${s.name}: ${r.k}</button>`:'')).join('')}${k===3?'<button data-v="1">Vesica piscis</button>':''}</div></div>`).join('');
+$('idx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){$('vSnap').click();$('vs').scrollIntoView({behavior:'smooth',block:'center'});return}
+  stop();st.s=+b.dataset.s;st.r=+b.dataset.r;st.i=shapes[st.s].poly;ui();$('stage').scrollIntoView({behavior:'smooth',block:'start'})});
+
+// ---------- vesica ----------
+const vs=$('vs');
+function vdraw(){
+  const d=st.vd,a=[-d/2,0],b=[d/2,0],h=2*S(Math.max(0,1-d*d/4)),w=2-d,snap=Math.abs(d-1)<.005;
+  vs.classList.toggle('snap',snap);vs.textContent='';
+  const [pu,pv]=byY(cc(a,1,b,1));
+  el('path',{d:`M${sp(pu)}A1 1 0 0 0 ${sp(pv)}A1 1 0 0 0 ${sp(pu)}Z`,class:'sh lens'},vs);
+  el('circle',{cx:f(a[0]),cy:0,r:1,class:'k'},vs);el('circle',{cx:f(b[0]),cy:0,r:1,class:'k'},vs);
+  if(st.hex)el('path',{d:'M'+[0,1,2,3,4,5].map(k=>sp([a[0]+Math.cos(k*PI/3),Math.sin(k*PI/3)])).join('L')+'Z',class:'g'},vs);
+  if(st.rect)el('path',{d:`M${sp([a[0],pu[1]])}L${sp([b[0],pu[1]])}L${sp([b[0],pv[1]])}L${sp([a[0],pv[1]])}Z`,class:'rt',style:'stroke-width:.018'},vs);
+  if(st.tri)el('path',{d:`M${sp(a)}L${sp(pu)}L${sp(b)}L${sp(pv)}Z M${sp(a)}L${sp(b)}`,class:'pg',style:'stroke-width:.016'},vs);
+  el('path',{d:`M${sp(pu)}L${sp(pv)}`,class:'rt'},vs);
+  el('text',{x:.12,y:f(-.05),class:'rl'},vs).textContent=snap?'√3':h.toFixed(2);
+  for(const [p,n] of [[a,'A'],[b,'B'],[pu,''],[pv,'']]){el('circle',{cx:f(p[0]),cy:f(-p[1]),r:.03,class:'dot'},vs);if(n)el('text',{x:f(p[0]),y:.17,class:'lb','text-anchor':'middle'},vs).textContent=n}
+  $('vsep').value=d;$('vsepv').textContent=d.toFixed(2);
+  $('vRead').innerHTML=`Length ÷ width = <b>${w>0?(h/w).toFixed(3):'∞'}</b>`;
+  $('vNote').textContent=snap?'Each circle runs through the other\'s centre, so A, B and either tip form an equilateral triangle. The almond is √3 long and 1 wide.':`Length ${h.toFixed(3)}, width ${w.toFixed(3)}. Slide back to 1.00 for the true vesica, where the ratio is exactly √3 = 1.732.`;
+  save()}
+$('vsep').addEventListener('input',e=>{st.vd=+e.target.value;vdraw()});
+$('vSnap').addEventListener('click',()=>{st.vd=1;vdraw()});
+for(const [id,k] of [['vTri','tri'],['vRect','rect'],['vHex','hex']])$(id).addEventListener('change',e=>{st[k]=e.target.checked;vdraw()});
+let drag=false;
+const vx=e=>{const m=vs.getScreenCTM();return m?(e.clientX-m.e)/m.a:0};
+vs.addEventListener('pointerdown',e=>{drag=true;vs.setPointerCapture(e.pointerId);move(e)});
+vs.addEventListener('pointermove',e=>drag&&move(e));
+vs.addEventListener('pointerup',()=>drag=false);
+function move(e){let d=Math.min(1.9,Math.max(.2,Math.abs(vx(e))*2));if(Math.abs(d-1)<.04)d=1;st.vd=+d.toFixed(2);vdraw()}
+
+// ---------- root rectangles ----------
+const rr=$('rr'), rlab=['1','√2','√3','2','√5','√6'];
+function rdraw(){
+  const n=st.rr;rr.textContent='';
+  for(let k=1;k<=n;k++){const w=S(k);
+    el('path',{d:`M0,0L${f(w)},0L${f(w)},-1L0,-1Z`,class:k===n?'pg':'k',style:k===n?'stroke-width:.014':''},rr);
+    el('text',{x:f(w),y:.14,class:'lb','text-anchor':'middle'},rr).textContent=rlab[k-1];
+    if(k<n){const a=Math.atan2(1,w);el('path',{d:`M${f(w)},-1L0,0`,class:'g'},rr);
+      el('path',{d:`M${sp([S(k+1)*Math.cos(a),S(k+1)*Math.sin(a)])}A${f(S(k+1))} ${f(S(k+1))} 0 0 1 ${f(S(k+1))},0`,class:'k'},rr)}}
+  if(n<5){const w=S(n),a=Math.atan2(1,w);el('path',{d:`M0,0L${f(w)},-1`,class:'rt'},rr);
+    el('text',{x:f(w/2-.08),y:-.62,class:'rl','text-anchor':'middle'},rr).textContent=rlab[n]}
+  el('circle',{cx:0,cy:0,r:.025,class:'dot'},rr);
+  $('rRead').innerHTML=n<5?`1 × <b>${rlab[n-1]}</b> rectangle. Its diagonal is <b>${rlab[n]}</b>.`:`1 × <b>√5</b>, the double square plus a half. Its diagonal is √6.`;
+  $('rChips').innerHTML=rlab.slice(0,5).map((l,i)=>`<button aria-pressed="${i+1===n}" data-k="${i+1}"><b>${l}</b><small>${S(i+1).toFixed(3)}</small></button>`).join('');
+  $('rPrev').disabled=n===1;$('rNext').disabled=n===5;save()}
+$('rNext').addEventListener('click',()=>{if(st.rr<5){st.rr++;rdraw()}});
+$('rPrev').addEventListener('click',()=>{if(st.rr>1){st.rr--;rdraw()}});
+$('rChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.rr=+b.dataset.k;rdraw()}});
+
+
+// ---------- Metatron's Cube ----------
+const mt=$('mt'), ray=k=>(90+60*k)*PI/180;
+const MI=[0,1,2,3,4,5].map(k=>[2*Math.cos(ray(k)),2*Math.sin(ray(k))]);
+const MO=[0,1,2,3,4,5].map(k=>[4*Math.cos(ray(k)),4*Math.sin(ray(k))]);
+const MF=[0,1,2,3,4,5].map(k=>{const a=ray(k)+PI/6;return[2*S(3)*Math.cos(a),2*S(3)*Math.sin(a)]});
+const M13=[O,...MI,...MO];
+const mSteps=[
+  'Seed of Life: one circle of radius 2 and six more centred round its edge, each through the centre. The hexagon construction ends here too.',
+  'Flower of Life: step the same circles outward once more. Every new centre already sits on one of the seed\'s circles.',
+  'Fruit of Life: on 13 of those centres, the middle, the inner six and the outer six, draw small circles of half the radius. They just touch.',
+  'Metatron\'s Cube: rule a line from every one of the 13 centres to every other. 13 × 12 ÷ 2 = 78 lines.'];
+const hexE=r=>[0,1,2,3,4,5].map(k=>[r[k],r[(k+1)%6]]);
+const tri=(r,o)=>[[r[o],r[o+2]],[r[o+2],r[o+4]],[r[o+4],r[o]]];
+const spokes=(r,ks)=>ks.map(k=>[O,r[k]]);
+const mSolids=[
+  {k:'Cube',front:[...hexE(MO),...spokes(MO,[1,3,5])],back:spokes(MO,[0,2,4]),t:'Looking straight down a cube\'s long diagonal you see a hexagon with a Y inside. Front edges solid, hidden edges dashed. The inner ring gives a smaller cube.'},
+  {k:'Octahedron',front:[...hexE(MO),...tri(MO,0)],back:tri(MO,1),t:'Down its three-fold axis an octahedron is a hexagon holding two crossed triangles: one face towards you, one away.'},
+  {k:'Tetrahedron',front:[...tri(MO,0),...spokes(MO,[0,2,4])],back:[],t:'A triangle with its corners joined to the centre: the tetrahedron seen from above its peak.'},
+  {k:'Star tetrahedron',front:[...tri(MO,0),...spokes(MO,[0,2,4])],back:[...tri(MO,1),...spokes(MO,[1,3,5])],t:'Two tetrahedra through each other, the star tetrahedron. Its eight points are the corners of the cube.'},
+  {k:'Dodecahedron and icosahedron?',front:[],back:[],t:'Often said to be here too, but their corners need golden-ratio positions that none of the 13 centres has. They can only be sketched approximately on this grid; turn them in 3D below.'}];
+function mdraw(){
+  const n=st.mt;mt.textContent='';
+  const circ=(c,r,cls,style='')=>el('circle',{cx:f(c[0]),cy:f(-c[1]),r,class:cls,style},mt);
+  if(n>=1)[...MO,...MF].forEach(c=>circ(c,2,'k',n>1?'opacity:.25':''));
+  if(n>=0)[O,...MI].forEach(c=>circ(c,2,'k',n>1?'opacity:.25':''));
+  if(n>=2)M13.forEach(c=>circ(c,1,'k','stroke-width:.04'));
+  if(n>=3){const g=el('g',{},mt);for(let i=0;i<13;i++)for(let j=i+1;j<13;j++)el('path',{d:`M${sp(M13[i])}L${sp(M13[j])}`,class:'g',style:'stroke-dasharray:none;stroke-width:.025'},g)}
+  if(st.ms>=0&&n>=3){const so=mSolids[st.ms];
+    so.front.forEach(s=>el('path',{d:`M${sp(s[0])}L${sp(s[1])}`,class:'rt',style:'stroke-width:.09'},mt));
+    so.back.forEach(s=>el('path',{d:`M${sp(s[0])}L${sp(s[1])}`,class:'rt',style:'stroke-width:.06;stroke-dasharray:.22 .16'},mt))}
+  (n>=2?M13:[O,...MI]).forEach(c=>circ(c,.09,'dot'));
+  $('mStepn').textContent=`Step ${n+1} of ${mSteps.length}`;
+  $('mBar').innerHTML=mSteps.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('');
+  $('mTxt').textContent=mSteps[n];
+  $('mPrev').disabled=n===0;$('mNext').disabled=n===mSteps.length-1;
+  $('mSol').innerHTML=mSolids.map((m,i)=>`<button aria-pressed="${i===st.ms}" data-m="${i}"><b>${m.k}</b><small>${i<4?'exact shadow':'not exact'}</small></button>`).join('');
+  $('mSolTxt').textContent=st.ms>=0?mSolids[st.ms].t:'Tap a solid to see its shadow in the lines.';
+  save()}
+$('mNext').addEventListener('click',()=>{if(st.mt<3){st.mt++;mdraw()}});
+$('mPrev').addEventListener('click',()=>{if(st.mt>0){st.mt--;if(st.mt<3)st.ms=-1;mdraw()}});
+$('mSol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.m;st.ms=st.ms===i?-1:i;if(st.ms>=0)st.mt=3;mdraw()});
+
+// ---------- Platonic solids in 3D ----------
+const phi=(1+S(5))/2, h=.5;
+const cyc=v=>[v,[v[1],v[2],v[0]],[v[2],v[0],v[1]]];
+const signs=v=>{let o=[[]];for(const x of v)o=o.flatMap(a=>x?[[...a,x],[...a,-x]]:[[...a,0]]);return o};
+const d3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const CUBE=signs([h,h,h]);
+const TET=[[h,h,h],[h,-h,-h],[-h,h,-h],[-h,-h,h]];
+const ICO=cyc([0,h,phi*h]).flatMap(signs);
+const DOD=[...signs([1,1,1]),...cyc([0,1/phi,phi]).flatMap(signs)];
+const CUBO=cyc([1,1,0]).flatMap(signs).map(v=>v.map(x=>x/S(2)));
+const OCT=cyc([1,0,0]).flatMap(signs);
+function edgesOf(v,len){const e=[],m=len||Math.min(...v.flatMap((a,i)=>v.slice(i+1).map(b=>d3(a,b))));
+  v.forEach((a,i)=>v.slice(i+1).forEach(b=>{if(Math.abs(d3(a,b)-m)<1e-6)e.push([a,b])}));return e}
+const ctr=f3=>[0,1,2].map(k=>f3.reduce((s,p)=>s+p[k],0)/f3.length);
+function goldRect(axis){const v=ICO.filter(p=>Math.abs(p[axis])<1e-9);const s=v.slice().sort((p,q)=>Math.atan2(p[(axis+2)%3],p[(axis+1)%3])-Math.atan2(q[(axis+2)%3],q[(axis+1)%3]));
+  const e=s.map((p,i)=>[p,s[(i+1)%4]]).sort((a,b)=>d3(...b)-d3(...a));return[e[0],e[2],e[1],e[3]]}
+const solids3=[
+  {name:'Tetrahedron',v:TET,roots:[
+    {k:'Edge √2',segs:[[TET[0],TET[1]]],ghost:edgesOf(CUBE),t:'Set inside a unit cube, every edge of the tetrahedron runs across a face of the cube: √2.'},
+    {k:'Height ÷ edge',ratio:1,segs:[[TET[0],ctr(TET.slice(1))],[TET[1],TET[2]]],t:'Peak to the middle of the base, over the edge: √(2⁄3) = 0.816.'}]},
+  {name:'Cube',v:CUBE,roots:[
+    {k:'√2',segs:[[[-h,-h,h],[h,h,h]]],t:'Across a face of a unit cube: √2, the square\'s root again.'},
+    {k:'√3',segs:[[[-h,-h,-h],[h,h,h]]],t:'Corner to opposite corner, through the middle: √3. This is the diagonal you look down in Metatron\'s Cube.'},
+    {k:'Star √2',segs:[...edgesOf(TET),...edgesOf(TET.map(p=>p.map(x=>-x)))],t:'Alternate corners make two tetrahedra, edge √2, crossing as the star tetrahedron.'}]},
+  {name:'Octahedron',v:OCT,roots:[
+    {k:'Edge √2',segs:[[OCT[0],OCT[2]]],t:'With corners one unit from the centre, each edge is √2.'},
+    {k:'Square √2',segs:edgesOf(OCT.filter(p=>p[2]===0),S(2)),t:'Three squares cross at right angles inside it; each one\'s diagonal over its side is √2.'},
+    {k:'Diagonal ÷ edge',ratio:1,segs:[[[1,0,0],[-1,0,0]],[OCT[0],OCT[2]]],t:'Corner to opposite corner, 2, over the edge, √2, is √2.'}]},
+  {name:'Icosahedron',v:ICO,roots:[
+    {k:'φ',ratio:1,segs:goldRect(0),t:'Its twelve corners sit on three golden rectangles at right angles. Long side over short side: φ.'},
+    {k:'Three rectangles',ratio:1,segs:[...goldRect(0),...goldRect(1),...goldRect(2)],t:'All three golden rectangles, interlocked like the rings of a puzzle.'}]},
+  {name:'Dodecahedron',v:DOD,roots:[
+    {k:'φ',ratio:1,segs:(c=>[c[0],edgesOf(DOD)[0],...c.slice(1)])(edgesOf(signs([1,1,1]))),t:'Eight of its twenty corners are a cube. Cube edge over dodecahedron edge is φ, and so is any face diagonal over its edge.'},
+    {k:'√3',ratio:1,segs:[[[-1,-1,-1],[1,1,1]],[[1,1,1],[1,1,-1]]],t:'The hidden cube\'s long diagonal over its edge: √3.'}]},
+  {name:'Cuboctahedron',v:CUBO,roots:[
+    {k:'Radius = edge',ratio:1,segs:[[[0,0,0],CUBO[0]],edgesOf(CUBO)[0]],t:'Centre to corner equals the edge, so 12 equal spheres pack round a 13th. Buckminster Fuller called it the vector equilibrium; 13 is also the Fruit of Life\'s count.'},
+    {k:'Hexagon',segs:edgesOf(CUBO).filter(([a,b])=>Math.abs(a[0]+a[1]+a[2])<1e-9&&Math.abs(b[0]+b[1]+b[2])<1e-9),t:'Four flat hexagons pass through its centre. Each is the hexagon from the top of this page.'},
+    {k:'Square √2',segs:[[[1,1,0].map(x=>x/S(2)),[1,-1,0].map(x=>x/S(2))]],t:'Across one of its square faces: √2 × the edge.'}]}];
+solids3.forEach(s=>s.e=edgesOf(s.v));
+const cv=$('p3'), cx=cv.getContext('2d');
+let yaw=.6,pitch=.35,spin=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag3=null,vis=true,raf=0;
+const tok=n=>getComputedStyle(cv).getPropertyValue(n).trim();
+function p3draw(){
+  const w=cv.clientWidth,hh=cv.clientHeight,dpr=devicePixelRatio||1;
+  if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(hh*dpr)}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,hh);
+  const so=solids3[st.p3],R=Math.max(...so.v.map(v=>Math.hypot(...v))),sc=Math.min(w,hh)*.36/R;
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch);
+  const pr=v=>{const x1=v[0]*ca+v[2]*sa,z1=-v[0]*sa+v[2]*ca,y2=v[1]*cb-z1*sb,z2=v[1]*sb+z1*cb;return[w/2+x1*sc,hh/2-y2*sc,z2/R]};
+  const ink=tok('--m-ink')||'#e2e2e8',mute=tok('--m-mute')||'#9a9db0',acc=tok('--m-acc')||'#6ea8fe',root=tok('--m-root')||'#ee9c51';
+  const line=(a,b,col,wd,al,dash)=>{const p=pr(a),q=pr(b);cx.globalAlpha=al;cx.strokeStyle=col;cx.lineWidth=wd;cx.setLineDash(dash||[]);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke()};
+  const r=st.p3r>=0?so.roots[st.p3r]:null;
+  if(r&&r.ghost)r.ghost.forEach(([a,b])=>line(a,b,mute,1,.5,[4,4]));
+  so.e.slice().sort((a,b)=>(pr(a[0])[2]+pr(a[1])[2])-(pr(b[0])[2]+pr(b[1])[2])).forEach(([a,b])=>{const z=(pr(a)[2]+pr(b)[2])/2;line(a,b,z<0?acc:ink,z<0?1.2:2,z<0?.45:.95,z<0?[3,4]:[])});
+  if(r){r.segs.forEach((s,j)=>line(s[0],s[1],root,r.ratio&&j===1?2.5:3.5,1,r.ratio&&j===1?[6,5]:[]));
+    const m=pr(r.segs[0][0].map((x,i)=>(x+r.segs[0][1][i])/2));cx.globalAlpha=1;cx.setLineDash([]);cx.font=`600 17px ${tok('--sw-font-display')||'sans-serif'}`;cx.fillStyle=root;cx.fillText(r.k.split(' ')[0],m[0]+8,m[1]-8)}
+  cx.globalAlpha=1;cx.fillStyle=ink;so.v.forEach(v=>{const p=pr(v);cx.beginPath();cx.arc(p[0],p[1],p[2]<0?1.8:3,0,2*PI);cx.fill()});
+}
+function loop(){raf=0;if(spin&&!drag3&&vis&&!document.hidden){yaw+=.006;p3draw();raf=requestAnimationFrame(loop)}}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+const m3=r=>r.ratio?d3(...r.segs[0])/d3(...r.segs[1]):d3(...r.segs[0]);
+function p3ui(){const so=solids3[st.p3];
+  $('p3Sol').innerHTML=solids3.map((s,i)=>`<button aria-pressed="${i===st.p3}" data-p="${i}"><b>${s.name}</b><small>${s.v.length} corners, ${s.e.length} edges</small></button>`).join('');
+  $('p3Name').textContent=so.name;
+  $('p3Roots').innerHTML=so.roots.map((r,i)=>`<button aria-pressed="${i===st.p3r}" data-r="${i}"><b>${r.k}</b><small>= ${m3(r).toFixed(4)}</small></button>`).join('');
+  $('p3Txt').textContent=st.p3r>=0?so.roots[st.p3r].t:'Tap a root to trace it through the solid.';
+  $('p3Spin').setAttribute('aria-pressed',spin);$('p3Spin').textContent=spin?'Spinning':'Spin';
+  p3draw();kick();save()}
+$('p3Sol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.p3=+b.dataset.p;st.p3r=-1;p3ui()}});
+$('p3Roots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.r;st.p3r=st.p3r===i?-1:i;p3ui()}});
+$('p3Spin').addEventListener('click',()=>{spin=!spin;p3ui()});
+$('p3Reset').addEventListener('click',()=>{yaw=.6;pitch=.35;p3draw()});
+cv.addEventListener('pointerdown',e=>{drag3=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag3)return;yaw+=(e.clientX-drag3[0])*.01;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag3[1])*.01));drag3=[e.clientX,e.clientY];p3draw()});
+cv.addEventListener('pointerup',()=>{drag3=null;kick()});
+const p3ro=new ResizeObserver(()=>p3draw());p3ro.observe(cv);
+const p3io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()});p3io.observe(cv);
+document.addEventListener('visibilitychange',kick);
+
+// constructibility strip
+$('ok').innerHTML=tabsN.map(n=>shapes.find(s=>s.n===n)).map(s=>`<span class="${s.exact?'':'no'}">${s.n}<small>${s.exact?'exact':'≈'}</small></span>`).join('');
+
+// ---------- state ----------
+function save(){try{localStorage.setItem('swCompass',JSON.stringify(st))}catch(e){}}
+function start(d){
+  try{d=d&&d.s!=null?d:JSON.parse(localStorage.getItem('swCompass')||'null')}catch(e){}
+  if(d&&shapes[d.s])Object.assign(st,d,{i:Math.min(d.i|0,shapes[d.s].steps.length-1)});
+  $('vTri').checked=st.tri;$('vRect').checked=st.rect;$('vHex').checked=st.hex;
+  if(!solids3[st.p3])st.p3=1;
+  ui(false);vdraw();rdraw();mdraw();p3ui()}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+{% endraw %}

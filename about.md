@@ -95,6 +95,7 @@ image: /public/aaron/2023-12-12 small_headshot.JPG
     <div class="sw-home__cta justify-content-start">
       <a href="/digital-roots/" class="sw-home__btn sw-home__btn--ghost">Digital Root Circles</a>
       <a href="/rodin-torus/" class="sw-home__btn sw-home__btn--ghost">Rodin Number Torus</a>
+      <a href="/compass-geometry/" class="sw-home__btn sw-home__btn--ghost">Triangle to Nonagon</a>
     </div>
   </div>
 
