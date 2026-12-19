@@ -1,28 +1,13 @@
-<!-- card for diplaying blog posts -->
-<div class="card card-custom blue-shadow-hover">
-
-  {% if post.image %}
-  <a href="{{post.url}}">
-    <img src="{{ post.image }}" class="card-img-top" alt="{{ post.title }}" loading="lazy">
+<article class="sw-home__glass sw-note-card">
+  {% if post.image and post.image != site.image %}
+  <a class="sw-note-card__media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
   </a>
   {% endif %}
-
-  <div class="card-body">
-
-    <div class="d-flex flex-column">
-      <a href="{{post.url}}">
-        <h6 class="card-title">{{ post.title }}</h6>
-        
-      </a>
-      <small>{{ post.date | date: "%B %d, %Y" }}</small>
-
-      {% include tagCloud.html%}
-
-      <p class="card-text">{{ post.excerpt | strip_html | truncate: 123 }}</p>
-      <a href="{{post.url}}" class="underline-text">Read Full Post</a>
-
-    </div>
-
+  <div class="sw-note-card__body">
+    <time class="sw-home__label" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 24 }}{% endif %}</p>
+    {% include tagCloud.html %}
   </div>
-
-</div>
+</article>

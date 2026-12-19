@@ -1,23 +1,35 @@
 ---
 layout: default
 title: "Tags"
-permalink: tags
+permalink: /tags/
+description: "Every note on sphericalWave, grouped by tag."
 ---
 
-<h1>Themes</h1>
-<hr class="blue1 mb-3 mt-1">
+<div class="sw-home sw-notes">
 
-{% assign tags = site.tags | sort %}
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label">Notes</span>
+    </span>
+    <h1 class="sw-home__title">Tags</h1>
+    <p class="sw-home__lead">Every note, grouped by what it's about.</p>
+  </section>
 
-<div class="row gr-1 mb-3">
-    {% for tag in tags %}
+  {% assign tags = site.tags | sort %}
+  <nav class="sw-notes__tags" aria-label="Tags">
+    {% for tag in tags %}<a class="sw-note-tag" href="#{{ tag[0] | slugify }}">{{ tag[0] }} <small>{{ tag[1] | size }}</small></a>{% endfor %}
+  </nav>
 
-        <div class="col-lg-4 col-6">
-            <a href="/tag/{{ tag | first }}" class="tag-cloud">{{ tag[0] | replace:'-', ' ' }} ({{ tag | last | size }})</a>
-        </div>
-
-    {% endfor %}
+  {% for tag in tags %}
+  <section class="sw-notes__group" id="{{ tag[0] | slugify }}">
+    <h2>{{ tag[0] }}</h2>
+    <ul>
+      {% for post in tag[1] %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
 
 </div>
-
-{% include recentPosts.html %}
