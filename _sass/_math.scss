@@ -1,5 +1,5 @@
-// Math toys — /digital-roots/ and /rodin-torus/.
-// Both pages sit inside .sw-home (tokens, hero, panels, buttons come from
+// Math toys — /digital-roots/, /rodin-torus/, /compass-geometry/ and /earth-orbit/.
+// The pages sit inside .sw-home (tokens, hero, panels, buttons come from
 // _home.scss). This file only adds what the canvases and their controls need,
 // shared by both pages so they read as a pair.
 
@@ -365,6 +365,121 @@
 
   @media (prefers-reduced-motion: reduce) {
     .new, .newp { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  }
+}
+
+// --- Earth's Year Around the Sun -----------------------------------------------
+
+.sw-orbit {
+  --o-day: #c98a35;    // daylight / tilted Earth series
+  --o-flat: #4f8fe8;   // no-tilt series
+
+  &__view {
+    height: min(58vh, 560px);
+    min-height: 340px;
+
+    canvas { position: absolute; inset: 0; }
+    .sw-math__hint { right: 12px; line-height: 1.4; }
+    &--near { touch-action: pan-y; }
+  }
+
+  &__fail { padding: 24px; }
+
+  // labels pinned to points in the 3D scene
+  &__lab {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 0 4px var(--m-bg), 0 0 4px var(--m-bg), 0 0 8px var(--m-bg);
+
+    b { display: block; font-weight: 600; }
+    &.s { color: var(--sw-on-surface-variant); }
+    &.h { color: #{$swift}; font-weight: 600; font-size: 15px; }
+  }
+
+  &__when {
+    b { display: block; font-family: var(--sw-font-display); font-weight: 600; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; }
+    span { color: var(--m-mute); font-size: 15px; }
+  }
+
+  &__lb {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 16px;
+
+    output { padding: 0; font-family: var(--sw-font-mono); color: var(--m-pair); }
+  }
+
+  input[type=date], select {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 0 12px;
+    border: 1px solid rgba(180, 197, 255, 0.25);
+    border-radius: 6px;
+    background: var(--m-soft);
+    color: var(--m-ink);
+    font-size: 16px;
+  }
+
+  &__read {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+
+    @media (min-width: 860px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    span, small { display: block; font-size: 15px; line-height: 1.4; }
+    small { color: var(--m-mute); }
+    b { display: block; font-family: var(--sw-font-display); font-weight: 600; font-size: clamp(22px, 3vw, 34px); line-height: 1.2; }
+  }
+
+  &__chart {
+    display: block;
+    width: 100%;
+    height: 260px;
+    margin-top: 14px;
+    touch-action: pan-y;
+    cursor: crosshair;
+
+    text { font-family: var(--sw-font-body); font-size: 13px; fill: var(--sw-on-surface-variant); }
+  }
+
+  &__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 12px;
+    font-size: 14px;
+
+    i { display: inline-block; width: 20px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+  }
+
+  &__bars {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+
+    div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; }
+    b { font-family: var(--sw-font-display); font-weight: 600; font-size: 20px; }
+    i { grid-column: 1 / -1; height: 8px; border-radius: 0 4px 4px 0; background: var(--o-flat); }
+    small { color: var(--m-mute); font-size: 14px; }
+  }
+
+  &__more {
+    margin-top: 24px;
+
+    summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+    table { width: 100%; max-width: 760px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 7px 6px; text-align: right; border: 0; border-bottom: 1px solid var(--m-line); background: none; }
+    td { white-space: nowrap; }
+    tr { background: none; }   // the site zebra-stripes every table light grey
+    th:first-child, td:first-child { text-align: left; }
   }
 }
 

@@ -96,6 +96,7 @@ image: /public/aaron/2023-12-12 small_headshot.JPG
       <a href="/digital-roots/" class="sw-home__btn sw-home__btn--ghost">Digital Root Circles</a>
       <a href="/rodin-torus/" class="sw-home__btn sw-home__btn--ghost">Rodin Number Torus</a>
       <a href="/compass-geometry/" class="sw-home__btn sw-home__btn--ghost">Triangle to Nonagon</a>
+      <a href="/earth-orbit/" class="sw-home__btn sw-home__btn--ghost">Earth's Year Around the Sun</a>
     </div>
   </div>
 
