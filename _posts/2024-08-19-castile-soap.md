@@ -1,7 +1,7 @@
 ---
 title: "Castile Soap"
 permalink: castile-soap
-published: true
+published: false
 description: "The plain olive-oil soap I use after training, and a little history of where it comes from."
 tags:
   - Health
