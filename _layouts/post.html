@@ -2,50 +2,34 @@
 layout: default
 ---
 
-<!-- <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
-<script>
-  hbspt.forms.create({
-    region: "na1",
-    portalId: "46688902",
-    formId: "92290755-a40e-424b-8901-4f3e40a53ded"
-  });
-</script> -->
+<div class="sw-home sw-notes">
 
-<div class="row justify-content-between">
-  <div class="col-12 d-flex justify-content-between align-items-end">
-    <div>
-      <h3>{{ page.title }}</h3>
-      <!-- <img src="{{ page.image }}" alt="Local Image" style="height: 30vh;"> -->
-      <!-- <img src="{{ post.image }}" alt="Local Image" style="height: 30vh;"> -->
+  <article class="sw-note">
+    <header class="sw-home__hero sw-enter sw-note__head">
+      <a class="sw-home__chip" href="{{ site.baseurl }}/lab/">
+        <span class="sw-home__dot"></span>
+        <span class="sw-home__label">Lab</span>
+      </a>
+      <h1 class="sw-home__title">{{ page.title }}</h1>
+      <p class="sw-note__meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        {% if page.build_url %} · <a href="{{ page.build_url | relative_url }}">Open it</a>{% endif %}
+      </p>
+      {% assign post = page %}{% include tagCloud.html %}
+    </header>
 
-      
+    {% if page.image and page.image != site.image %}<img class="sw-note__cover" src="{{ page.image | relative_url }}" alt="">{% endif %}
+
+    <div class="sw-note__body">
+      {{ content }}
     </div>
 
-    <div class="d-flex flex-column align-items-end">
-      <div>
-        {% include timeStamp.html %}
-      </div>
+    <footer class="sw-note__foot">
+      {% if page.build_url %}<a class="sw-home__btn sw-home__btn--primary" href="{{ page.build_url | relative_url }}">Open {{ page.title }}</a>{% endif %}
+      {% include share_buttons.html %}
+    </footer>
+  </article>
 
-      <div>
-        <!-- Tags section -->
-        {% for tag in page.tags %}
-        <a href="{{ site.baseurl }}/tag/{{ tag | slugify }}" class="tag-cloud"
-          ><span>{{ tag }}</span></a>
-        {% endfor %}
-      </div>
-      <div>
-        {% include share_buttons.html %}
-      </div>
-    </div>
-  </div>
+  {% include related_posts.html page=page %}
+
 </div>
-<hr class="blue1 mb-3"/>
-
-
-
-
-<article>
-  {{ content }}
-  <hr class="blue1 mb-3 mt-1" />
-  {% include share_buttons.html %} {% include related_posts.html page=page%} 
-</article>

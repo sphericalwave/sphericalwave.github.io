@@ -1,0 +1,7 @@
+{% comment %} For interactive pages: finds the post about this page and shows what shares its topics. {% endcomment %}
+{% for p in site.posts %}{% if p.build_url == page.url %}
+<div class="sw-home sw-notes">
+  {% include related_posts.html page=p %}
+  <p><a href="{{ site.baseurl }}/lab/" class="sw-home__btn sw-home__btn--ghost">Everything in the Lab</a></p>
+</div>
+{% endif %}{% endfor %}

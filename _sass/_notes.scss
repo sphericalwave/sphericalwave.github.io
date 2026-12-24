@@ -1,0 +1,190 @@
+// Lab — /lab/, post pages and the homepage strip.
+// Sits inside .sw-home (tokens, hero, buttons come from _home.scss).
+
+.sw-notes {
+  h2 {
+    font-family: var(--sw-font-display);
+    font-weight: 600;
+    font-size: clamp(22px, 3.5vw, 30px);
+    letter-spacing: 0;
+    line-height: 1.2;
+    color: var(--sw-on-surface);
+    margin: 0 0 0.75rem;
+  }
+
+  &__head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 2.5rem; }
+  &__head h2 { margin: 0; }
+  &__recent .sw-home__grid { margin-top: 1.25rem; }
+}
+
+.sw-note-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+.sw-note-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border: 1px solid rgba(180, 197, 255, 0.2);
+  border-radius: 999px;
+  font-family: var(--sw-font-mono);
+  font-size: 13px;
+  color: var(--sw-primary) !important;
+  text-decoration: none;
+
+  small { color: #9a9db0; font-size: 12px; }
+  &:hover { background: rgba(180, 197, 255, 0.08); }
+}
+
+.sw-note-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &[hidden] { display: none; }
+
+  &__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(circle at 50% 45%, rgba(30, 86, 208, 0.45) 0%, var(--sw-surface-lowest) 75%);
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    img.is-rings { object-fit: contain; padding: 6%; }
+  }
+  &:hover &__media img { transform: scale(1.04); }
+
+  &__play {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--sw-primary-container);
+    color: #fff;
+    font-family: var(--sw-font-mono);
+    font-size: 13px;
+  }
+
+  &__note { display: inline-block; margin-top: 10px; font-size: 15px; }
+
+  @media (prefers-reduced-motion: reduce) { &:hover &__media img { transform: none; } }
+  &__body { padding: clamp(1.25rem, 3vw, 1.75rem); display: flex; flex-direction: column; flex: 1; }
+
+  h3 {
+    font-family: var(--sw-font-display);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 0.5rem 0;
+    a { color: var(--sw-on-surface); text-decoration: none; }
+    a:hover { color: var(--sw-primary); }
+  }
+  p { margin: 0; font-size: 15px; }
+  .sw-note-tags { margin-top: auto; padding-top: 12px; }
+}
+
+.sw-note {
+  &__head { text-align: left; }
+  &__head .sw-home__chip { text-decoration: none; }
+  &__head .sw-home__title { font-size: clamp(32px, 5.5vw, 52px); }
+  &__meta { font-family: var(--sw-font-mono); font-size: 14px; color: var(--sw-on-surface-variant); margin: 0; }
+
+  &__cover { display: block; width: 100%; max-height: 480px; object-fit: cover; border-radius: 12px; margin: 2rem 0 0; }
+
+  &__body {
+    max-width: 70ch;
+    margin: 2.5rem auto;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--sw-on-surface-variant);
+
+    p, li { font-size: 17px; color: var(--sw-on-surface-variant); }
+    p { margin: 0 0 1.1rem; }
+    h2, h3, h4 { font-family: var(--sw-font-display); color: var(--sw-on-surface); letter-spacing: 0; line-height: 1.25; margin: 2.2rem 0 0.8rem; }
+    h2 { font-size: 26px; font-weight: 600; }
+    h3 { font-size: 21px; font-weight: 600; }
+    h4 { font-size: 18px; font-weight: 600; }
+    a { color: #6ea8fe; }
+    img, video, iframe { max-width: 100%; height: auto; border-radius: 8px; }
+    iframe { aspect-ratio: 16 / 9; width: 100%; }
+    figure { margin: 1.5rem 0; }
+    figcaption { font-size: 14px; color: #9a9db0; margin-top: 6px; }
+    blockquote { border-left: 3px solid var(--sw-primary-container); padding: 4px 0 4px 16px; margin: 1.5rem 0; color: var(--sw-on-surface); }
+    pre { overflow-x: auto; padding: 14px 16px; border-radius: 8px; background: var(--sw-surface-lowest); font-size: 14px; }
+    table { width: 100%; display: block; overflow-x: auto; }
+  }
+
+  &__foot { max-width: 70ch; margin: 0 auto 2.5rem; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+
+  &__related { margin: 2.5rem 0; }
+}
+
+// screenshot galleries inside a note
+.sw-note__body .sw-note__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 1.5rem 0;
+
+  figure { margin: 0; }
+  img { display: block; width: 100%; border-radius: 8px; }
+  figcaption { text-align: center; }
+}
+.sw-note__body .sw-note__wide img { display: block; width: 100%; }
+
+// the feed page
+.sw-lab {
+  &__find { display: grid; gap: 14px; margin-top: 1.75rem; }
+
+  &__topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .sw-note-tag { min-height: 44px; padding: 2px 16px; font-size: 15px; }
+    .sw-note-tag[aria-current=true] {
+      background: var(--sw-primary-container);
+      border-color: var(--sw-primary-container);
+      color: #fff !important;
+      small { color: #fff; }
+    }
+
+    // one swipeable row on phones, so the cards stay near the top
+    @media (max-width: 599px) {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin: 0 -12px;
+      padding: 4px 12px;
+      .sw-note-tag { flex: none; }
+    }
+  }
+
+  input[type=search] {
+    width: 100%;
+    max-width: 420px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(180, 197, 255, 0.25);
+    border-radius: 6px;
+    background: var(--sw-surface-container);
+    color: var(--sw-on-surface);
+    font-size: 16px;
+  }
+
+  &__count { margin: 0.75rem 0 0; font-size: 15px; &:empty { display: none; } }
+  &__feed { margin-top: 1.5rem; }
+
+  // newest piece leads
+  @media (min-width: 960px) {
+    &__feed:not(.is-filtered) .sw-note-card:first-child {
+      grid-column: span 2;
+      grid-row: span 1;
+      h3 { font-size: 28px; }
+      .sw-note-card__media { aspect-ratio: auto; flex: 1; min-height: 300px; }
+      .sw-note-card__media img { position: absolute; inset: 0; }
+      .sw-note-card__body { flex: none; }
+    }
+  }
+}

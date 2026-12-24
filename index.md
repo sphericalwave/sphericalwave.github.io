@@ -71,6 +71,8 @@ description: "Websites that bring in customers, the business intelligence behind
     </a>
   </div>
 
+  {% include recentPosts.html %}
+
   <hr class="sw-home__wave-line">
 
   <section class="sw-home__cta-band sw-enter-2">
