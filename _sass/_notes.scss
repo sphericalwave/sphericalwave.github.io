@@ -113,7 +113,10 @@
     figcaption { font-size: 14px; color: #9a9db0; margin-top: 6px; }
     blockquote { border-left: 3px solid var(--sw-primary-container); padding: 4px 0 4px 16px; margin: 1.5rem 0; color: var(--sw-on-surface); }
     pre { overflow-x: auto; padding: 14px 16px; border-radius: 8px; background: var(--sw-surface-lowest); font-size: 14px; }
-    table { width: 100%; display: block; overflow-x: auto; }
+    table { width: 100%; display: block; overflow-x: auto; margin: 0 0 1.4rem; }
+    tr { background: none; }   // the site zebra-stripes every table light grey
+    th, td { font-family: var(--sw-font-body); font-size: 15px; border: 0; border-bottom: 1px solid var(--sw-outline); vertical-align: top; }
+    th { color: var(--sw-on-surface); }
   }
 
   &__foot { max-width: 70ch; margin: 0 auto 2.5rem; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
