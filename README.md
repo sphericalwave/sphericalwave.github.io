@@ -63,7 +63,8 @@ bundle exec jekyll serve --livereload --drafts
 
 | Path | Contents |
 |---|---|
-| `_posts/` | Published blog posts (essays: jiujitsu, biomechanics, philosophy, engineering) |
+| `_posts/` | Everything listed on `/lab/`. Posts are hidden unless they say `published: true`; tags become the topic buttons |
+| `lab/` | Interactive pages. Each needs a post with `interactive: true` and `build_url` to show on `/lab/` |
 | `_drafts/` | Unpublished drafts (rendered only with `--drafts`) |
 | `_projects/` | App / project entries (collection — not yet wired in `_config.yml`) |
 | `_layouts/` | Page templates (`default`, `page`, `post`, `tag_page`) |

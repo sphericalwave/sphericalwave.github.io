@@ -1,28 +1,20 @@
-<!-- card for diplaying blog posts -->
-<div class="card card-custom blue-shadow-hover">
-
-  {% if post.image %}
-  <a href="{{post.url}}">
-    <img src="{{ post.image }}" class="card-img-top" alt="{{ post.title }}" loading="lazy">
+{% comment %}
+  Interactive pages open directly; everything else opens its post.
+  Posts without an image get a ring drawing, so every card has a picture.
+{% endcomment %}
+{% assign card_url = post.url %}{% if post.interactive and post.build_url %}{% assign card_url = post.build_url %}{% endif %}
+<article class="sw-home__glass sw-note-card" data-topics="{% if post.interactive %}interactive {% endif %}{% for tag in post.tags %}{{ tag | slugify }} {% endfor %}">
+  <a class="sw-note-card__media" href="{{ card_url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {% if post.thumb %}<img src="{{ post.thumb | relative_url }}" alt="" loading="lazy">
+    {% elsif post.image and post.image != site.image %}<img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+    {% else %}{% assign rings = "triad,square,pentagon,hexagon,heptagon,octagon" | split: "," %}{% assign r = post.title.size | modulo: 6 %}<img class="is-rings" src="{{ site.baseurl }}/assets/sphericalwave-rings-{{ rings[r] }}.svg" alt="" loading="lazy">{% endif %}
+    {% if post.interactive %}<span class="sw-note-card__play">Interactive</span>{% endif %}
   </a>
-  {% endif %}
-
-  <div class="card-body">
-
-    <div class="d-flex flex-column">
-      <a href="{{post.url}}">
-        <h6 class="card-title">{{ post.title }}</h6>
-        
-      </a>
-      <small>{{ post.date | date: "%B %d, %Y" }}</small>
-
-      {% include tagCloud.html%}
-
-      <p class="card-text">{{ post.excerpt | strip_html | truncate: 123 }}</p>
-      <a href="{{post.url}}" class="underline-text">Read Full Post</a>
-
-    </div>
-
+  <div class="sw-note-card__body">
+    <time class="sw-home__label" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <h3><a href="{{ card_url | relative_url }}">{{ post.title }}</a></h3>
+    <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 24 }}{% endif %}</p>
+    {% if post.interactive and post.build_url %}<a class="sw-note-card__note" href="{{ post.url | relative_url }}">Read the note</a>{% endif %}
+    {% include tagCloud.html %}
   </div>
-
-</div>
+</article>

@@ -48,17 +48,13 @@ exclude:
   - node_modules
   - vendor
   - _design
-  - blog
-  - tag
   - archive.html
-  - tags.md
   - work.md
   - Coaching.md
   - store1.md
   - psyop.md
   - bioelectricity.md
   - biomechanics.md
-  - update_tags.py
   - tamarack.md
 
 # Assets
@@ -79,23 +75,22 @@ plugins:
   - jekyll-avatar #don't think i need
   - jekyll-seo-tag
   - jekyll-sitemap
-  - jekyll-feed     # kept; feed empty while posts unpublished, link removed from head
+  - jekyll-feed
 
 defaults:
   - scope:
       path: ""
     values:
       image: /public/great-wave.png
-  # Hide all legacy posts without editing 41 files (reversible: delete this).
+  # Posts stay hidden unless their front matter says published: true.
   - scope:
       path: ""
       type: posts
     values:
+      layout: post
       published: false
 
 collections:
   projects:
     output: false
 
-tag_page_layout: tag_page
-tag_page_dir: tag
