@@ -89,6 +89,32 @@ description: "An interactive model of Tesla's bifilar pancake coil: rewire a fla
     <p>A coil's inductance and its built-in capacitance resonate at one frequency, <span class="sw-coil__tex sw-coil__tex--in">f_0=\frac{1}{2\pi\sqrt{LC}}</span>. More capacitance with the same inductance means a lower frequency. Tesla wanted a coil that cancelled its own inductive reactance at the working frequency, because separate condensers were expensive and hard to keep in good condition. That is his <a href="https://patents.google.com/patent/US512340">US patent 512,340</a>, “Coil for Electro-Magnets”, granted 9 January 1894.</p>
   </section>
 
+  <section class="sw-math__band sw-home__glass sw-home__panel" id="hose" aria-labelledby="hoseH">
+    <h2 id="hoseH">Think of a coiled hose</h2>
+    <p>The wiring doesn't create the capacitance. Every pair of neighbouring turns is already a small capacitor. Tesla's wiring puts a big voltage across it, so it gets used.</p>
+    <p>Picture a hose coiled flat, where the wall between touching loops is a stretchy rubber sheet. Pressure falls steadily along the hose. Here it is cut once and unrolled into eight rows. Water that leaves on the right comes back in on the left, in the next row along the hose. The numbers on the left show that order, and the ones on the right show the pressure.</p>
+    <div class="sw-math__seg sw-coil__pick" id="hMode"><button data-h="pump" aria-pressed="true">Pump water through</button><button data-h="slosh" aria-pressed="false">Let it slosh</button></div>
+    <div class="sw-math__cols">
+      <div><h3>Plain spiral</h3><p class="sw-math__muted">Next door is almost the same pressure.</p>
+        <canvas class="sw-coil__hose" id="hP" role="img" aria-label="Eight rows of hose in order, one to eight. Neighbouring rows have nearly equal pressure, so the rubber between them barely bulges."></canvas></div>
+      <div><h3>Tesla bifilar</h3><p class="sw-math__muted">Next door is half the hose away.</p>
+        <canvas class="sw-coil__hose" id="hT" role="img" aria-label="Eight rows of hose in the order one, five, two, six, three, seven, four, eight. Neighbouring rows differ by about half the total pressure, so the rubber between them bulges a lot."></canvas></div>
+    </div>
+    <div id="hPumpBox">
+      <label class="sw-orbit__lb" for="hPush">Pump pressure <output id="hPushO" for="hPush"></output></label>
+      <input type="range" id="hPush" min="0" max="100" step="1" value="100">
+    </div>
+    <p id="hSay" class="sw-coil__hsay" role="status"></p>
+    <dl class="sw-coil__map">
+      <div><dt>Pressure</dt><dd>Voltage</dd></div>
+      <div><dt>Water flowing</dt><dd>Current</dd></div>
+      <div><dt>Water's momentum</dt><dd>Inductance</dd></div>
+      <div><dt>Stretchy rubber</dt><dd>Capacitance</dd></div>
+    </dl>
+    <p>No water gets through the rubber, but when a sheet bulges it pushes water along on the other side. That is what displacement current does across the gap between two turns.</p>
+    <p class="sw-math__muted">Where the picture falls short: in a hose the pressure drops mostly through friction, while in a coil at these frequencies the voltage drop comes mostly from the changing magnetic field.</p>
+  </section>
+
   <section class="sw-math__band sw-home__glass sw-home__panel">
     <h2>250,000 times the energy, but not 500 times lower in frequency</h2>
     <div class="sw-math__cols">
@@ -461,6 +487,48 @@ $('fIn').onclick=()=>field3d.zoom?.(.82);$('fOut').onclick=()=>field3d.zoom?.(1.
 $('fShell').onclick=()=>{F.shell=!F.shell;show3()};$('fSpin').onclick=()=>{F.spin=!F.spin;press3()};
 $('fCuts').oninput=e=>{F.cuts=+e.target.value;show3()};$('fz').oninput=e=>{F.z=+e.target.value;show3()};
 
+/* ---------- hose picture ---------- */
+const HN=8,HO={mode:'pump',push:100,t:0,flow:0};
+const HOSES=['plain','tesla'].map((m,i)=>({m,cv:$(i?'hT':'hP'),order:wiring(HN,m).map(t=>t.p),slow:1,w:0,h:0}));
+// start and end pressure swap over during a slosh; in pump mode they stay put
+function hoseState(o){
+  if(HO.mode==='pump')return{p:HO.push/100,shift:HO.flow,stretch:null};
+  const a=HO.t*1.9/o.slow;return{p:cos(a),shift:-.75*o.slow*cos(a),stretch:cos(a)**2};
+}
+function drawHose(o){
+  const{cv,order,w}=o;if(!w)return;const x=cv.getContext('2d'),{p,shift,stretch}=hoseState(o),L=30,R=w-46,wd=R-L,lane=34,top=4,H=lane*HN;
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,w,o.h);
+  const at=[];order.forEach((r,k)=>at[r]={k,v:.5+(.5-(k+.5)/HN)*p}); // pressure 0..1 in each row, high at the start of the hose
+  const spans=3,edge=[];for(let i=0;i<=HN;i++)edge.push(i===0||i===HN?0:(at[i-1].v-at[i].v)*lane*.8); // sheet bulges toward the lower pressure
+  const Y=(i,u)=>top+i*lane+edge[i]*sin(PI*((u*spans)%1))**1;
+  const trace=(i,back)=>{for(let q=0;q<=60;q++){const u=(back?60-q:q)/60;x.lineTo(L+u*wd,Y(i,min(u,.99999)))}};
+  for(let i=0;i<HN;i++){x.beginPath();trace(i);trace(i+1,true);x.closePath();x.fillStyle=tint(at[i].v);x.globalAlpha=.82;x.fill();x.globalAlpha=1}
+  // water: dots carried along the hose, with a slug of dye to follow
+  for(let j=0;j<HN*7;j++){let s=j/7+shift;if(HO.mode==='pump')s=((s%HN)+HN)%HN;else if(s<0||s>=HN)continue;
+    const k=Math.floor(s),u=s-k,r=order[k],f=.28+.44*((j*37%10)/9),y=Y(r,u)+(Y(r+1,u)-Y(r,u))*f,dye=j>=21&&j<25;
+    x.beginPath();x.arc(L+u*wd,y,dye?5:2.6,0,7);x.fillStyle='#0c0e12';x.fill();if(dye){x.beginPath();x.arc(L+u*wd,y,3.4,0,7);x.fillStyle='#ffffff';x.fill()}}
+  for(let i=0;i<=HN;i++){const rigid=i===0||i===HN;x.beginPath();trace(i);x.lineWidth=rigid?4:3;x.strokeStyle=rigid?'#434654':'#0c0e12';x.stroke();
+    if(!rigid)for(let q=0;q<=spans;q++){x.beginPath();x.arc(L+q/spans*wd,top+i*lane,3.5,0,7);x.fillStyle='#8f97b8';x.fill()}}
+  x.textBaseline='middle';x.font='600 14px Inter, sans-serif';
+  for(let i=0;i<HN;i++){const y=top+(i+.5)*lane;x.fillStyle='#f4bf75';x.textAlign='center';x.fillText(at[i].k+1,12,y);x.fillStyle='#c3c6d6';x.textAlign='right';x.fillText(round(at[i].v*100),w-10,y)}
+  // energy
+  const y=top+H+30,bar=(label,f,c,yy)=>{x.fillStyle='#c3c6d6';x.textAlign='left';x.font='500 14px Inter, sans-serif';x.fillText(label,L,yy);const bx=L+128,bw=max(20,R-bx);x.fillStyle='#1e2024';x.fillRect(bx,yy-6,bw,12);x.fillStyle=c;x.fillRect(bx,yy-6,max(1,bw*f),12)};
+  if(stretch===null)bar('Rubber stretch',gap(HN,o.m)/gap(HN,'tesla')*p*p,'#ee9c51',y);
+  else{bar('In the rubber',stretch,'#ee9c51',y);bar('In moving water',1-stretch,'#4f8fe8',y+26)}
+}
+function hoses(){for(const o of HOSES)drawHose(o)}
+function hoseSize(){for(const o of HOSES){o.w=o.cv.clientWidth;o.h=34*HN+76;o.cv.width=o.w*D;o.cv.height=o.h*D}hoses()}
+function hoseSay(){
+  for(const b of $('hMode').children)b.setAttribute('aria-pressed',b.dataset.h===HO.mode);
+  $('hPumpBox').hidden=HO.mode!=='pump';$('hPushO').textContent=HO.push+'%';
+  const e=gap(HN,'tesla')/gap(HN,'plain'),s=HOSES[1].slow;
+  $('hSay').textContent=HO.mode==='pump'
+    ?`Same hose, same rubber, same pump. Neighbours in the plain coil differ by ${round(100/HN)}% of the pressure, and in Tesla's by ${round(50-100/HN)} to 50%. Stretch energy grows with the square, so Tesla's rubber holds ${round(e)} times as much.`
+    :`Stop the pump and the energy trades back and forth. The bars show where each hose's energy is. The rubber pushes the water, then the water's momentum stretches the rubber the other way. That is resonance. More stretch makes a slower slosh: Tesla's is ${s.toFixed(1)} times slower here, the calculated figure for an 8-turn coil. Real coils also store energy outside the gaps, so the difference is smaller than the rubber alone suggests.`;
+}
+$('hMode').onclick=e=>{const m=e.target.dataset.h;if(m){HO.mode=m;HO.t=0;hoseSay();hoses()}};
+$('hPush').oninput=e=>{HO.push=+e.target.value;hoseSay();hoses()};
+
 /* ---------- update ---------- */
 function show(){
   const{N,mode}=S,c=coil(N,mode),p=coil(N,'plain'),t=coil(N,'tesla'),d=steps(N,mode),lo=min(...d),hi=max(...d),g=gap(N,mode)/gap(N,'plain');
@@ -485,12 +553,14 @@ function show(){
 if(window.katex)for(const e of document.querySelectorAll('.sw-coil__tex'))katex.render(e.textContent,e,{displayMode:!e.classList.contains('sw-coil__tex--in'),throwOnError:false});
 document.querySelector('.sw-coil').addEventListener('click',e=>{const{m,n}=e.target.dataset;if(m){S.mode=m;F.each=m==='opposed'}if(n)S.N=+n;if(m||n)show()});
 $('turns').oninput=e=>{S.N=+e.target.value;show()};
-const size=new ResizeObserver(()=>{W=$('view').clientWidth;H=$('view').clientHeight;D=min(devicePixelRatio||1,2);paint();bars();chart()});size.observe($('view'));size.observe($('chart'));
+const size=new ResizeObserver(()=>{W=$('view').clientWidth;H=$('view').clientHeight;D=min(devicePixelRatio||1,2);paint();bars();chart();hoseSize()});size.observe($('view'));size.observe($('hP'));size.observe($('chart'));
 const io=new IntersectionObserver(x=>{seen=x[0].isIntersecting});io.observe(cv);
+let hoseSeen=false;const ho=new IntersectionObserver(x=>{hoseSeen=x.some(e=>e.isIntersecting)||(x.length<2&&HOSES.some(o=>{const b=o.cv.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight}))});HOSES.forEach(o=>ho.observe(o.cv));
 let last=0;
-function frame(ts){const dt=min(.05,(ts-last)/1000);last=ts;if(seen&&W){phase=(phase+dt*.45)%1;dots()}requestAnimationFrame(frame)}
+function frame(ts){const dt=min(.05,(ts-last)/1000);last=ts;if(hoseSeen){HO.t+=dt;HO.flow+=dt*.5*HO.push/100;hoses()}if(seen&&W){phase=(phase+dt*.45)%1;dots()}requestAnimationFrame(frame)}
 function start(){
   try{field3d=buildField()}catch(e){console.error(e);$('field').insertAdjacentHTML('beforeend','<p class="sw-orbit__fail">The 3D view could not start in this browser. Everything else on the page still works.</p>')}
+  HOSES[1].slow=coil(HN,'plain').f/coil(HN,'tesla').f;hoseSay();
   show();if(!still)requestAnimationFrame(frame);
   // fill the chart a few turns at a time so the page stays responsive
   const todo=NS.slice();(function next(){const n=todo.shift();if(n){coil(n,'plain');coil(n,'tesla');setTimeout(next)}else{ready=true;chart();table()}})();
