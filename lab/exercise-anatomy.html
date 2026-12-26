@@ -20,8 +20,8 @@ description: "A 3D figure that performs fifteen exercises on a loop, lighting up
 </div>
 
 <style>
-  #anatomy { width: min(96vw, 1500px); margin: 0 0 1rem 50%; transform: translateX(-50%); }
-  #anatomy iframe { display: block; width: 100%; height: max(620px, 86vh); border: 0; border-radius: 16px; background: #0c1326; }
+  #anatomy { margin: 1.5rem 0; position: relative; z-index: 1; }
+  #anatomy iframe { display: block; width: 100%; height: 1300px; border: 0; border-radius: 16px; background: #0c1326; }
   #anatomy p { margin: .75rem 0 0; text-align: center; }
 </style>
 <div id="anatomy">
@@ -35,8 +35,8 @@ description: "A 3D figure that performs fifteen exercises on a loop, lighting up
   full.href = base + location.hash;
   frame.addEventListener("load", function () {
     var win = frame.contentWindow, page = win.document;
-    // Below 1000 px the viewer is one tall column: show all of it, so the page scrolls once.
-    function fit() { frame.style.height = win.innerWidth <= 1000 ? page.querySelector("main").offsetHeight + "px" : ""; }
+    // Show all of the viewer, so only this page scrolls.
+    function fit() { frame.style.height = page.querySelector("main").offsetHeight + "px"; }
     new win.ResizeObserver(fit).observe(page.querySelector("main"));
     win.addEventListener("resize", fit);
     // Keep the address in step, so copying it shares the exercise on screen.
@@ -45,8 +45,8 @@ description: "A 3D figure that performs fifteen exercises on a loop, lighting up
     page.addEventListener("change", sync);
     if (location.hash) box.scrollIntoView();
   });
-  window.addEventListener("hashchange", function () { frame.contentWindow.location.replace(base + location.hash); });
-  frame.src = base + location.hash;
+  window.addEventListener("hashchange", function () { frame.contentWindow.location.replace(base + "?embed" + location.hash); });
+  frame.src = base + "?embed" + location.hash;
 })();
 </script>
 
