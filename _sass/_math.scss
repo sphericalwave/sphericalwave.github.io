@@ -506,6 +506,21 @@
     canvas { position: absolute; inset: 0; }
   }
 
+  &__hose { display: block; width: 100%; height: 348px; }
+  &__hsay { min-height: 6.5em; margin-top: 1rem !important; color: var(--sw-on-surface); }
+
+  &__map {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+    margin: 0 0 1.25rem;
+
+    @media (min-width: 760px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    dt { font-weight: 400; color: var(--m-mute); }
+    dd { margin: 0; font-family: var(--sw-font-display); font-weight: 600; font-size: 19px; color: var(--m-pair); }
+  }
+
   &__fsay { min-height: 5em; margin: 0 !important; }
   &__probe { margin-top: 1.5rem; }
   button:disabled { opacity: 0.4; }
