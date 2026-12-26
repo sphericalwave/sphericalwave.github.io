@@ -1,0 +1,361 @@
+---
+layout: page
+title: Battleship Detective
+permalink: /lab/battleship/
+image: /public/lab/battleship.jpg
+description: "Battleship math for curious kids: see why the grid is a matrix, test whether ships bunched together or tucked in the corners is luck or a plan, compare search strategies, and hunt a hidden fleet."
+---
+
+<div class="sw-home sw-math sw-ship">
+
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Math toy</span>
+    </span>
+    <h1 class="sw-home__title">Battleship Detective</h1>
+    <p class="sw-home__lead">In the first game, all the ships were squashed together. In the next game, they were hiding in the corners. Was that luck, or a plan? Math can help you find out.</p>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" aria-label="The two games">
+    <div class="sw-ship__b" id="bGames"></div>
+    <div class="sw-math__ctl">
+      <div class="sw-math__seg" role="group" aria-label="Choose a fleet"><button data-f="g1">Game 1</button><button data-f="g2">Game 2</button><button data-f="rnd">Shuffle a fleet</button></div>
+      <div aria-live="polite">
+        <h2 id="gTitle"></h2>
+        <p id="gText"></p>
+      </div>
+      <dl class="sw-ship__facts">
+        <div><dt>Average distance between ships</dt><dd id="fSpread"></dd></div>
+        <div><dt>Corner squares covered</dt><dd id="fCorner"></dd></div>
+        <div><dt>Smallest box that holds every ship</dt><dd id="fBox"></dd></div>
+      </dl>
+      <p class="sw-math__muted">We drew these two games as examples. The patterns are real, but the exact squares are ours.</p>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" aria-label="The grid is a matrix">
+    <div class="sw-ship__b sw-ship__b--sum" id="bMat"></div>
+    <div class="sw-math__ctl">
+      <div>
+        <h2>The grid is a matrix</h2>
+        <p>A matrix is a box of numbers lined up in rows and columns. Turn the sea into numbers: write 1 where there is a ship and 0 where there is water. Now a whole fleet is one matrix.</p>
+        <p>Tap any square to look it up.</p>
+      </div>
+      <div class="sw-ship__look" aria-live="polite"><b id="mAddr"></b><span id="mCode"></span><p id="mSay"></p></div>
+      <div class="sw-math__seg"><button data-f="g1">Game 1</button><button data-f="g2">Game 2</button><button id="swap">Swap rows and columns</button></div>
+      <p class="sw-math__muted" id="swapSay">The numbers along the edges add up each row and each column.</p>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>Why we call it 2D</h2>
+    <div class="sw-math__cols sw-ship__dims">
+      <div><h3>1D is a line</h3><p>One number finds your spot. “I am 4th in the lunch line.”</p></div>
+      <div><h3>2D is a grid</h3><p>You need two numbers: which row, and which column. Calling out “C7” gives both. The C means row 3.</p></div>
+      <div><h3>3D is a stack of grids</h3><p>You need three numbers. Submarine Battleship would need row, column and depth.</p></div>
+      <div><h3>Matrices are everywhere</h3><p>A black-and-white photo is a matrix too. Each number says how bright one tiny dot is.</p></div>
+    </div>
+  </section>
+
+  <section class="sw-math__band" aria-label="Luck or a plan">
+    <h2>Luck or a plan?</h2>
+    <p>To know if something is strange, first find out what is normal. Your computer just shuffled 10,000 fleets with no plan at all and measured the average distance between ships in each one. Tall bars are common. Short bars are rare.</p>
+    <svg class="sw-ship__hist" id="hist" role="img" aria-label="Bar chart of ship distance in 10,000 shuffled fleets, with Game 1 far to the left and Game 2 far to the right"></svg>
+    <p id="histSay"></p>
+    <div class="sw-math__cols">
+      <div><h3>Game 1 was very squashed</h3><p>Every ship fit inside a 5 by 5 box. Shuffled fleets do that about 1 time in 10,660.</p></div>
+      <div><h3>Game 2 was very spread out</h3><p>All four corner squares had a ship on them. Shuffled fleets do that about 1 time in 125,000.</p></div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" aria-label="Three kinds of hider">
+    <div>
+      <h2>Which kind of hider is it?</h2>
+      <p>Imagine three players. One shuffles, one bunches ships together, and one loves corners. Before any clues, each is equally likely. Tell the detective what you found and watch the bars move.</p>
+      <div class="sw-math__grp"><span class="sw-home__label">The first ship you sank was</span>
+        <div class="sw-math__seg" id="c1"><button data-v="1">on a corner</button><button data-v="0">not on a corner</button><button data-v="">don't know yet</button></div></div>
+      <div class="sw-math__grp sw-ship__gap"><span class="sw-home__label">The second ship was</span>
+        <div class="sw-math__seg" id="c2"><button data-v="1">close to the first</button><button data-v="0">far from the first</button><button data-v="">don't know yet</button></div></div>
+      <p class="sw-math__muted">Close means 2 steps away or less.</p>
+    </div>
+    <div>
+      <div class="sw-ship__bars" id="sus" aria-live="polite"></div>
+      <p id="susSay"></p>
+      <p class="sw-math__muted">Changing your mind by just the right amount when a clue arrives is called Bayes' rule. Doctors, robots and spam filters all use it.</p>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>Be a careful detective</h2>
+    <div class="sw-math__cols">
+      <div><h3>Two games is only two clues</h3><p>Both games look planned. But we have seen two different plans, so game 3 could be something new. Check your guess with a few shots, and drop it if the clues disagree.</p></div>
+      <div><h3>Every exact fleet is rare</h3><p>Any one fleet is just 1 out of 30 billion. So “rare” is not enough. Ask a better question: does a plan explain this much better than luck does?</p></div>
+      <div><h3>Five ships, four corners</h3><p>Can every ship have its own corner? No. With 5 ships and 4 corners, one ship has to share or go somewhere else. This is the pigeonhole principle.</p></div>
+      <div><h3>After corners, look for the odd one out</h3><p>If you find ships in all four corners, one ship is still missing. It could be anywhere, so go back to searching the whole grid.</p></div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" aria-label="Search patterns">
+    <div class="sw-ship__b" id="bPlan"></div>
+    <div class="sw-math__ctl">
+      <h2>Search smarter</h2>
+      <div class="sw-math__seg" id="plan" role="group" aria-label="Search pattern"><button data-p="2">Every 2nd</button><button data-p="3">Every 3rd</button><button data-p="4">Every 4th</button><button data-p="5">Every 5th</button><button data-p="w">Count the ways</button></div>
+      <div aria-live="polite"><h3 id="pTitle"></h3><p id="pText"></p></div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>Five moves for finding ships</h2>
+    <ol class="sw-ship__moves">
+      <li><h3>Start with a checkerboard</h3><p>Even the smallest ship covers 2 squares in a row, so it must touch a coloured one. You can skip half the grid.</p></li>
+      <li><h3>Got a hit? Try next door</h3><p>The rest of the ship is up, down, left or right. Once you have two hits in a row, keep going along that line. If you miss, try the other end.</p></li>
+      <li><h3>Let your misses help</h3><p>A miss is a clue. Ships cannot fit in gaps that are too small. If only the 5-long Carrier is left, skip every gap shorter than 5 squares.</p></li>
+      <li><h3>Watch which ships are left</h3><p>When the 2-long Destroyer sinks, switch to every 3rd square. The smallest ship left is now 3 long.</p></li>
+      <li><h3>Remember the player</h3><p>Write down where they hid each time. If they love corners, try corners early. If they bunch ships up, search near the ship you just sank.</p></li>
+    </ol>
+    <h3>And when it is your turn to hide</h3>
+    <p>Do not have a favourite spot. A pattern is a clue you give away. Let dice or shuffled cards choose your rows and columns, and nobody can learn your habit.</p>
+  </section>
+
+  <section class="sw-math__band" aria-label="Strategy test">
+    <h2>Which way of searching wins?</h2>
+    <p>We made a computer play thousands of games each way. The bars show the average number of shots to sink all five ships, so shorter is better.</p>
+    <div class="sw-math__seg" id="vs" role="group" aria-label="Kind of hider"><button data-v="0">Against a shuffler</button><button data-v="1">Against a buncher</button><button data-v="2">Against a corner lover</button></div>
+    <div class="sw-ship__bars sw-ship__bars--wide" id="race"></div>
+    <p id="raceSay" aria-live="polite"></p>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" id="hunt" aria-label="Play">
+    <div class="sw-ship__b sw-ship__b--play" id="bPlay"></div>
+    <div class="sw-math__ctl">
+      <div><h2>Your turn, detective</h2>
+      <p id="say" class="sw-ship__say" role="status"></p></div>
+      <ul class="sw-ship__fleet" id="fleet" aria-label="Ships to find"></ul>
+      <dl class="sw-ship__facts sw-ship__facts--row">
+        <div><dt>Shots</dt><dd id="nShots"></dd></div><div><dt>Hits</dt><dd id="nHits"></dd></div><div><dt>Best game</dt><dd id="nBest"></dd></div>
+      </dl>
+      <div class="sw-math__grp"><span class="sw-home__label">Helper</span>
+        <div class="sw-math__seg" id="help"><button data-h="">None</button><button data-h="c">Checkerboard</button><button data-h="w">Count the ways</button></div></div>
+      <div class="sw-math__grp"><span class="sw-home__label">Who is hiding these ships?</span>
+        <div class="sw-math__seg" id="guess"><button data-g="random">Shuffler</button><button data-g="grouped">Buncher</button><button data-g="corners">Corner lover</button></div></div>
+      <div class="sw-math__seg"><button id="again" class="sw-ship__go">New game</button></div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>Big numbers to show a grown-up</h2>
+    <div class="sw-math__cols">
+      <div><h3>30,093,975,536 fleets</h3><p>That is how many ways the five ships fit on the grid. Looking at one every second would take more than 950 years. We had a computer count every one.</p></div>
+      <div><h3>17 out of 100</h3><p>The ships cover 5 + 4 + 3 + 3 + 2 = 17 squares out of 100. So a blind first shot hits 17% of the time, or about 1 in 6.</p></div>
+      <div><h3>10 ways or 34 ways</h3><p>Only 10 ship positions cover a corner square, but 34 cover a middle square. That is why corners make good hiding places, until someone notices.</p></div>
+      <div><h3>10 × 10 = 100</h3><p>Rows times columns gives the number of squares in any matrix. Make each side twice as long and you get 4 times as many squares, not 2.</p></div>
+    </div>
+    <details class="sw-ship__how"><summary>How we worked these out</summary>
+      <p>The grid is 10 by 10 with ships of 5, 4, 3, 3 and 2, and ships may touch. The total, the 5 by 5 box (2,823,168 fleets) and the four corners (240,000 fleets) are exact counts. The two ships of length 3 count as different ships.</p>
+      <p>Our buncher puts every ship inside a random 6 by 6 box. Our corner lover covers all four corners and puts the last ship anywhere. Real players are messier, so the detective bars show how the idea works, not a fact about anyone.</p>
+      <p>The strategy averages come from 2,500 to 20,000 simulated games for each bar and are good to about half a shot. “Knows the habit” starts with a map of where that kind of hider usually puts ships.</p>
+    </details>
+  </section>
+
+</div>
+
+{% raw %}
+<script>
+{
+// ---------- the engine: fleets, and what the clues still allow ----------
+const N=10,SHIPS=[['Carrier',5],['Battleship',4],['Cruiser',3],['Submarine',3],['Destroyer',2]];
+const CORNERS=[0,9,90,99],rnd=n=>Math.floor(Math.random()*n);
+const PLACES={};   // every way to put down a ship of each length
+for(const n of[2,3,4,5]){PLACES[n]=[];
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    if(c+n<=N)PLACES[n].push(Array.from({length:n},(_,k)=>r*N+c+k));
+    if(r+n<=N)PLACES[n].push(Array.from({length:n},(_,k)=>(r+k)*N+c))}}
+const inBox=(p,r,c,s)=>p.every(q=>q/N>=r&&Math.floor(q/N)<r+s&&q%N>=c&&q%N<c+s);
+// Pick all five ships at once and start over if any overlap, so every legal fleet is equally likely.
+function fleetFrom(lists){for(;;){const used=new Set(),f=[];
+  for(const l of lists){const p=l[rnd(l.length)];if(p.some(q=>used.has(q)))break;p.forEach(q=>used.add(q));f.push(p)}
+  if(f.length===5)return f}}
+const HIDERS={
+  random:()=>fleetFrom(SHIPS.map(s=>PLACES[s[1]])),
+  grouped(){const r=rnd(5),c=rnd(5);return fleetFrom(SHIPS.map(s=>PLACES[s[1]].filter(p=>inBox(p,r,c,6))))},
+  corners(){const order=[0,1,2,3,4].sort(()=>Math.random()-.5);
+    return fleetFrom(SHIPS.map((s,i)=>order[i]<4?PLACES[s[1]].filter(p=>p.includes(CORNERS[order[i]])):PLACES[s[1]]))}};
+const gap=(a,b)=>Math.min(...a.flatMap(p=>b.map(q=>Math.abs(p%N-q%N)+Math.abs(Math.floor(p/N)-Math.floor(q/N)))));
+const mid=p=>{const a=p[0],b=p[p.length-1];return[(a%N+b%N)/2,(Math.floor(a/N)+Math.floor(b/N))/2]};
+// Average distance between the middles of all ten pairs of ships.
+function spread(f){const m=f.map(mid);let t=0;
+  for(let i=0;i<5;i++)for(let j=0;j<i;j++)t+=Math.hypot(m[i][0]-m[j][0],m[i][1]-m[j][1]);return t/10}
+// For each unknown square, count the ways a ship still afloat could cover it.
+// st: 0 unknown, 1 miss, 2 hit, 3 sunk. Ways through a hit count far more.
+function heat(st,left,habit){const h=new Array(100).fill(0);
+  for(const n of left)for(const p of PLACES[n]){let k=0,ok=true,w=1;
+    for(const q of p){if(st[q]===1||st[q]===3){ok=false;break}if(st[q]===2)k++}
+    if(!ok)continue;
+    if(habit){w=0;for(const q of p)w+=habit[q]/n}
+    w*=100**k;
+    for(const q of p)if(!st[q])h[q]+=w}
+  return h}
+// ---------- end of engine ----------
+const $=id=>document.getElementById(id),L='ABCDEFGHIJ';
+const row=q=>Math.floor(q/N),col=q=>q%N,name=q=>L[row(q)]+(col(q)+1);
+const press=(box,key,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===String(v)));
+
+// ---------- a board: sea and hulls underneath, one button per square on top ----------
+function board(id,label,tap,sums){
+  const el=$(id);let h='<span></span>';
+  for(let c=1;c<=N;c++)h+=`<span>${c}</span>`;if(sums)h+='<span></span>';
+  for(let r=0;r<N;r++){h+=`<span>${L[r]}</span>`;
+    for(let c=0;c<N;c++)h+=`<button type="button" data-q="${r*N+c}" tabindex="${r+c?-1:0}"></button>`;
+    if(sums)h+=`<span class="sum" data-r="${r}"></span>`}
+  if(sums){h+='<span></span>';for(let c=0;c<N;c++)h+=`<span class="sum" data-c="${c}"></span>`;h+='<span class="sum all"></span>'}
+  el.innerHTML='<svg viewBox="0 0 10 10" aria-hidden="true"></svg>'+h;
+  // the sea spans the whole grid, so every other piece needs its own row and column too
+  [...el.children].slice(1).forEach((x,i)=>{const w=sums?12:11;x.style.gridArea=`${Math.floor(i/w)+1} / ${i%w+1}`});
+  el.setAttribute('role','group');el.setAttribute('aria-label',label);
+  const cells=[...el.querySelectorAll('button')],svg=el.querySelector('svg');
+  const focus=q=>{cells.forEach((b,i)=>b.tabIndex=i===q?0:-1);cells[q].focus()};
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=+b.dataset.q;cells.forEach((x,i)=>x.tabIndex=i===q?0:-1);if(tap)tap(q)});
+  el.addEventListener('keydown',e=>{const b=e.target.closest('button');if(!b)return;const q=+b.dataset.q;
+    const to={ArrowLeft:col(q)>0&&q-1,ArrowRight:col(q)<9&&q+1,ArrowUp:q>9&&q-N,ArrowDown:q<90&&q+N}[e.key];
+    if(to===undefined)return;e.preventDefault();if(to!==false)focus(to)});
+  return{el,cells,ships(f){svg.innerHTML=f.map(hull).join('')},
+    paint(fn){cells.forEach((b,q)=>{const o=fn(q);b.className=o.k||'';b.textContent=o.t??'';b.style.setProperty('--h',o.h||0);b.setAttribute('aria-label',name(q)+(o.say?', '+o.say:''))})}}}
+function hull(p){const n=p.length,v=n>1&&p[1]-p[0]===N,x=col(p[0]),y=row(p[0]);
+  const dots=Array.from({length:n},(_,i)=>i&&i<n-1||n===2&&i===0?`<circle cx="${i+.5}" cy=".5" r=".17"/>`:'').join('');
+  return`<g transform="translate(${x} ${y})${v?' translate(1 0) rotate(90)':''}"><path class="hull" d="M.12 .3Q.14 .16 .4 .16H${n-.75}Q${n-.3} .2 ${n-.08} .5Q${n-.3} .8 ${n-.75} .84H.4Q.14 .84 .12 .7Z"/><path class="deck" d="M.34 .5H${n-.6}"/>${dots}</g>`}
+
+// ---------- the two games ----------
+const line=(q,n,v)=>Array.from({length:n},(_,k)=>q+k*(v?N:1));
+const GAMES={g1:[line(32,5,1),line(33,4),line(44,3),line(53,3),line(74,2)],
+             g2:[line(0,5),line(9,4,1),line(97,3),line(70,3,1),line(11,2)]};
+const TXT={g1:['Game 1: all bunched up','Five ships, all inside one small patch of sea. Find one and the rest are right next door.'],
+  g2:['Game 2: hiding in the corners','Every corner has a ship. The little Destroyer had no corner left, so it squeezed in beside the Carrier.'],
+  rnd:['A shuffled fleet','No plan here, just luck. Press the button again and watch how the numbers change.']};
+let which='g1',fleet=GAMES.g1,picked=34,flipped=false;
+const bG=board('bGames','Fleet on the grid'),bM=board('bMat','The fleet as a matrix of ones and zeros',q=>{picked=q;drawMat()},true);
+const one=x=>x.toFixed(1);
+function box(f){const a=f.flat(),R=a.map(row),C=a.map(col);return[Math.max(...R)-Math.min(...R)+1,Math.max(...C)-Math.min(...C)+1]}
+function drawGame(){
+  const on=new Set(fleet.flat());
+  bG.ships(fleet);bG.paint(q=>({say:on.has(q)?'ship':'water'}));
+  $('gTitle').textContent=TXT[which][0];$('gText').textContent=TXT[which][1];
+  const b=box(fleet);
+  $('fSpread').textContent=one(spread(fleet))+' squares';
+  $('fCorner').textContent=CORNERS.filter(q=>on.has(q)).length+' of 4';
+  $('fBox').textContent=b[0]+' by '+b[1];
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===which));
+  drawMat();drawHist()}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{which=b.dataset.f;fleet=which==='rnd'?HIDERS.random():GAMES[which];flipped=false;drawGame()});
+
+// ---------- the matrix ----------
+const turn=q=>col(q)*N+row(q);
+function drawMat(){
+  const f=flipped?fleet.map(p=>p.map(turn)):fleet,on=new Set(f.flat()),r=row(picked),c=col(picked);
+  const R=Array(N).fill(0),C=Array(N).fill(0);on.forEach(q=>{R[row(q)]++;C[col(q)]++});
+  bM.ships(f);
+  bM.paint(q=>({t:on.has(q)?1:0,k:(on.has(q)?'one':'zero')+(q===picked?' pick':row(q)===r||col(q)===c?' lane':''),say:on.has(q)?'1, ship':'0, water'}));
+  bM.el.querySelectorAll('.sum').forEach(s=>{s.textContent=s.dataset.r?R[s.dataset.r]:s.dataset.c?C[s.dataset.c]:17;s.classList.toggle('on',+s.dataset.r===r&&!!s.dataset.r||+s.dataset.c===c&&!!s.dataset.c)});
+  const v=on.has(picked)?1:0;
+  $('mAddr').textContent=name(picked);
+  $('mCode').textContent=`M[${r+1}][${c+1}] = ${v}`;
+  $('mSay').textContent=`Row ${L[r]} is row ${r+1}, and this is column ${c+1}. The number there is ${v}, so it is ${v?'a ship':'water'}. Row ${L[r]} adds up to ${R[r]} and column ${c+1} adds up to ${C[c]}.`;
+  $('swap').setAttribute('aria-pressed',flipped);
+  $('swapSay').textContent=flipped?'Rows became columns, so every ship turned. Mathematicians call this the transpose. All the numbers still add up to 17.':'The numbers along the edges add up each row and each column. The corner number adds up everything: 17.'}
+$('swap').onclick=()=>{flipped=!flipped;picked=turn(picked);drawMat()};
+
+// ---------- 10,000 shuffled fleets ----------
+let sample=null;const LO=1.5,HI=9,BIN=.25;
+function drawHist(){
+  if(!sample)return;
+  const svg=$('hist'),W=svg.clientWidth,H=svg.clientHeight,l=8,r=8,base=H-44,top=64;if(!W)return;
+  const x=v=>l+(v-LO)/(HI-LO)*(W-l-r),n=Math.round((HI-LO)/BIN),bins=Array(n).fill(0);
+  sample.forEach(v=>{const i=Math.floor((v-LO)/BIN);if(i>=0&&i<n)bins[i]++});
+  const max=Math.max(...bins),s1=spread(GAMES.g1),s2=spread(GAMES.g2);
+  let h=bins.map((b,i)=>b?`<rect class="bar" x="${x(LO+i*BIN)+1}" width="${(W-l-r)/n-2}" y="${base-b/max*(base-top)}" height="${Math.max(1,b/max*(base-top))}" rx="2"/>`:'').join('');
+  h+=`<line class="ax" x1="${l}" x2="${W-r}" y1="${base}" y2="${base}"/>`;
+  for(let v=2;v<HI;v++)h+=`<text x="${x(v)}" y="${base+18}" text-anchor="middle">${v}</text>`;
+  h+=`<text x="${W/2}" y="${H-6}" text-anchor="middle">Average distance between ships, in squares</text>`;
+  const mark=(v,t,k,y,a)=>`<line class="${k}" x1="${x(v)}" x2="${x(v)}" y1="${y+6}" y2="${base}"/><text class="${k}" x="${x(v)}" y="${y}" text-anchor="${a}">${t}</text>`;
+  h+=mark(s1,'Game 1','mk',40,x(s1)<34?'start':'middle')+mark(s2,'Game 2','mk',40,'middle');
+  if(which==='rnd')h+=mark(spread(fleet),'Your shuffle','me',18,'middle');
+  svg.innerHTML=h;
+  const a=sample.filter(v=>v<=s1).length,b=sample.filter(v=>v>=s2).length;
+  const say=k=>k===0?'none':k===1?'only 1':'only '+k;
+  $('histSay').textContent=`Out of 10,000 shuffled fleets, ${say(a)} had ships as close as Game 1, and ${say(b)} had ships as far apart as Game 2. Luck almost never makes fleets like these. That points to a plan.`}
+
+// ---------- three hiders ----------
+const WHO=[['random','The shuffler'],['grouped','The buncher'],['corners','The corner lover']];
+let pool=null,clue=['',''];
+function buildPool(){pool={};for(const[k]of WHO)pool[k]=Array.from({length:4000},()=>{const f=HIDERS[k](),i=rnd(5),j=(i+1+rnd(4))%5;
+  return[f[i].some(q=>CORNERS.includes(q))?'1':'0',gap(f[i],f[j])<=2?'1':'0']})}
+const bars=(rows,max,unit)=>rows.map(([t,v,k])=>`<div class="${k||''}"><span>${t}</span><b>${v}${unit}</b><i><u style="width:${v/max*100}%"></u></i></div>`).join('');
+function drawSus(){
+  press($('c1'),'v',clue[0]);press($('c2'),'v',clue[1]);if(!pool)return;
+  const w=WHO.map(([k])=>pool[k].filter(e=>clue.every((c,i)=>c===''||c===e[i])).length),t=w.reduce((a,b)=>a+b),p=w.map(x=>x/t*100);
+  const top=p.indexOf(Math.max(...p)),none=clue[0]===''&&clue[1]==='';
+  $('sus').innerHTML=bars(WHO.map(([,n],i)=>[n,Math.round(p[i]),!none&&i===top?'best':'']),100,'%');
+  $('susSay').textContent=none?'No clues yet, so it is a three-way tie.':`Best guess: ${WHO[top][1].toLowerCase()}. ${p[top]>85?'That is strong evidence, but not proof.':p[top]>60?'A good guess, but keep looking for clues.':'It is still close. You need more clues.'}`}
+['c1','c2'].forEach((id,i)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){clue[i]=b.dataset.v;drawSus()}});
+
+// ---------- search patterns ----------
+const pattern=n=>{let best=null;for(let k=0;k<n;k++){const a=[...Array(100).keys()].filter(q=>(row(q)+col(q))%n===k);if(!best||a.length<best.length)best=a}return new Set(best)};
+const EMPTY=Array(100).fill(0),ALL=SHIPS.map(s=>s[1]),bP=board('bPlan','Search pattern');
+const SHORT={2:'Every ship is at least 2 long, so it must cover a coloured square.',3:'Use this once the Destroyer has sunk. Ships 3 or longer cannot slip between the coloured squares.',4:'Use this when only the Battleship and the Carrier are left.',5:'Only the Carrier is left. It is 5 long, so it always crosses a coloured square.'};
+function drawPlan(p){press($('plan'),'p',p);
+  if(p==='w'){const h=heat(EMPTY,ALL),m=Math.max(...h);
+    bP.paint(q=>({t:h[q],k:'heat',h:(h[q]-10)/(m-10),say:h[q]+' ways'}));
+    $('pTitle').textContent='Shoot where more ships could be';
+    $('pText').textContent='Each number counts the ways a ship could lie across that square. A corner has 10 ways and the middle has 34. So start near the middle, and count again after every shot. But if your opponent loves corners, this map will fool you!';return}
+  const s=pattern(+p);bP.paint(q=>({k:s.has(q)?'mark':'',say:s.has(q)?'shoot here':'skip'}));
+  $('pTitle').textContent=`${s.size} squares instead of 100`;$('pText').textContent=SHORT[p]}
+$('plan').onclick=e=>{const b=e.target.closest('button');if(b)drawPlan(b.dataset.p)};
+
+// ---------- measured averages: shots to win, against shuffler / buncher / corner lover ----------
+const RACE=[['Shoot anywhere',95.4,95.3,95.3],['Try next door after a hit',59.7,55.9,60.2],['Checkerboard, then next door',51.5,48.4,51.2],['Count the ways',44.5,44.4,55.2],['Count the ways and know the habit',44.9,37.0,34.5]];
+const RSAY=['A shuffler has no habit to learn, so knowing it does not help. Counting the ways wins here.',
+  'Bunched ships give each other away. Knowing the habit saves about 7 shots.',
+  'Look at “Count the ways”. It starts in the middle, so the corners fool it, and the simple checkerboard beats it. Notice the habit and you win about 20 shots sooner!'];
+function drawRace(i){press($('vs'),'v',i);const m=Math.min(...RACE.map(r=>r[i+1]));
+  $('race').innerHTML=bars(RACE.map(r=>[r[0],Math.round(r[i+1]),i&&r[i+1]===m?'best':'']),100,' shots');$('raceSay').textContent=RSAY[i]}
+$('vs').onclick=e=>{const b=e.target.closest('button');if(b)drawRace(+b.dataset.v)};
+
+// ---------- play ----------
+let G,help='',best=0;try{best=+localStorage.getItem('bs-best')||0}catch(e){}
+const bY=board('bPlay','Hidden fleet. Choose a square to shoot.',shoot),check=pattern(2);
+const KIND={random:'a shuffler',grouped:'a buncher',corners:'a corner lover'};
+function newGame(){const kind=WHO[rnd(3)][0];G={kind,f:HIDERS[kind](),st:Array(100).fill(0),afloat:[0,1,2,3,4],shots:0,hits:0,guess:'',over:false};
+  $('say').textContent='Five ships are hiding. Tap a square to shoot.';drawPlay()}
+function shoot(q){
+  if(G.over)return;
+  if(G.st[q]){$('say').textContent=`You already tried ${name(q)}. Pick another square.`;return}
+  G.shots++;const i=G.afloat.find(i=>G.f[i].includes(q));
+  if(i===undefined){G.st[q]=1;$('say').textContent=`${name(q)} is a miss. Now you know one more square that is water.`}
+  else{G.hits++;G.st[q]=2;const p=G.f[i];
+    if(p.every(x=>G.st[x]===2)){p.forEach(x=>G.st[x]=3);G.afloat=G.afloat.filter(x=>x!==i);
+      $('say').textContent=G.afloat.length?`You sank the ${SHIPS[i][0]}! ${G.afloat.length} left. Is there a pattern yet?`:'';
+      if(!G.afloat.length)win()}
+    else $('say').textContent=`${name(q)} is a hit! Try the squares next to it.`}
+  drawPlay()}
+function win(){G.over=true;const rec=!best||G.shots<best;if(rec){best=G.shots;try{localStorage.setItem('bs-best',best)}catch(e){}}
+  $('say').textContent=`You sank the whole fleet in ${G.shots} shots${rec?', your best game yet':''}! It was ${KIND[G.kind]}. `+(G.guess?G.guess===G.kind?'You guessed right, detective.':`You guessed ${KIND[G.guess]}. Which clue would have told you?`:'Next time, guess who is hiding before the last ship sinks.')}
+function drawPlay(){
+  const h=help==='w'&&!G.over?heat(G.st,G.afloat.map(i=>SHIPS[i][1])):null,m=h?Math.max(...h):1;
+  bY.ships(G.f.filter((_,i)=>!G.afloat.includes(i)));
+  bY.paint(q=>{const s=G.st[q];return s?{k:['','miss','hit','hit sunk'][s],say:['','miss','hit','sunk'][s]}:
+    h?{k:'heat'+(h[q]===m?' top':''),h:h[q]/m,say:h[q]===m?'best shot':'not tried'}:{k:help==='c'&&!G.over&&check.has(q)?'mark':'',say:'not tried'}});
+  $('fleet').innerHTML=SHIPS.map(([n,l],i)=>`<li class="${G.afloat.includes(i)?'':'gone'}"><span>${n}</span><span aria-label="${l} long${G.afloat.includes(i)?'':', sunk'}">${'<i></i>'.repeat(l)}</span></li>`).join('');
+  $('nShots').textContent=G.shots;$('nHits').textContent=G.shots?`${G.hits} (${Math.round(G.hits/G.shots*100)}%)`:'0';$('nBest').textContent=best?best+' shots':'none yet';
+  press($('help'),'h',help);press($('guess'),'g',G.guess);$('guess').querySelectorAll('button').forEach(b=>b.disabled=G.over)}
+$('help').onclick=e=>{const b=e.target.closest('button');if(b){help=b.dataset.h;drawPlay()}};
+$('guess').onclick=e=>{const b=e.target.closest('button');if(b){G.guess=b.dataset.g;drawPlay()}};
+$('again').onclick=newGame;
+
+drawGame();drawPlan('2');drawRace(2);newGame();drawSus();
+const ho=new ResizeObserver(drawHist);ho.observe($('hist'));
+setTimeout(()=>{sample=Array.from({length:10000},()=>spread(HIDERS.random()));buildPool();clue=['1','0'];drawHist();drawSus()},50);
+}
+</script>
+{% endraw %}
+
+{% include lab_related.html %}
