@@ -1,0 +1,53 @@
+---
+layout: page
+title: Exercise Anatomy
+permalink: /lab/exercise-anatomy/
+image: /public/lab/exercise-anatomy.jpg
+description: "A 3D figure that performs fifteen exercises on a loop, lighting up the muscles that do the work and the myofascial line being stretched."
+---
+
+<div class="sw-home sw-math">
+
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Movement</span>
+    </span>
+    <h1 class="sw-home__title">Exercise Anatomy</h1>
+    <p class="sw-home__lead">Pick an exercise and turn the figure. Red and amber are the muscles doing the work. Blue is the myofascial line.</p>
+  </section>
+
+</div>
+
+<style>
+  #anatomy { width: min(96vw, 1500px); margin: 0 0 1rem 50%; transform: translateX(-50%); }
+  #anatomy iframe { display: block; width: 100%; height: max(620px, 86vh); border: 0; border-radius: 16px; background: #0c1326; }
+  #anatomy p { margin: .75rem 0 0; text-align: center; }
+</style>
+<div id="anatomy">
+  <iframe title="3D exercise viewer" allow="fullscreen"></iframe>
+  <p><a href="/public/lab/exercise-anatomy/" id="anatomy-full">Open full screen</a></p>
+</div>
+<script>
+(function () {
+  // Links such as /lab/exercise-anatomy/#jefferson-curl open on that exercise.
+  var box = document.getElementById("anatomy"), frame = box.querySelector("iframe"), full = document.getElementById("anatomy-full"), base = full.getAttribute("href");
+  full.href = base + location.hash;
+  frame.addEventListener("load", function () {
+    var win = frame.contentWindow, page = win.document;
+    // Below 1000 px the viewer is one tall column: show all of it, so the page scrolls once.
+    function fit() { frame.style.height = win.innerWidth <= 1000 ? page.querySelector("main").offsetHeight + "px" : ""; }
+    new win.ResizeObserver(fit).observe(page.querySelector("main"));
+    win.addEventListener("resize", fit);
+    // Keep the address in step, so copying it shares the exercise on screen.
+    function sync() { if (win.location.hash) { history.replaceState(null, "", win.location.hash); full.href = base + win.location.hash; } }
+    page.addEventListener("click", sync);
+    page.addEventListener("change", sync);
+    if (location.hash) box.scrollIntoView();
+  });
+  window.addEventListener("hashchange", function () { frame.contentWindow.location.replace(base + location.hash); });
+  frame.src = base + location.hash;
+})();
+</script>
+
+{% include lab_related.html %}
