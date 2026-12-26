@@ -43,7 +43,41 @@ description: "An interactive model of Tesla's bifilar pancake coil: rewire a fla
     <div><span>Self-resonance</span><b id="r4"></b><small id="r4s"></small></div>
   </section>
 
-  <section class="sw-math__band sw-home__glass sw-home__panel">
+{% raw %}  <section class="sw-math__band" id="field-3d" aria-labelledby="fieldH">
+    <h2 id="fieldH">The magnetic field is a stack of nested doughnuts</h2>
+    <p>The field rises through the middle of the coil, spreads out over the top, and comes back underneath. Look at any slice and you see two sets of loops, one turning each way. Spin that slice around the axis and the loops become tori, one inside another.</p>
+    <div class="sw-math__stage">
+      <div class="sw-math__view sw-coil__field" id="field"><div class="sw-math__hint" id="fHint"></div></div>
+      <div class="sw-math__ctl">
+        <div class="sw-math__grp"><span class="sw-home__label">Wiring</span>
+          <div class="sw-math__seg"><button data-m="plain">Plain</button><button data-m="tesla">Tesla</button><button data-m="opposed">Opposed</button></div></div>
+        <div class="sw-math__grp"><span class="sw-home__label">Field of</span>
+          <div class="sw-math__seg" id="fOf"><button data-w="0">Whole coil</button><button data-w="1">Each wire</button></div></div>
+        <p class="sw-coil__fsay" id="fSay" role="status"></p>
+        <div class="sw-math__grp"><span class="sw-home__label">Current</span>
+          <div class="sw-math__seg" id="fCur"><button data-c="1">One way</button><button data-c="-1">Other way</button><button data-c="0">Alternating</button></div></div>
+        <div>
+          <label class="sw-orbit__lb" for="fCuts">Slices <output id="fCutsO" for="fCuts"></output></label>
+          <input type="range" id="fCuts" min="1" max="10" step="1" value="4">
+        </div>
+        <div class="sw-math__seg"><button id="fShell" aria-pressed="true">Torus shells</button><button id="fSpin" aria-pressed="true">Spin</button></div>
+        <div class="sw-math__grp"><span class="sw-home__label">View</span>
+          <div class="sw-math__seg" id="fView"><button data-v="angle">Angled</button><button data-v="side">Side</button><button data-v="top">Above</button><button id="fIn" aria-label="Zoom in">+</button><button id="fOut" aria-label="Zoom out">−</button></div></div>
+      </div>
+    </div>
+    <div class="sw-math__cols sw-coil__probe">
+      <div>
+        <label class="sw-orbit__lb" for="fz">Height above the centre <output id="fzO" for="fz"></output></label>
+        <input type="range" id="fz" min="0" max="150" step="1" value="50">
+        <p class="sw-coil__live">Field there, for each amp: <b id="fzB"></b> <span id="fzP"></span></p>
+        <p class="sw-math__muted">The white marker on the axis shows the height. Far away, doubling the distance cuts the field to about an eighth.</p></div>
+      <div>
+        <div class="sw-coil__tex">\Psi(r,z)=\int_{\text{disc}}\mathbf B\cdot d\mathbf A=2\pi r\,A_\varphi</div>
+        <p class="sw-math__muted">The lines aren't drawn by eye. Ψ is the flux through a disc of radius r at height z, and each line follows one constant value of it. Neighbouring lines are equal steps of Ψ apart, so they crowd together where the field is strong. Each shell is one of those lines spun around the axis, cut open so you can see inside. The largest loops close far outside the picture, so they fade out.</p></div>
+    </div>
+  </section>
+
+{% endraw %}  <section class="sw-math__band sw-home__glass sw-home__panel">
     <h2>Why the wiring matters</h2>
     <p>“Bifilar” means two threads, from Latin <i lang="la">filum</i>, “thread”. “Pancake” just means wound flat. Neither word tells you how the two wires are joined, and that is the part that counts.</p>
     <div class="sw-math__cols">
@@ -177,6 +211,7 @@ description: "An interactive model of Tesla's bifilar pancake coil: rewire a fla
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 {% raw %}
 <script>
 {
@@ -295,6 +330,137 @@ function chart(){
 }
 function table(){$('tb').innerHTML=[8,12,20,32,40,60].map(n=>{const a=coil(n,'plain'),b=coil(n,'tesla');return`<tr><td>${n}</td><td>${uH(a.L)}</td><td>${MHz(a.f)}</td><td>${MHz(b.f)}</td><td>${(a.f/b.f).toFixed(1)}</td></tr>`}).join('')}
 
+/* ---------- 3D field ---------- */
+const F={each:false,cur:1,cuts:4,shell:true,spin:!still,z:50,view:'angle'};
+let field3d={sync(){}};
+// field of a set of rings [radius, sign] at (r,z), per amp; the ring is softened by its trace width
+const ringSet=(N,mode,wire)=>{const p=(RO-RI)/N;return wiring(N,mode).filter(t=>wire===undefined||t.p%2===wire).map(t=>[RO-p*(t.p+.5),t.s])};
+function fieldAt(set,soft,r,z){let br=0,bz=0;const d=z*z+soft*soft;for(const[a,s]of set){const q=(a+r)**2+d,b=(a-r)**2+d,[K,E]=ell(4*a*r/q),c=s*MU/(2*PI*sqrt(q));bz+=c*(K+(a*a-r*r-d)/b*E);if(r>1e-9)br+=c*z/r*(-K+(a*a+r*r+d)/b*E)}return[br,bz]}
+const flux=(set,soft,r)=>set.reduce((t,[a,s])=>t+s*mutual(a,r,soft),0);
+const axis=(N,mode,z)=>abs(ringSet(N,mode).reduce((t,[a,s])=>t+s*MU*a*a/2/(a*a+z*z)**1.5,0));
+const LEVELS=12,traced={};
+function lines(N,mode,wire){ // field lines as contours of flux; the same flux step for every wiring, so line counts compare
+  const key=[N,mode,wire];if(traced[key])return traced[key];
+  const set=ringSet(N,mode,wire),soft=.4*(RO-RI)/N,peak=s=>{let b=[0,0];for(let r=.001;r<.06;r+=.0005){const p=flux(s,soft,r);if(abs(p)>abs(b[1]))b=[r,p]}return b};
+  const step=peak(ringSet(N,'plain'))[1]/LEVELS,[rp,top]=peak(set),sg=Math.sign(top),out=[];
+  for(let k=.5;k*step<abs(top);k++){
+    const lv=k*step;let hi=rp,lo=rp;while(lo>0&&sg*flux(set,soft,max(lo,1e-6))>lv)lo-=.0005;lo=max(lo,1e-6);
+    for(let i=0;i<30;i++){const m=(lo+hi)/2;sg*flux(set,soft,m)<lv?lo=m:hi=m}
+    let r=lo,z=0;const p=[[r,0,hypot(...fieldAt(set,soft,r,0))]];
+    const u=(r,z)=>{const[a,b]=fieldAt(set,soft,r,z),m=hypot(a,b)*sg;return[a/m,b/m]};
+    for(let i=0;i<500;i++){const h=.0005+.035*hypot(z,min(abs(r-rp),r*.5+z)),a=u(r,z),b=u(r+a[0]*h/2,z+a[1]*h/2);r+=b[0]*h;z+=b[1]*h;if(z<=0){p.push([r,0,p[p.length-1][2]]);break}p.push([r,z,hypot(...fieldAt(set,soft,r,z))]);if(r>.4||z>.4)break}
+    const closed=p[p.length-1][1]===0;
+    // mirror to get the lower half: up the middle, over, then back underneath
+    const low=p.slice(1,closed?-1:undefined).map(([a,b,c])=>[a,-b,c]);
+    out.push(closed?{pts:[...p,...low.reverse()],closed}:{pts:[...low.reverse(),...p],closed});
+  }
+  return traced[key]={list:out,sign:sg||1};
+}
+function buildField(){
+  const T=THREE,host=$('field'),V=(x,y,z)=>new T.Vector3(x,y,z),U=1/RO,TAU=2*PI;
+  const rn=new T.WebGLRenderer({antialias:true,alpha:true});rn.setPixelRatio(min(devicePixelRatio||1,2));
+  const c=rn.domElement;host.prepend(c);c.tabIndex=0;c.setAttribute('role','img');c.setAttribute('aria-label','3D view of the magnetic field around the coil. Drag or use the arrow keys to rotate.');
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,80),world=new T.Group();scene.add(world);
+  const uni={phase:{value:0},amp:{value:1}};
+  const FADE='float fade(vec3 p){return 1.-smoothstep(1.9,3.3,length(p));}';
+  // tubes: one half-slice of lines, repeated around the axis. along = distance in the flow direction
+  const tubeMat=new T.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,
+    vertexShader:'attribute float along,power;attribute vec3 tone;attribute float way;varying float a,q,f,w;varying vec3 t;'+FADE+'void main(){a=along;q=power;w=way;t=tone;vec4 p=instanceMatrix*vec4(position,1.);f=fade(p.xyz);gl_Position=projectionMatrix*modelViewMatrix*p;}',
+    fragmentShader:'uniform float phase,amp;varying float a,q,f,w;varying vec3 t;void main(){float d=w;float s=fract(a*1.5-phase*d);if(d*amp<0.)s=1.-s;float g=pow(s,3.);vec3 c=mix(t*.62,mix(t,vec3(1.),.75),max(q*.55,g));gl_FragColor=vec4(c,f*(.38+.3*q+.5*g)*(.18+.82*abs(amp)));}'});
+  const coneMat=new T.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,
+    vertexShader:'uniform float amp;attribute vec3 tone;attribute float way;varying vec3 t;varying float f;'+FADE+'void main(){t=tone;vec3 l=position*(.35+.65*abs(amp));l.y*=way*amp<0.?-1.:1.;vec4 p=instanceMatrix*vec4(l,1.);f=fade(p.xyz);gl_Position=projectionMatrix*modelViewMatrix*p;}',
+    fragmentShader:'uniform float amp;varying vec3 t;varying float f;void main(){gl_FragColor=vec4(mix(t,vec3(1.),.35),f*(.15+.85*abs(amp)));}',side:2});
+  const shellMat=new T.ShaderMaterial({uniforms:{...uni,tone:{value:new T.Color('#4f8fe8')}},transparent:true,depthWrite:false,side:2,
+    vertexShader:'varying vec3 n,v;varying float f;'+FADE+'void main(){f=fade(position);n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
+    fragmentShader:'uniform vec3 tone;uniform float amp;varying vec3 n,v;varying float f;void main(){float r=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(tone,f*(.05+.3*r*r)*(.4+.6*abs(amp)));}'});
+  let made=[];const coilG=new T.Group();world.add(coilG);
+  const drop=()=>{for(const m of made){m.parent.remove(m);m.geometry.dispose()}made=[]};
+  const curve=l=>{ // thin out points, then smooth
+    const p=[];let last=null;l.pts.forEach(([r,z,b],i)=>{const v=V(r*U,z*U,0);if(!last||v.distanceTo(last)>.02||i===l.pts.length-1){p.push({v,b});last=v}});return p};
+  function tube(ps,closed,rad){ // square-section tube in the plane z=0
+    const n=ps.length,pos=[],al=[],pw=[],ix=[];let s=0;const M=closed?n+1:n;
+    for(let i=0;i<M;i++){const a=ps[i%n],b=ps[closed?(i+1)%n:min(n-1,i+1)],o=ps[closed?(i-1+n)%n:max(0,i-1)],t=b.v.clone().sub(o.v).normalize();if(i)s+=a.v.distanceTo(ps[(i-1)%n].v);
+      const q=max(0,min(1,(log10(a.b/ref)+2.6)/2.6));
+      for(const[x,y]of[[1,0],[0,1],[-1,0],[0,-1]]){pos.push(a.v.x-t.y*x*rad,a.v.y+t.x*x*rad,y*rad);al.push(s);pw.push(q)}
+      if(i<M-1)for(let k=0;k<4;k++){const e=i*4+k,g=i*4+(k+1)%4;ix.push(e,g,e+4,g,g+4,e+4)}}
+    if(closed){const turns=max(1,round(s*1.5));for(let i=0;i<al.length;i++)al[i]*=turns/1.5/s} // whole number of pulses round the loop
+    return{pos,al,pw,ix}}
+  let ref=1;
+  function addLines(set,angles,tone,way){
+    const pos=[],al=[],pw=[],ix=[],cones=[];
+    for(const l of set.list){const ps=curve(l);if(l.closed)ps.pop();if(ps.length<4)continue;const g=tube(ps,l.closed,.011),o=pos.length/3;for(const v of g.pos)pos.push(v);for(const v of g.al)al.push(v);for(const v of g.pw)pw.push(v);for(const v of g.ix)ix.push(v+o);
+      const near=(f)=>{let b=0;ps.forEach((p,i)=>{if(f(p.v)>f(ps[b].v))b=i});return b};
+      for(const i of[near(v=>v.y),near(v=>-v.y)]){const p=ps[i].v;if(p.length()>2.6)continue;const big=min(1,.12+abs(p.y)*1.7);cones.push([p,ps[(i+1)%ps.length].v.clone().sub(ps[(i-1+ps.length)%ps.length].v).normalize(),big])}}
+    if(!pos.length)return;
+    const col=new T.Color(tone),n=angles.length,g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('along',new T.Float32BufferAttribute(al,1));g.setAttribute('power',new T.Float32BufferAttribute(pw,1));g.setIndex(ix);
+    const inst=(geo,k)=>{const a=new Float32Array(k*3),w=new Float32Array(k).fill(way);for(let i=0;i<k;i++)a.set([col.r,col.g,col.b],i*3);geo.setAttribute('tone',new T.InstancedBufferAttribute(a,3));geo.setAttribute('way',new T.InstancedBufferAttribute(w,1))};
+    inst(g,n);const m=new T.InstancedMesh(g,tubeMat,n),q=new T.Matrix4;angles.forEach((a,i)=>m.setMatrixAt(i,q.makeRotationY(a)));m.frustumCulled=false;world.add(m);made.push(m);
+    const cg=new T.ConeGeometry(.038,.12,8);inst(cg,n*cones.length);const cm=new T.InstancedMesh(cg,coneMat,n*cones.length);let i=0;
+    for(const a of angles)for(const[p,d,z]of cones){const mt=new T.Matrix4().compose(p,new T.Quaternion().setFromUnitVectors(V(0,1,0),d),V(z,z,z));cm.setMatrixAt(i++,q.makeRotationY(a).multiply(mt))}
+    cm.frustumCulled=false;world.add(cm);made.push(cm)}
+  function addShells(set,tone){
+    const L=set.list.filter(l=>l.closed),pick=L.length>5?[1,4,8].map(i=>L[min(i,L.length-1)]):L.slice(0,2);shellMat.uniforms.tone.value.set(tone);
+    for(const l of new Set(pick)){const p=curve(l);if(p.length<4)continue;const pts=p.map(q=>new T.Vector2(max(1e-4,q.v.x),q.v.y));pts.push(pts[0].clone());
+      const g=new T.LatheGeometry(pts,72,PI*.5,PI*1.5),m=new T.Mesh(g,shellMat);m.frustumCulled=false;m.renderOrder=-1;world.add(m);made.push(m)}}
+  function coil3d(){
+    for(const m of coilG.children.slice()){coilG.remove(m);m.geometry.dispose();m.material.dispose()}
+    const two=S.mode!=='plain',n=two?S.N/2:S.N,p=(RO-RI)/S.N*U,each=F.each&&two;
+    for(let w=0;w<(two?2:1);w++){const pos=[],ix=[],m=n*48;for(let i=0;i<=m;i++){const t=i/48,r=1-p*(.5+w)-(two?2*p:p)*(t-.5),a=TAU*t;for(const s of[-1,1])pos.push((r+s*p*FILL/2)*cos(a),0,(r+s*p*FILL/2)*sin(a));if(i<m){const e=i*2;ix.push(e,e+1,e+2,e+1,e+3,e+2)}}
+      const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(ix);
+      coilG.add(new T.Mesh(g,new T.MeshBasicMaterial({color:each?(w?'#ee9c51':'#6ea8fe'):'#c98a5a',side:2})))}}
+  const pin=new T.Mesh(new T.SphereGeometry(.05,16,12),new T.MeshBasicMaterial({color:'#ffffff'}));world.add(pin);
+  const ax=new T.Line(new T.BufferGeometry().setFromPoints([V(0,-2.6,0),V(0,3.2,0)]),new T.LineDashedMaterial({color:'#c3c6d6',dashSize:.07,gapSize:.07,transparent:true,opacity:.45}));ax.computeLineDistances();world.add(ax);
+  let key='';
+  function sync(){
+    pin.position.y=F.z/1000*U;const k=[S.N,S.mode,F.each,F.cuts,F.shell].join();if(k===key)return;key=k;
+    drop();coil3d();ref=axis(S.N,'plain',0);
+    const two=S.mode!=='plain'&&F.each,n=F.cuts*2,ang=Array.from({length:n},(_,i)=>PI/4+i*TAU/n);
+    if(!two){const s=lines(S.N,S.mode);addLines(s,ang,'#6ea8fe',s.sign);if(F.shell)addShells(s,'#4f8fe8')}
+    else{const off=PI/n,a=lines(S.N,S.mode,0),b=lines(S.N,S.mode,1);addLines(a,ang,'#6ea8fe',a.sign);addLines(b,ang.map(x=>x+off),'#ee9c51',b.sign);if(F.shell)addShells(a,'#8f97b8')}
+  }
+  const VW={angle:[.45,.42],side:[0,.02],top:[0,1.5]},rig={az:.45,el:.42,d:1},goal={...rig};let w=1,h=1,on=true;
+  const lim=(x,a,b)=>max(a,min(b,x)),turn=(x,y)=>{goal.az-=x;goal.el=lim(goal.el+y,-1.5,1.5);F.view='';press3()};
+  const pts=new Map;let pinch=0;
+  c.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);c.setPointerCapture(e.pointerId);pinch=0});
+  c.addEventListener('pointermove',e=>{const a=pts.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2){const[p,q]=[...pts.values()],d=hypot(p[0]-q[0],p[1]-q[1]);if(pinch)goal.d=lim(goal.d*pinch/d,.4,1.7);pinch=d}else turn(dx*.007,e.pointerType==='mouse'?dy*.007:0)});
+  for(const t of['pointerup','pointercancel'])c.addEventListener(t,e=>{pts.delete(e.pointerId);pinch=0});
+  c.addEventListener('keydown',e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(k){e.preventDefault();turn(...k)}});
+  c.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();goal.d=lim(goal.d*(e.deltaY>0?1.06:.94),.4,1.7)}},{passive:false});
+  const fit=new ResizeObserver(()=>{w=host.clientWidth;h=host.clientHeight;rn.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});fit.observe(host);
+  const eye=new IntersectionObserver(x=>{on=x[0].isIntersecting});eye.observe(host);
+  let was=0,clock=0,spin=0;
+  function draw(ts){requestAnimationFrame(draw);const dt=min(.05,(ts-was)/1000);was=ts;if(!on)return;
+    const k=still?1:1-Math.exp(-dt*7);for(const q in goal)rig[q]+=(goal[q]-rig[q])*k;
+    clock+=dt;const amp=F.cur||(still?1:sin(clock*1.6));uni.amp.value=amp;if(!still)uni.phase.value+=dt*.55*amp;
+    if(F.spin&&!pts.size)spin+=dt*.16;world.rotation.y=spin;
+    const D=2.75/(Math.tan(17*PI/180)*min(1,cam.aspect))*rig.d*.86;cam.position.set(D*cos(rig.el)*sin(rig.az),D*sin(rig.el),D*cos(rig.el)*cos(rig.az));cam.lookAt(0,0,0);rn.render(scene,cam)}
+  requestAnimationFrame(draw);
+  return{sync,view(v){[goal.az,goal.el]=VW[v];goal.az+=round((rig.az-goal.az)/TAU)*TAU;goal.d=1;if(v==='side')spin=round(spin/TAU)*TAU-PI/4},zoom(f){goal.d=lim(goal.d*f,.4,1.7)}};
+}
+const FSAY={
+  plain0:'One wire, one field. Every turn pushes the same way, so the turns add up to a single set of nested loops.',
+  tesla0:"Exactly the plain spiral's field. Tesla's wiring changes the voltages, not the direction or amount of current in any turn.",
+  tesla1:'Blue is the first wire and orange is the second, drawn on alternate slices. Both fields turn the same way, so they add.',
+  opposed0:'Same current, but almost nothing is left. The two wires cancel except right beside the copper.',
+  opposed1:'Blue is the first wire and orange is the second, drawn on alternate slices. The two tori turn opposite ways, so they cancel almost everywhere.'};
+function press3(){const two=S.mode!=='plain',set=(id,k,v)=>{for(const b of $(id).querySelectorAll(`[data-${k}]`))b.setAttribute('aria-pressed',b.dataset[k]===String(v))};
+  set('fOf','w',two&&F.each?1:0);$('fOf').children[1].disabled=!two;set('fCur','c',F.cur);set('fView','v',F.view);$('fShell').setAttribute('aria-pressed',F.shell);$('fSpin').setAttribute('aria-pressed',F.spin)}
+function show3(){
+  press3();$('fSay').textContent=FSAY[S.mode+(S.mode!=='plain'&&F.each?1:0)];
+  $('fHint').textContent='Arrows show field direction. Drag to rotate.';
+  $('fCuts').value=F.cuts;$('fCutsO').textContent=F.cuts;
+  const b=axis(S.N,S.mode,F.z/1000),b0=axis(S.N,S.mode,0),T=x=>x>=1e-3?sig(x*1e3)+' mT':sig(x*1e6)+' µT';
+  $('fz').value=F.z;$('fzO').textContent=F.z+' mm';$('fzB').textContent=T(b);$('fzP').textContent=F.z?`(${sig(b/b0*100)}% of the field at the centre)`:'(at the centre)';
+  field3d.sync()}
+$('fOf').onclick=e=>{const w=e.target.dataset.w;if(w){F.each=w==='1';show3()}};
+$('fCur').onclick=e=>{const v=e.target.dataset.c;if(v){F.cur=+v;press3()}};
+$('fView').onclick=e=>{const v=e.target.dataset.v;if(v){F.view=v;F.spin=v==='angle'?F.spin:false;field3d.view?.(v);press3()}};
+$('fIn').onclick=()=>field3d.zoom?.(.82);$('fOut').onclick=()=>field3d.zoom?.(1.22);
+$('fShell').onclick=()=>{F.shell=!F.shell;show3()};$('fSpin').onclick=()=>{F.spin=!F.spin;press3()};
+$('fCuts').oninput=e=>{F.cuts=+e.target.value;show3()};$('fz').oninput=e=>{F.z=+e.target.value;show3()};
+
 /* ---------- update ---------- */
 function show(){
   const{N,mode}=S,c=coil(N,mode),p=coil(N,'plain'),t=coil(N,'tesla'),d=steps(N,mode),lo=min(...d),hi=max(...d),g=gap(N,mode)/gap(N,'plain');
@@ -314,16 +480,17 @@ function show(){
   $('d7a').textContent=pF(alone);$('d7b').textContent=pF(c.C);
   $('d7w').textContent=mode==='plain'?'In a plain spiral the gaps are a small part of it. Most of the energy is in field that reaches past the neighbours.':'With this wiring the gaps dominate. The gap sum comes out too high because a trace with a neighbour on each side has to share its charge between them.';
   $('d8').textContent=MHz(c.f);$('d9').textContent=`${N} turns: √(${sig(t.C*1e12)} / ${sig(p.C*1e12)}) = ${(p.f/t.f).toFixed(1)}, so ${MHz(p.f)} becomes ${MHz(t.f)}`;
-  paint();bars();chart();
+  paint();bars();chart();show3();
 }
 if(window.katex)for(const e of document.querySelectorAll('.sw-coil__tex'))katex.render(e.textContent,e,{displayMode:!e.classList.contains('sw-coil__tex--in'),throwOnError:false});
-document.querySelector('.sw-coil').addEventListener('click',e=>{const{m,n}=e.target.dataset;if(m)S.mode=m;if(n)S.N=+n;if(m||n)show()});
+document.querySelector('.sw-coil').addEventListener('click',e=>{const{m,n}=e.target.dataset;if(m){S.mode=m;F.each=m==='opposed'}if(n)S.N=+n;if(m||n)show()});
 $('turns').oninput=e=>{S.N=+e.target.value;show()};
 const size=new ResizeObserver(()=>{W=$('view').clientWidth;H=$('view').clientHeight;D=min(devicePixelRatio||1,2);paint();bars();chart()});size.observe($('view'));size.observe($('chart'));
 const io=new IntersectionObserver(x=>{seen=x[0].isIntersecting});io.observe(cv);
 let last=0;
 function frame(ts){const dt=min(.05,(ts-last)/1000);last=ts;if(seen&&W){phase=(phase+dt*.45)%1;dots()}requestAnimationFrame(frame)}
 function start(){
+  try{field3d=buildField()}catch(e){console.error(e);$('field').insertAdjacentHTML('beforeend','<p class="sw-orbit__fail">The 3D view could not start in this browser. Everything else on the page still works.</p>')}
   show();if(!still)requestAnimationFrame(frame);
   // fill the chart a few turns at a time so the page stays responsive
   const todo=NS.slice();(function next(){const n=todo.shift();if(n){coil(n,'plain');coil(n,'tesla');setTimeout(next)}else{ready=true;chart();table()}})();

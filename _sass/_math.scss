@@ -498,6 +498,18 @@
     canvas { position: absolute; inset: 0; }
   }
 
+  &__field {
+    height: min(68vh, 620px);
+    min-height: 380px;
+    touch-action: pan-y;
+
+    canvas { position: absolute; inset: 0; }
+  }
+
+  &__fsay { min-height: 5em; margin: 0 !important; }
+  &__probe { margin-top: 1.5rem; }
+  button:disabled { opacity: 0.4; }
+
   &__say { min-height: 6em; margin: 0 !important; }
 
   h2.sw-coil__h { font-size: 16px; font-weight: 500; line-height: 1.35; margin: 0 0 10px; }
