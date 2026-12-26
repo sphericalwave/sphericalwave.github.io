@@ -1,4 +1,5 @@
-// Math toys — /digital-roots/, /rodin-torus/, /compass-geometry/ and /lab/earth-orbit/.
+// Math toys — /digital-roots/, /rodin-torus/, /compass-geometry/,
+// /lab/earth-orbit/ and /lab/bifilar-coil/.
 // The pages sit inside .sw-home (tokens, hero, panels, buttons come from
 // _home.scss). This file only adds what the canvases and their controls need,
 // shared by both pages so they read as a pair.
@@ -480,6 +481,50 @@
     td { white-space: nowrap; }
     tr { background: none; }   // the site zebra-stripes every table light grey
     th:first-child, td:first-child { text-align: left; }
+  }
+}
+
+// --- Bifilar Pancake Coil ------------------------------------------------------
+// Sits on top of .sw-orbit, which supplies the readouts, chart and table.
+
+.sw-coil {
+  &__view {
+    aspect-ratio: 1 / 1;
+    max-height: 80vh;
+    touch-action: auto;
+    cursor: default;
+
+    &:active { cursor: default; }
+    canvas { position: absolute; inset: 0; }
+  }
+
+  &__say { min-height: 6em; margin: 0 !important; }
+
+  h2.sw-coil__h { font-size: 16px; font-weight: 500; line-height: 1.35; margin: 0 0 10px; }
+
+  &__bars { display: block; width: 100%; height: 150px; }
+  &__bars text { font-family: var(--sw-font-body); font-size: 13px; fill: var(--sw-on-surface-variant); }
+
+  &__scale {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 13px;
+
+    i { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #4f8fe8, #e2e2e8, #ee9c51); }
+  }
+
+  .sw-coil__chart { height: 280px; margin-bottom: 12px; cursor: default; }
+
+  &__eq { font-family: var(--sw-font-mono); color: var(--sw-on-surface); white-space: nowrap; }
+
+  &__steps {
+    max-width: 72ch;
+    margin: 0;
+    padding-left: 1.4em;
+
+    li { margin-bottom: 0.8rem; padding-left: 0.3em; }
   }
 }
 

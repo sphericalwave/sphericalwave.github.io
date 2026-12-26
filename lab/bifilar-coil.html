@@ -1,0 +1,248 @@
+---
+layout: page
+title: The Bifilar Pancake Coil
+permalink: /lab/bifilar-coil/
+image: /public/lab/bifilar-coil.jpg
+description: "An interactive model of Tesla's bifilar pancake coil: rewire a flat spiral three ways and watch the voltage between turns, the inductance and the self-resonant frequency change."
+---
+
+<div class="sw-home sw-math sw-orbit sw-coil">
+
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Magnetism</span>
+    </span>
+    <h1 class="sw-home__title">The Bifilar Pancake Coil</h1>
+    <p class="sw-home__lead">Wind two wires side by side in a flat spiral, then choose how to join them. The copper stays the same, but the coil behaves very differently. Switch the wiring and watch the voltage.</p>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" aria-label="The coil">
+    <div class="sw-math__view sw-coil__view" id="view"><canvas id="coil" role="img" aria-label="Flat spiral coil coloured by voltage, with dots showing the direction of the current"></canvas></div>
+    <div class="sw-math__ctl">
+      <div class="sw-math__grp"><span class="sw-home__label">Wiring</span>
+        <div class="sw-math__seg" id="modes"><button data-m="plain">Plain spiral</button><button data-m="tesla">Tesla bifilar</button><button data-m="opposed">Opposed pair</button></div></div>
+      <p class="sw-coil__say" id="say" role="status"></p>
+      <div>
+        <label class="sw-orbit__lb" for="turns">Total turns <output id="turnsO" for="turns"></output></label>
+        <input type="range" id="turns" min="8" max="60" step="2" value="12">
+        <div class="sw-math__seg" id="presets"><button data-n="12">12, easy to see</button><button data-n="40">40, like a circuit board</button></div>
+      </div>
+      <div>
+        <h2 class="sw-coil__h" id="barsH">Voltage on each turn, with 100 V across the coil</h2>
+        <svg id="bars" class="sw-coil__bars" role="img" aria-labelledby="barsH"></svg>
+        <div class="sw-coil__scale" aria-hidden="true"><span>0 V</span><i></i><span>100 V</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-orbit__read" aria-label="What this wiring does">
+    <div><span>Between neighbouring turns</span><b id="r1"></b><small id="r1s"></small></div>
+    <div><span>Energy in those gaps</span><b id="r2"></b><small id="r2s"></small></div>
+    <div><span>Inductance</span><b id="r3"></b><small id="r3s"></small></div>
+    <div><span>Self-resonance</span><b id="r4"></b><small id="r4s"></small></div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>Why the wiring matters</h2>
+    <p>“Bifilar” means two threads, from Latin <i lang="la">filum</i>, “thread”. “Pancake” just means wound flat. Neither word tells you how the two wires are joined, and that is the part that counts.</p>
+    <div class="sw-math__cols">
+      <div><h3>Every coil is also a capacitor</h3>
+        <p>Two pieces of copper with a gap between them store energy whenever their voltages differ. In a coil, every turn has neighbours. The energy in each gap grows with the <em>square</em> of the voltage across it.</p></div>
+      <div><h3>Tesla moved the neighbours apart</h3>
+        <p>In a plain spiral the next turn over is also the next turn along the wire, so the two are at nearly the same voltage. In Tesla's version the next turn over is half the coil away along the wire, so half the voltage sits across every gap.</p></div>
+    </div>
+    <p>A coil's inductance and its built-in capacitance resonate at one frequency, <span class="sw-coil__eq">f = 1 / (2π√(LC))</span>. More capacitance with the same inductance means a lower frequency. Tesla wanted a coil that cancelled its own inductive reactance at the working frequency, because separate condensers were expensive and hard to keep in good condition. That is his <a href="https://patents.google.com/patent/US512340">US patent 512,340</a>, “Coil for Electro-Magnets”, granted 9 January 1894.</p>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>250,000 times the energy, but not 500 times lower in frequency</h2>
+    <div class="sw-math__cols">
+      <div>
+        <p>The patent's example has 1,000 turns with 100 V across them. In a plain coil, neighbours differ by 0.1 V. In the bifilar coil they differ by 50 V. That is 500 times the voltage, so 250,000 times the energy.</p>
+        <p>The sum is right, but it only counts the gaps between neighbours. A plain coil keeps very little energy there. Most of its electric field reaches across many turns and out into the air, and rewiring doesn't multiply that part.</p>
+        <p id="sum"></p>
+      </div>
+      <div><h3 id="chartH">Self-resonance as turns are added, MHz</h3>
+        <svg id="chart" class="sw-orbit__chart sw-coil__chart" role="img" aria-labelledby="chartH"></svg>
+        <p class="sw-math__muted">Same 12 to 96 mm disc each time, with thinner traces as the turns go up.</p></div>
+    </div>
+    <details class="sw-orbit__more"><summary>The numbers behind the chart</summary><table><thead><tr><th>Turns</th><th>Inductance</th><th>Plain</th><th>Tesla</th><th>Ratio</th></tr></thead><tbody id="tb"></tbody></table></details>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>What it doesn't do</h2>
+    <div class="sw-math__cols">
+      <div><h3>It doesn't make a stronger magnet</h3>
+        <p>At low frequency, the field depends on the current and where the turns are. Joining the wires Tesla's way leaves both alone, so the plain and Tesla coils have the same field and the same inductance.</p></div>
+      <div><h3>It doesn't make energy</h3>
+        <p>The extra energy in the gaps comes from the supply and goes back every cycle, less what the copper turns to heat.</p></div>
+      <div><h3>It does nothing at a few hertz</h3>
+        <p>A 40-turn circuit board coil this size is about 69 µH. Making it resonate at 7.83 Hz would take about 6 farads. Tesla's wiring gives it about 50 picofarads, roughly a hundred billion times too little.</p></div>
+      <div><h3>The opposed pair cancels itself</h3>
+        <p>Join the two inner ends instead and the current goes in along one wire and back along the other. The fields nearly cancel. That is useful in wirewound resistors, where inductance is a nuisance.</p></div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel">
+    <h2>How to see it on a bench</h2>
+    <p>Wind one coil with two wires and bring out all four ends: A start, A end, B start, B end. Tesla's wiring and the opposed pair are then one jumper apart, on the same copper.</p>
+    <ol class="sw-coil__steps">
+      <li><b>Wire it Tesla's way.</b> Join A end to B start and connect to A start and B end. For the opposed pair, join A end to B end and connect to the two starts.</li>
+      <li><b>Build the plain one to match.</b> A plain spiral needs its own board, with the same turns, trace and diameter.</li>
+      <li><b>Check the inductance</b> at about 10 kHz. Plain and Tesla should match closely.</li>
+      <li><b>Sweep from 100 kHz to 30 MHz</b> with a vector network analyser and find the first peak in impedance. That is the self-resonance.</li>
+      <li><b>Keep the probe off the coil.</b> A 10 pF scope probe would drag the 40-turn plain coil from about 10 MHz to 5 MHz, and the Tesla one only from 2.7 to 2.5 MHz. That would hide most of the difference. Use a small pickup loop held nearby instead.</li>
+    </ol>
+  </section>
+
+  <p class="sw-math__muted">These are calculated values, not measurements. The page treats each turn as a flat copper ring, works out how every ring couples to every other one, magnetically and electrically, and solves for the lowest resonance. It assumes bare traces on fibreglass board that is thick compared with the coil. On a normal 1.6 mm board the plain coil's field reaches out into air, so it should resonate higher than shown here, up to about 16 MHz at 40 turns, and the gap between the two gets wider. The voltage picture shares the 100 V evenly between turns, as the patent does. For lab work on real boards, see da Silva and Pichorim, <a href="https://doi.org/10.1590/2179-10742018v17i31254">Modeling of Open Square Bifilar Planar Spiral Coils</a> (2018).</p>
+
+</div>
+
+{% raw %}
+<script>
+{
+const $=i=>document.getElementById(i),{PI,sqrt,sin,cos,abs,max,min,round,log10,hypot}=Math;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RI=.006,RO=.048,FILL=.62,ER=2.7,SUB=6; // inner and outer radius (m), copper share of the pitch, effective permittivity, strips per trace
+
+/* ---------- wiring: which wire each turn belongs to, in electrical order ---------- */
+// Turns are numbered 0..N-1 from the outside in. sign is the direction of the current.
+function wiring(N,mode){
+  if(mode==='plain')return Array.from({length:N},(_,i)=>({p:i,s:1}));
+  const h=N/2,a=[],b=[];for(let i=0;i<h;i++){a.push({p:2*i,s:1});b.push({p:2*i+1,s:1})}
+  return mode==='tesla'?[...a,...b]:[...a,...b.reverse().map(t=>({p:t.p,s:-1}))];
+}
+const volts=(N,mode)=>{const v=[];wiring(N,mode).forEach((t,k)=>v[t.p]=(k+.5)/N*100);return v};
+
+/* ---------- physics ---------- */
+const MU=4e-7*PI,E0=8.8541878e-12;
+function ell(m){let a=1,b=sqrt(1-m),c=sqrt(m),s=c*c/2,p=1;for(let i=0;i<30&&c>1e-15;i++){const t=(a+b)/2;c=(a-b)/2;b=sqrt(a*b);a=t;p*=2;s+=p*c*c/2}const K=PI/2/a;return[K,K*(1-s)]}
+const mutual=(a,r,d)=>{const m=4*a*r/((a+r)**2+d*d),k=sqrt(m),[K,E]=ell(m);return MU*sqrt(a*r)*((2/k-k)*K-2/k*E)};
+const potential=(a,r,d)=>{const q=(a+r)**2+d*d;return ell(4*a*r/q)[0]/(2*PI**2*E0*ER*sqrt(q))};
+const grid=(n,f)=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>f(i,j)));
+function chol(A){const n=A.length,L=A.map(r=>r.slice());for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=L[i][j];for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];L[i][j]=i===j?sqrt(s):s/L[j][j]}return L}
+function solve(L,b){const n=b.length,x=b.slice();for(let i=0;i<n;i++){let s=x[i];for(let k=0;k<i;k++)s-=L[i][k]*x[k];x[i]=s/L[i][i]}for(let i=n-1;i>=0;i--){let s=x[i];for(let k=i+1;k<n;k++)s-=L[k][i]*x[k];x[i]=s/L[i][i]}return x}
+const built={},done={};
+function rings(N){ // turn-to-turn inductance and capacitance for N rings
+  if(built[N])return built[N];
+  const p=(RO-RI)/N,w=FILL*p,r=i=>RO-p*(i+.5),at=[],own=[],wd=[];
+  for(let i=0;i<N;i++)for(let j=0;j<SUB;j++){const q=PI*(j+.5)/SUB;at.push(r(i)-w/2*cos(q));wd.push(w*sin(q)*sin(PI/2/SUB));own.push(i)}
+  const F=chol(grid(at.length,(i,j)=>potential(at[i],at[j],i===j?wd[i]/4:0))),C=grid(N,()=>0);
+  for(let t=0;t<N;t++)solve(F,own.map(o=>o===t?1:0)).forEach((v,i)=>C[own[i]][t]+=v);
+  return built[N]={C,M:grid(N,(i,j)=>mutual(r(i),r(j),i===j?.2235*w:0))};
+}
+function coil(N,mode){ // terminal inductance (H), first parallel resonance (Hz), equivalent capacitance (F)
+  const key=N+mode;if(done[key])return done[key];
+  const{C,M}=rings(N),o=wiring(N,mode),Ce=grid(N+1,(i,j)=>i===j?1e-16:0),Le=grid(N,(a,b)=>o[a].s*o[b].s*M[o[a].p][o[b].p]);
+  for(let a=0;a<N;a++)for(let b=0;b<N;b++){const c=C[o[a].p][o[b].p]/4;Ce[a][b]+=c;Ce[a+1][b]+=c;Ce[a][b+1]+=c;Ce[a+1][b+1]+=c}
+  const F=chol(Ce),K=grid(N,()=>0);
+  for(let b=0;b<N;b++){const e=Array(N+1).fill(0);e[b]=1;e[b+1]=-1;const x=solve(F,e);for(let a=0;a<N;a++)K[a][b]=x[a]-x[a+1]}
+  const G=chol(K);let v=Array.from({length:N},(_,i)=>sin(PI*(i+.5)/N)),l=0;
+  for(let i=0;i<300;i++){const y=solve(G,Le.map(r=>r.reduce((s,q,j)=>s+q*v[j],0))),n=hypot(...y);v=y.map(q=>q/n);if(abs(n-l)<1e-9*n&&i>3){l=n;break}l=n}
+  const L=Le.flat().reduce((a,b)=>a+b),f=1/(2*PI*sqrt(l));
+  return done[key]={L,f,C:1/((2*PI*f)**2*L)};
+}
+
+/* ---------- state and words ---------- */
+const S={N:12,mode:'tesla'};
+const SAY={plain:'One wire, wound from the outside in. Each turn sits beside the turns just before and after it, so the colour changes smoothly.',
+  tesla:'Two wires, with the inner end of the first joined to the outer start of the second. Current goes the same way round in both. The stripes show the voltage difference across every gap.',
+  opposed:'Two wires joined at their inner ends. Current goes in along one and back along the other, so the magnetic fields nearly cancel.'};
+const stops=[[79,143,232],[226,226,232],[238,156,81]]; // 0 V, 50 V, 100 V
+const tint=v=>{const t=max(0,min(1,v))*2,i=t<1?0:1,f=t-i;return`rgb(${stops[i].map((a,k)=>round(a+(stops[i+1][k]-a)*f)).join()})`};
+const sig=x=>x>=100?round(x).toLocaleString('en'):x>=10?x.toFixed(1).replace('.0',''):x.toFixed(2).replace(/0$/,'').replace('.0','');
+const uH=L=>L<1e-6?sig(L*1e9)+' nH':sig(L*1e6)+' µH',MHz=f=>sig(f/1e6)+' MHz';
+const steps=(N,m)=>{const v=volts(N,m);return v.slice(1).map((q,i)=>abs(q-v[i]))},gap=(N,m)=>steps(N,m).reduce((a,b)=>a+b*b,0);
+
+/* ---------- coil drawing ---------- */
+const cv=$('coil'),cx=cv.getContext('2d'),bg=document.createElement('canvas'),bx=bg.getContext('2d');
+let W=0,H=0,D=1,tracks=[],phase=0,seen=true;
+function layout(){
+  const R=min(W,H)*.5-46,hole=R*RI/RO,p=(R-hole)/S.N,X=W/2,Y=H/2-8,two=S.mode!=='plain',n=two?S.N/2:S.N;
+  // each wire: radius falls by its own pitch every turn, starting and ending at the bottom
+  const wire=(c,v0,v1,back)=>{const pts=[],m=n*72;for(let i=0;i<=m;i++){const t=i/72,r=R-p*(.5+c)-(two?2*p:p)*t+(two?p:p/2),a=PI/2+2*PI*t;pts.push([X+r*cos(a),Y+r*sin(a),v0+(v1-v0)*i/m])}return{pts,back}};
+  tracks=S.mode==='plain'?[wire(0,0,1)]:S.mode==='tesla'?[wire(0,0,.5),wire(1,.5,1)]:[wire(0,0,.5),wire(1,1,.5,true)];
+  return{R,p,X,Y};
+}
+function paint(){
+  if(!W)return;const{R,p,X,Y}=layout(),lw=max(1.2,p*FILL);
+  for(const c of[cv,bg]){c.width=W*D;c.height=H*D}
+  bx.setTransform(D,0,0,D,0,0);cx.setTransform(D,0,0,D,0,0);bx.lineCap='round';bx.lineJoin='round';
+  for(const{pts}of tracks)for(let i=0;i<pts.length-1;i+=3){const q=pts.slice(i,i+4);bx.beginPath();q.forEach((a,k)=>k?bx.lineTo(a[0],a[1]):bx.moveTo(a[0],a[1]));bx.strokeStyle=tint(q[0][2]);bx.lineWidth=lw;bx.stroke()}
+  const link=(list,v)=>{for(const[w,c]of[[max(8,lw+5),'#0c0e12'],[max(3,min(lw,6)),tint(v)]]){bx.beginPath();list.forEach((a,k)=>k?bx.lineTo(a[0],a[1]):bx.moveTo(a[0],a[1]));bx.lineWidth=w;bx.strokeStyle=c;bx.stroke()}};
+  const text=(s,x,y,al)=>{bx.font='600 14px Inter, sans-serif';bx.textAlign=al;const m=bx.measureText(s).width+14;bx.fillStyle='#0c0e12';bx.fillRect(x+7-(al==='right'?m:al==='center'?m/2+7:14),y-16,m,23);bx.fillStyle='#e2e2e8';bx.fillText(s,x,y)};
+  const A=tracks[0].pts,a0=A[0],a1=A[A.length-1],low=Y+R+22,dx=max(30,R*.17);
+  link([a0,[a0[0],low]],0);text('In, 0 V',X-8,low+18,'right');
+  if(S.mode==='plain'){link([a1,[X+dx,a1[1]+dx*.4],[X+dx,low]],1);text('Out, 100 V',X+dx-10,low+18,'left')}
+  else{const B=tracks[1].pts,b0=B[0],b1=B[B.length-1];
+    if(S.mode==='tesla'){ // jumper: inner end of A back out to the start of B
+      const jy=Y+R+8;link([a1,[X-dx,a1[1]+dx*.4],[X-dx,jy-dx*.35],b0],.5);
+      link([b1,[X+dx,b1[1]+dx*.4],[X+dx,low]],1);text('Out, 100 V',X+dx-10,low+18,'left');
+      text('Jumper, 50 V',X-dx-8,Y+R*.62,'right')}
+    else{link([a1,b1],.5);link([b0,[X+dx,b0[1]+6],[X+dx,low]],1);text('Out, 100 V',X+dx-10,low+18,'left');text('Joined, 50 V',X,b1[1]-10>Y?Y+4:b1[1]-10,'center')}}
+  dots();
+}
+function dots(){ // current, as dots a fixed distance apart
+  cx.clearRect(0,0,W,H);cx.drawImage(bg,0,0,W,H);
+  const gapPx=min(W,H)*.2,r=max(1.6,min(4,(min(W,H)*.5-46)*.875/S.N*.3));
+  cx.fillStyle='#0c0e12';
+  for(const{pts,back}of tracks){let d=0,next=back?gapPx*(1-phase):gapPx*phase;
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],s=hypot(b[0]-a[0],b[1]-a[1]);while(next<=d+s){const f=(next-d)/s;cx.beginPath();cx.arc(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,r,0,7);cx.fill();next+=gapPx}d+=s}}
+}
+
+/* ---------- voltage bars and chart ---------- */
+function bars(){
+  const s=$('bars'),w=s.clientWidth,h=150;if(!w)return;const v=volts(S.N,S.mode).reverse(),b=w/S.N;
+  s.innerHTML=v.map((q,i)=>`<rect x="${(i*b+b*.12).toFixed(1)}" y="${(h-22-q*1.2).toFixed(1)}" width="${(b*.76).toFixed(1)}" height="${(q*1.2).toFixed(1)}" fill="${tint(q/100)}"/>`).join('')+
+    `<text x="0" y="${h-4}">Centre</text><text x="${w}" y="${h-4}" text-anchor="end">Edge</text>`;
+}
+const NS=[];for(let n=8;n<=60;n+=4)NS.push(n);
+let ready=false;
+function chart(){
+  const s=$('chart'),w=s.clientWidth,h=280;if(!w||!ready)return;
+  const X=n=>38+(w-38-58)*(n-8)/52,Y=f=>h-28-(h-44)*log10(f/1e6)/2;
+  const line=(m,c)=>{const p=NS.map((n,i)=>(i?'L':'M')+X(n).toFixed(1)+' '+Y(coil(n,m).f).toFixed(1)).join('');return`<path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/>`};
+  const a=coil(S.N,'plain').f,b=coil(S.N,'tesla').f;let o='';
+  for(const f of[1,3,10,30,100])o+=`<line x1="38" x2="${w-58}" y1="${Y(f*1e6)}" y2="${Y(f*1e6)}" stroke="#e2e2e8" stroke-opacity=".16"/><text x="30" y="${Y(f*1e6)+4}" text-anchor="end">${f}</text>`;
+  for(const n of[8,20,40,60])o+=`<text x="${X(n)}" y="${h-6}" text-anchor="middle">${n}${n===60&&w>380?' turns':''}</text>`;
+  o+=line('plain','#4f8fe8')+line('tesla','#ee9c51')+`<line x1="${X(S.N)}" x2="${X(S.N)}" y1="${Y(a)}" y2="${Y(b)}" stroke="#e2e2e8" stroke-dasharray="3 4"/>`;
+  for(const[f,c]of[[a,'#4f8fe8'],[b,'#ee9c51']])o+=`<circle cx="${X(S.N)}" cy="${Y(f)}" r="5.5" fill="${c}" stroke="#0c0e12" stroke-width="2"/>`;
+  o+=`<text x="${w-52}" y="${Y(coil(60,'plain').f)+4}" style="fill:#e2e2e8">Plain</text><text x="${w-52}" y="${Y(coil(60,'tesla').f)+4}" style="fill:#e2e2e8">Tesla</text>`;
+  s.innerHTML=o;
+}
+function table(){$('tb').innerHTML=[8,12,20,32,40,60].map(n=>{const a=coil(n,'plain'),b=coil(n,'tesla');return`<tr><td>${n}</td><td>${uH(a.L)}</td><td>${MHz(a.f)}</td><td>${MHz(b.f)}</td><td>${(a.f/b.f).toFixed(1)}</td></tr>`}).join('')}
+
+/* ---------- update ---------- */
+function show(){
+  const{N,mode}=S,c=coil(N,mode),p=coil(N,'plain'),t=coil(N,'tesla'),d=steps(N,mode),lo=min(...d),hi=max(...d),g=gap(N,mode)/gap(N,'plain');
+  for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===mode);
+  for(const b of $('presets').children)b.setAttribute('aria-pressed',+b.dataset.n===N);
+  $('say').textContent=SAY[mode];$('turns').value=N;$('turnsO').textContent=N;
+  $('r1').textContent=hi-lo<.01?sig(hi)+' V':`${sig(lo)} to ${sig(hi)} V`;
+  $('r1s').textContent=mode==='plain'?`100 V shared over ${N} turns`:mode==='tesla'?'about half the supply, at every gap':'small at the centre, large at the edge';
+  $('r2').textContent=mode==='plain'?'1×':round(g).toLocaleString('en')+'×';$('r2s').textContent=mode==='plain'?'the baseline':'the plain spiral, for equal gaps';
+  $('r3').textContent=uH(c.L);$('r3s').textContent=mode==='plain'?'the baseline':mode==='tesla'?'same as the plain spiral':`${(c.L/p.L*100).toFixed(1)}% of the plain spiral`;
+  $('r4').textContent=MHz(c.f);$('r4s').textContent=mode==='plain'?`acts like ${sig(c.C*1e12)} pF built in`:mode==='tesla'?`${(p.f/c.f).toFixed(1)} times lower, like ${sig(c.C*1e12)} pF built in`:'from what little inductance is left';
+  $('sum').textContent=`With ${N} turns, the gaps hold ${round(gap(N,'tesla')/gap(N,'plain')).toLocaleString('en')} times the energy, but the coil's total capacitance only goes up ${(t.C/p.C).toFixed(1)} times, from ${sig(p.C*1e12)} to ${sig(t.C*1e12)} pF. Frequency follows the square root, so it drops ${(p.f/t.f).toFixed(1)} times.`;
+  paint();bars();chart();
+}
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;show()}};
+$('presets').onclick=e=>{const n=+e.target.dataset.n;if(n){S.N=n;show()}};
+$('turns').oninput=e=>{S.N=+e.target.value;show()};
+const size=new ResizeObserver(()=>{W=$('view').clientWidth;H=$('view').clientHeight;D=min(devicePixelRatio||1,2);paint();bars();chart()});size.observe($('view'));size.observe($('chart'));
+const io=new IntersectionObserver(x=>{seen=x[0].isIntersecting});io.observe(cv);
+let last=0;
+function frame(ts){const dt=min(.05,(ts-last)/1000);last=ts;if(seen&&W){phase=(phase+dt*.45)%1;dots()}requestAnimationFrame(frame)}
+function start(){
+  show();if(!still)requestAnimationFrame(frame);
+  // fill the chart a few turns at a time so the page stays responsive
+  const todo=NS.slice();(function next(){const n=todo.shift();if(n){coil(n,'plain');coil(n,'tesla');setTimeout(next)}else{ready=true;chart();table()}})();
+}
+start();
+}
+</script>
+{% endraw %}
+
+{% include lab_related.html %}
