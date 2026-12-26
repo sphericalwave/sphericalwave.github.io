@@ -517,7 +517,39 @@
 
   .sw-coil__chart { height: 280px; margin-bottom: 12px; cursor: default; }
 
-  &__eq { font-family: var(--sw-font-mono); color: var(--sw-on-surface); white-space: nowrap; }
+  // LaTeX, rendered by KaTeX; long equations scroll inside their own box
+  &__tex { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 0 0 0.7rem; color: var(--sw-on-surface); font-size: 16px; }
+  &__tex .katex-display { margin: 0; padding: 2px 0; text-align: left; }
+  &__tex .katex-display > .katex { text-align: left; }
+  &__tex--in { display: inline; padding: 0; }
+
+  &__max { margin: 1.5rem 0 1rem; }
+  &__max .sw-coil__tex { margin-bottom: 0.3rem; }
+  &__sub { font-size: clamp(20px, 3vw, 26px) !important; margin-top: 2.5rem !important; }
+  &__pick { margin-bottom: 1.25rem; }
+
+  &__deriv {
+    list-style: none;
+    counter-reset: d;
+    margin: 0 0 1.5rem;
+    padding: 0;
+
+    > li {
+      counter-increment: d;
+      display: grid;
+      gap: 8px 48px;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 22px 0 14px;
+      border-top: 1px solid rgba(180, 197, 255, 0.12);
+
+      @media (min-width: 900px) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    }
+    h4 { font-family: var(--sw-font-display); font-weight: 500; font-size: 18px; line-height: 1.35; letter-spacing: 0; color: var(--sw-on-surface); margin: 0 0 0.4rem; }
+    h4::before { content: counter(d) '. '; color: var(--m-pair); }
+  }
+
+  &__live { color: var(--sw-on-surface-variant); }
+  &__live b { color: var(--m-pair); font-weight: 600; }
 
   &__steps {
     max-width: 72ch;
