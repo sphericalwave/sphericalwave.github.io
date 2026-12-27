@@ -1,6 +1,6 @@
 // Math toys — /digital-roots/, /rodin-torus/, /compass-geometry/,
-// /lab/earth-orbit/, /lab/solar-christmas/, /lab/bifilar-coil/ and
-// /lab/battleship/.
+// /lab/earth-orbit/, /lab/solar-christmas/, /lab/bifilar-coil/,
+// /lab/battleship/ and /lab/gold/.
 // The pages sit inside .sw-home (tokens, hero, panels, buttons come from
 // _home.scss). This file only adds what the canvases and their controls need,
 // shared by both pages so they read as a pair.
@@ -793,4 +793,131 @@
  .sw-xmas__cap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
  .sw-xmas__cap p{min-height:6.4em}
  .sw-xmas__dates li{grid-template-columns:11.5em minmax(0,1fr)}
+}
+
+// --- Gold ----------------------------------------------------------------------
+
+.sw-gold {
+  --g-au: #{$yellow};
+  --g-ag: #c9d3e6;
+  --g-cu: #e08a5b;
+  --g-fe: #8f9bb3;
+
+  .sw-math__band { scroll-margin-top: 1rem; }
+
+  // one row of jumps to the nine parts
+  &__nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 8px;
+    margin: 1.25rem 0 0;
+
+    a {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid rgba(180, 197, 255, 0.25);
+      border-radius: 6px;
+      background: var(--m-soft);
+      font-family: var(--sw-font-mono);
+      font-size: 14px;
+    }
+  }
+
+  &__view { height: min(60vh, 540px); min-height: 340px; touch-action: pan-y; }
+  &__flat { cursor: default; touch-action: manipulation; &:active { cursor: default; } }
+  &__h360 { height: 360px; }
+  &__h300 { height: 300px; }
+  &__h420 { height: 420px; }
+  &__tall { height: clamp(420px, 58vh, 620px); }
+  .sw-math__view canvas { position: absolute; inset: 0; }
+
+  &__read {
+    b { display: block; font-family: var(--sw-font-display); font-weight: 600; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; }
+    p { margin: 6px 0 0; min-height: 4.6em; }
+  }
+
+  // how sure we are
+  &__tag {
+    display: inline-block;
+    padding: 3px 10px;
+    margin: 0 0 8px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #8fd0a5;
+
+    &--open { color: var(--g-au); }
+    &--belief { color: #c7b1f0; }
+  }
+
+  &__svg { display: block; width: 100%; height: auto; }
+  &__svg text { font-family: var(--sw-font-body); fill: var(--m-ink); }
+  &__svg .m { fill: var(--m-mute); }
+
+  &__three {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+
+    @media (min-width: 860px) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    p { font-size: 16px; }
+    > div { border-top: 1px solid rgba(180, 197, 255, 0.18); padding-top: 14px; }
+  }
+
+  // zoomed-in corner of the table round gold
+  &__near {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+
+    div { background: var(--m-soft); border-radius: 6px; padding: 8px 10px; line-height: 1.25; }
+    b { display: block; font-family: var(--sw-font-display); font-weight: 600; font-size: 26px; }
+    small { display: block; font-size: 13px; color: var(--m-mute); }
+    .g { outline: 1px solid rgba(244, 191, 117, 0.5); }
+    .au { background: var(--g-au); color: #1b1408; small { color: #4a3510; } }
+  }
+
+  &__old {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin: 0 0 1rem;
+
+    th, td { text-align: left; padding: 9px 10px 9px 0; border: 0; border-bottom: 1px solid rgba(180, 197, 255, 0.12); background: none; color: var(--sw-on-surface-variant); font-weight: 400; vertical-align: top; }
+    tr { background: none; }   // the site zebra-stripes every table light grey
+    th { color: var(--m-mute); font-size: 14px; }
+    mark { background: var(--g-au); color: #1b1408; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+  }
+
+  &__q {
+    margin: 0 0 1rem;
+    p { font-family: var(--sw-font-display); font-size: clamp(18px, 2.4vw, 22px); line-height: 1.45; color: var(--sw-on-surface); margin: 0 0 4px; }
+    cite { font-style: normal; font-size: 14px; color: var(--m-mute); }
+  }
+
+  &__signs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+
+    @media (min-width: 760px) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    svg { display: block; width: 100%; max-width: 170px; height: auto; margin: 0 0 10px; }
+    p { font-size: 15px; margin: 0; }
+  }
+
+  &__bars { display: grid; gap: 10px; margin: 0; }
+  &__bars div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 5.5em; gap: 10px; align-items: center; font-size: 15px; }
+  &__bars i { display: block; height: 14px; border-radius: 3px; min-width: 2px; }
+  &__bars b { font-family: var(--sw-font-mono); font-weight: 500; text-align: right; }
+
+  &__src { font-size: 15px; padding-left: 1.2em; li { margin: 0 0 8px; color: var(--sw-on-surface-variant); } }
+  &__lb { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; output { padding: 0; font-family: var(--sw-font-mono); color: var(--m-pair); } }
+  [hidden] { display: none !important; }
 }
