@@ -1,5 +1,5 @@
 // Math toys — /digital-roots/, /rodin-torus/, /compass-geometry/,
-// /lab/earth-orbit/ and /lab/bifilar-coil/.
+// /lab/earth-orbit/, /lab/solar-christmas/ and /lab/bifilar-coil/.
 // The pages sit inside .sw-home (tokens, hero, panels, buttons come from
 // _home.scss). This file only adds what the canvases and their controls need,
 // shared by both pages so they read as a pair.
@@ -590,3 +590,35 @@
 @keyframes cgDraw { to { stroke-dashoffset: 0; } }
 @keyframes cgFade { to { opacity: 1; } }
 @keyframes cgFill { to { fill-opacity: 1; } }
+
+
+// --- The Return of the Sun ------------------------------------------------------
+
+.sw-xmas .sw-math__band{margin:1.5rem 0}
+.sw-xmas__views{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sw-xmas__views .sw-math__view{height:clamp(230px,34vh,320px);min-height:0}
+.sw-xmas__views canvas{position:absolute;inset:0}
+.sw-xmas #ground{cursor:default;touch-action:auto}
+.sw-xmas #space{touch-action:pan-y}
+.sw-xmas__cap{display:grid;gap:16px 40px;margin-top:18px}
+.sw-xmas__cap h2{margin:0 0 .4rem}
+.sw-xmas__cap p{font-size:17px;line-height:1.55;margin:0;min-height:8em}
+.sw-xmas__date{font-family:var(--sw-font-display);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.2;color:var(--m-pair);font-variant-numeric:tabular-nums}
+.sw-xmas__bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.sw-xmas #play{background-color:var(--m-fill)!important;border-color:var(--m-fill)!important;color:#fff!important;min-width:112px}
+.sw-xmas button:focus-visible,.sw-xmas input:focus-visible,.sw-xmas canvas:focus-visible{outline:2px solid var(--m-pair);outline-offset:2px}
+.sw-xmas .sw-orbit__read b{font-variant-numeric:tabular-nums}
+.sw-xmas__dates{list-style:none;margin:16px 0 0;padding:0}
+.sw-xmas__dates li{display:grid;gap:2px 28px;padding:14px 0;border-top:1px solid rgba(180,197,255,.12);font-size:16px;line-height:1.5}
+.sw-xmas__dates b{font-family:var(--sw-font-display);font-weight:600;font-size:22px;line-height:1.25;color:var(--sw-on-surface)}
+.sw-xmas__dates strong{color:var(--sw-on-surface);font-weight:600}
+.sw-xmas .big b,.sw-xmas__dates .big b{color:var(--m-pair)}
+.sw-xmas #drift{height:300px;cursor:default}
+.sw-xmas .sw-math__cols p{font-size:16px;line-height:1.6}
+@media(min-width:860px){
+ .sw-xmas__views{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sw-xmas__views .sw-math__view{height:clamp(300px,46vh,500px)}
+ .sw-xmas__cap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ .sw-xmas__cap p{min-height:6.4em}
+ .sw-xmas__dates li{grid-template-columns:11.5em minmax(0,1fr)}
+}
