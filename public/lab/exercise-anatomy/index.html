@@ -22,7 +22,7 @@ button{font:500 15px/1.2 Archivo,sans-serif;color:inherit;background:none;border
 :focus-visible{outline:3px solid var(--line);outline-offset:1px}
 nav button{display:block;width:100%;text-align:left;padding:10px;border-radius:8px;min-height:40px}
 nav button:hover{background:var(--fill)}nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
-#pick{display:none}
+#pick{display:none;appearance:none;-webkit-appearance:none;padding-right:38px;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a96b5' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
 section{position:relative;display:flex;flex-direction:column}
 #stage{position:relative;flex:1;min-height:0;background:radial-gradient(85% 75% at 50% 42%,#f3f2f0 0,#e4e3e1 60%,#cfcecc 100%)}
 [data-look=glass] #stage{background:radial-gradient(70% 65% at 50% 46%,#2b3c68 0,#182445 55%,#0c1326 100%)}
@@ -41,7 +41,12 @@ i{flex:none;width:12px;height:12px;border-radius:3px;display:inline-block;transf
 #lines small{white-space:nowrap}
 footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
 @media(max-width:1000px){html,body{height:auto}main{grid-template-columns:minmax(0,1fr);height:auto}nav{border:0;padding:14px 16px 4px}nav #list,nav #find{display:none}#pick{display:block}h1{margin-bottom:8px}#stage{height:min(62vh,115vw,680px);flex:none}aside{border:0;border-top:1px solid var(--rule)}.seg button{padding:0 9px}}
-</style></head><body>
+/* Inside another page (?embed): one column at its full height, so only that page scrolls. */
+.embed,.embed body{height:auto;overflow:hidden}.embed main{grid-template-columns:minmax(0,1fr);height:auto}
+.embed nav{border:0;padding:16px 16px 4px;overflow:visible}.embed nav h1,.embed nav #list,.embed nav #find{display:none}.embed #pick{display:block;max-width:420px}
+.embed #stage{height:min(115vw,600px);flex:none}.embed aside{border:0;border-top:1px solid var(--rule);overflow:visible}
+@media(min-width:760px){.embed aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:40px;padding:22px 24px}.embed aside h2,.embed footer{grid-column:1/-1}.embed #movers{grid-column:1;grid-row:2/span 3}.embed aside>h3{margin-top:0}.embed #movers h3:first-child{margin-top:0}.embed #side{justify-self:start}.embed #lines{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:start;margin-top:8px}}
+</style><script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");</script></head><body>
 <main>
  <nav><h1>Exercise anatomy</h1><label><span hidden>Movement</span><select id="pick" aria-label="Movement"></select></label>
   <input type="search" id="find" placeholder="Search movements" aria-label="Search movements"><div id="list"></div></nav>
@@ -89,6 +94,17 @@ function makePoser(body) {
   const bonesOf = B => Object.values(B).filter(b => b.p);
   // Where a bar's centre sits in the closed hand.
   const GRIP = s => J["hand." + s].clone().add(V(.012 * side[s].m, -.081, .056));
+
+  // A value that changes through the rep: one, or two or more spread evenly over it, joined smoothly.
+  function along(v, u) {
+    if (!Array.isArray(v) || !Array.isArray(v[0])) return v;
+    const n = v.length - 1, mix = w => v[0].map((_, c) => v.reduce((a, p, i) => a + p[c] * w[i], 0));
+    if (n < 3) return mix(v.map((_, i) => v.reduce((w, _, j) => j === i ? w : w * (u * n - j) / (i - j), 1)));
+    const i = Math.min(n - 1, Math.floor(u * n)), f = u * n - i, w = v.map(() => 0), add = (k, x) => { if (k < 0) { w[0] += 2 * x; w[1] -= x; } else if (k > n) { w[n] += 2 * x; w[n - 1] -= x; } else w[k] += x; };
+    add(i - 1, (-f + 2 * f * f - f ** 3) / 2); add(i, (2 - 5 * f * f + 3 * f ** 3) / 2); add(i + 1, (f + 4 * f * f - 3 * f ** 3) / 2); add(i + 2, (f ** 3 - f * f) / 2);
+    return mix(w);
+  }
+  const num = (v, u) => Array.isArray(v) ? along(v.map(x => [x]), u)[0] : v;
 
   /** Clip rotations at u (0…1), slerped between keyframes. */
   function sample(clip, u) {
@@ -175,7 +191,7 @@ function makePoser(body) {
     // straight arms close to the legs (`legs`), or goes up over the feet (`feet`). The palm is then set square on
     // it, the wrist in line with the forearm or bent back by `ext`, and the arm solved.
     function hold(o) {
-      if (o.landmine) landmine(o.landmine); else if (o.floor) floor(o); else bar(o);
+      if (o.landmine) landmine(o.landmine); else if (o.rings) rings(o.rings); else if (o.floor) floor(o); else bar(o);
       if (o.touch) touch(o.touch);
     }
     function bar({ at, ext = 0, width, under, elbow, path, lock }) {
@@ -208,8 +224,13 @@ function makePoser(body) {
     const span = () => J["ulna.l"].distanceTo(J["humerus.l"]) + J["hand.l"].distanceTo(J["ulna.l"]) + .085;       // shoulder to grip
     // Palms flat on the floor at `floor` [x, z], fingers toward the head, while the body moves over them.
     function floor({ floor: [x, z], elbow }) {
-      const [now, at] = plant[opt.plant](), by = at.sub(now); for (const b of bonesOf(B)) b.p.add(by);
-      for (const s of ["l", "r"]) { reach(s, V(side[s].m * x, .035, z), J["hand." + s], elbow, () => FLAT.clone()); lieFlat(s); }
+      if (!opt.root) { const [now, at] = plant[opt.plant](), by = at.sub(now); for (const b of bonesOf(B)) b.p.add(by); }
+      for (const s of ["l", "r"]) { B["short." + s] = reach(s, V(side[s].m * x, .035, z), J["hand." + s], elbow, () => FLAT.clone()); lieFlat(s); }
+    }
+    // A ring in each hand, its handle at `at` (left; mirrored). `turn`: 0 palms forward in a hang, 90 palms facing each other in a support.
+    function rings({ at, turn, elbow }) {
+      const p = along(at, u), a = num(turn, u) * Math.PI / 180;
+      for (const s of ["l", "r"]) B["short." + s] = reach(s, V(side[s].m * p[0], p[1], p[2]), GRIP(s), along(elbow, u), grasp(V(-Math.cos(a), 0, side[s].m * Math.sin(a)), 0));
     }
     // How a hand sits on a bar that runs along `x`: fingers follow the forearm, bent back by `ext`.
     function grasp(x, ext) {
@@ -256,24 +277,33 @@ function makePoser(body) {
     }
     if (opt.root) root(opt.root);
     // Put the body where it belongs: `path`, up to three places the pelvis passes through,
-    // or one `point` of a `bone` (rest coordinates) held at `at`.
+    // or one `point` of a `bone` (rest coordinates) held at `at`, which may move too.
     function root({ path, bone, point, at }) {
       let to, from = B.pelvis.p.clone();
       if (path) { to = V(0, 0, 0); path.forEach((p, i) => { let w = 1; path.forEach((_, j) => { if (j !== i) w *= (u * (path.length - 1) - j) / (i - j); }); to.addScaledVector(V(...p), w); }); }
-      else { from = carry(bone, V(...point)); to = V(...at); }
+      else { from = carry(bone, V(...point)); to = V(...along(at, u)); }
       const by = to.sub(from); for (const b of bonesOf(B)) b.p.add(by);
     }
     // Feet that stay where they stand. Each has its ankle or the ball of the foot (`toe`) at a
     // fixed place and a `turn` [heel up, toes out, roll] (or two, start and end); the leg reaches for it, knee toward `knee`.
-    function stand(s, { ankle, toe, turn, knee }) {
-      const t = Array.isArray(turn[0]) ? turn[0].map((a, i) => a + (turn[1][i] - a) * u) : turn, foot = about(V(0, 1, 0), t[1]).multiply(about(V(0, 0, 1), t[2])).multiply(about(V(1, 0, 0), t[0]));
-      const H = carry("pelvis", J["femur." + s]), F = ankle ? V(...ankle) : V(...toe).sub(J["toe." + s].clone().sub(J["foot." + s]).applyQuaternion(foot));
-      const a = J["tibia." + s].distanceTo(J["femur." + s]), b = J["foot." + s].distanceTo(J["tibia." + s]), d = F.clone().sub(H), L = Math.min(d.length(), (a + b) * .9995); d.normalize();
-      const pole = V(...knee); pole.addScaledVector(d, -pole.dot(d)).normalize(); const cos = (a * a + L * L - b * b) / (2 * a * L);
+    // `flex` instead of `turn` sets the foot against the shin (degrees, toes down) for legs that lie on the floor.
+    // `slide`: the foot slides so the leg stays this straight (1 is locked). `kneel`: the knee's own fixed place.
+    function stand(s, { ankle, toe, turn = [0, 0, 0], knee, flex, slide, kneel }) {
+      ankle = along(ankle, u); knee = along(knee, u); toe = along(toe, u); const t = along(turn, u), foot = about(V(0, 1, 0), t[1]).multiply(about(V(0, 0, 1), t[2])).multiply(about(V(1, 0, 0), t[0]));
+      const H = carry("pelvis", J["femur." + s]); let F = ankle ? V(...ankle) : V(...toe).sub(J["toe." + s].clone().sub(J["foot." + s]).applyQuaternion(foot));
+      const a = J["tibia." + s].distanceTo(J["femur." + s]), b = J["foot." + s].distanceTo(J["tibia." + s]);
+      if (slide) { const w = V(F.x - H.x, 0, F.z - H.z).normalize(), dy = F.y - H.y; F = H.clone().addScaledVector(w, Math.sqrt(((a + b) * slide) ** 2 - dy * dy)).setY(F.y); }
+      const d = F.clone().sub(H), L = Math.min(d.length(), (a + b) * .9995); d.normalize();
+      const pole = kneel ? V(...kneel).sub(H) : V(...knee); pole.addScaledVector(d, -pole.dot(d)).normalize(); const cos = (a * a + L * L - b * b) / (2 * a * L);
       const dT = d.clone().multiplyScalar(cos).addScaledVector(pole, Math.sqrt(Math.max(0, 1 - cos * cos))), dS = d.clone().multiplyScalar(L).addScaledVector(dT, -a).normalize(), hinge = d.clone().negate().cross(pole).normalize();
       const basis = (y, x) => { y = y.clone().normalize(); x = x.clone().addScaledVector(y, -x.dot(y)).normalize(); return new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)); };
       const swing = (rest, now) => Q().setFromRotationMatrix(basis(now, hinge).multiply(basis(rest, V(1, 0, 0)).transpose()));
-      put("femur." + s, swing(J["tibia." + s].clone().sub(J["femur." + s]), dT), "pelvis"); put("tibia." + s, swing(J["foot." + s].clone().sub(J["tibia." + s]), dS), "femur." + s); put("foot." + s, foot, "tibia." + s);
+      put("femur." + s, swing(J["tibia." + s].clone().sub(J["femur." + s]), dT), "pelvis"); put("tibia." + s, swing(J["foot." + s].clone().sub(J["tibia." + s]), dS), "femur." + s); put("foot." + s, flex != null ? B["tibia." + s].q.clone().multiply(about(V(1, 0, 0), num(flex, u))) : foot, "tibia." + s);
+    }
+    // Both knees stay where they kneel: move the pelvis until each thigh just reaches its knee.
+    if (opt.stand?.l?.kneel) for (let i = 0; i < 40; i++) for (const s of ["l", "r"]) {
+      const d = V(...opt.stand[s].kneel).sub(carry("pelvis", J["femur." + s])), e = d.length() - J["tibia." + s].distanceTo(J["femur." + s]);
+      d.normalize().multiplyScalar(e * .8); for (const b of bonesOf(B)) b.p.add(d);
     }
     for (const s of ["l", "r"]) {
       const S = s === "l" ? "Left" : "Right";
@@ -312,7 +342,7 @@ function makePoser(body) {
     }
 
     // Hold the planted part still. `rise` stands it on something.
-    const [now, at0] = opt.stand ? [V(0, 0, 0), V(0, 0, 0)] : plant[opt.plant || "feet"]();
+    const [now, at0] = opt.stand || opt.plant === "root" ? [V(0, 0, 0), V(0, 0, 0)] : plant[opt.plant || "feet"]();
     const move = at0.clone().add(V(0, opt.rise || 0, 0)).sub(now); for (const b of bonesOf(B)) b.p.add(move);
     // Toes stay flat on the floor when the heel comes up, as far as they can bend.
     for (const s of ["l", "r"]) {
@@ -549,6 +579,17 @@ function makePoser(body) {
       follow.push(B => { g.quaternion.setFromUnitVectors(D, palm(B, p.hand).sub(foot).normalize()); g.userData.slip = palm(B, p.hand).distanceTo(foot) - L; });
     },
     bar(p, B) { const y = palm(B, "l").y, m = rod(.017, 1.7, steel); m.position.set(0, y, palm(B, "l").z); props.add(m); for (const x of [-.85, .85]) { const u = box(.06, y, .06, steel); u.userData.loose = true; u.position.set(x, y / 2, m.position.z); props.add(u); } },
+    // Gymnastic rings: a wooden ring round each hand on a strap that runs up out of the picture.
+    rings(p) {
+      for (const s of ["l", "r"]) {
+        const m = s === "l" ? 1 : -1, g = new THREE.Group(), ring = new THREE.Mesh(new THREE.TorusGeometry(.104, .014, 16, 64), plate), strap = box(.03, 1, .004, dark); ring.position.y = .104; strap.userData.loose = true; g.add(ring); props.add(g, strap);
+        follow.push(B => {
+          const at = palm(B, s), top = v3(m * .25, 4.4, at.z), up = top.clone().sub(at).normalize(), x = X.clone().applyQuaternion(B["hand." + s].q); x.addScaledVector(up, -x.dot(up)).normalize();
+          g.position.copy(at); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, up, x.clone().cross(up)));
+          const low = at.clone().addScaledVector(up, .214), L = low.distanceTo(top); strap.scale.y = L; strap.position.copy(low).lerp(top, .5); strap.quaternion.copy(g.quaternion);
+        });
+      }
+    },
     bench(p, B, end) { const t = end.at("T6", 0, end.joint.T6.y, -.13), m = box(1.1, .09, .4, dark); m.position.set(0, t.y - .05, t.z - .17); props.add(m); for (const x of [-.45, .45]) { const l = box(.05, t.y - .09, .3, steel); l.position.set(x, (t.y - .09) / 2, m.position.z); props.add(l); } },
     // A box to stand on: sides, a rubber top and a hand slot in front.
     box(p, B) {
@@ -619,8 +660,9 @@ function makePoser(body) {
   const S = { bare: !!store.get("bare"), clip: byId[location.hash.slice(1)] || byId[store.get("clip")] || clips[0], mode: store.get("mode") || "muscles", rest: ["figure", "muscles", "bones"].includes(store.get("look")) ? store.get("look") : "glass", line: null, side: "both", view: "best", u: 0, t: 0, playing: !matchMedia("(prefers-reduced-motion: reduce)").matches };
   const COL = { grey: [.93, .82, .76], bone: [.97, .94, .88], prime: [.96, .31, .23], second: [1, .63, .10], line: [.16, .50, 1], tissue: [.45, .74, 1], shell: [1, 1, 1] };
   /** Muscle id -> prime | second, by the same rule as render_exercise.py. */
-  function movers(c) {
-    const train = new Set(c.train.map(t => dirs[t])), assist = new Set(c.assist.map(t => dirs[t])), out = {};
+  function movers(c, side) {
+    // A tag such as "hip.flex:r" counts for one side only.
+    const on = tags => new Set(tags.map(t => t.split(":")).filter(([, s]) => !s || !side || s === side).map(([t]) => dirs[t])), train = on(c.train), assist = on(c.assist), out = {};
     for (const m of muscles) for (const [d, role] of m.actions) {
       if (train.has(d) && role === "prime") out[m.id] = "prime";
       else if (!out[m.id] && (train.has(d) || (assist.has(d) && role === "prime"))) out[m.id] = "second";
@@ -638,8 +680,8 @@ function makePoser(body) {
   const lineIds = l => new Set(l.paths.flatMap(p => p.steps.flatMap(s => s.via || [])));
   const shade = c => c > 0 ? 1 - .6 * Math.min(1, c / 60) : 1 + .15 * Math.min(1, -c / 60);
   function paint() {
-    const mv = movers(S.clip), track = onLine(S.line, S.side), kind = body.parts.map(([id, , s, layer]) => {
-      const m = S.mode !== "line" && id && mv[id] && (!S.clip.side || !s || s === S.clip.side) ? mv[id] : null;
+    const mvs = { l: movers(S.clip, "l"), r: movers(S.clip, "r"), both: movers(S.clip) }, track = onLine(S.line, S.side), kind = body.parts.map(([id, , s, layer]) => {
+      const mv = mvs[s] || mvs.both, m = S.mode !== "line" && id && mv[id] && (!S.clip.side || !s || s === S.clip.side) ? mv[id] : null;
       const l = S.mode !== "muscles" && id && track.has(id + "|" + s) ? (layer === "t" ? "tissue" : "line") : null;
       return m || l || { b: "bone", s: "shell" }[layer] || "grey";
     });
@@ -660,6 +702,8 @@ function makePoser(body) {
   // ---------------------------------------------------------------- drawing
   const renderer = new THREE.WebGLRenderer({ canvas: $("c"), antialias: true, alpha: true, preserveDrawingBuffer: false }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0, 0);
   const camera = new THREE.PerspectiveCamera(30, 1, .05, 50), controls = new THREE.OrbitControls(camera, $("c")); controls.enableDamping = true; controls.enablePan = false; controls.minDistance = .6; controls.maxDistance = 9;
+  // Embedded, the wheel scrolls the page; a trackpad pinch (or ctrl) still zooms.
+  if (document.documentElement.classList.contains("embed")) $("stage").addEventListener("wheel", e => { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true, passive: true });
   const hidden = scene.children.filter(c => c !== mesh);
   const bare = mesh.material;
   function draw() {
@@ -679,7 +723,7 @@ function makePoser(body) {
     renderer.setRenderTarget(null); renderer.render(scene, camera); mesh.visible = true; if (glass) glow();
   }
   const mat = new THREE.Matrix4(), one = v3(1, 1, 1);
-  const holds = c => (c.props || []).some(p => p.k === "bar" || p.k === "dumbbell" || p.k === "barbell");
+  const holds = c => (c.props || []).some(p => p.k === "bar" || p.k === "rings" || p.k === "dumbbell" || p.k === "barbell");
   const bar = c => (c.props || []).find(p => p.k === "barbell" || p.k === "bar");
   const opts = c => ({ plant: c.plant, rise: c.rise, drape: c.drape, palm: c.palm, stand: c.stand, root: c.root, grip: c.grip, curl: c.curl ?? (holds(c) ? 78 : 12), hold: (bar(c) || c.hold) && { at: bar(c)?.at || "hands", ...c.hold } });
   function apply() {
@@ -708,7 +752,7 @@ function makePoser(body) {
   function panel() {
     const mv = movers(S.clip), prime = Object.keys(mv).filter(m => mv[m] === "prime"), M = $("movers"); M.replaceChildren();
     $("name").textContent = S.clip.name;
-    for (const [k, label, c] of [["prime", "Primary muscles", "--prime"], ["second", "Secondary muscles", "--second"]]) {
+    for (const [k, label, c] of [["prime", S.clip.stretch ? "Stretched most" : "Primary muscles", "--prime"], ["second", S.clip.stretch ? "Also stretched" : "Secondary muscles", "--second"]]) {
       const ids = Object.keys(mv).filter(m => mv[m] === k); if (!ids.length) continue;
       const ul = el("ul", ""); for (const m of ids) { const li = el("li", ""), sw = el("i", ""); sw.style.background = `var(${c})`; li.append(sw, names[m]); ul.append(li); } M.append(el("h3", label), ul);
     }
