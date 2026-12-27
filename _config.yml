@@ -12,7 +12,29 @@ url:                 https://sphericalwave.com
 logo:                /public/great-wave.png
 image:               /public/great-wave.png
 baseurl:             ""
-analytics_id:        G-P9ZE6V8GK7
+
+# Cloudflare Web Analytics. Empty = no analytics script on any page.
+# Token: Cloudflare dashboard -> Web Analytics -> Add a site -> Manage site, the
+# value inside data-cf-beacon. Not a secret: it is visible in every page's HTML.
+cloudflare_analytics_token: ""
+
+# Email list (Kit). The sign-up block stays hidden until BOTH form_id and
+# mailing_address are set. Canada's anti-spam rules want a mailing address in
+# the request itself, so never use a home address here. Setup steps:
+# _design/email-list-and-numbers.md. None of these IDs are secret.
+signup:
+  form_id:           ""     # the number in app.kit.com/forms/<number>/subscriptions
+  mailing_address:   ""     # e.g. "PO Box 123, Town, ON A1A 1A1"
+  ask_questions:     false  # two optional questions after sign-up; test first
+  # One list, several doors. `tag` is the Kit tag ID; with it, the topic shows as
+  # a tick box in the general form. A page with `door: nutrition` in its front
+  # matter offers that door's free gift instead, once `gift` and `form_id` (that
+  # gift's own Kit form, which delivers the file) are both set.
+  doors:
+    nutrition: { label: "Nutrition", tag: "", form_id: "", gift: "", gift_line: "" }
+    movement:  { label: "Movement",  tag: "", form_id: "", gift: "", gift_line: "" }
+    mind:      { label: "Mind",      tag: "", form_id: "", gift: "", gift_line: "" }
+    lab:       { label: "The Lab",   tag: "", form_id: "", gift: "", gift_line: "" }
 
 # Merch storefront (Fourthwall). Empty until the store is live — /merch/
 # shows "opening soon" instead of linking to a store that does not exist.

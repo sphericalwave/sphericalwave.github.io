@@ -6,7 +6,7 @@
     rel="noopener noreferrer"
     title="Share on X"
   >
-    <i class="fab fa-x-twitter"></i>
+    {% include icon.html name="x" %}
   </a>
 
   <a
@@ -15,7 +15,7 @@
     rel="noopener noreferrer"
     title="Share on Facebook"
   >
-    <i class="fab fa-facebook"></i>
+    {% include icon.html name="facebook" %}
   </a>
 
   <a
@@ -24,7 +24,7 @@
     rel="noopener noreferrer"
     title="Share on Reddit"
   >
-    <i class="fab fa-reddit"></i>
+    {% include icon.html name="reddit" %}
   </a>
 
   <a
@@ -33,14 +33,14 @@
     rel="noopener noreferrer"
     title="Share on LinkedIn"
   >
-    <i class="fab fa-linkedin"></i>
+    {% include icon.html name="linkedin" %}
   </a>
 
   <a
     href="mailto:?subject=Check%20out%20this%20link&body=Here's%20a%20link%20I%20thought%20you%20might%20like:%20{{ page.url | absolute_url }}"
     title="Share by email"
   >
-    <i class="fas fa-envelope"></i>
+    {% include icon.html name="envelope" %}
   </a>
 
 </div>

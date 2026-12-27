@@ -14,7 +14,7 @@ Bench demo of Russell's conical coils focusing magnetic matter into a Sphere.
 
 They display some interesting magnetic effects that I'd like to look into.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/8qeBRvgMKuA?si=1KXzPNfUdvARIObS&amp;start=371" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8qeBRvgMKuA?si=1KXzPNfUdvARIObS&amp;start=371" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 
 

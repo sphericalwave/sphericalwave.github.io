@@ -12,7 +12,7 @@ tags:
 Castile soap is a simple, biodegradable soap traditionally made from olive oil, though modern versions often add other plant oils like coconut or hemp. It has no synthetic detergents, and you can use it for almost anything: washing up after training, cleaning around the house, even washing the dog. The one I buy is Dr. Bronner's peppermint.
 
 <figure>
-  <img src="https://upload.wikimedia.org/wikipedia/commons/6/63/506-Castile_1210.png" alt="Map of the historic region of Castile in Spain" loading="lazy">
+  <img src="/public/506-Castile_1210.png" alt="Map of the historic region of Castile in Spain" loading="lazy">
   <figcaption>Castile, Spain. Map by Alexandre Vigo, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:506-Castile_1210.png">Wikimedia Commons</a>.</figcaption>
 </figure>
 

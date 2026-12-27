@@ -1,0 +1,131 @@
+{%- comment -%}
+Email sign-up, posted straight to Kit. No Kit script is loaded, so nothing
+contacts Kit until someone presses the button. Renders nothing until
+signup.form_id and signup.mailing_address are set in _config.yml.
+Double opt-in is a setting in Kit (leave "Auto-confirm new subscribers" off).
+{%- endcomment -%}
+{%- assign s = site.signup -%}
+{%- if s.form_id and s.form_id != "" and s.mailing_address and s.mailing_address != "" -%}
+{%- comment -%} A page's `door` swaps in that door's gift, form and tag. {%- endcomment -%}
+{%- assign form_id = s.form_id -%}{%- assign gift = false -%}
+{%- if page.door -%}
+  {%- assign door = s.doors[page.door] -%}
+  {%- if door.gift and door.gift != "" and door.form_id and door.form_id != "" -%}
+    {%- assign gift = door.gift | escape -%}{%- assign form_id = door.form_id -%}
+  {%- endif -%}
+{%- endif -%}
+<section class="sw-signup" id="signup" aria-labelledby="signup-title">
+  <form id="signup-form" action="https://app.kit.com/forms/{{ form_id }}/subscriptions" method="post">
+    <p class="site-footer__title" id="signup-title">{% if gift %}Free: {{ gift }}{% else %}Get my notes by email{% endif %}</p>
+    <p class="site-footer__lede">{% if gift %}{{ door.gift_line | escape }} You'll also get my notes, about one email every two weeks.{% else %}What I'm working out about training, food and the mind, news about my apps, and new things in the Lab. About one email every two weeks.{% endif %}</p>
+
+    <div class="sw-signup__fields">
+      <div>
+        <label for="signup-email">Email</label>
+        <input class="form-control" id="signup-email" name="email_address" type="email" autocomplete="email" required>
+      </div>
+      <div>
+        <label for="signup-name">First name <span class="sw-signup__opt">(optional)</span></label>
+        <input class="form-control" id="signup-name" name="fields[first_name]" type="text" autocomplete="given-name">
+      </div>
+    </div>
+
+    {%- if gift %}
+    {%- if door.tag and door.tag != "" %}
+    <input type="hidden" name="tags[]" value="{{ door.tag }}">
+    {%- endif %}
+    {%- else %}
+    {%- capture topics -%}
+      {%- for d in s.doors -%}
+        {%- if d[1].tag and d[1].tag != "" %}<label class="sw-signup__topic"><input type="checkbox" name="tags[]" value="{{ d[1].tag }}"> {{ d[1].label }}</label>{% endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if topics != "" %}
+    <fieldset class="sw-signup__topics">
+      <legend>What interests you most? <span class="sw-signup__opt">(optional)</span></legend>
+      {{ topics }}
+    </fieldset>
+    {%- endif %}
+    {%- endif %}
+
+    <input type="hidden" name="fields[signup_page]" value="{{ page.url | escape }}">
+    <input type="hidden" name="fields[signup_source]" value="">
+    <button class="btn btn-primary site-footer__btn" type="submit">{% if gift %}Send it to me{% else %}Sign up{% endif %}</button>
+    <p class="sw-signup__error" role="alert" hidden>That didn't go through. Please try again, or email <a href="mailto:hello@sphericalwave.com">hello@sphericalwave.com</a> and I'll add you.</p>
+
+    <p class="sw-signup__fine">By signing up, you agree to get emails from Aaron at sphericalwave: these notes, app news, and now and then something I sell. You'll get one email first, asking you to confirm. You can withdraw your consent any time with the unsubscribe link in every email. {{ s.mailing_address | escape }} · hello@sphericalwave.com · <a href="{{ site.baseurl }}/privacy/">Privacy</a></p>
+  </form>
+
+  <div id="signup-done" tabindex="-1" hidden>
+    <p class="site-footer__title">Check your inbox</p>
+    <p class="site-footer__lede">I've sent a link to <strong id="signup-sent-to"></strong>. Click it to {% if gift %}get {{ gift }} and join the list{% else %}join the list{% endif %}. If it isn't there in a few minutes, look in spam.</p>
+    {%- if s.ask_questions %}
+    <form id="signup-more" action="https://app.kit.com/forms/{{ form_id }}/subscriptions" method="post">
+      <p class="site-footer__title mt-3">Two quick questions, if you like</p>
+      <p class="site-footer__lede">They help me decide what to write next. Skip them and nothing changes.</p>
+      <input type="hidden" name="email_address">
+      <div class="sw-signup__fields">
+        <div>
+          <label for="signup-train">What do you train?</label>
+          <input class="form-control" id="signup-train" name="fields[trains]" type="text" maxlength="200">
+        </div>
+        <div>
+          <label for="signup-stuck">What are you stuck on?</label>
+          <input class="form-control" id="signup-stuck" name="fields[stuck_on]" type="text" maxlength="200">
+        </div>
+      </div>
+      <button class="btn btn-primary site-footer__btn" type="submit">Send answers</button>
+      <p class="sw-signup__error" role="alert" hidden>That didn't go through. Your sign-up is fine; you can try again.</p>
+    </form>
+    <p class="site-footer__lede" id="signup-thanks" role="status" hidden>Thanks. I read every answer.</p>
+    {%- endif %}
+  </div>
+</section>
+
+<script>
+(function () {
+  var form = document.getElementById("signup-form");
+  var done = document.getElementById("signup-done");
+  var more = document.getElementById("signup-more");
+
+  // The campaign label from the link that led here, if there was one.
+  var q = new URLSearchParams(location.search);
+  form.elements["fields[signup_source]"].value = ["utm_source", "utm_medium", "utm_campaign"]
+    .map(function (k) { return q.get(k); }).filter(Boolean).join(" / ").slice(0, 200);
+
+  function send(f, ok) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = f.querySelector("button"), label = btn.textContent;
+      var error = f.querySelector(".sw-signup__error");
+      error.hidden = true;
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+      fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" }, credentials: "omit" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          // Kit asks some visitors to pass a bot check on its own page.
+          if (d.status === "quarantined" && /^https:/.test(d.url)) { location.href = d.url; return; }
+          if (d.status !== "success") throw new Error(d.status);
+          ok();
+        })
+        .catch(function () { error.hidden = false; })
+        .finally(function () { btn.disabled = false; btn.textContent = label; });
+    });
+  }
+
+  send(form, function () {
+    var email = form.elements.email_address.value;
+    document.getElementById("signup-sent-to").textContent = email;
+    if (more) more.elements.email_address.value = email;
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+  if (more) send(more, function () {
+    more.hidden = true;
+    document.getElementById("signup-thanks").hidden = false;
+  });
+})();
+</script>
+{%- endif -%}

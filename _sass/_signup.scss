@@ -1,0 +1,66 @@
+// Icons from _includes/icon.html, sized like the icon font they replaced
+.sw-icon {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  vertical-align: -0.125em;
+}
+.footer-social .social-link .sw-icon { width: auto; height: 1em; }
+
+// Email sign-up, in the footer of every page
+.sw-signup {
+  max-width: 34rem;
+
+  &__fields {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0;
+
+    @media (min-width: 576px) { grid-template-columns: 1fr 1fr; }
+  }
+
+  label, legend {
+    display: block;
+    float: none;
+    width: auto;
+    margin: 0 0 0.3rem;
+    font-size: 0.9rem;
+    color: #e2e2e8;
+  }
+
+  .site-footer__lede, &__opt { color: #c3c6d6; }
+
+  .form-control { min-height: 44px; font-size: 16px; } // 16px stops iOS zooming in
+
+  &__topics {
+    border: 0;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+
+  &__topic {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin: 0 1.1rem 0 0 !important;
+    cursor: pointer;
+
+    input { width: 1.15rem; height: 1.15rem; margin: 0; }
+  }
+
+  .btn { min-height: 44px; padding-inline: 1.5rem; }
+
+  &__fine {
+    margin: 0.75rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #c3c6d6;
+
+    a { color: inherit; text-decoration: underline; }
+  }
+
+  &__error { margin: 0.6rem 0 0; font-size: 0.9rem; color: #ffb4ab; }
+
+  [hidden] { display: none !important; }
+}
