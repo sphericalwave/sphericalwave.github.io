@@ -1,5 +1,6 @@
 // Math toys — /digital-roots/, /rodin-torus/, /compass-geometry/,
-// /lab/earth-orbit/, /lab/solar-christmas/ and /lab/bifilar-coil/.
+// /lab/earth-orbit/, /lab/solar-christmas/, /lab/bifilar-coil/ and
+// /lab/battleship/.
 // The pages sit inside .sw-home (tokens, hero, panels, buttons come from
 // _home.scss). This file only adds what the canvases and their controls need,
 // shared by both pages so they read as a pair.
@@ -585,6 +586,177 @@
 
     li { margin-bottom: 0.8rem; padding-left: 0.3em; }
   }
+}
+
+// --- Battleship Detective ------------------------------------------------------
+
+.sw-ship {
+  --s-sea: #16428f;
+  --s-hull: #8f9bb3;
+  --s-hit: #e0344d;
+
+  // the grid: row letters down the left, column numbers along the top
+  &__b {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.7fr repeat(10, minmax(0, 1fr));
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    font-family: var(--sw-font-display);
+
+    > span {
+      display: grid;
+      place-items: center;
+      min-height: 26px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--m-mute);
+    }
+
+    svg {
+      grid-area: 2 / 2 / 12 / 12;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      background: linear-gradient(160deg, #1d55b4, var(--s-sea) 55%, #0f2f6b);
+    }
+    .hull { fill: var(--s-hull); stroke: #c3cbdb; stroke-width: 0.04; }
+    .deck { fill: none; stroke: #5d6880; stroke-width: 0.07; stroke-linecap: round; }
+    circle { fill: #5d6880; }
+  }
+  &__b--sum { grid-template-columns: 0.7fr repeat(11, minmax(0, 1fr)); }
+  &__b .sum { color: var(--sw-on-surface-variant); }
+  &__b .sum.on, &__b .sum.all { color: var(--m-pair); }
+
+  .sw-ship__b button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 0.5px rgba(200, 220, 255, 0.35);
+    background-color: transparent !important;
+    color: #fff !important;
+    font-family: var(--sw-font-display);
+    font-size: clamp(13px, 2.2vw, 18px) !important;
+    font-weight: 600;
+    cursor: default;
+
+    &:focus-visible { outline: 3px solid #fff; outline-offset: -3px; z-index: 2; }
+
+    &.zero { color: rgba(214, 228, 255, 0.62) !important; font-weight: 500; }
+    &.one { color: #0d1424 !important; }
+    &.one::before { content: ''; position: absolute; inset: 16%; border-radius: 50%; background: #e8edf7; z-index: -1; }
+    &.lane { background-color: rgba(244, 191, 117, 0.2) !important; }
+    &.pick { box-shadow: inset 0 0 0 3px var(--m-pair); }
+    &.mark { background-color: rgba(244, 191, 117, 0.85) !important; }
+    &.heat { background-color: rgba(244, 191, 117, calc(var(--h) * 0.85)) !important; text-shadow: 0 0 3px #0a1f4a, 0 0 5px #0a1f4a; }
+    &.top { box-shadow: inset 0 0 0 2px #fff; }
+
+    // pegs
+    &.miss::after, &.hit::after {
+      content: '';
+      width: 46%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: #f3f5fa;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+    }
+    &.hit::after { background: var(--s-hit); width: 58%; }
+  }
+  #bMat button { isolation: isolate; cursor: pointer; }
+  &__b--play button:not(.miss):not(.hit) { cursor: crosshair; }
+  &__b--play button:not(.miss):not(.hit):hover { box-shadow: inset 0 0 0 2px #fff; }
+
+  &__facts {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+
+    div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; }
+    dt { font-weight: 400; font-size: 16px; color: var(--sw-on-surface-variant); }
+    dd { margin: 0; font-family: var(--sw-font-display); font-weight: 600; font-size: 22px; color: var(--m-pair); }
+  }
+  &__facts--row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    div { display: block; }
+    dt { font-size: 15px; }
+  }
+
+  &__look {
+    b { font-family: var(--sw-font-display); font-size: 48px; line-height: 1; margin-right: 16px; }
+    span { font-family: var(--sw-font-mono); font-size: 20px; color: var(--m-pair); }
+    p { margin-top: 10px; min-height: 4.5em; }
+  }
+
+  &__hist {
+    display: block;
+    width: 100%;
+    height: 320px;
+    margin: 12px 0;
+
+    text { font-family: var(--sw-font-body); font-size: 14px; fill: var(--sw-on-surface-variant); }
+    .bar { fill: #4f8fe8; }
+    .ax { stroke: var(--m-line); }
+    line.mk { stroke: var(--m-pair); stroke-width: 3; }
+    text.mk { fill: var(--m-pair); font-weight: 600; font-size: 16px; }
+    line.me { stroke: #fff; stroke-width: 2; stroke-dasharray: 5 4; }
+    text.me { fill: #fff; font-weight: 600; }
+  }
+
+  &__gap { margin-top: 16px; margin-bottom: 10px; }
+
+  &__bars {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 18px;
+
+    div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: baseline; }
+    span { font-size: 17px; }
+    b { font-family: var(--sw-font-display); font-weight: 600; font-size: 22px; }
+    i { grid-column: 1 / -1; height: 16px; border-radius: 4px; background: var(--m-soft); overflow: hidden; }
+    u { display: block; height: 100%; background: #4f8fe8; transition: width 0.4s ease; }
+    .best b { color: var(--m-pair); }
+    .best u { background: var(--m-pair); }
+
+    @media (prefers-reduced-motion: reduce) { u { transition: none; } }
+  }
+  &__bars--wide { margin-top: 22px; }
+
+  &__moves {
+    margin: 0 0 1.5rem;
+    padding-left: 1.5em;
+
+    li { margin-bottom: 1.1rem; padding-left: 0.4em; }
+    li::marker { font-family: var(--sw-font-display); font-weight: 600; font-size: 19px; color: var(--m-pair); }
+  }
+
+  &__say { min-height: 4.6em; font-size: 18px; color: var(--sw-on-surface) !important; }
+
+  &__fleet {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+
+    li { display: flex; justify-content: space-between; align-items: center; }
+    i { display: inline-block; width: 18px; height: 18px; margin-left: 4px; border-radius: 4px; background: var(--s-hull); vertical-align: middle; }
+    .gone { color: var(--m-mute); text-decoration: line-through; }
+    .gone i { background: var(--s-hit); }
+  }
+
+  button.sw-ship__go { background-color: var(--m-fill) !important; border-color: var(--m-fill) !important; color: #fff !important; }
+  button:disabled { opacity: 0.6; }
+
+  &__how { margin-top: 1rem; }
+  &__how summary { min-height: 44px; line-height: 44px; cursor: pointer; }
 }
 
 @keyframes cgDraw { to { stroke-dashoffset: 0; } }
