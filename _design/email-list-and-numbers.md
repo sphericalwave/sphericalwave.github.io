@@ -7,7 +7,7 @@ Checked 2026-12-26. Prices are USD unless marked. This is a plain summary, not l
 **Visitor statistics**
 1. In the Cloudflare dashboard, open Web Analytics and choose **Add a site**. Enter `sphericalwave.com` and press **Done**.
 2. Open **Manage site** and copy the `token` value from the snippet.
-3. Put it in `_config.yml` as `cloudflare_analytics_token` and push. No DNS change is needed.
+3. Put it in `_config.yml` as `cloudflare_analytics_token`, set `analytics_id` to `""` to switch Google Analytics off, and push. No DNS change is needed.
 
 **Email list**
 1. Get a mailing address (see below) and create a Kit account on the free plan.

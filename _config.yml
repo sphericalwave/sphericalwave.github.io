@@ -13,7 +13,12 @@ logo:                /public/great-wave.png
 image:               /public/great-wave.png
 baseurl:             ""
 
-# Cloudflare Web Analytics. Empty = no analytics script on any page.
+# Google Analytics, on for now. It sets cookies. To switch it off, set this to ""
+# and push: the tag goes and /privacy/ changes its wording to match.
+analytics_id:        "G-P9ZE6V8GK7"
+
+# Cloudflare Web Analytics, the cookie-free replacement. Empty = not loaded.
+# When you add the token, also set analytics_id above to "".
 # Token: Cloudflare dashboard -> Web Analytics -> Add a site -> Manage site, the
 # value inside data-cf-beacon. Not a secret: it is visible in every page's HTML.
 cloudflare_analytics_token: ""
