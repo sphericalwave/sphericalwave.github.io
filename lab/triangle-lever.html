@@ -1,0 +1,377 @@
+---
+layout: page
+title: A Triangle Is Leverage Arrested
+permalink: /lab/triangle-lever/
+image: /public/lab/triangle-lever.jpg
+description: "Draw a triangle with two circles, fold it into solids, push them to see which ones stand, then twist an octahedron into a tensegrity and see what it has to do with your body."
+---
+
+<div class="sw-home sw-math sw-tri">
+
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Structure</span>
+    </span>
+    <h1 class="sw-home__title">A Triangle Is Leverage Arrested</h1>
+    <p class="sw-home__lead" style="margin-bottom:0">Start with two circles. End with the thing holding you up.</p>
+  </section>
+
+  <nav class="sw-gold__nav" aria-label="Parts of this page">
+    <a href="#compass">Two circles</a><a href="#fold">Fold</a><a href="#push">Push</a><a href="#tensegrity">Tensegrity</a><a href="#suit">The suit</a><a href="#sources">Sources</a>
+  </nav>
+
+  <!-- 1. compass -->
+  <section class="sw-math__band sw-math__stage" id="compass" aria-label="Draw a triangle with a compass">
+    <div class="sw-math__view sw-tri__flat"><svg id="cSvg" viewBox="-2.3 -2.3 4.6 4.6" role="img" aria-label="Two circles, each through the other's centre, crossing at the top corner of an equal-sided triangle"></svg></div>
+    <div class="sw-math__ctl">
+      <h2>Two circles make a triangle</h2>
+      <p class="sw-tri__step" id="cTxt" aria-live="polite"></p>
+      <div class="sw-math__seg"><button id="cBack">Back</button><button id="cNext" class="sw-tri__go">Next</button></div>
+      <p class="sw-math__muted">This is the first thing Euclid proves: Book I, Proposition 1.</p>
+    </div>
+  </section>
+
+  <!-- 2. fold -->
+  <section class="sw-math__band sw-math__stage" id="fold" aria-label="Fold triangles into solids">
+    <div class="sw-math__view sw-tri__view"><canvas id="fV" tabindex="0" role="img" aria-label="A flat sheet of triangles folding up into a solid"></canvas><div class="sw-math__hint">Drag to turn</div></div>
+    <div class="sw-math__ctl">
+      <h2>Fold it up</h2>
+      <p>Six triangles round a point lie flat. Take some away, close the gap, and the sheet has to rise into a solid. There are only three ways to do that with every corner the same.</p>
+      <div class="sw-math__seg" id="fS" role="group" aria-label="Choose a solid"><button data-v="tetra">Tetrahedron</button><button data-v="octa">Octahedron</button><button data-v="icosa">Icosahedron</button></div>
+      <p id="fTxt" aria-live="polite"></p>
+      <div class="sw-math__seg"><button id="fGo" class="sw-tri__go">Fold</button></div>
+      <label class="sw-tri__lab" for="fR">Fold by hand</label><input type="range" id="fR" min="0" max="1" step="0.005" value="0">
+    </div>
+  </section>
+
+  <!-- 3. push -->
+  <section class="sw-math__band sw-math__stage" id="push" aria-label="Push the solids">
+    <div class="sw-math__view sw-tri__view"><canvas id="pV" tabindex="0" role="img" aria-label="A solid built from bars with loose corners, standing on the floor"></canvas><div class="sw-math__hint">Drag to turn</div></div>
+    <div class="sw-math__ctl">
+      <h2>Now push it</h2>
+      <p>Each solid is built from stiff bars with corners that swivel freely. The bottom face is fixed to the floor. Nothing else holds it.</p>
+      <div class="sw-math__seg" id="pS" role="group" aria-label="Choose a solid"><button data-v="tetra">Tetrahedron</button><button data-v="octa">Octahedron</button><button data-v="icosa">Icosahedron</button><button data-v="cube">Cube</button><button data-v="dodeca">Dodecahedron</button></div>
+      <div class="sw-math__seg"><button id="pGo" class="sw-tri__go">Push it</button><button id="pDi" aria-pressed="false">Add diagonals</button><button id="pRe">Start again</button></div>
+      <div class="sw-tri__nums"><div><b id="pC"></b><small>corners</small></div><div><b id="pB"></b><small>bars</small></div><div><b id="pN"></b><small>bars needed</small></div><div><b id="pD"></b><small>shape change</small></div></div>
+      <p id="pTxt" class="sw-tri__say" aria-live="polite"></p>
+      <p class="sw-math__muted">Bars needed is Maxwell's count from 1864: three for every corner, minus six.</p>
+    </div>
+  </section>
+
+  <!-- 4. tensegrity -->
+  <section class="sw-math__band" id="tensegrity" aria-label="From solid to tensegrity">
+    <h2>Pull the pushing and pulling apart</h2>
+    <p>In a triangle, any side can be asked to push or to pull, so every side has to be a stiff bar. Tensegrity asks which job each piece is really doing. If it only pulls, a string will do. What's left is a few struts that never touch, floating in a net.</p>
+    <div class="sw-math__stage" style="margin-top:1.25rem">
+      <div class="sw-math__view sw-tri__view"><canvas id="tV" tabindex="0" role="img" aria-label="A solid turning into a tensegrity: gold struts held in blue cables"></canvas><div class="sw-math__hint">Drag to turn</div></div>
+      <div class="sw-math__ctl">
+        <div class="sw-math__seg" id="tS" role="group" aria-label="Choose a starting solid"><button data-v="three">Octahedron</button><button data-v="six">Icosahedron</button></div>
+        <div class="sw-math__seg"><button id="tGo" class="sw-tri__go"></button></div>
+        <p id="tTxt" aria-live="polite"></p>
+        <div id="tC" class="sw-math__ctl" hidden>
+          <div><label class="sw-tri__lab" for="tR"><span>Cable tension</span><output id="tO"></output></label><input type="range" id="tR" min="0" max="100" value="80"></div>
+          <div class="sw-math__seg"><button id="tP">Push sideways</button><button id="tD">Press down</button><button id="tRe">Start again</button></div>
+          <p id="tSay" class="sw-tri__say" aria-live="polite"></p>
+        </div>
+        <p class="sw-tri__key"><span><i class="s"></i>pushes</span><span><i class="c"></i>pulls</span></p>
+      </div>
+    </div>
+    <div class="sw-math__cols" style="margin-top:1.5rem">
+      <div><h3>Tension is what makes it stiff</h3><p>By Maxwell's count, each of these has just enough pieces to be rigid. But at the one position where every cable can be tight at once, the count fails and the shape is left with a tiny wobble. Tightening the cables takes the wobble out. A triangle is stiff because of its shape. A tensegrity is stiff because of its shape and its tension.</p></div>
+      <div><h3>Where the lever goes</h3><p>A triangle holds the lever still. Tensegrity gets rid of it. Every piece is loaded straight along its length, so nothing bends. The orthopaedic surgeon Stephen Levin puts it this way: "There are no shears, bending moments or levers."</p></div>
+    </div>
+  </section>
+
+  <!-- 5. suit -->
+  <section class="sw-math__band" id="suit" aria-label="The suit">
+    <h2>The suit</h2>
+    <p>The suit is the body you're wearing. A skeleton can't stand up on its own. Take away the muscle, tendon and fascia and it's a pile of bones on the floor. Bones do the pushing. Everything wrapped round them does the pulling.</p>
+    <div class="sw-math__stage" style="margin-top:1.25rem">
+      <div class="sw-math__view sw-tri__view sw-tri__tall"><canvas id="bV" tabindex="0" role="img" aria-label="A standing figure: gold bones held up by blue cables"></canvas><div class="sw-math__hint">Drag to turn</div></div>
+      <div class="sw-math__ctl">
+        <div><label class="sw-tri__lab" for="bR"><span>Tension in the net</span><output id="bO"></output></label><input type="range" id="bR" min="0" max="100" value="80"></div>
+        <div class="sw-math__seg"><button id="bP" class="sw-tri__go">Push the shoulders</button><button id="bL" aria-pressed="false">Slacken one side</button><button id="bRe">Stand it up</button></div>
+        <p id="bSay" class="sw-tri__say" aria-live="polite"></p>
+        <p>The joints here swivel freely and the feet are planted. There are 64 cables: front, back, both sides, the inside of the legs, a cross at the waist, and the arms. Only their tension keeps it upright.</p>
+        <p class="sw-tri__key"><span><i class="s"></i>bones push</span><span><i class="c"></i>the net pulls</span></p>
+      </div>
+    </div>
+    <div class="sw-gold__three">
+      <div><h3>Start at the feet</h3><p>Heel, base of the big toe, base of the little toe. Each foot stands on a triangle, and a three-legged stool never rocks.</p></div>
+      <div><h3>Load doesn't stay put</h3><p>Push the shoulders and cables answer all the way down to the feet. That's why I don't think you can truly isolate a muscle.</p></div>
+      <div><h3>Weak links pull you off line</h3><p>Slacken one side by one percent and the whole figure leans toward the side that's still tight. Balance in the net counts for more than the strength of any one cable.</p></div>
+    </div>
+    <h3 style="margin-top:2rem">How far the idea goes</h3>
+    <div class="sw-gold__three" style="margin-top:.75rem">
+      <div><span class="sw-gold__tag">Good evidence</span><p>Cells. Donald Ingber's review found "strong evidence to support the use of tensegrity by cells."</p></div>
+      <div><span class="sw-gold__tag">Good evidence, in part</span><p>Long lines of connected tissue. A 2016 review of dissection studies found strong support for the back line and two diagonal ones, partial support for the spiral and lateral lines, and none for the front line.</p></div>
+      <div><span class="sw-gold__tag sw-gold__tag--open">Still a model</span><p>The whole body as a tensegrity. In a true one the struts never touch, and your bones do press on each other at the joints, as they do in this figure. It's a useful way to think and train, not a proven fact.</p></div>
+    </div>
+  </section>
+
+  <section class="sw-math__band" id="sources" aria-label="Sources">
+    <h2>Sources</h2>
+    <ul class="sw-gold__src">
+      <li>Euclid, <a href="https://proofwiki.org/wiki/Euclid:Proposition/I/1">Elements, Book I, Proposition 1</a>.</li>
+      <li>James Clerk Maxwell, <a href="https://archive.org/details/dbc.wroc.pl.017389">On the Calculation of the Equilibrium and Stiffness of Frames</a>, 1864.</li>
+      <li>Buckminster Fuller, <a href="http://www.rwgrayprojects.com/synergetics/s07/p0000.html">Synergetics, section 700</a>. Fuller coined the word tensegrity. The sculptor <a href="https://en.wikipedia.org/wiki/Tensegrity">Kenneth Snelson</a> built his X-Piece in 1948.</li>
+      <li>Stephen Levin, <a href="https://biotensegrity.com/">Biotensegrity</a>.</li>
+      <li>Donald Ingber, <a href="https://doi.org/10.1242/jcs.00359">Tensegrity I: Cell structure and hierarchical systems biology</a>, 2003.</li>
+      <li>Jan Wilke and others, <a href="https://doi.org/10.1016/j.apmr.2015.07.023">What Is Evidence-Based About Myofascial Chains</a>, 2016.</li>
+    </ul>
+    <p class="sw-math__muted">The solids, the tensegrities and the figure are simulated live on this page. The figure is a simple model with made-up weights and cable strengths, not a measurement of a real body.</p>
+    <div class="sw-math__seg" style="margin-top:1rem"><a href="/notes/triangle-lever/" class="sw-home__btn sw-home__btn--primary">Read the note</a><a href="/compass-geometry/" class="sw-home__btn sw-home__btn--ghost">More compass drawings</a><a href="/lab/exercise-anatomy/" class="sw-home__btn sw-home__btn--ghost">Exercise Anatomy</a></div>
+  </section>
+</div>
+
+{% raw %}
+<script>
+(function(){
+// ---------- vectors ----------
+const PI=Math.PI, PHI=(1+Math.sqrt(5))/2;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]), unit=a=>mul(a,1/len(a)), gap=(a,b)=>len(sub(a,b));
+const mean=ps=>mul(ps.reduce(add,[0,0,0]),1/ps.length), mix=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
+// turn p by angle t about the line through o along unit vector u
+function turn(p,o,u,t){const v=sub(p,o),c=Math.cos(t),s=Math.sin(t);return add(o,add(add(mul(v,c),mul(cross(u,v),s)),mul(u,dot(u,v)*(1-c))))}
+// lay direction n along straight down
+function down(ps,n){n=unit(n);const d=[0,-1,0],ax=cross(n,d);if(len(ax)<1e-9)return n[1]<0?ps:ps.map(p=>[p[0],-p[1],-p[2]]);const u=unit(ax),t=Math.acos(Math.max(-1,Math.min(1,dot(n,d))));return ps.map(p=>turn(p,[0,0,0],u,t))}
+
+// ---------- the five solids ----------
+const cyc=v=>[v,[v[1],v[2],v[0]],[v[2],v[0],v[1]]];
+const signs=v=>{let o=[[]];for(const x of v)o=o.flatMap(a=>x?[[...a,x],[...a,-x]]:[[...a,0]]);return o};
+function solid(name,vs){
+  const faces=[],seen=new Set(),n=vs.length;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
+    let m=cross(sub(vs[j],vs[i]),sub(vs[k],vs[i]));if(len(m)<1e-9)continue;m=unit(m);if(dot(m,vs[i])<0)m=mul(m,-1);
+    const h=dot(m,vs[i]);if(vs.some(p=>dot(m,p)>h+1e-6))continue;
+    const on=vs.map((p,q)=>q).filter(q=>Math.abs(dot(m,vs[q])-h)<1e-6),key=on.join();if(seen.has(key))continue;seen.add(key);
+    const c=mean(on.map(q=>vs[q])),x=unit(sub(vs[on[0]],c)),y=cross(m,x);
+    faces.push(on.sort((a,b)=>Math.atan2(dot(sub(vs[a],c),y),dot(sub(vs[a],c),x))-Math.atan2(dot(sub(vs[b],c),y),dot(sub(vs[b],c),x))))}
+  const nrm=f=>unit(cross(sub(vs[f[1]],vs[f[0]]),sub(vs[f[2]],vs[f[1]])));
+  let v=down(vs,nrm(faces[0]));const e=gap(v[faces[0][0]],v[faces[0][1]]),y0=Math.min(...v.map(p=>p[1]));
+  v=v.map(p=>[p[0]/e,(p[1]-y0)/e,p[2]/e]);vs=v;
+  const edges=[],diags=[],has=new Set();
+  faces.forEach(f=>f.forEach((a,i)=>{const b=f[(i+1)%f.length],k=Math.min(a,b)+'-'+Math.max(a,b);if(!has.has(k)){has.add(k);edges.push([a,b])}
+    if(i>1&&i<f.length-1)diags.push([f[0],a])}));
+  // hinge tree: every face swings on the edge it shares with its parent
+  const hinge=[null],q=[0],done=new Set([0]);
+  while(q.length){const p=q.shift();faces.forEach((f,i)=>{if(done.has(i))return;const s=f.filter(a=>faces[p].includes(a));if(s.length!==2)return;
+    done.add(i);q.push(i);const o=v[s[0]],u=unit(sub(v[s[1]],o)),np=nrm(faces[p]),nc=nrm(f);let t=Math.acos(Math.max(-1,Math.min(1,dot(np,nc))));
+    if(dot(turn(nc,[0,0,0],u,t),np)<.999)t=-t;hinge[i]={p,o,u,t}})}
+  const fold=k=>faces.map((f,i)=>f.map(a=>{let x=v[a];for(let j=i;hinge[j];j=hinge[j].p)x=turn(x,hinge[j].o,hinge[j].u,hinge[j].t*(1-k));return x}));
+  return{name,v,faces,edges,diags,fold,base:faces[0]};
+}
+const SOLIDS={
+  tetra:solid('Tetrahedron',[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]]),
+  octa:solid('Octahedron',cyc([1,0,0]).flatMap(signs)),
+  icosa:solid('Icosahedron',cyc([0,1,PHI]).flatMap(signs)),
+  cube:solid('Cube',signs([1,1,1])),
+  dodeca:solid('Dodecahedron',[...signs([1,1,1]),...cyc([0,1/PHI,PHI]).flatMap(signs)])};
+
+// ---------- sticks and strings ----------
+// Position-based dynamics in small steps. A bar keeps its length whether pushed
+// or pulled. A cable only pulls, and gives a little.
+class Sim{
+  constructor(pts,links,o={}){this.p=pts.map(p=>p.slice());this.v=pts.map(()=>[0,0,0]);this.w=pts.map(()=>1);(o.pins||[]).forEach(i=>this.w[i]=0);
+    this.links=links.map(l=>({give:1e-6,...l,rest:l.rest??gap(pts[l.a],pts[l.b]),pull:0}));this.g=o.g??4;this.drag=o.drag??1.2;this.f=null;this.grip=o.grip??.6}
+  step(dt,n=24){const h=dt/n,k=Math.exp(-this.drag*h),P=this.p;
+    for(let s=0;s<n;s++){
+      const old=P.map(p=>p.slice());
+      P.forEach((p,i)=>{if(!this.w[i])return;const v=this.v[i];v[1]-=this.g*h;if(this.f&&this.f.on.includes(i))for(let c=0;c<3;c++)v[c]+=this.f.a[c]*h;for(let c=0;c<3;c++){v[c]*=k;p[c]+=v[c]*h}});
+      for(const l of this.links){const a=P[l.a],b=P[l.b],d=sub(a,b),L=len(d)||1e-9,C=L-l.rest,w=this.w[l.a]+this.w[l.b];
+        if(!w||(l.cable&&C<=0)){l.pull=0;continue}
+        const x=C/(w+l.give/(h*h));l.pull=x/(h*h);
+        for(let c=0;c<3;c++){a[c]-=this.w[l.a]*x*d[c]/L;b[c]+=this.w[l.b]*x*d[c]/L}}
+      P.forEach((p,i)=>{if(!this.w[i])return;if(p[1]<0){p[1]=0;p[0]=mix(p[0],old[i][0],this.grip);p[2]=mix(p[2],old[i][2],this.grip)}for(let c=0;c<3;c++)this.v[i][c]=(p[c]-old[i][c])/h})}}
+}
+// biggest change in any corner-to-corner distance, against the start
+const drift=(p,p0)=>{let m=0;for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const d=gap(p0[i],p0[j]);m=Math.max(m,Math.abs(gap(p[i],p[j])-d)/d)}return m};
+
+// ---------- tensegrity ----------
+const CYL=(a,y,r)=>[r*Math.cos(a),y,r*Math.sin(a)];
+const three=t=>{const tw=mix(-60,30,t)*PI/180,h=mix(Math.SQRT2,1.75,t);return[0,1,2].map(i=>CYL(i*2*PI/3,0,1)).concat([0,1,2].map(i=>CYL(i*2*PI/3+tw,h,1)))};
+const threeCables=[0,1,2].flatMap(i=>[[i,(i+1)%3],[3+i,3+(i+1)%3],[i,3+i]]), threeStruts=[0,1,2].map(i=>[i,3+(i+1)%3]);
+const six=t=>{const a=mix(1/PHI,.5,t),q=down(cyc([0,a,1]).flatMap(signs),[1,1,1]),y=Math.min(...q.map(p=>p[1]));return q.map(p=>[p[0],p[1]-y,p[2]])};
+const s0=cyc([0,.5,1]).flatMap(signs), same=(a,b)=>a.filter((x,k)=>x===b[k]).length, sixPairs=s0.flatMap((a,i)=>s0.slice(i+1).map((b,j)=>[i,i+1+j]));
+const sixStruts=sixPairs.filter(([i,j])=>same(s0[i],s0[j])===2&&Math.abs(gap(s0[i],s0[j])-2)<1e-9);
+const sixShort=sixPairs.filter(([i,j])=>same(s0[i],s0[j])===2&&Math.abs(gap(s0[i],s0[j])-1)<1e-9);
+const sixCables=sixPairs.filter(([i,j])=>Math.abs(gap(s0[i],s0[j])-Math.sqrt(1.5))<1e-9);
+const TENS={
+  three:{at:three,cables:threeCables,struts:threeStruts,gone:[]},
+  six:{at:six,cables:sixCables,struts:sixStruts,gone:sixShort}};
+// tension 0..1 sets how much shorter (or longer) each cable is than its gap
+const slack=s=>s>.5?mix(1,.95,2*s-1):mix(1.6,1,2*s);
+function tensSim(T,s){const p=T.at(1);return new Sim(p,[...T.struts.map(([a,b])=>({a,b})),...T.cables.map(([a,b])=>({a,b,cable:true,give:1/420,rest:gap(p[a],p[b])*slack(s),full:gap(p[a],p[b])}))],{g:3,drag:1.5})}
+
+// ---------- the suit ----------
+function body(){
+  const P=[],id={},bars=[],bones=[],cables=[];
+  const at=(n,x,y,z)=>{id[n]=P.length;P.push([x,y,z])};
+  const rigid=ns=>ns.forEach((a,i)=>ns.slice(i+1).forEach(b=>bars.push([id[a],id[b]])));
+  const bone=(...ns)=>{for(let i=0;i<ns.length-1;i++)bones.push([id[ns[i]],id[ns[i+1]]])};
+  const cable=(a,b,line)=>cables.push([id[a],id[b],line]);
+  // a long bone from a to b, with four places for cables to hold on round its middle
+  const shaft=(n,a,b,r,extra=[])=>{const m=mean([P[id[a]],P[id[b]]]);at(n+'f',m[0],m[1],m[2]+r);at(n+'b',m[0],m[1],m[2]-r);at(n+'l',m[0]+r,m[1],m[2]);at(n+'r',m[0]-r,m[1],m[2]);rigid([a,b,n+'f',n+'b',n+'l',n+'r',...extra])};
+  at('S',0,1,-.02);at('pf',0,.97,.1);at('pb',0,1,-.11);at('pp',0,.88,.04);
+  for(const [s,x] of [['L',1],['R',-1]]){at('hip'+s,x*.09,.92,0);at('il'+s,x*.15,1.02,0)}
+  rigid(['S','pf','pb','pp','hipL','hipR','ilL','ilR']);bone('hipL','ilL','S','ilR','hipR','pp','hipL');
+  for(const [s,x] of [['L',1],['R',-1]]){
+    const o=x>0?'l':'r',i=x>0?'r':'l';
+    at('ank'+s,x*.1,.08,0);at('heel'+s,x*.1,0,-.06);at('big'+s,x*.07,0,.17);at('lit'+s,x*.16,0,.13);rigid(['ank'+s,'heel'+s,'big'+s,'lit'+s]);
+    bone('heel'+s,'big'+s,'lit'+s,'heel'+s);bone('heel'+s,'ank'+s,'big'+s);bone('ank'+s,'lit'+s);
+    at('knee'+s,x*.1,.49,.01);shaft('sh'+s,'ank'+s,'knee'+s,.05);shaft('th'+s,'knee'+s,'hip'+s,.07);bone('ank'+s,'knee'+s,'hip'+s);
+    cable('sh'+s+'f','big'+s,'front');cable('sh'+s+'b','heel'+s,'back');cable('sh'+s+o,'lit'+s,'side');cable('sh'+s+i,'big'+s,'deep');
+    for(const [k,l] of [['f','front'],['b','back'],[o,'side'],[i,'deep']])cable('sh'+s+k,'th'+s+k,l);
+    cable('th'+s+'f','pf','front');cable('th'+s+'b','pb','back');cable('th'+s+o,'il'+s,'side');cable('th'+s+i,'pp','deep')}
+  at('M',0,1.14,0);at('T',0,1.28,-.02);shaft('l1','S','M',.09);shaft('l2','M','T',.09);bone('S','M','T');
+  at('N',0,1.5,-.01);at('st',0,1.36,.11);at('rb',0,1.38,-.12);
+  for(const [s,x] of [['L',1],['R',-1]]){at('gh'+s,x*.18,1.45,0);at('rs'+s,x*.14,1.3,0);at('ac'+s,x*.19,1.51,0)}
+  rigid(['T','N','st','rb','ghL','ghR','rsL','rsR','acL','acR']);bone('T','N');bone('acL','N','acR');bone('T','rsL','st','rsR','T');bone('rsL','rb','rsR');bone('ghL','acL');bone('ghR','acR');bone('N','st');
+  cable('pf','l1f','front');cable('l1f','l2f','front');cable('l2f','st','front');cable('pb','l1b','back');cable('l1b','l2b','back');cable('l2b','rb','back');
+  for(const [s,k] of [['L','l'],['R','r']]){cable('il'+s,'l1'+k,'side');cable('l1'+k,'l2'+k,'side');cable('l2'+k,'rs'+s,'side')}
+  cable('ilL','st','spiral');cable('ilR','st','spiral');cable('ilL','rb','spiral');cable('ilR','rb','spiral');
+  at('C',0,1.61,0);shaft('nk','N','C',.045);at('top',0,1.79,0);at('jaw',0,1.62,.1);at('occ',0,1.67,-.09);at('erL',.075,1.68,0);at('erR',-.075,1.68,0);
+  rigid(['C','top','jaw','occ','erL','erR']);bone('N','C');bone('C','jaw','top','occ','C');bone('erL','top','erR','C','erL');
+  for(const [r,b,h,l] of [['nkf','st','jaw','front'],['nkb','rb','occ','back'],['nkl','acL','erL','side'],['nkr','acR','erR','side']]){cable(b,r,l);cable(r,h,l)}
+  for(const [s,x] of [['L',1],['R',-1]]){const o=x>0?'l':'r',i=x>0?'r':'l';
+    at('el'+s,x*.25,1.17,-.01);at('wr'+s,x*.28,.93,.03);at('hd'+s,x*.28,.78,.05);shaft('ua'+s,'gh'+s,'el'+s,.04);shaft('fa'+s,'el'+s,'wr'+s,.035,['hd'+s]);bone('gh'+s,'el'+s,'wr'+s,'hd'+s);
+    cable('ua'+s+'f','st','arm');cable('ua'+s+'b','rb','arm');cable('ua'+s+o,'ac'+s,'arm');cable('ua'+s+i,'rs'+s,'arm');
+    for(const k of ['f','b',o,i])cable('ua'+s+k,'fa'+s+k,'arm')}
+  return{P,id,bars,bones,cables};
+}
+const BODY=body();
+const FEET=['heelL','bigL','litL','heelR','bigR','litR'].map(n=>BODY.id[n]);
+function bodyTension(sim,s,loose){sim.links.forEach(l=>{if(l.cable)l.rest=l.full*(loose&&l.side===loose?1.01:s>.5?mix(1,.988,2*s-1):mix(1.12,1,2*s))})}
+function bodySim(s=1,loose=0){const p=BODY.P,sim=new Sim(p,[...BODY.bars.map(([a,b])=>({a,b})),...BODY.cables.map(([a,b])=>({a,b,cable:true,give:1/BODY_K,full:gap(p[a],p[b]),side:Math.sign(Math.round((p[a][0]+p[b][0])*1e6))}))],{pins:FEET,g:2,drag:2.5});bodyTension(sim,s,loose);return sim}
+const BODY_K=80000;
+
+// ---------- drawing ----------
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=getComputedStyle(document.querySelector('.sw-tri')), tok=(n,d)=>css.getPropertyValue(n).trim()||d;
+const PULL=tok('--m-acc','#6ea8fe'), PUSH=tok('--m-pair','#f4bf75'), INK=tok('--m-ink','#e2e2e8'), MUTE=tok('--m-mute','#9a9db0');
+const views=[];
+function view(id,o){
+  const cv=$(id),x=cv.getContext('2d'),V={cv,x,yaw:o.yaw??.5,pitch:o.pitch??.28,on:false,...o};let grab=null;
+  cv.addEventListener('pointerdown',e=>{grab=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!grab)return;V.yaw+=(e.clientX-grab[0])*.01;V.pitch=Math.max(-.1,Math.min(1.3,V.pitch+(e.clientY-grab[1])*.006));grab=[e.clientX,e.clientY]});
+  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>grab=null);
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:-.12,ArrowRight:.12}[e.key];if(k){V.yaw+=k;e.preventDefault()}});
+  new IntersectionObserver(es=>{V.on=es[0].isIntersecting;if(V.on&&V.seen){V.seen();V.seen=null}},{threshold:.35}).observe(cv);
+  V.paint=()=>{
+    const w=cv.clientWidth,h=cv.clientHeight,r=Math.min(devicePixelRatio||1,2);if(!w)return;
+    if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+    x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';
+    const {c,R}=V.frame(),sc=Math.min(w,h*(V.tall||1))*.43/R,cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch),D=6*R;
+    V.at=p=>{const a=p[0]-c[0],b=p[1]-c[1],d=p[2]-c[2],X=a*cy+d*sy,Z=-a*sy+d*cy,Y=b*cp-Z*sp,z=b*sp+Z*cp,k=D/(D-z);return[w/2+X*sc*k,h/2-Y*sc*k,z/R,k]};
+    V.items=[];V.draw(V);V.items.sort((a,b)=>a.z-b.z).forEach(i=>i.f())};
+  V.line=(a,b,col,wd,al=1,dash)=>{const p=V.at(a),q=V.at(b),z=(p[2]+q[2])/2;V.items.push({z,f(){x.globalAlpha=al*(z<0?1+z*.45:1);x.strokeStyle=col;x.lineWidth=wd*(p[3]+q[3])/2;x.setLineDash(dash||[]);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke();x.setLineDash([]);x.globalAlpha=1}})};
+  V.dot=(a,col,r)=>{const p=V.at(a);V.items.push({z:p[2]+.02,f(){x.fillStyle=col;x.beginPath();x.arc(p[0],p[1],r*p[3],0,2*PI);x.fill()}})};
+  V.face=(ps,col,al)=>{const q=ps.map(V.at);V.items.push({z:q.reduce((s,p)=>s+p[2],0)/q.length-.01,f(){x.globalAlpha=al;x.fillStyle=col;x.beginPath();q.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();x.globalAlpha=1}})};
+  V.floor=r=>{const {c}=V.frame();x.strokeStyle=MUTE;for(const k of[.5,1]){x.globalAlpha=.22;x.lineWidth=1;x.beginPath();for(let i=0;i<=60;i++){const a=i/30*PI,p=V.at([c[0]+r*k*Math.cos(a),0,c[2]+r*k*Math.sin(a)]);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.stroke()}x.globalAlpha=1};
+  V.arrow=(p,d)=>{const q=V.at(p),s=V.at(sub(p,mul(d,1)));V.items.push({z:9,f(){const a=Math.atan2(q[1]-s[1],q[0]-s[0]);x.strokeStyle=x.fillStyle=INK;x.lineWidth=3;x.beginPath();x.moveTo(s[0],s[1]);x.lineTo(q[0]-10*Math.cos(a),q[1]-10*Math.sin(a));x.stroke();x.beginPath();x.moveTo(q[0],q[1]);for(const t of[2.6,-2.6])x.lineTo(q[0]+14*Math.cos(a+t),q[1]+14*Math.sin(a+t));x.fill()}})};
+  views.push(V);return V}
+let last=0,acc=0;
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;acc+=dt;let n=0;while(acc>=1/60){acc-=1/60;n++}
+  if(document.hidden)return;views.forEach(V=>{if(!V.on)return;for(let i=0;i<n;i++)V.tick&&V.tick();V.paint()})}
+const press=(box,v)=>$(box).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+const pick=(box,f)=>$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset.v)});
+const say=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
+// how many cables felt a push
+function felt(sim){const c=sim.links.filter(l=>l.cable),b=c.map(l=>l.pull),hit=new Set();return{of:c.length,look(){const m=Math.max(...b)*.02;c.forEach((l,i)=>{if(Math.abs(l.pull-b[i])>m)hit.add(i)});return hit.size}}}
+
+// ---------- 1. compass ----------
+{const NS='http://www.w3.org/2000/svg',H=Math.sqrt(3)/2,g=$('cSvg');let n=calm?3:0;
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e};
+const A=[-.5,H/3],B=[.5,H/3],C=[0,-2*H/3];
+const steps=['Draw a line between two points, A and B.','Put the compass point on A, open it to B, and swing a circle.','Now do the same from B, through A. The circles cross at C.','Join the points. All three sides are the same length, because each one is the same opening of the compass.','Keep swinging the same circle from every crossing and the page fills with triangles. Six of them meet at every point, and they lie perfectly flat.'];
+function draw(){g.textContent='';
+  const circ=(c,now)=>el('circle',{cx:c[0],cy:c[1],r:1,class:'k'+(now?' now':''),pathLength:1}), line=(a,b,cl)=>el('path',{d:`M${a}L${b}`,class:cl,pathLength:1});
+  if(n===4){const pts=[];for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const p=[A[0]+i+j/2,A[1]-j*H];if(Math.hypot(...p)<1.6)pts.push(p)}
+    pts.forEach(p=>el('circle',{cx:p[0],cy:p[1],r:1,class:'k faint'}));
+    pts.forEach((p,i)=>pts.slice(i+1).forEach(q=>{if(Math.abs(Math.hypot(p[0]-q[0],p[1]-q[1])-1)<1e-6)line(p,q,'s now')}))}
+  if(n>=1&&n<4)circ(A,n===1);if(n>=2&&n<4)circ(B,n===2);
+  if(n>=3)el('path',{d:`M${A}L${B}L${C}Z`,class:'t'});
+  line(A,B,n===0?'s now':'s');if(n>=3){line(A,C,n===3?'s now':'s');line(B,C,n===3?'s now':'s')}
+  [[A,'A',-.16,.2],[B,'B',.16,.2],[C,'C',0,-.14]].forEach(([p,l,x,y],i)=>{if(i<2||n>=2){el('circle',{cx:p[0],cy:p[1],r:.045,class:'d'});if(n<4)el('text',{x:p[0]+x,y:p[1]+y,'text-anchor':'middle'}).textContent=l}});
+  $('cTxt').textContent=steps[n];$('cBack').disabled=n===0;$('cNext').textContent=n===4?'Again':'Next'}
+$('cNext').onclick=()=>{n=(n+1)%5;draw()};$('cBack').onclick=()=>{if(n)n--;draw()};draw()}
+
+// ---------- 2. fold ----------
+{let key='tetra',k=0,go=0;const T={tetra:'Three triangles at every corner. Four in all: the least you can close a space with.',octa:'Four triangles at every corner. Eight in all.',icosa:'Five triangles at every corner. Twenty in all, and the closest of the three to a ball.'};
+const V=view('fV',{yaw:.5,pitch:.5,
+  frame(){const p=V.ps||(V.ps=SOLIDS[key].fold(ease(k)).flat()),c=mean(p);return{c,R:Math.max(...p.map(q=>gap(q,c)))}},
+  tick(){if(!go)return;k=Math.max(0,Math.min(1,k+go/150));if(k===0||k===1)go=0;$('fR').value=k;ui()},
+  draw(){const f=SOLIDS[key].fold(ease(k));V.ps=f.flat();f.forEach((q,i)=>{V.face(q,i?PULL:PUSH,i?.2:.5);q.forEach((a,j)=>V.line(a,q[(j+1)%q.length],INK,2.2,.9))})},
+  seen(){if(!calm&&k===0)go=1;ui()}});
+const ui=()=>{$('fGo').textContent=(go?go>0:k>.5)?'Unfold':'Fold'};
+const set=v=>{key=v;V.ps=null;press('fS',v);$('fTxt').textContent=T[v];k=calm?1:0;go=calm?0:1;$('fR').value=k;ui()};
+pick('fS',set);$('fGo').onclick=()=>{go=(go?go>0:k>.5)?-1:1;if(calm){k=go>0?1:0;go=0;$('fR').value=k}ui()};$('fR').oninput=e=>{go=0;k=+e.target.value;ui()};
+set('tetra');k=calm?1:0;go=0;ui()}
+
+// ---------- 3. push ----------
+{let key='tetra',di=false,sim,held,left,age;const s=()=>SOLIDS[key];
+const V=view('pV',{yaw:.45,pitch:.25,
+  frame(){const h=Math.max(...s().v.map(p=>p[1]));return{c:[0,h*.46,0],R:Math.max(h*.62,Math.max(...s().v.map(p=>Math.hypot(p[0],p[2])))*1.08)*(s().diags.length?1.3:1)}},
+  tick(){if(held)return;if(left>0&&--left===0)sim.f=null;sim.step(1/60);age++;tell()},
+  draw(){V.floor(V.frame().R*1.05);const n=s().edges.length;sim.links.forEach((l,i)=>V.line(sim.p[l.a],sim.p[l.b],i<n?INK:PUSH,i<n?5:3.5));sim.p.forEach(p=>V.dot(p,PULL,5));
+    if(left>0){const h=V.frame().R;const i=sim.p.reduce((b,p,j)=>p[1]>sim.p[b][1]+1e-3||(Math.abs(p[1]-sim.p[b][1])<1e-3&&p[0]<sim.p[b][0])?j:b,0);V.arrow(add(sim.p[i],[-.08*h,0,0]),[.45*h,0,0])}}});
+function tell(){const d=drift(sim.p,s().v),bad=d>.05,q=s(),tri=!q.diags.length;$('pD').textContent=(d*100).toFixed(d<.0995?1:0)+'%';
+  if(held)say('pTxt',tri?'All triangles. Give it a push.':di?'Every face is now cut into triangles. Push it again.':(key==='cube'?'Square':'Five-sided')+' faces, and nothing to stop them leaning. Give it a push.');
+  else if(bad)say('pTxt',`Down it goes. Every bar is still exactly the same length. It is ${3*q.v.length-6-q.edges.length} bars short, so the angles were free to change.`);
+  else if(age>50)say('pTxt',tri?'It holds. No angle can change unless a bar changes length.':`It holds. ${q.diags.length} diagonals were exactly what it was missing.`)}
+function reset(){const q=s();sim=new Sim(q.v,[...q.edges,...(di?q.diags:[])].map(([a,b])=>({a,b})),{pins:q.base});held=true;left=0;age=0;
+  press('pS',key);$('pDi').hidden=!q.diags.length;$('pDi').setAttribute('aria-pressed',di);$('pC').textContent=q.v.length;$('pB').textContent=sim.links.length;$('pN').textContent=3*q.v.length-6;$('pB').className=sim.links.length<3*q.v.length-6?'short':'';tell()}
+pick('pS',v=>{key=v;di=false;reset()});$('pDi').onclick=()=>{di=!di;reset()};$('pRe').onclick=reset;
+$('pGo').onclick=()=>{if(drift(sim.p,s().v)>.05)reset();held=false;age=0;left=30;sim.f={on:s().v.map((p,i)=>i).filter(i=>!s().base.includes(i)),a:[3,0,.6]}};reset()}
+
+// ---------- 4. tensegrity ----------
+{let key='three',u=0,go=0,sim=null,left=0,f=null,age=0,kind='';
+const T={three:['Turn it into a tensegrity','Back to the octahedron','The octahedron: six corners, twelve bars. The top triangle sits over the bottom one, turned to face the other way.','Same six corners, same twelve connections. The top has turned a quarter turn, nine bars have become cables and three have stretched into struts. It only works at one angle: the top sits exactly 30° round from the bottom.'],
+ six:['Turn it into a tensegrity','Back to the icosahedron','The icosahedron: twelve corners, thirty bars. Six of those bars come in three parallel pairs.','Those six bars are gone, and six long struts run between the same corners instead. The other 24 are cables. It only settles when each pair of struts sits half a strut apart.']};
+const s=()=>+$('tR').value/100, Q=()=>TENS[key];
+const V=view('tV',{yaw:.35,pitch:.22,frame(){return{c:[0,.86,0],R:1.32}},
+  tick(){if(go){u=Math.max(0,Math.min(1,u+go/120));if(u===1){go=0;make()}else if(u===0)go=0}
+    if(sim){if(left>0&&--left===0)sim.f=null;sim.step(1/60);if(f&&age++<60)f.n=f.look();tell()}},
+  draw(){V.floor(1.4);const p=sim?sim.p:Q().at(ease(u)),e=ease(u);
+    const cab=(a,b,l)=>{const t=l?Math.min(1,l.pull/30):.5;if(l&&l.pull<=0)V.line(p[a],p[b],MUTE,1.5,.7,[4,5]);else V.line(p[a],p[b],e<.5?INK:PULL,mix(5,1.6+2.4*t,e),mix(1,.55+.45*t,e))};
+    const n=Q().struts.length;Q().cables.forEach(([a,b],i)=>cab(a,b,sim&&sim.links[n+i]));
+    Q().struts.forEach(([a,b])=>{if(key==='six'&&e<.02)return;V.line(p[a],p[b],key==='three'&&e<.5?INK:PUSH,mix(5,8,e),key==='six'?e:1)});
+    Q().gone.forEach(([a,b])=>{if(e<.98)V.line(p[a],p[b],INK,5,1-e)});p.forEach(q=>V.dot(q,INK,4.5));
+    if(left>0){const i=p.reduce((b,q,j)=>q[1]>p[b][1]?j:b,0);kind==='side'?V.arrow(add(p[i],[-.1,0,0]),[.5,0,0]):V.arrow(add(mean(p.filter(q=>q[1]>1)),[0,.1,0]),[0,-.4,0])}}});
+function make(){sim=tensSim(Q(),s());left=0;f=null;ui()}
+function tell(){const top=Math.max(...sim.p.map(p=>p[1]));if(top<.9)say('tSay','The struts are all still there and just as strong. Without tension they are sticks on the floor.');
+  else if(f&&age>=60)say('tSay',`One push, and ${f.n} of ${f.of} cables felt it.`);else if(!f)say('tSay',s()<.5?'Too loose to hold its shape.':'Standing. No two struts touch.')}
+function ui(){press('tS',key);const t=T[key],on=u===1||go>0;$('tGo').textContent=on?t[1]:t[0];$('tTxt').textContent=on?t[3]:t[2];$('tC').hidden=!sim;$('tO').textContent=$('tR').value+'%'}
+pick('tS',v=>{key=v;sim=null;u=0;go=0;ui()});
+$('tGo').onclick=()=>{const up=!(u===1||go>0);sim=null;go=up?1:-1;if(up)$('tR').value=80;if(calm){u=up?1:0;go=0;if(up)make()}ui()};
+$('tR').oninput=()=>{if(sim){const c=slack(s());sim.links.forEach(l=>{if(l.cable)l.rest=l.full*c});f=null}ui()};
+const hit=(k,a)=>{kind=k;f=felt(sim);age=0;left=24;sim.f={on:sim.p.map((p,i)=>i).filter(i=>sim.p[i][1]>1),a}};
+$('tP').onclick=()=>hit('side',[5,0,0]);$('tD').onclick=()=>hit('down',[0,-8,0]);$('tRe').onclick=()=>{$('tR').value=80;make()};ui()}
+
+// ---------- 5. the suit ----------
+{let sim,left=0,f=null,age=0,loose=0;const I=BODY.id,s=()=>+$('bR').value/100,nb=BODY.bars.length;
+const V=view('bV',{yaw:.45,pitch:.1,tall:.62,frame(){return{c:[0,.88,0],R:.68}},
+  tick(){if(left>0&&--left===0)sim.f=null;sim.step(1/60);if(f&&age++<70)f.n=f.look();tell()},
+  draw(){V.floor(.55);const p=sim.p;
+    BODY.cables.forEach(([a,b],i)=>{const l=sim.links[nb+i],t=Math.min(1,l.pull/220);l.pull>0?V.line(p[a],p[b],PULL,1.4+2*t,.5+.5*t):V.line(p[a],p[b],MUTE,1.3,.6,[3,4])});
+    BODY.bones.forEach(([a,b])=>V.line(p[a],p[b],PUSH,4.5));
+    if(left>0)V.arrow(add(p[I.ghL],[.05,0,0]),[-.22,0,0])}});
+function reset(){sim=bodySim(s(),loose);left=0;f=null;ui()}
+function tell(){const h=sim.p[I.top];if(h[1]<1.3)say('bSay','Down. Every bone is intact. The net let go.');
+  else if(f&&age>=70)say('bSay',`Pushed at the shoulders, and ${f.n} of ${f.of} cables felt it.`);
+  else if(!f)say('bSay',loose?'One side is 1% slack. The figure leans toward the side that is still tight.':s()<.5?'Too loose to stand.':'Standing. Nothing but tension is keeping it there.')}
+function ui(){$('bO').textContent=$('bR').value+'%';$('bL').setAttribute('aria-pressed',!!loose)}
+$('bR').oninput=()=>{bodyTension(sim,s(),loose);f=null;ui()};
+$('bL').onclick=()=>{loose=loose?0:1;if(sim.p[I.top][1]<1.3)reset();bodyTension(sim,s(),loose);f=null;ui()};
+$('bRe').onclick=()=>{loose=0;$('bR').value=80;reset()};
+$('bP').onclick=()=>{if(sim.p[I.top][1]<1.3){if(s()<.5)$('bR').value=80;reset()}f=felt(sim);age=0;left=20;sim.f={on:[I.ghL,I.ghR],a:[-25,0,0]}};reset()}
+
+requestAnimationFrame(loop);
+})();
+</script>
+{% endraw %}
+
+{% include lab_related.html %}
