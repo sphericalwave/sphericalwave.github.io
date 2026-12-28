@@ -14,38 +14,15 @@
   <link rel="icon" type="image/png" href="{{ site.baseurl }}/favicon.png" />
   <link rel="apple-touch-icon" href="{{ site.baseurl }}/favicon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Caveat:wght@500;600;700&display=swap"
-    rel="stylesheet"
-  />
   {% feed_meta %}
 
+  {% if site.cloudflare_analytics_token and site.cloudflare_analytics_token != "" %}
+  <!-- Cloudflare Web Analytics: no cookies, nothing stored in the browser -->
   <script
-    src="https://kit.fontawesome.com/1b735903d0.js"
-    crossorigin="anonymous"
     defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "{{ site.cloudflare_analytics_token }}"}'
   ></script>
-
-  {% if site.analytics_id %}
-  <!-- Google tag (gtag.js) -->
-  <script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics_id }}"
-  ></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag("js", new Date());
-    gtag("config", "{{ site.analytics_id }}");
-  </script>
   {% endif %}
 
   {% if page.layout == "post" %}

@@ -1,29 +1,6 @@
 <footer class="site-footer mb-2">
 
-  <div class="row">
-    <div class="col-md-6 col-lg-5">
-      <form class="site-footer__subscribe" id="footer-subscribe" action="https://newsletter.sphericalwave.com/create" method="post" target="_blank" novalidate>
-        <p class="site-footer__title">Subscribe to our newsletter</p>
-        <p class="site-footer__lede">Occasional notes — sites, systems, and the gear I actually use.</p>
-        <div class="d-flex flex-column flex-sm-row w-100 gap-2">
-          <label for="footer-email" class="visually-hidden">Email address</label>
-          <input
-            id="footer-email"
-            name="email"
-            type="email"
-            class="form-control"
-            placeholder="Email address"
-            autocomplete="email"
-            required
-          >
-          <input type="hidden" name="sent_from_orchid" value="true">
-          <input type="hidden" name="double_opt" value="false">
-          <button class="btn btn-primary site-footer__btn" type="submit">Subscribe</button>
-        </div>
-        <p class="site-footer__status" id="footer-subscribe-status" hidden></p>
-      </form>
-    </div>
-  </div>
+  {% include signup.html %}
 
   <nav class="site-footer__links" aria-label="Footer">
     <a href="{{ site.baseurl }}/lab/">Lab</a>
@@ -33,6 +10,7 @@
     <a href="{{ site.baseurl }}/apps/">Apps</a>
     <a href="{{ site.baseurl }}/design-build/">Design &amp; Build</a>
     <a href="{{ site.baseurl }}/about/">About</a>
+    <a href="{{ site.baseurl }}/privacy/">Privacy</a>
     <a href="mailto:hello@sphericalwave.com">hello@sphericalwave.com</a>
   </nav>
 
@@ -47,7 +25,7 @@
         aria-label="YouTube"
         title="YouTube"
       >
-        <i class="fab fa-youtube" aria-hidden="true"></i>
+        {% include icon.html name="youtube" %}
       </a>
       <a
         href="https://x.com/sphericalwave"
@@ -69,7 +47,7 @@
         aria-label="Instagram"
         title="Instagram"
       >
-        <i class="fab fa-instagram" aria-hidden="true"></i>
+        {% include icon.html name="instagram" %}
       </a>
       <a
         href="https://github.com/sphericalwave"
@@ -79,50 +57,9 @@
         aria-label="GitHub"
         title="GitHub"
       >
-        <i class="fab fa-github" aria-hidden="true"></i>
+        {% include icon.html name="github" %}
       </a>
     </nav>
   </div>
 
 </footer>
-
-<script>
-(function () {
-  var form = document.getElementById("footer-subscribe");
-  if (!form) return;
-  var status = document.getElementById("footer-subscribe-status");
-  var email = document.getElementById("footer-email");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!email.checkValidity()) {
-      email.reportValidity();
-      return;
-    }
-    var btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    fetch("https://newsletter.sphericalwave.com/create", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        email: email.value.trim(),
-        sent_from_orchid: "true",
-        double_opt: "false"
-      }),
-      mode: "cors",
-      credentials: "omit"
-    }).then(function (res) {
-      if (res.ok) {
-        status.hidden = false;
-        status.textContent = "You're on the list.";
-        form.querySelector(".d-flex").hidden = true;
-      } else {
-        window.open("https://newsletter.sphericalwave.com", "_blank", "noopener");
-      }
-    }).catch(function () {
-      window.open("https://newsletter.sphericalwave.com", "_blank", "noopener");
-    }).finally(function () {
-      btn.disabled = false;
-    });
-  });
-})();
-</script>

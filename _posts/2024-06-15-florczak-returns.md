@@ -22,9 +22,9 @@ offering a fresh perspective on new wave jiujitsu.
 
 ## Live Rolling
 
-{% include video.html url="https://www.youtube.com/embed/l8GTz9NHcRU?si=F5T-6jXs4Zsek57q" %}
+{% include video.html url="https://www.youtube-nocookie.com/embed/l8GTz9NHcRU?si=F5T-6jXs4Zsek57q" %}
 
-{% include video.html url="https://www.youtube.com/embed/Vrus-J_Fgx4?si=VGDqRKPBtkDFM0DI" %}
+{% include video.html url="https://www.youtube-nocookie.com/embed/Vrus-J_Fgx4?si=VGDqRKPBtkDFM0DI" %}
 
 The comments on both videos have time codes and notes on the techniques.
 

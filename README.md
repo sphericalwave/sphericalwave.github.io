@@ -78,3 +78,10 @@ bundle exec jekyll serve --livereload --drafts
 
 Pushing to the default branch (`master`) triggers the GitHub Pages build
 automatically. The custom domain is set via the `CNAME` file.
+
+## Analytics, email list and privacy
+
+- **Analytics:** Cloudflare Web Analytics, off until `cloudflare_analytics_token` is set in `_config.yml`.
+- **Email list:** Kit, hidden until `signup.form_id` and `signup.mailing_address` are set.
+- **Privacy page:** `privacy.md` changes its wording with those settings. Update it whenever a page starts using a new outside service.
+- Setup steps, the choice of email service and the weekly numbers: `_design/email-list-and-numbers.md`.
