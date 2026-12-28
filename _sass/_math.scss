@@ -1,6 +1,6 @@
 // Math toys — /digital-roots/, /rodin-torus/, /compass-geometry/,
 // /lab/earth-orbit/, /lab/solar-christmas/, /lab/bifilar-coil/,
-// /lab/battleship/ and /lab/gold/.
+// /lab/battleship/, /lab/gold/ and /lab/triangle-lever/.
 // The pages sit inside .sw-home (tokens, hero, panels, buttons come from
 // _home.scss). This file only adds what the canvases and their controls need,
 // shared by both pages so they read as a pair.
@@ -921,3 +921,37 @@
   &__lb { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; output { padding: 0; font-family: var(--sw-font-mono); color: var(--m-pair); } }
   [hidden] { display: none !important; }
 }
+
+// --- A Triangle Is Leverage Arrested ---------------------------------------------
+
+.sw-tri .sw-math__band{scroll-margin-top:1rem}
+.sw-tri [hidden]{display:none!important}
+.sw-tri__view{height:min(58vh,500px);min-height:330px;touch-action:pan-y}
+.sw-tri__tall{height:min(76vh,680px);min-height:480px}
+.sw-tri__view canvas{position:absolute;inset:0}
+.sw-tri__flat{cursor:default;touch-action:auto}
+.sw-tri__flat svg{display:block;width:100%;height:min(58vh,500px);min-height:320px}
+.sw-tri__flat .k{fill:none;stroke:var(--m-acc);stroke-width:.022}
+.sw-tri__flat .faint{stroke-width:.01;opacity:.4}
+.sw-tri__flat .s{fill:none;stroke:var(--m-ink);stroke-width:.032;stroke-linecap:round}
+.sw-tri__flat .t{fill:var(--m-pair);opacity:.45}
+.sw-tri__flat .d{fill:var(--m-ink)}
+.sw-tri__flat text{font:600 .17px var(--sw-font-display);fill:var(--m-ink)}
+.sw-tri__flat .now{stroke-dasharray:1;stroke-dashoffset:1;animation:cgDraw .9s ease-out forwards}
+.sw-tri__step{min-height:6.4em;font-size:18px}
+.sw-tri button.sw-tri__go{background-color:var(--m-fill)!important;border-color:var(--m-fill)!important;color:#fff!important}
+.sw-tri button:disabled{opacity:.4}
+.sw-tri button:focus-visible,.sw-tri input:focus-visible,.sw-tri canvas:focus-visible{outline:2px solid var(--m-pair);outline-offset:2px}
+.sw-tri__lab{display:flex;justify-content:space-between;gap:12px;font-size:16px;margin:0}
+.sw-tri__lab output{padding:0;font-family:var(--sw-font-mono);color:var(--m-pair)}
+.sw-tri__nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sw-tri__nums b{display:block;font-family:var(--sw-font-display);font-weight:600;font-size:26px;line-height:1.1;color:var(--sw-on-surface);font-variant-numeric:tabular-nums}
+.sw-tri__nums b.short{color:var(--m-pair)}
+.sw-tri__nums small{font-size:13px;color:var(--m-mute)}
+.sw-tri__say{min-height:3.4em;color:var(--sw-on-surface)!important}
+.sw-tri__key{display:flex;gap:20px;font-size:15px;margin:0}
+.sw-tri__key span{display:inline-flex;align-items:center;gap:8px}
+.sw-tri__key i{width:22px;height:5px;border-radius:3px;background:var(--m-pair)}
+.sw-tri__key .c{height:3px;background:var(--m-acc)}
+@media(max-width:859px){.sw-tri__view,.sw-tri__flat svg{height:300px;min-height:0}.sw-tri__tall{height:400px}}
+@media(prefers-reduced-motion:reduce){.sw-tri__flat .now{animation:none;stroke-dashoffset:0}}

@@ -1,10 +1,13 @@
 ---
 title: "A Triangle Is Leverage Arrested"
 published: true
+interactive: true
 permalink: /notes/triangle-lever/
+build_url: /lab/triangle-lever/
 image: /public/lab/triangle-lever.jpg
-description: "Three levers closed into a loop, each one holding the other two still. Why the triangle is where structure starts, with Plato, Euclid, Archimedes, Maxwell and Buckminster Fuller."
+description: "Draw a triangle with two circles, fold it into solids, push them to see which ones stand, then follow the idea into tensegrity and the body. With notes from Plato, Euclid, Archimedes, Maxwell and Fuller."
 tags:
+  - Build
   - Math
   - Engineering
 ---
@@ -12,6 +15,8 @@ tags:
 A triangle is three levers closed into a loop. Each corner is a fulcrum, each pair of sides a set of arms, and each remaining side the brace that holds them from their far ends. Force at one corner cannot stay local; it runs around the loop as push and pull until it balances. A lever turns force into motion. A triangle turns motion back into structure.
 
 You can feel it with three sticks. Pin two together at one end and you have scissors: two arms, one fulcrum, free to fold. Join the open ends with the third stick and the angle locks. The third stick holds the arms at their tips, as far from the fulcrum as it can get, so it does the job with the least force.
+
+I built [a page where you can try it](/lab/triangle-lever/). Draw the triangle with a compass, fold it into a tetrahedron, octahedron or icosahedron, then push them. They hold. The cube and the dodecahedron fall over until you add diagonals. From there the octahedron twists into a tensegrity, and the last model is a body held up by nothing but tension.
 
 ## Plato: everything flat is made of triangles
 
