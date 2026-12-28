@@ -81,7 +81,7 @@ automatically. The custom domain is set via the `CNAME` file.
 
 ## Analytics, email list and privacy
 
-- **Analytics:** Cloudflare Web Analytics, off until `cloudflare_analytics_token` is set in `_config.yml`.
+- **Analytics:** Google Analytics for now, set by `analytics_id` in `_config.yml`; set it to `""` to switch it off. Cloudflare Web Analytics replaces it once `cloudflare_analytics_token` is set.
 - **Email list:** Kit, hidden until `signup.form_id` and `signup.mailing_address` are set.
 - **Privacy page:** `privacy.md` changes its wording with those settings. Update it whenever a page starts using a new outside service.
 - Setup steps, the choice of email service and the weekly numbers: `_design/email-list-and-numbers.md`.
