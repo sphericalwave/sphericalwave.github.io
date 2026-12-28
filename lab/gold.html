@@ -1,0 +1,609 @@
+---
+layout: page
+title: Gold
+permalink: /lab/gold/
+image: /public/lab/gold.jpg
+description: "An interactive look at gold: its electron shells in 3D, its place in Mendeleev's and Walter Russell's tables, where it comes from, its symbols and history, and how it conducts, resists magnets and outweighs other metals."
+---
+
+<div class="sw-home sw-math sw-gold">
+
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Elements</span>
+    </span>
+    <h1 class="sw-home__title">Gold</h1>
+    <p class="sw-home__lead" style="margin-bottom:0">Element 79. Look inside the atom, find it in two very different tables, and see what stars, alchemists and pharaohs have to do with it.</p>
+  </section>
+
+  <nav class="sw-gold__nav" aria-label="Parts of this page">
+    <a href="#atom">Atom</a><a href="#colour">Colour</a><a href="#mendeleev">Mendeleev</a><a href="#russell">Russell</a><a href="#origin">Origin</a><a href="#symbols">Symbols</a><a href="#egypt">Egypt</a><a href="#facts">History</a><a href="#electric">Electricity</a><a href="#magnet">Magnetism</a><a href="#density">Density</a><a href="#sources">Sources</a>
+  </nav>
+
+  <div class="sw-math__ctl" style="margin:0 0 1rem"><div class="sw-math__seg"><button id="still" aria-pressed="false">Pause motion</button></div></div>
+
+  <!-- 1. atom -->
+  <section class="sw-math__band sw-math__stage" id="atom" aria-label="The gold atom in 3D">
+    <div class="sw-math__view sw-gold__view" id="atomV"><div class="sw-math__hint" id="atomH">Drag to turn. Tap a ring.</div></div>
+    <div class="sw-math__ctl">
+      <div class="sw-math__seg" id="atomMode" role="group" aria-label="Choose a picture of the atom"><button data-v="rings" aria-pressed="true">Rings</button><button data-v="cloud" aria-pressed="false">Electron clouds</button></div>
+      <div class="sw-gold__read" aria-live="polite"><b id="atomT"></b><p id="atomP"></p></div>
+      <div class="sw-math__seg" id="shells" role="group" aria-label="Choose a shell"></div>
+      <div id="cloudC" class="sw-math__ctl" hidden>
+        <div class="sw-math__seg" id="orbs" role="group" aria-label="Choose an orbital"></div>
+        <div class="sw-math__seg" id="relS" role="group" aria-label="Relativity"><button data-v="1" aria-pressed="true">With relativity</button><button data-v="0" aria-pressed="false">Without</button></div>
+      </div>
+      <p class="sw-math__muted" id="atomN"></p>
+    </div>
+  </section>
+
+  <section class="sw-math__band" id="colour" aria-label="Why gold is yellow">
+    <h2>Why gold is yellow</h2>
+    <p>Gold's 79 protons pull so hard that its inner electrons move at a good fraction of the speed of light. Relativity then draws the outer 6s electron in and lets the 5d electrons drift out. That brings their energies close together, so blue light has enough energy to lift an electron from one to the other. Blue is absorbed, and what bounces back looks yellow.</p>
+    <div class="sw-math__stage">
+      <div>
+        <div class="sw-math__view sw-gold__flat sw-gold__h300" id="lightV"></div>
+        <div class="sw-math__seg" id="lightS" role="group" aria-label="Choose a metal" style="margin-top:10px"><button data-v="au" aria-pressed="true">Gold</button><button data-v="ag" aria-pressed="false">Silver</button><button data-v="cu" aria-pressed="false">Copper</button></div>
+        <p id="lightP" aria-live="polite" style="margin-top:10px"></p>
+      </div>
+      <div>
+        <svg class="sw-gold__svg" id="gap" viewBox="0 0 360 250" role="img" aria-label="Energy gap between the 5d and 6s levels of a gold atom: 3.87 electronvolts without relativity, 1.10 with it"></svg>
+        <p class="sw-math__muted">Energy levels of a single gold atom, calculated by NIST. A solid lump is different: its absorption starts at about 2.3 electronvolts, which is green to blue light. Silver's gap is wider, so it only absorbs ultraviolet and looks white.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Mendeleev -->
+  <section class="sw-math__band" id="mendeleev" aria-label="Gold in the periodic table">
+    <h2>Gold in Mendeleev's table</h2>
+    <div class="sw-math__stage">
+      <div>
+        <svg class="sw-gold__svg" id="pt" viewBox="0 0 360 214" role="img" aria-label="Modern periodic table with gold marked in group 11, period 6. Tap a square for its name."></svg>
+        <p id="ptP" aria-live="polite" style="margin-top:10px"></p>
+      </div>
+      <div class="sw-math__ctl">
+        <div class="sw-gold__near" id="near"></div>
+        <p>Copper, silver and gold share a column, group 11. Each has a full d shell and one loose outer electron, which is why all three conduct so well and were all used for coins.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:20px">Mendeleev was not sure where to put it</h3>
+    <div class="sw-math__cols">
+      <div>
+        <p>In 1869 he guessed a weight of 197 with a question mark, and gold landed beside boron, aluminium and uranium. Mercury had the place next to copper and silver.</p>
+        <table class="sw-gold__old"><caption class="sw-math__muted" style="caption-side:top;padding:0 0 4px">Two rows from the 1869 table</caption>
+          <tr><td>H 1</td><td>Cu 63.4</td><td>Ag 108</td><td>Hg 200</td></tr>
+          <tr><td>B 11, Al 27.4</td><td>? 68</td><td>Ur 116</td><td><mark>Au 197?</mark></td></tr></table>
+      </div>
+      <div>
+        <p>In 1871 he listed gold twice: in group I in brackets, and again in group VIII after platinum. Copper and silver got the same double entry.</p>
+        <table class="sw-gold__old"><caption class="sw-math__muted" style="caption-side:top;padding:0 0 4px">Gold's two places in the 1871 table</caption>
+          <tr><th scope="row">Group I</th><td>(Cu 63), (Ag 108), <mark>(Au 199)</mark></td></tr>
+          <tr><th scope="row">Group VIII</th><td>Os 195, Ir 197, Pt 198, <mark>Au 199</mark></td></tr></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Russell -->
+  <section class="sw-math__band sw-math__stage" id="russell" aria-label="Walter Russell's table">
+    <div class="sw-math__view sw-gold__flat sw-gold__tall" id="rusV"><div class="sw-math__hint">Tap a mark on the line.</div></div>
+    <div class="sw-math__ctl">
+      <div>
+        <h2>Gold in Walter Russell's table</h2>
+        <p>Walter Russell (1871–1963) was an American painter and sculptor who drew the elements as music: octaves of tones on one long wave. Each octave starts from an inert gas, tightens to a peak such as carbon, then loosens again.</p>
+      </div>
+      <div class="sw-math__seg" id="rusS" role="group" aria-label="Choose a layout"><button data-v="0" aria-pressed="true">Spiral</button><button data-v="1" aria-pressed="false">Wave</button></div>
+      <div class="sw-gold__read" aria-live="polite"><b id="rusT"></b><p id="rusP"></p></div>
+      <div class="sw-math__seg" id="rusJ" role="group" aria-label="Jump to an element"><button data-v="Copper">Copper</button><button data-v="Silver">Silver</button><button data-v="Gold">Gold</button><button data-v="Carbon">Carbon</button></div>
+      <p class="sw-math__muted">An original drawing, built from the element list in his 1926 book <cite>The Universal One</cite>, which has ten octaves. The charts in <cite>A New Concept of the Universe</cite> (1953) count nine, by starting each octave in a different place. Gold is in the ninth in both. Several of his early "elements" have never been found.</p>
+    </div>
+  </section>
+
+  <!-- 4. origin -->
+  <section class="sw-math__band" id="origin" aria-label="Where gold comes from">
+    <h2>Where does gold come from?</h2>
+    <div class="sw-math__seg" id="orgS" role="group" aria-label="Choose an explanation" style="margin-bottom:12px"><button data-v="stars" aria-pressed="true">Astronomers</button><button data-v="russell" aria-pressed="false">Walter Russell</button><button data-v="alchemy" aria-pressed="false">Alchemists</button><button data-v="lab" aria-pressed="false">Made by people</button></div>
+    <div class="sw-math__stage">
+      <div class="sw-math__view sw-gold__flat sw-gold__h360" id="orgV"></div>
+      <div aria-live="polite"><span class="sw-gold__tag" id="orgG"></span><h3 id="orgT"></h3><div id="orgP"></div></div>
+    </div>
+    <div class="sw-gold__three">
+      <div><span class="sw-gold__tag">Evidence</span><h3>Is it made in stars?</h3><p>Not by ordinary burning. Fusion gives out energy only up to about iron. Gold needs a flood of neutrons, and that takes something violent: colliding neutron stars, and probably other events too.</p></div>
+      <div><span class="sw-gold__tag sw-gold__tag--belief">Belief, 1926</span><h3>Does Russell disagree?</h3><p>Yes. For him gold is not a separate substance at all. Every element is the same light in a different state of motion, winding tighter and looser through the octaves.</p></div>
+      <div><span class="sw-gold__tag sw-gold__tag--belief">Belief, to about 1700</span><h3>And the alchemists?</h3><p>Many held that metals grow in the ground, and that gold is what the others become when they ripen. They hoped to do in a flask what nature did slowly.</p></div>
+    </div>
+    <div class="sw-math__cols" style="margin-top:28px">
+      <div>
+        <h3>Why fusion stops near iron</h3>
+        <svg class="sw-gold__svg" id="bind" viewBox="0 0 360 210" role="img" aria-label="Binding energy per particle rises steeply to about iron and nickel, then falls slowly to gold"></svg>
+        <p class="sw-math__muted">The higher the point, the more tightly the nucleus is held together. Climbing releases energy. Going from iron down to gold costs energy.</p>
+      </div>
+      <div>
+        <h3>How it reached the ground under us</h3>
+        <span class="sw-gold__tag sw-gold__tag--open">Well supported, details debated</span>
+        <p>When the young Earth was molten, gold sank with the iron into the core. Yet there is more near the surface than that should have left. The usual explanation is a "late veneer": meteorites that arrived after the core had formed. Tungsten in 3.8-billion-year-old rocks from Greenland fits the idea.</p>
+        <h3>What is still open</h3>
+        <p>How much gold came from neutron-star mergers, how much from magnetar flares and how much from rare kinds of supernova. Mergers alone have trouble explaining the oldest stars.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. symbols -->
+  <section class="sw-math__band" id="symbols" aria-label="Symbols for gold">
+    <h2>The signs of gold</h2>
+    <div class="sw-gold__signs" id="signs"></div>
+    <p class="sw-math__muted" style="margin-top:20px">Alchemical images were not a fixed code. The same lion can mean gold, sulphur or an acid, depending on the author.</p>
+  </section>
+
+  <!-- 6. Egypt -->
+  <section class="sw-math__band" id="egypt" aria-label="Gold in ancient Egypt">
+    <h2>The flesh of the gods</h2>
+    <div class="sw-math__stage">
+      <svg class="sw-gold__svg" id="nebu" viewBox="0 0 360 300" role="img" aria-label="Drawing of a Horus falcon standing on the nebu sign, a broad gold collar with hanging beads"></svg>
+      <div>
+        <p>Egyptians said the gods had flesh of gold and bones of silver. A myth carved in the tomb of Seti I describes the sun god Ra growing old:</p>
+        <blockquote class="sw-gold__q"><p>“His bones have become like silver, and his members have turned into gold and his hair is like unto real lapis-lazuli.”</p><cite>The Destruction of Mankind, translated by E. A. Wallis Budge, 1912</cite></blockquote>
+        <p>The sign for gold, <i>nebu</i>, is a bead collar. A falcon standing on it opened the king's "Horus of Gold" name, one of his five royal names. What that title meant is still argued over.</p>
+      </div>
+    </div>
+    <div class="sw-math__cols" style="margin-top:24px">
+      <div>
+        <h3>What foreign kings said</h3>
+        <blockquote class="sw-gold__q"><p>“In my brother's country, gold is as plentiful as dirt.”</p><cite>Tushratta, king of Mitanni, to Amenhotep III of Egypt, 14th century BC. Amarna letter EA 19, translated by William Moran</cite></blockquote>
+        <p>He was asking for more of it. King Ashur-uballit of Assyria makes the same point in letter EA 16. The "dust" in popular versions is a looser translation of the same idea.</p>
+        <p>Much of that gold came from mines in Nubia and the Eastern Desert. A papyrus map from about 1150 BC, now in Turin, marks gold-bearing hills and a miners' settlement. It is the oldest geological map known.</p>
+      </div>
+      <div>
+        <h3>Tutankhamun's gold</h3>
+        <div class="sw-gold__bars" id="tut"></div>
+        <p style="margin-top:14px">The inner coffin is a single gold shell heavier than most grown men. If its 110.4 kg were pure gold it would fit in a cube about 18 cm wide.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-math__band" id="facts" aria-label="Facts from history">
+    <h2>A little goes a long way</h2>
+    <div class="sw-math__cols">
+      <div>
+        <svg class="sw-gold__svg" id="cube" viewBox="0 0 360 260" role="img" aria-label="A cube 22.6 metres wide beside a person, showing all the gold ever mined"></svg>
+        <p>All the gold ever mined, about 222,600 tonnes, would make a cube 22.6 metres wide. About two-thirds of it has been dug up since 1950.</p>
+      </div>
+      <div>
+        <svg class="sw-gold__svg" id="leaf" viewBox="0 0 360 260" role="img" aria-label="Sheet beaten from one troy ounce of gold, beside a person"></svg>
+        <label class="sw-gold__lb" for="thick">Beat one ounce flat <output id="thickO"></output></label>
+        <input type="range" id="thick" min="0" max="100" value="82">
+        <p id="leafP" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="sw-math__stage" style="margin-top:28px">
+      <div class="sw-math__view sw-gold__flat sw-gold__h300" id="foilV"></div>
+      <div>
+        <h3>The foil that found the nucleus</h3>
+        <p>In 1909 Hans Geiger and Ernest Marsden, working under Ernest Rutherford, fired alpha particles at thin metal foil, gold among them. Nearly all went straight through. About 1 in 8,000 came back.</p>
+        <p>Rutherford's answer, in 1911, was that an atom is mostly empty, with nearly all its mass in a tiny core. The animation shows far more bounces than there really are.</p>
+      </div>
+    </div>
+    <div class="sw-gold__three">
+      <div><h3>The first gold coins</h3><p>Croesus of Lydia, in what is now Turkey, struck the first coins of refined gold around 550 BC. Before that, the Lydians used electrum, a mix of gold and silver.</p></div>
+      <div><h3>Newton, coin man and alchemist</h3><p>Isaac Newton ran the Royal Mint and prosecuted counterfeiters. In 1717 his report led to the guinea being fixed at 21 shillings. He also wrote about a million words on alchemy.</p></div>
+      <div><h3>Gold in space</h3><p>The Webb telescope's main mirror wears gold about 100 nanometres thick, roughly 48 grams in all, because gold reflects infrared so well. Astronauts' visors use a thin film of it for the same reason.</p></div>
+    </div>
+  </section>
+
+  <!-- 7. electricity -->
+  <section class="sw-math__band sw-math__stage" id="electric" aria-label="Electrical conduction">
+    <div>
+      <div class="sw-math__view sw-gold__flat sw-gold__h420" id="elV"></div>
+      <div class="sw-math__seg" id="elS" role="group" aria-label="Condition of the contacts" style="margin-top:10px"><button data-v="0" aria-pressed="true">Fresh metal</button><button data-v="1" aria-pressed="false">After years in air</button></div>
+    </div>
+    <div>
+      <h2>Third best, and still the one we use</h2>
+      <p>Same wire, same push. The electrons drift at speeds set by each metal's measured resistance, slowed down so you can see them. Silver wins, copper is close, and gold comes third.</p>
+      <p id="elP" aria-live="polite"></p>
+      <div class="sw-gold__bars" id="elB" role="group" aria-label="Conductivity compared with silver"></div>
+      <p class="sw-math__muted" style="margin-top:12px">Resistivity at 20 °C in nanoohm metres: silver 15.9, copper 16.8, gold 22.1, iron 96.1, plain carbon steel (1010) about 143. Other steels differ, and stainless is several times worse.</p>
+    </div>
+  </section>
+
+  <!-- 8. magnetism -->
+  <section class="sw-math__band" id="magnet" aria-label="Magnetism">
+    <h2>A magnet pushes gold away, just barely</h2>
+    <div class="sw-math__stage">
+      <div>
+        <div class="sw-math__view sw-gold__flat sw-gold__h300" id="magV"></div>
+        <label class="sw-gold__lb" for="magD" style="margin-top:8px">Magnet strength <output id="magO"></output></label>
+        <input type="range" id="magD" min="0" max="100" value="60">
+      </div>
+      <div>
+        <p>Gold is <b>diamagnetic</b>. Its electrons set up a tiny field against the magnet's, so it is repelled. Iron is ferromagnetic: its atoms line up with the field and it jumps toward the magnet.</p>
+        <p>Gold's push is far too weak to see by hand. It is hugely exaggerated here. A gold bar that sticks to a magnet is not solid gold.</p>
+        <span class="sw-gold__tag sw-gold__tag--open">Reported and debated</span>
+        <p>Some labs have reported that gold particles about 2 nanometres wide, coated with sulphur compounds, act like weak permanent magnets. Results vary widely from lab to lab, and there is no agreed explanation.</p>
+      </div>
+    </div>
+    <div class="sw-math__stage" style="margin-top:28px">
+      <div>
+        <div class="sw-math__view sw-gold__flat sw-gold__h360" id="dropV"></div>
+        <div class="sw-math__seg" style="margin-top:10px"><button id="dropB">Drop again</button></div>
+      </div>
+      <div>
+        <h3>So why does a magnet fall slowly past gold?</h3>
+        <p>That is conduction, not magnetism. A moving magnet drives loops of current in any good conductor, called eddy currents. Their own field pushes back and brakes the fall.</p>
+        <p>Copper brakes harder than gold because it conducts better. Plastic carries no current, so the magnet just drops.</p>
+        <p class="sw-math__muted">A simple model: braking grows with speed and with the measured conductivity of each plate. Real fall times depend on the magnet and the plate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. density -->
+  <section class="sw-math__band" id="density" aria-label="Density">
+    <h2>Heavier than it looks</h2>
+    <div class="sw-math__seg" id="denS" role="group" aria-label="Compare by" style="margin-bottom:12px"><button data-v="0" aria-pressed="true">Same size</button><button data-v="1" aria-pressed="false">Same weight</button></div>
+    <svg class="sw-gold__svg" id="den" role="img" aria-label="Cubes of gold, silver, copper, iron and steel compared"></svg>
+    <p id="denP" aria-live="polite" style="margin-top:12px"></p>
+    <div class="sw-math__stage" style="margin-top:28px">
+      <div>
+        <svg class="sw-gold__svg" id="tub" viewBox="0 0 360 220" role="img" aria-label="A one kilogram crown lowered into water, with the water it pushes out"></svg>
+        <label class="sw-gold__lb" for="mix">Silver hidden in the crown <output id="mixO"></output></label>
+        <input type="range" id="mix" min="0" max="100" value="30">
+      </div>
+      <div>
+        <span class="sw-gold__tag sw-gold__tag--belief">A story</span>
+        <h3>Archimedes and the crown</h3>
+        <p>King Hiero suspected a goldsmith of swapping some of his gold for silver. Archimedes noticed his bath overflow and saw the answer: a crown with silver in it takes up more room, so it pushes out more water.</p>
+        <p id="mixP" aria-live="polite"></p>
+        <p class="sw-math__muted">The tale comes from the Roman writer Vitruvius, about two centuries later. The physics works. Whether it happened this way is unknown.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel" id="sources">
+    <h2>Sources</h2>
+    <ul class="sw-gold__src">
+      <li><b>Atom and colour.</b> Energy levels: <a href="https://math.nist.gov/DFTdata/atomdata/tables/79Au.html">NIST atomic data for gold</a>. The clouds come from a calculation of the atom made for this page (local density approximation, spin-orbit effect left out); its 5d and 6s energies agree with NIST's to within 1%. Relativity and colour: <a href="https://edu.rsc.org/feature/is-relativity-creating-cracks-in-the-periodic-table/2000091.article">Royal Society of Chemistry</a>. Reflectance worked out from <a href="https://doi.org/10.1103/PhysRevB.6.4370">Johnson and Christy, 1972</a>.</li>
+      <li><b>Mendeleev.</b> <a href="https://web.lemoyne.edu/~giunta/EA/MENDELEEVann.HTML">The 1869 table, translated by Carmen Giunta</a>. <a href="https://arxiv.org/pdf/2011.00060">Gold's two places in 1871</a>.</li>
+      <li><b>Walter Russell.</b> <a href="https://archive.org/details/the-universal-one-1926-walter-russell">The Universal One, 1926</a> (public domain), checked against the <a href="https://charts.walterrussellarchive.org/">Walter Russell charts archive</a>. <a href="https://archive.org/details/ANewConceptOfTheUniverse">A New Concept of the Universe, 1953</a>, charts on pages xvi and xvii; still in copyright, so it is described here and not copied.</li>
+      <li><b>Origin.</b> <a href="https://en.wikipedia.org/wiki/GW170817">GW170817</a>. <a href="https://arxiv.org/abs/2501.09181">Magnetar flare, Patel and others, 2025</a>. <a href="https://arxiv.org/abs/2507.08760">Review of where heavy elements form, 2025</a>. <a href="https://arxiv.org/abs/1809.03525">Why mergers may not be enough</a>. <a href="https://www.nature.com/articles/nature10399">Greenland tungsten, Willbold and others, 2011</a>. <a href="https://en.wikipedia.org/wiki/Nuclear_binding_energy">Nuclear binding energy</a>.</li>
+      <li><b>Gold made by people.</b> <a href="https://en.wikipedia.org/wiki/Synthesis_of_precious_metals">Synthesis of precious metals</a>. <a href="https://www.scientificamerican.com/article/fact-or-fiction-lead-can-be-turned-into-gold/">Scientific American on the 1980 bismuth work</a>. <a href="https://home.cern/alice-detects-conversion-lead-gold-lhc/">CERN on ALICE, 2025</a>.</li>
+      <li><b>Alchemy and symbols.</b> <a href="https://www.gutenberg.org/ebooks/4081">Ben Jonson, The Alchemist, 1610</a>. <a href="https://www.gutenberg.org/ebooks/43240">H. S. Redgrove, Alchemy: Ancient and Modern</a>. <a href="https://en.wikipedia.org/wiki/Alchemical_symbol">Alchemical symbols</a>. <a href="https://en.wikipedia.org/wiki/Suns_in_alchemy">Suns in alchemy</a>. <a href="https://solar-center.stanford.edu/folklore/symbolism.html">Stanford Solar Center</a>.</li>
+      <li><b>Egypt.</b> <a href="https://www.gutenberg.org/ebooks/9411">Budge, Legends of the Gods</a>. William Moran, <cite>The Amarna Letters</cite>, 1992, letters EA 16 and EA 19. <a href="https://www.metmuseum.org/essays/silver-in-ancient-egypt">The Met on silver in Egypt</a>. <a href="https://en.wikipedia.org/wiki/Gold_(hieroglyph)">The nebu sign</a>. <a href="https://egymonuments.gov.eg/en/news/gilded-coffin-of-king-tutankhamun/">Coffin weight, Egyptian government</a>. <a href="https://en.wikipedia.org/wiki/Mask_of_Tutankhamun">Mask</a>. <a href="https://en.wikipedia.org/wiki/Turin_Papyrus_Map">Turin map</a>. <a href="https://isac.uchicago.edu/museum-exhibits/nubia/new-kingdom">Nubia, University of Chicago</a>.</li>
+      <li><b>History.</b> <a href="https://www.gold.org/goldhub/data/how-much-gold">World Gold Council</a>. <a href="https://en.wikipedia.org/wiki/Gold">Gold: how far a gram spreads</a>. <a href="https://en.wikipedia.org/wiki/Croeseid">Croesus's coins</a>. <a href="https://history.aip.org/exhibits/rutherford/sections/alpha-particles-atom.html">Alpha particles, American Institute of Physics</a>. <a href="https://en.wikipedia.org/wiki/Isaac_Newton">Newton at the Mint</a>. <a href="https://webapp1.dlib.indiana.edu/newton/project/about.do">Newton's alchemy, Indiana University</a>. Webb's gold: <a href="https://phys.org/news/2012-07-webb-telescope-golden.pdf">thickness</a> and <a href="https://www.mcgill.ca/oss/node/9174">weight</a>.</li>
+      <li><b>Physics.</b> <a href="https://en.wikipedia.org/wiki/Electrical_resistivities_of_the_elements_(data_page)">Resistivity, CRC Handbook values</a>. <a href="https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity">Carbon steel</a>. <a href="https://periodictable.com/Properties/A/MolarMagneticSusceptibility.v.html">Magnetic susceptibility</a>. <a href="https://doi.org/10.1103/PhysRevLett.93.087204">Magnetic gold particles, Crespo and others, 2004</a>, and a <a href="https://link.springer.com/article/10.1007/s13404-010-0002-5">review of the debate</a>. <a href="https://www.gutenberg.org/ebooks/20239">Vitruvius, On Architecture, book IX</a>.</li>
+    </ul>
+    <p class="sw-math__muted">Densities in grams per cubic centimetre: gold 19.3, silver 10.49, copper 8.96, iron 7.87, plain carbon steel about 7.85. Steel runs from about 7.75 to 8.05.</p>
+  </section>
+</div>
+
+{% raw %}
+<script>
+{
+const $=i=>document.getElementById(i),{PI,sin,cos,min,max,sqrt,abs,exp,hypot,atan2,random,floor}=Math,TAU=PI*2;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');let still=false;const calm=()=>still||RM.matches;
+const C={au:'#f4bf75',ag:'#c9d3e6',cu:'#e08a5b',fe:'#8f9bb3',st:'#6f7b94',ink:'#e2e2e8',mute:'#9a9db0',acc:'#6ea8fe',line:'#434654'};
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(a,b,c)=>max(b,min(c,a)),ease=t=>t*t*(3-2*t);
+const FONT='Inter, sans-serif';
+const press=(id,v)=>{for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===String(v))};
+const seg=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){press(id,b.dataset.v);f(b.dataset.v)}});
+
+/* One loop drives every canvas. A canvas is drawn only while it is on screen. */
+const scenes=[];let raf=0,last=0;
+function loop(now){
+  const dt=min(.05,(now-last)/1000||0);last=now;raf=0;let go=false;
+  for(const s of scenes){if(!s.seen||!s.w)continue;
+    const move=s.live&&!calm();
+    if(move)s.t+=dt;
+    if(move||s.dirty){s.dirty=false;s.draw(move?dt:0)}
+    go=go||move||s.dirty}
+  if(go)raf=requestAnimationFrame(loop);
+}
+const kick=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(loop)}};
+const redraw=s=>{s.dirty=true;kick()};
+document.addEventListener('visibilitychange',kick);
+RM.addEventListener('change',()=>{scenes.forEach(s=>s.dirty=true);kick()});
+$('still').addEventListener('click',e=>{still=!still;e.target.setAttribute('aria-pressed',still);e.target.textContent=still?'Play motion':'Pause motion';kick()});
+function scene(id,label,draw,o={}){
+  const host=$(id),c=document.createElement('canvas');host.prepend(c);c.setAttribute('role','img');c.setAttribute('aria-label',label);
+  const s={host,c,w:0,h:0,t:o.t||0,seen:false,dirty:true,live:o.live!==false,x:o.gl?null:c.getContext('2d')};
+  s.draw=dt=>{if(s.x){s.x.setTransform(s.d,0,0,s.d,0,0);s.x.clearRect(0,0,s.w,s.h)}draw(s,dt)};
+  new ResizeObserver(()=>{s.d=min(devicePixelRatio||1,2);s.w=host.clientWidth;s.h=host.clientHeight;c.width=s.w*s.d;c.height=s.h*s.d;redraw(s)}).observe(host);
+  new IntersectionObserver(e=>{s.seen=e[e.length-1].isIntersecting;if(s.seen)redraw(s)}).observe(host);
+  scenes.push(s);return s;
+}
+const txt=(x,s,px,py,o={})=>{x.font=`${o.w||400} ${o.s||14}px ${FONT}`;x.textAlign=o.a||'center';x.textBaseline=o.b||'middle';x.fillStyle=o.c||C.ink;
+  if(o.halo){x.strokeStyle='#0c0e12';x.lineWidth=4;x.lineJoin='round';x.strokeText(s,px,py)}x.fillText(s,px,py)};
+const dot=(x,px,py,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(px,py,r,0,TAU);x.fill()};
+const ball=(x,px,py,r,c,hi='#fff')=>{const g=x.createRadialGradient(px-r*.35,py-r*.4,r*.1,px,py,r);g.addColorStop(0,hi);g.addColorStop(.45,c);g.addColorStop(1,'#14161c');dot(x,px,py,r,g)};
+const svg=(id,s)=>{$(id).innerHTML=s};
+const T=(s,x,y,o='')=>`<text x="${x}" y="${y}" font-size="13" ${o}>${s}</text>`;
+
+/* ---------- 1. atom ---------- */
+/* distance (in Bohr radii) that holds a given share of each electron cloud, from the radial calculation; 0 = no relativity, 1 = with */
+const RAD={d0:[.062,.347,.653,.777,.837,.883,.922,.958,.991,1.022,1.052,1.081,1.109,1.136,1.164,1.191,1.218,1.246,1.273,1.301,1.329,1.357,1.386,1.416,1.446,1.477,1.509,1.542,1.576,1.612,1.649,1.688,1.728,1.771,1.817,1.865,1.917,1.973,2.034,2.101,2.176,2.26,2.357,2.471,2.61,2.789,3.04,3.47,5.104],
+s0:[.136,.868,1.576,1.75,1.864,1.957,2.037,2.111,2.179,2.243,2.305,2.366,2.424,2.482,2.538,2.595,2.651,2.706,2.762,2.819,2.875,2.933,2.991,3.05,3.11,3.171,3.234,3.299,3.365,3.434,3.504,3.578,3.655,3.736,3.821,3.91,4.005,4.107,4.217,4.337,4.468,4.615,4.782,4.975,5.208,5.502,5.908,6.582,9.021],
+d1:[.062,.351,.681,.788,.847,.894,.934,.97,1.004,1.036,1.067,1.096,1.126,1.154,1.183,1.211,1.239,1.267,1.296,1.325,1.354,1.384,1.414,1.445,1.476,1.509,1.542,1.577,1.612,1.649,1.688,1.729,1.771,1.816,1.864,1.915,1.97,2.029,2.093,2.163,2.242,2.331,2.433,2.553,2.699,2.888,3.154,3.607,5.33],
+s1:[.113,.744,1.329,1.514,1.617,1.698,1.768,1.83,1.888,1.943,1.996,2.046,2.096,2.144,2.192,2.239,2.286,2.333,2.38,2.427,2.475,2.523,2.572,2.621,2.672,2.723,2.776,2.83,2.885,2.943,3.002,3.064,3.129,3.196,3.267,3.343,3.422,3.508,3.6,3.701,3.812,3.935,4.075,4.238,4.434,4.683,5.025,5.595,7.663]};
+const quant=(a,u)=>{const k=u*48,i=min(47,floor(k));return lerp(a[i],a[i+1],k-i)};
+const SH=[['K',1,2,'1s'],['L',2,8,'2s 2p'],['M',3,18,'3s 3p 3d'],['N',4,32,'4s 4p 4d 4f'],['O',5,18,'5s 5p 5d'],['P',6,1,'6s']];
+const SHT=['The two innermost electrons, held tightest of all. They move at more than half the speed of light.','Eight electrons, the same pattern as the gas neon.','Eighteen electrons. This is the first shell with d orbitals.','The fullest shell, 32 electrons. Its 14 f electrons shield the nucleus poorly, so everything outside is pulled in.','Eighteen electrons. The outer ten, called 5d, give gold its colour.','One lone electron. It roams freely through the metal and carries the current.'];
+const ORB=[['6s','6s',null],['5d all','5d',null],['dz²','z2',([x,y,z])=>(3*z*z-1)/2],['dx²−y²','x2',([x,y,z])=>.866*(x*x-y*y)],['dxy','xy',([x,y,z])=>1.732*x*y],['dxz','xz',([x,y,z])=>1.732*x*z],['dyz','yz',([x,y,z])=>1.732*y*z]];
+const A={mode:'rings',sel:5,orb:'6s',rel:1,m:1,az:.5,el:.72,spin:true,idle:0};
+$('shells').innerHTML=SH.map((s,i)=>`<button data-v="${i}" aria-pressed="${i===5}" aria-label="Shell ${s[0]}, ${s[2]} electron${s[2]>1?'s':''}">${s[0]} ${s[2]}</button>`).join('');
+$('orbs').innerHTML=ORB.map((o,i)=>`<button data-v="${o[1]}" aria-pressed="${!i}">${o[0]}</button>`).join('');
+function atomText(){
+  const r=A.mode==='rings';$('shells').hidden=!r;$('cloudC').hidden=r;$('atomH').textContent=r?'Drag to turn. Tap a ring.':'Drag to turn.';
+  if(r){const s=SH[A.sel];$('atomT').textContent=`Shell ${s[1]} (${s[0]}): ${s[2]} electron${s[2]>1?'s':''}`;$('atomP').textContent=`${s[3]}. ${SHT[A.sel]}`;
+    $('atomN').textContent='Rings are a teaching model: they get the counts right (2, 8, 18, 32, 18, 1) but electrons do not circle like planets. The cloud view is the better picture.'}
+  else{const s=A.orb==='6s',av=s?[1.75,1.50]:[.84,.86];
+    $('atomT').textContent=s?'6s: one electron, a round cloud':A.orb==='5d'?'5d: ten electrons, all five shapes':`5d: one of five shapes`;
+    $('atomP').textContent=`Average distance from the centre: ${av[A.rel].toFixed(2)} ångströms ${A.rel?'with':'without'} relativity. ${s?'Relativity pulls this cloud in by about 14%.':'Relativity lets this cloud spread by about 3%.'}`;
+    $('atomN').textContent='Each dot is a place you might find the electron, drawn at random from the calculated wave. The two colours mark the wave’s plus and minus parts.'+(s?' The 6s cloud has inner ripples too, hidden in the middle.':'')}
+}
+const S1=scene('atomV','Gold atom in 3D. Drag or use the arrow keys to turn it.',drawAtom,{gl:true});
+S1.c.tabIndex=0;
+const gl=S1.c.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});
+let prog,U={},bufs={},rings=[];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+if(gl){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(prog,o)};prog=gl.createProgram();
+  sh(gl.VERTEX_SHADER,`attribute vec3 p;attribute vec2 r;attribute vec4 c;attribute float s;uniform mat3 m;uniform float k,z,px,a;varying vec4 v;varying float f;
+  void main(){vec3 q=m*(p*mix(r.x,r.y,k))*z;float w=1./(1.-q.z*.28);gl_Position=vec4(q.x*w*a,q.y*w,-q.z*.4,1.);gl_PointSize=s*px*w;float d=clamp(.8+q.z*.4,.45,1.15);v=vec4(c.rgb*d,c.a);f=s;}`);
+  sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform float soft;varying vec4 v;varying float f;void main(){vec2 u=gl_PointCoord*2.-1.;float d=dot(u,u);if(d>1.)discard;
+  if(soft>.5){float a=v.a*(1.-d);gl_FragColor=vec4(v.rgb*a,a);}else{float l=f>.028?.45+.75*max(0.,dot(normalize(vec3(u.x,-u.y,sqrt(1.-d))),vec3(-.45,.55,.7))):1.;gl_FragColor=vec4(v.rgb*l*v.a,v.a);}}`);
+  gl.linkProgram(prog);gl.useProgram(prog);for(const n of['m','k','z','px','a','soft'])U[n]=gl.getUniformLocation(prog,n);
+}else{const p=document.createElement('p');p.style.padding='24px';p.textContent='This browser cannot draw the 3D view. The shells hold 2, 8, 18, 32, 18 and 1 electrons.';$('atomV').append(p)}
+const upload=(name,arr)=>{if(!gl)return;const b=bufs[name]=bufs[name]||{b:gl.createBuffer()};b.n=arr.length/10;gl.bindBuffer(gl.ARRAY_BUFFER,b.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.DYNAMIC_DRAW)};
+const TILT=[[.3,.12],[-.32,.3],[.2,-.36],[-.15,-.2],[.26,.32],[-.1,.06]];
+const ringPt=(i,a)=>{const R=.2+.15*i,[u,v]=TILT[i];let x=R*cos(a),y=0,z=R*sin(a);[y,z]=[y*cos(u)-z*sin(u),y*sin(u)+z*cos(u)];[x,y]=[x*cos(v)-y*sin(v),x*sin(v)+y*cos(v)];return[x,y,z]};
+const nuc=[];for(let i=0;i<120;i++){const y=1-2*(i+.5)/120,q=sqrt(1-y*y),a=i*2.39996;nuc.push([.085*q*cos(a),.085*y,.085*q*sin(a),i%5<2])}
+function buildRings(t){
+  const a=[],put=(p,c,al,s)=>a.push(...p,1,1,...c,al,s);
+  for(const n of nuc)put(n.slice(0,3),n[3]?[.93,.45,.32]:[.62,.66,.76],1,.036);
+  SH.forEach((s,i)=>{const on=i===A.sel,c=hex(i===5?C.au:on?'#ffffff':C.acc);
+    for(let k=0;k<420;k++)put(ringPt(i,k/420*TAU),c,on?.95:.38,on?.0105:.0065);
+    for(let k=0;k<s[2];k++)put(ringPt(i,k/s[2]*TAU+t*(.55-.06*i)*(i%2?-1:1)),c,1,i===5?.075:on?.058:.044)});
+  upload('rings',a);
+}
+function buildCloud(){
+  const a=[],n=A.orb==='5d'?15000:11000,s=A.orb==='6s',o=ORB.find(q=>q[1]===A.orb),gold=hex(C.au),blue=hex(C.acc);
+  for(let i=0;i<n;i++){let d,v=1;const f=s?null:A.orb==='5d'?ORB[2+i%5][2]:o[2];
+    do{const z=2*random()-1,p=random()*TAU,q=sqrt(1-z*z);d=[q*cos(p),z,q*sin(p)];if(f)v=f([d[0],d[2],d[1]])}while(f&&random()>v*v);
+    const u=random(),k=s?'s':'d',scale=s?.17:.235;
+    a.push(...d,quant(RAD[k+0],u)*scale,quant(RAD[k+1],u)*scale,...(v>0?gold:blue),s?.5:.55,.013)}
+  a.push(0,0,0,1,1,1,1,1,1,.03);upload('cloud',a);
+}
+const rot=()=>{const a=cos(A.az),b=sin(A.az),c=cos(A.el),d=sin(A.el);return[a,b*d,-b*c,0,c,d,b,-a*d,a*c]};
+function drawAtom(s,dt){
+  if(!gl)return;if(A.idle>0)A.idle-=dt;else A.az+=dt*.22;
+  const k=calm()||!dt?A.rel:A.m+clamp(A.rel-A.m,-dt*1.2,dt*1.2);A.m=k;
+  if(A.mode==='rings')buildRings(s.t+2);
+  const b=bufs[A.mode];if(!b)return;const asp=min(1,s.w/s.h),z=.92*asp;
+  gl.viewport(0,0,s.c.width,s.c.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.BLEND);
+  const cl=A.mode==='cloud';if(cl){gl.disable(gl.DEPTH_TEST);gl.blendFunc(gl.ONE,gl.ONE)}else{gl.enable(gl.DEPTH_TEST);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
+  gl.bindBuffer(gl.ARRAY_BUFFER,b.b);[['p',3,0],['r',2,3],['c',4,5],['s',1,9]].forEach(([n,c,o])=>{const l=gl.getAttribLocation(prog,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,40,o*4)});
+  gl.uniformMatrix3fv(U.m,false,rot());gl.uniform1f(U.k,cl?k:0);gl.uniform1f(U.z,z);gl.uniform1f(U.px,s.c.height*asp*.5*1.05);gl.uniform1f(U.a,s.h/s.w);gl.uniform1f(U.soft,cl?1:0);gl.drawArrays(gl.POINTS,0,b.n);
+}
+const turn=(dx,dy)=>{A.az-=dx;A.el=clamp(A.el+dy,-1.4,1.4);A.idle=4;redraw(S1)};
+{let p=null,moved=0;const c=S1.c;
+ c.addEventListener('pointerdown',e=>{p=[e.clientX,e.clientY];moved=0;A.idle=4;c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];moved+=abs(dx)+abs(dy);p=[e.clientX,e.clientY];turn(-dx*.008,dy*.008)});
+ c.addEventListener('pointercancel',()=>p=null);
+ c.addEventListener('pointerup',e=>{p=null;if(moved>8||A.mode!=='rings')return;const b=c.getBoundingClientRect(),X=((e.clientX-b.left)/b.width*2-1)*S1.w/S1.h,Y=1-(e.clientY-b.top)/b.height*2,m=rot(),z=.92*min(1,S1.w/S1.h);let best=.12,hit=-1;
+  SH.forEach((_,i)=>{for(let k=0;k<120;k++){const q=ringPt(i,k/120*TAU),v=[0,1,2].map(r=>(m[r]*q[0]+m[3+r]*q[1]+m[6+r]*q[2])*z),w=1/(1-v[2]*.28),d=hypot(v[0]*w-X,v[1]*w-Y);if(d<best){best=d;hit=i}}});
+  if(hit>=0){A.sel=hit;press('shells',hit);atomText();redraw(S1)}});
+ c.addEventListener('keydown',e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(k){e.preventDefault();turn(...k)}})}
+seg('atomMode',v=>{A.mode=v;if(v==='cloud')buildCloud();atomText();redraw(S1)});
+seg('shells',v=>{A.sel=+v;atomText();redraw(S1)});
+seg('orbs',v=>{A.orb=v;buildCloud();atomText();redraw(S1)});
+seg('relS',v=>{A.rel=+v;atomText();redraw(S1)});
+atomText();
+
+/* ---------- colour ---------- */
+/* share of light reflected, 400 to 700 nm in steps of 15 */
+const REF={au:[.407,.409,.408,.408,.405,.407,.434,.511,.635,.72,.792,.838,.877,.903,.923,.938,.95,.96,.965,.968,.971],ag:[.964,.969,.977,.98,.979,.979,.981,.982,.983,.983,.983,.985,.987,.987,.987,.988,.989,.99,.991,.992,.993],cu:[.469,.494,.517,.533,.546,.558,.571,.581,.591,.605,.624,.669,.718,.795,.869,.91,.926,.94,.947,.951,.955]};
+const METAL={au:['Gold','rgb(255,223,162)','reflects 96% of red light but only 41% of blue. The missing blue is what makes it yellow.'],ag:['Silver','rgb(254,253,252)','reflects at least 96% of every colour you can see, so it looks white.'],cu:['Copper','rgb(250,208,191)','reflects 94% of red light but only about half of the blue and green, so it looks reddish.']};
+const wl=l=>{let r=0,g=0,b=0;if(l<440)r=(440-l)/60,b=1;else if(l<490)g=(l-440)/50,b=1;else if(l<510)g=1,b=(510-l)/20;else if(l<580)r=(l-510)/70,g=1;else if(l<645)r=1,g=(645-l)/65;else r=1;return`rgb(${[r,g,b].map(v=>floor(60+195*v)).join()})`};
+const Li={m:'au',ph:[],acc:0};
+const S2=scene('lightV','White light hitting a metal: every colour goes in, and only the reflected ones come out',(s,dt)=>{
+  const x=s.x,{w,h}=s,y0=h-64,cx=w*.44,M=METAL[Li.m],add=(age)=>{const i=floor(random()*21);Li.ph.push({l:i,o:(random()-.5)*60,age,back:random()<REF[Li.m][i]})};
+  if(dt){Li.acc+=dt*95;while(Li.acc>1){Li.acc--;add(0)}}else{Li.ph=[];for(let i=0;i<240;i++)add(random()*2.6)}
+  const g=x.createLinearGradient(0,y0,0,h);g.addColorStop(0,M[1]);g.addColorStop(1,'#0c0e12');x.fillStyle=g;x.fillRect(0,y0,w,h-y0);
+  const v=(y0+20)/1.25;
+  Li.ph=Li.ph.filter(p=>{p.age+=dt;const d=p.age*v-(y0+20);let px,py,a=1;
+    if(d<0){py=y0+d;px=cx+p.o+d*.62}else if(p.back){py=y0-d;px=cx+p.o+d*.62;if(py<-10)return false}else{py=y0+min(d*.25,16);px=cx+p.o+min(d*.15,10);a=1-d/70;if(a<=0)return false}
+    x.globalAlpha=a;dot(x,px,py,3.1,wl(400+p.l*15));return true});x.globalAlpha=1;
+  txt(x,'White light in',14,22,{a:'left',halo:1});txt(x,'What you see',w-14,22,{a:'right',halo:1});dot(x,w-34,54,17,M[1]);
+  txt(x,M[0],14,h-22,{a:'left',w:600,s:16,c:'#1b1408'});
+});
+const lightT=()=>{const M=METAL[Li.m];$('lightP').textContent=`${M[0]} ${M[2]}`};
+seg('lightS',v=>{Li.m=v;Li.ph=[];lightT();redraw(S2)});lightT();
+{const y=e=>18+(-3.6-e)*41,L=(x,e,n,c)=>`<path d="M${x} ${y(e)}h92" stroke="${c}" stroke-width="4" stroke-linecap="round"/>${T(n,x+104,y(e)+5,'font-weight="600"')}`,
+ G=(x,a,b,t,c)=>`<path d="M${x+46} ${y(b)-6}V${y(a)+8}m-5 8l5-8 5 8" fill="none" stroke="${c}" stroke-width="2"/>${T(t,x+58,(y(a)+y(b))/2+5)}`;
+svg('gap',L(16,-4.42,'6s',C.au)+L(16,-8.29,'5d',C.acc)+G(16,-4.42,-8.29,'3.87 eV',C.mute)+L(206,-6.04,'6s',C.au)+L(206,-7.14,'5d',C.acc)+G(206,-6.04,-7.14,'1.10 eV',C.au)
+ +`<path d="M112 ${y(-4.42)}L202 ${y(-6.04)}M112 ${y(-8.29)}L202 ${y(-7.14)}" stroke="${C.mute}" stroke-dasharray="3 5" opacity=".6"/>`+T('Without relativity',16,240,'class="m"')+T('With relativity',206,240,'class="m"'))}
+
+/* ---------- 2. periodic table ---------- */
+const EL='H Hydrogen,He Helium,Li Lithium,Be Beryllium,B Boron,C Carbon,N Nitrogen,O Oxygen,F Fluorine,Ne Neon,Na Sodium,Mg Magnesium,Al Aluminium,Si Silicon,P Phosphorus,S Sulphur,Cl Chlorine,Ar Argon,K Potassium,Ca Calcium,Sc Scandium,Ti Titanium,V Vanadium,Cr Chromium,Mn Manganese,Fe Iron,Co Cobalt,Ni Nickel,Cu Copper,Zn Zinc,Ga Gallium,Ge Germanium,As Arsenic,Se Selenium,Br Bromine,Kr Krypton,Rb Rubidium,Sr Strontium,Y Yttrium,Zr Zirconium,Nb Niobium,Mo Molybdenum,Tc Technetium,Ru Ruthenium,Rh Rhodium,Pd Palladium,Ag Silver,Cd Cadmium,In Indium,Sn Tin,Sb Antimony,Te Tellurium,I Iodine,Xe Xenon,Cs Caesium,Ba Barium,La Lanthanum,Ce Cerium,Pr Praseodymium,Nd Neodymium,Pm Promethium,Sm Samarium,Eu Europium,Gd Gadolinium,Tb Terbium,Dy Dysprosium,Ho Holmium,Er Erbium,Tm Thulium,Yb Ytterbium,Lu Lutetium,Hf Hafnium,Ta Tantalum,W Tungsten,Re Rhenium,Os Osmium,Ir Iridium,Pt Platinum,Au Gold,Hg Mercury,Tl Thallium,Pb Lead,Bi Bismuth,Po Polonium,At Astatine,Rn Radon,Fr Francium,Ra Radium,Ac Actinium,Th Thorium,Pa Protactinium,U Uranium,Np Neptunium,Pu Plutonium,Am Americium,Cm Curium,Bk Berkelium,Cf Californium,Es Einsteinium,Fm Fermium,Md Mendelevium,No Nobelium,Lr Lawrencium,Rf Rutherfordium,Db Dubnium,Sg Seaborgium,Bh Bohrium,Hs Hassium,Mt Meitnerium,Ds Darmstadtium,Rg Roentgenium,Cn Copernicium,Nh Nihonium,Fl Flerovium,Mc Moscovium,Lv Livermorium,Ts Tennessine,Og Oganesson'.split(',').map(s=>s.split(' '));
+const pos=z=>{if(z===1)return[1,1];if(z===2)return[18,1];if(z<=10)return[z<5?z-2:z+8,2];if(z<=18)return[z<13?z-10:z,3];if(z<=36)return[z-18,4];if(z<=54)return[z-36,5];
+  if(z>=57&&z<=70)return[z-54,8.4];if(z>=89&&z<=102)return[z-86,9.4];if(z<=86)return[z<57?z-54:z-68,6];return[z<89?z-86:z-100,7]};
+let ptSel=79;const ptN=$('pt');
+function drawPT(){svg('pt',EL.map(([s],i)=>{const z=i+1,[g,p]=pos(z),x=(g-1)*20,y=(p-1)*20+2,au=z===79,on=z===ptSel,f=au?C.au:g===11&&p<8?'#6b5a3c':p>8?'#1a1c22':'#262a33';
+  return`<rect x="${x+.7}" y="${y+.7}" width="18.6" height="18.6" rx="2.5" fill="${f}"${on?' stroke="#fff" stroke-width="1.6"':''}/><text x="${x+10}" y="${y+13.4}" text-anchor="middle" style="font-size:9.5px;font-weight:${au?700:500};fill:${au?'#1b1408':'#d5d7e0'}">${s}</text>`}).join(''));
+  const [s,n]=EL[ptSel-1],[g,p]=pos(ptSel);$('ptP').innerHTML=`<b>${n} (${s})</b>, element ${ptSel}. ${p>8?'One of the f-block metals, usually drawn below the table.':`Group ${g}, period ${p}.`}${ptSel===79?' Its neighbours are platinum on the left and mercury on the right.':''}`}
+ptN.addEventListener('click',e=>{const b=ptN.getBoundingClientRect(),X=(e.clientX-b.left)/b.width*360/20+.5,Y=(e.clientY-b.top)/b.height*214/20+.4;let m=1,z0=0;EL.forEach((_,i)=>{const[g,p]=pos(i+1),d=hypot(g-X,p-Y);if(d<m)m=d,z0=i+1});if(z0){ptSel=z0;drawPT()}});
+drawPT();
+$('near').innerHTML=[28,29,30,46,47,48,78,79,80].map(z=>`<div class="${z===79?'au':[29,47].includes(z)?'g':''}"><small>${z}</small><b>${EL[z-1][0]}</b><small>${EL[z-1][1]}</small></div>`).join('');
+
+/* ---------- 3. Russell ---------- */
+/* his 1926 table: name*number of blanks; first the inert gas, then tones 1 to 3, mid-tones, the peak, mid-tones, tones 3 to 1. "?" = he left a gap */
+const OCT=['Alphanon|Irenon,Vijaon,Marvaon||Tomion||Alberton,Blackton,Boston','Betanon|Jamearnon,Erneston,Eykaon||Athenon||Barnardon,Delphanon,Romanon','Gammanon|Marconium,Penrynium,Vinton||Quentin||Tracion,Buzzeon,Helenon','Hydron|Hydrogen,Ethlogen,Bebegen||Carbogen||Luminon,Halanon,Helionon','Helium|Lithium,Beryllium,Boron||Carbon||Nitrogen,Oxygen,Fluorine','Neon|Sodium,Magnesium,Aluminum||Silicon||Phosphorus,Sulphur,Chlorine','Argon|Potassium,Calcium,Scandium|Titanium,Vanadium,Chromium,Manganese,Iron|Cobalt|Nickel,Copper,Zinc,Gallium,Germanium|Arsenic,Selenium,Bromine','Krypton|Rubidium,Strontium,Yttrium|Zirconium,Niobium,Molybdenum,?,Ruthenium|Rhodium|Palladium,Silver,Cadmium,Indium,Tin|Antimony,Tellurium,Iodine','Xenon|Caesium,Barium,Lanthanum|Cerium,Praseodymium,Neodymium,?,Samarium,Europium,Gadolinium,Terbium,Disbrossium,Holmium,Erbium,Thulium,Ytterbium|Lutecium|?,?,Tantalum,Tungsten,?,Osmium,Iridium,Platinum,?,Gold,Mercury,Thallium,Lead|Bismuth,Polonium,?','Niton|?,Radium,Actinium|Thorium,Uranium XII,Uranium,Uridium,Urium|Tomium|Whitnion,Alphonson,Georgeon,Victoron,Lipton|Alberton,Blackton,Boston'];
+const ORD=['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
+const TN=[];OCT.forEach((s,k)=>{const[g,a,m,p,q,b]=s.split('|'),add=(n,f,no)=>TN.push({n,k,f,no}),o=(k+1)*100,L='ABCDEFGHIJKLM';add(g,0,o+'=');
+  a.split(',').forEach((n,i)=>add(n,(i+1)/8,o+i+1+'+'));const M=m?m.split(','):[];M.forEach((n,i)=>add(n,.375+.125*(i+1)/(M.length+1),o+3+L[i]+'+'));add(p,.5,o+4+'‡');
+  const Q=q?q.split(','):[];Q.forEach((n,i)=>add(n,.5+.125*(i+1)/(Q.length+1),o+3+L[Q.length-1-i]+'−'));b.split(',').forEach((n,i)=>add(n,(i+5)/8,o+3-i+'−'))});
+const Ru={to:0,m:0,sel:TN.find(t=>t.n==='Gold'),go:6};
+const RUT={Gold:'Its number is 903D−: ninth octave, in the crowd of mid-tones just past the peak, on the loosening side.',Silver:'Its number is 803D−. Copper is 703D− and gold 903D−. So Russell gave all three metals the same tone, one octave apart, and kept Mendeleev’s family together.',Copper:'Its number is 703D−, the same tone as silver and gold, two octaves before gold.',Carbon:'Number 504‡, the peak of the fifth octave. For Russell it was the turning point of the whole cycle of ten.'};
+const rp=(q,m,w,h)=>{const k=floor(min(q,9.999)),f=q-k,R=min(w,h)/2-22,a=PI-PI*q,r=R*(.07+.93*q/10),sx=w/2+r*cos(a),sy=h/2+r*sin(a);
+  const c=j=>j*(.32+.068*j),H=c(10),y0=16,yy=y0+(h-32)*lerp(c(k),c(k+1),(1-cos(PI*f))/2)/H,A=(w*.36)*(.12+.88*(k+1)/10),wx=w/2-(k%2?-1:1)*A*sin(PI*f);return[lerp(sx,wx,m),lerp(sy,yy,m)]};
+const S3=scene('rusV','Walter Russell’s table redrawn as one line winding through ten octaves, with gold marked in the ninth',(s,dt)=>{
+  const x=s.x,{w,h}=s;Ru.m=dt?Ru.m+clamp(Ru.to-Ru.m,-dt*1.1,dt*1.1):Ru.to;const m=ease(Ru.m);
+  if(dt)Ru.go=(Ru.go+dt*.42)%10.6;
+  x.lineWidth=1;x.strokeStyle=C.line;x.beginPath();if(m<.5){x.moveTo(8,h/2);x.lineTo(w-8,h/2)}x.moveTo(w/2,8);x.lineTo(w/2,h-8);x.stroke();
+  x.lineCap='round';for(let k=0;k<10;k++)for(let i=0;i<30;i++){const f=i/30,p=rp(k+f,m,w,h),q=rp(k+f+.036,m,w,h),t=sin(PI*f);x.strokeStyle=f<.5?`rgba(238,156,81,${.35+.55*t})`:`rgba(110,168,254,${.35+.55*t})`;x.lineWidth=1.2+1.8*t;x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke()}
+  for(const t of TN){const p=rp(t.k+t.f,m,w,h);dot(x,...p,t.f?t.f===.5?3.2:1.7:4.6,t.f?t.n==='?'?C.line:C.ink:'#fff')}
+  if(dt||Ru.go<10)for(let i=0;i<16&&!calm();i++){const q=Ru.go-i*.018;if(q>0&&q<10){x.globalAlpha=1-i/16;dot(x,...rp(q,m,w,h),5-i*.25,'#fff')}}x.globalAlpha=1;
+  const lab=(t,c,big)=>{const p=rp(t.k+t.f,m,w,h);dot(x,...p,big?9:6,c);if(big){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(...p,12,0,TAU);x.stroke()}
+    x.font=`600 ${big?16:14}px ${FONT}`;const W=x.measureText(t.n).width,lf=p[0]+18+W>w-6||(t.n==='Copper'&&m<.5);txt(x,t.n,p[0]+(lf?-16:16),p[1]+(m<.5&&p[1]>h/2?12:0),{a:lf?'right':'left',s:big?16:14,w:600,halo:1})};
+  for(const[n,c]of[['Copper',C.cu],['Silver',C.ag],['Gold',C.au]]){const t=TN.find(q=>q.n===n);if(t!==Ru.sel)lab(t,c)}
+  lab(Ru.sel,{Gold:C.au,Silver:C.ag,Copper:C.cu}[Ru.sel.n]||C.acc,true);
+});
+S3.host.addEventListener('click',e=>{const b=S3.host.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top;let d0=26,hit;for(const t of TN){if(t.n==='?')continue;const p=rp(t.k+t.f,Ru.to,S3.w,S3.h),d=hypot(p[0]-X,p[1]-Y);if(d<d0)d0=d,hit=t}if(hit)pickR(hit)});
+function pickR(t){Ru.sel=t;press('rusJ',t.n);$('rusT').textContent=t.n;const u=t.k<3||['Ethlogen','Bebegen','Carbogen','Luminon','Halanon','Helionon','Hydron','Tomium','Whitnion','Alphonson','Georgeon','Victoron','Lipton','Alberton','Blackton','Boston'].includes(t.n);
+  $('rusP').textContent=RUT[t.n]||(`Number ${t.no}, in the ${ORD[t.k]} octave. `+(t.f?t.f===.5?'The peak of its octave.':t.f<.5?'On the tightening side.':'On the loosening side.':'The inert gas that starts this octave.')+(u?' Russell proposed it. It has not been found.':''));redraw(S3)}
+seg('rusS',v=>{Ru.to=+v;redraw(S3)});seg('rusJ',v=>pickR(TN.find(t=>t.n===v)));pickR(Ru.sel);
+
+/* ---------- 4. origin ---------- */
+const ORG={stars:['Evidence','Neutron stars colliding',0,'<p>On 17 August 2017 detectors felt ripples in space from two neutron stars merging. The event is called GW170817. Telescopes then watched the glow of freshly made heavy elements. Estimates run to several Earth masses of gold.</p><p>In that blast, nuclei swallow neutrons faster than they can decay. This is the rapid process, or r-process. A 2025 study found the same signature in a giant flare from a magnetar in 2004, and puts such flares at 1 to 10% or more of the galaxy’s supply.</p>'],
+russell:['Belief, not supported by experiment','One light, wound to a different pitch',1,'<blockquote class="sw-gold__q"><p>“Radium was once hydrogen; gold was lithium; man was helium…”</p><cite>The Universal One, 1926, page 98</cite></blockquote><p>In Russell’s account the elements unfold octave by octave, each growing out of the one before. He thought knocking an electron out of mercury could never give gold. The way was to raise the pressure on the atom and tilt its plane (page 170). He repeated the argument in 1953.</p><p>Experiments went the other way: changing the number of protons is exactly what makes gold.</p>'],
+alchemy:['Belief','Metals ripening in the earth',1,'<blockquote class="sw-gold__q"><p>“The same we say of lead and other metals, / Which would be gold, if they had time.”</p><cite>Subtle, a con man, in Ben Jonson’s play The Alchemist, 1610</cite></blockquote><p>Jonson was mocking a real theory. Metals were said to form underground from two principles, sulphur and mercury. A pure and balanced mix, slowly cooked by the Earth’s heat, became gold. The philosophers’ stone was meant to speed that up.</p><p>Chemistry cannot do it, because it never touches the nucleus.</p>'],
+lab:['Evidence','Gold really has been made',0,'<p>In 1941 a Harvard team turned mercury into gold with neutrons, but all of it was radioactive. In 1980 Glenn Seaborg’s group at Berkeley chipped protons off bismuth and got a few thousand atoms. He put the cost at over a quadrillion dollars an ounce.</p><p>At CERN, lead nuclei that nearly collide can knock three protons out of each other. That leaves gold. ALICE reported in 2025 that the collider made about 86 billion gold nuclei from 2015 to 2018. That is 29 trillionths of a gram, and each lasted a fraction of a second.</p>']};
+const Or={v:'stars'};
+const sparks=Array.from({length:150},()=>({a:random()*TAU,v:.25+random()*.75,au:random()<.35}));
+const bits=Array.from({length:90},()=>[random(),random(),random()]);
+const cap=(s,t)=>txt(s.x,t,s.w/2,s.h-20,{c:C.ink,s:15,halo:1});
+const DRAW={
+stars(s){const x=s.x,{w,h}=s,cx=w/2,cy=h/2-10,t=s.t%11,tm=6;
+  for(const b of bits)dot(x,b[0]*w,b[1]*h,.5+b[2],'rgba(200,210,235,.5)');
+  if(t<tm){const k=1-t/tm,d=8+min(w,h)*.27*k**.38,a=-11*k**.55*TAU*.42;
+    for(let i=0;i<7;i++){const r=((t*42+i*34)%240);x.strokeStyle=`rgba(110,168,254,${.34*(1-r/240)*(1-k*.6)})`;x.lineWidth=1.5;x.beginPath();x.ellipse(cx,cy,r+d,(r+d)*.62,0,0,TAU);x.stroke()}
+    for(const q of[0,PI]){const px=cx+d*cos(a+q),py=cy+d*.62*sin(a+q);ball(x,px,py,13,'#9fc0ff')}cap(s,t<4?'Two neutron stars circle closer':'Ripples in space speed up')}
+  else{const u=t-tm,f=max(0,1-u*1.4);for(const p of sparks){const r=(1-exp(-u*.9))*p.v*min(w,h)*.52;x.globalAlpha=min(1,5.2-u);dot(x,cx+r*cos(p.a),cy+r*sin(p.a)*.8,p.au?3.4:2.2,p.au&&u>.8?C.au:'#b48cf0')}x.globalAlpha=1;
+    ball(x,cx,cy,9,'#6ea8fe');if(f>0){const g=x.createRadialGradient(cx,cy,0,cx,cy,200*(1.2-f*.4));g.addColorStop(0,`rgba(255,250,235,${f})`);g.addColorStop(1,'rgba(255,220,170,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}
+    cap(s,u<1.2?'They merge':'Neutrons flood nuclei. Some become gold')}},
+russell(s){const x=s.x,{w,h}=s,cx=w/2,cy=h/2-12,N=['Lithium','Sodium','Copper','Silver','Gold'],O=['Fifth','Sixth','Seventh','Eighth','Ninth'],q=(s.t*.36)%5,k=floor(q),f=q-k,tight=sin(PI*f),R=min(w,h)*.4;
+  for(let a=0;a<3;a++)for(let i=0;i<70;i++){const u=i/70,r=R*(u**(1+1.6*tight))*(1.05-.35*tight)+6,th=a*TAU/3+u*(4+7*tight)+s.t*(1.2+tight);dot(x,cx+r*cos(th),cy+r*sin(th)*.8,1+1.6*(1-u),f<.5?`rgba(238,156,81,${.9-u*.7})`:`rgba(110,168,254,${.9-u*.7})`)}
+  ball(x,cx,cy,12+9*tight+k*1.5,['#c96a6a','#e0b26a',C.cu,C.ag,C.au][k]);txt(x,f<.5?'tightening':'loosening',w/2,20,{c:C.mute});cap(s,`${O[k]} octave: ${N[k]}`)},
+alchemy(s){const x=s.x,{w,h}=s,t=(s.t*.16)%1,g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#241c18');g.addColorStop(1,'#4a2416');x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle='#1b2a22';x.beginPath();x.moveTo(0,0);x.lineTo(w,0);x.lineTo(w,34);for(let i=8;i>=0;i--)x.lineTo(w*i/8,34+8*sin(i*2.1));x.fill();
+  const cx=w/2,cy=h*.42,N=['Lead','Copper','Silver','Gold'],col=['#6d7280',C.cu,C.ag,C.au],i=min(3,floor(t*4.4));
+  for(const b of bits){const l=b[2]<.5,u=(b[0]+s.t*(.09+.05*b[1]))%1,px=lerp(l?w*(.06+.26*b[1]):w*(.68+.26*b[1]),cx,u**1.5),py=lerp(h-40,cy+16,u)+6*sin(s.t*2+b[1]*20);x.globalAlpha=sin(PI*u)*.85;dot(x,px,py,3.4,l?'#eec03f':'#cfd9e8')}x.globalAlpha=1;
+  x.save();x.translate(cx,cy);x.fillStyle=col[i];x.beginPath();for(let k=0;k<9;k++){const r=(26+t*26)*(k%2?.78:1.05),a=k/9*TAU;x.lineTo(r*cos(a)*1.25,r*sin(a))}x.closePath();x.fill();x.fillStyle='rgba(255,255,255,.28)';x.beginPath();x.moveTo(-22,-10);x.lineTo(4,-24);x.lineTo(10,-8);x.fill();x.restore();
+  txt(x,'Sulphur',w*.18,h-22,{c:'#f0cd66',w:600});txt(x,'Mercury',w*.82,h-22,{c:'#dbe4f2',w:600});txt(x,N[i],cx,cy+80,{w:600,s:18,halo:1})},
+lab(s){const x=s.x,{w,h}=s,t=s.t%6,u=(t-2.4)/2.4,cy=h/2-14,gap=46,X=w/2+u*w*.62,hit=t>2.4,k=max(0,t-2.4);
+  const nuc=(px,py,n,c)=>{for(let i=0;i<46;i++){const r=25*sqrt((i+.5)/46),a=i*2.4;ball(x,px+r*cos(a)*.55,py+r*sin(a),5.6,i%5<2?'#e8785a':c)}};
+  if(abs(t-2.4)<.5){const a=1-abs(t-2.4)*2;x.strokeStyle=`rgba(244,226,170,${a})`;x.lineWidth=2;for(let j=-2;j<3;j++){x.beginPath();for(let i=0;i<=30;i++)x.lineTo(w/2+j*11+5*sin(i*.9+t*30),cy-gap+i*gap*2/30);x.stroke()}}
+  nuc(X,cy-gap,82,hit?C.au:'#8d97ad');nuc(w-X,cy+gap,82,'#8d97ad');
+  if(hit)for(let i=0;i<3;i++)ball(x,X+k*20*(i-1)-12,cy-gap-32-k*(28+i*9),6,'#e8785a');
+  txt(x,hit?'Gold: 79 protons':'Lead: 82 protons',clamp(X,70,w-70),cy-gap+44,{w:600,halo:1});cap(s,hit?'Three protons are knocked loose':'Two lead nuclei almost collide')}
+};
+const S4=scene('orgV','Animation of the chosen explanation for where gold comes from',s=>DRAW[Or.v](s),{t:calm()?8:0});
+function org(v){Or.v=v;const[g,t,b,p]=ORG[v];$('orgG').textContent=g;$('orgG').className='sw-gold__tag'+(b?' sw-gold__tag--belief':'');$('orgT').textContent=t;$('orgP').innerHTML=p;S4.t=calm()?{stars:8,russell:12.5,alchemy:5.6,lab:3.4}[v]:0;redraw(S4)}
+seg('orgS',org);org('stars');
+{const P=[[1,0,'H'],[2,1.11],[4,7.07,'He'],[12,7.68],[16,7.98],[28,8.45],[40,8.55],[56,8.79,'Iron'],[62,8.79],[90,8.71],[120,8.5],[150,8.26],[180,8.03],[197,7.92,'Gold'],[238,7.57,'Uranium']],X=a=>14+a*1.36,Y=e=>178-e*17.2;
+svg('bind',`<path d="M${P.map(p=>X(p[0])+' '+Y(p[1])).join('L')}" fill="none" stroke="${C.acc}" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 180H352" stroke="${C.line}"/>`
+ +P.filter(p=>p[2]).map(p=>{const g=p[2]==='Gold',f=p[2]==='Iron';return`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${g||f?6:4}" fill="${g?C.au:f?C.fe:C.acc}"/>`+T(p[2],X(p[0])+(p[2]==='H'?10:p[2]==='He'?9:g?-6:p[2]==='Uranium'?-12:0),Y(p[1])+(p[2]==='H'?-6:p[2]==='He'?6:p[2]==='Uranium'?24:-13),p[2].length>2?'text-anchor="middle"':'')}).join('')
+ +T('energy given out',96,112,`fill="${C.mute}" class="m"`)+`<path d="M88 108l-34-40m0 9v-9h9" fill="none" stroke="${C.mute}" stroke-width="1.5"/>`+T('light nuclei',12,200,'class="m"')+T('heavy nuclei',350,200,'class="m" text-anchor="end"'))}
+
+/* ---------- 5. signs ---------- */
+{const g=C.au,V=s=>`<svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="${g}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`,ray=(n,a,b,w=4,o=0)=>Array.from({length:n},(_,i)=>{const t=(i+o)/n*TAU;return`<path d="M${60+a*cos(t)} ${60+a*sin(t)}L${60+b*cos(t)} ${60+b*sin(t)}" stroke-width="${w}"/>`}).join('');
+const mane=(c,r,n)=>Array.from({length:n},(_,i)=>{const t=i/n*TAU;return`<ellipse cx="${60+r*cos(t)}" cy="${58+r*sin(t)}" rx="15" ry="9" transform="rotate(${t*180/PI} ${60+r*cos(t)} ${58+r*sin(t)})" fill="${c}" stroke="#0c0e12" stroke-width="2"/>`}).join('');
+const face=(c,d)=>`<circle cx="40" cy="36" r="8" fill="${c}" stroke="none"/><circle cx="80" cy="36" r="8" fill="${c}" stroke="none"/><path d="M60 28c20 0 27 13 25 29-1 13-12 27-25 27S36 70 35 57c-2-16 5-29 25-29z" fill="${c}" stroke="none"/><g stroke="${d}" stroke-width="3"><path d="M46 50q4-4 9 0M65 50q5-4 9 0M52 46l3 14M68 46l-3 14"/><path d="M54 61h12l-6 7z" fill="${d}"/></g>`;
+const SG=[['Circle and dot','Sol, the Sun. The sign for gold in alchemy and still the sign for the Sun in astronomy. Its dotted form spread in the Renaissance.',V(`<circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="6" fill="${g}"/>`)],
+['Disc with one ray','An older sign for both Sun and gold, found in Greek lists of the metals.',V(`<circle cx="52" cy="68" r="32"/><path d="M75 45L104 16"/>`)],
+['The king','Gold was the king of metals and silver the queen. Pictures of their wedding stood for joining opposites.',V(`<path d="M24 92V40l20 22 16-34 16 34 20-22v52z" fill="rgba(244,191,117,.18)"/><path d="M24 104h72"/><circle cx="24" cy="34" r="4" fill="${g}"/><circle cx="60" cy="21" r="4" fill="${g}"/><circle cx="96" cy="34" r="4" fill="${g}"/>`)],
+['The lion','King of beasts, and in astrology the sign the Sun rules. Some writers read the red lion as gold itself, others as sulphur.',V(mane('#c8643c',36,14)+face(g,'#5a3412')+`<path d="M60 68v5m-9 3q9 5 18 0" stroke="#5a3412" stroke-width="3"/>`)],
+['The green lion','A green lion eats the Sun in the Rosary of the Philosophers, printed in 1550. It is often read as acid dissolving gold.',V(mane('#3f7d56',36,14)+face('#7fbf8c','#17402a')+`<circle cx="60" cy="84" r="15" fill="${g}" stroke="#17402a" stroke-width="3"/>`+Array.from({length:7},(_,i)=>{const t=.2+i/6*2.74;return`<path d="M${60+20*cos(t)} ${84+20*sin(t)}l${8*cos(t)} ${8*sin(t)}" stroke-width="3.5"/>`}).join(''))],
+['Sunday','Seven metals were matched to seven “planets”, and each of those has a day. Gold got the Sun, and so Sunday.',V(ray(7,25,46,4)+`<circle cx="60" cy="60" r="17" fill="${g}"/>`)]];
+$('signs').innerHTML=SG.map(([t,p,s])=>`<div>${s}<h3>${t}</h3><p>${p}</p></div>`).join('')}
+
+/* ---------- 6. Egypt ---------- */
+{const g=C.au,d='#b9803a',b='#2f62b8',r='#b4493a';let s=`<defs><linearGradient id="ngr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a3"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>`;
+s+=`<path d="M46 186C52 252 116 262 180 262s128-10 134-76h-26c-8 38-54 46-108 46s-100-8-108-46z" fill="url(#ngr)"/><path d="M46 186l-20-8m288 8l20-8" stroke="${g}" stroke-width="6" stroke-linecap="round"/><path d="M58 196c14 42 66 52 122 52s108-10 122-52" fill="none" stroke="${b}" stroke-width="5"/>`;
+for(let i=0;i<7;i++){const x=120+i*20,y=262-abs(i-3)*1.2;s+=`<path d="M${x} ${y}v12" stroke="${g}" stroke-width="3"/><circle cx="${x}" cy="${y+18}" r="6" fill="${i%2?r:g}"/>`}
+s+=`<g stroke-linejoin="round"><path d="M176 40c20-4 36 8 37 27 1 12-4 19-3 28 14 14 34 50 60 92l-26-7c-18-6-34-8-46-20-8 8-20 10-30 6-22-10-32-36-26-62 2-10 9-18 10-27-3-4-6-6-6-10 1-14 14-25 30-27z" fill="url(#ngr)"/><path d="M204 96c12 16 30 48 52 82-30-8-60-30-66-62z" fill="${b}"/><path d="M206 116l34 52m-42-42l22 34" stroke="${g}" stroke-width="3"/><path d="M148 66c-9 3-13 9-11 18 5-3 11-4 17-3" fill="#3a2a14"/><circle cx="170" cy="62" r="5.5" fill="#1b1408"/><path d="M160 60q10-9 24 0M170 68v13m6-13q4 9 13 9" fill="none" stroke="#1b1408" stroke-width="3" stroke-linecap="round"/><path d="M174 164v22m22-20v20" stroke="${d}" stroke-width="7"/><path d="M158 187h28m-4 0h30" stroke="${d}" stroke-width="6" stroke-linecap="round"/></g><circle cx="180" cy="20" r="15" fill="${r}" stroke="${g}" stroke-width="3"/>`;
+svg('nebu',s);
+$('tut').innerHTML=[['Mask',10.23],['Inner coffin',110.4]].map(([n,k])=>`<div><span>${n}</span><i style="width:${k/110.4*100}%;background:${g}"></i><b>${k} kg</b></div>`).join('')}
+
+/* ---------- facts ---------- */
+const man=(x,y,h,c=C.ink)=>`<g transform="translate(${x} ${y}) scale(${h/100})" fill="${c}"><circle cx="0" cy="-91" r="9"/><path d="M-13-78h26l4 36h-7l-2 42h-7v-38h-2V0h-7l-2-42h-7z"/></g>`;
+const iso=(x,y,a,c,o='')=>{const u=a*.866,v=a*.5,sh=(k)=>{const q=hex(c).map(n=>floor(min(1,n*k)*255));return`rgb(${q})`};return`<g ${o}><path d="M${x} ${y}l${u} ${-v}v${-a}l${-u} ${v}z" fill="${sh(.62)}"/><path d="M${x} ${y}l${-u} ${-v}v${-a}l${u} ${v}z" fill="${sh(.86)}"/><path d="M${x} ${y-a}l${u} ${-v}l${-u} ${-v}l${-u} ${v}z" fill="${sh(1.12)}"/></g>`};
+svg('cube',iso(158,236,118,C.au)+man(300,236,118*1.75/22.6)+`<path d="M286 236h30" stroke="${C.mute}"/>`+T('a person',300,254,'text-anchor="middle" class="m"')+T('22.6 m',44,130,'text-anchor="end" font-weight="600"')+`<path d="M50 ${177-116}v114" stroke="${C.mute}"/>`);
+function leaf(){const v=+$('thick').value/100,t=10**(-3+v*-4.28),a=31.1035/19.3*1e-6/t,side=sqrt(a),px=42,S=side*px;
+  const f=t>=1e-4?(t*1000).toFixed(1)+' mm':t>=1e-6?(t*1e6).toFixed(0)+' µm':(t*1e9).toFixed(0)+' nm';$('thickO').textContent=f+' thick';
+  svg('leaf',`<rect x="${20}" y="${236-S}" width="${S}" height="${S}" fill="${C.au}" opacity="${t<2e-7?.82:1}"/><path d="M10 236h340" stroke="${C.line}"/>`+man(310,236,1.75*px)+T(side<1?`${(side*100).toFixed(0)} cm`:`${side.toFixed(1)} m`,20+S/2,S>40?236-S/2+5:226-S,`text-anchor="middle" font-weight="600" ${S>40?'style="fill:#1b1408"':''}`));
+  $('leafP').textContent=`One troy ounce (31.1 g) covers ${a<1?(a*1e4).toFixed(0)+' square centimetres':a.toFixed(1)+' square metres'}. Ordinary gold leaf is about 100 nm thick. The often-quoted limit, one square metre per gram, works out at about 52 nm.`}
+$('thick').addEventListener('input',leaf);leaf();
+const Fo={p:[],n:0,acc:0};
+const S5=scene('foilV','Alpha particles fired at a gold foil. Most pass through, a few bend, and very few bounce back.',(s,dt)=>{
+  const x=s.x,{w,h}=s,fx=w*.56,cols=4,rows=5,gy=(h-40)/rows,gx=22;
+  x.fillStyle='rgba(244,191,117,.13)';x.fillRect(fx-gx*2,0,gx*4,h);
+  const N=[];for(let c=0;c<cols;c++)for(let r=0;r<rows;r++)N.push([fx-gx*1.5+c*gx,20+gy*(r+.5+(c%2?.25:-.25))]);
+  for(const n of N){x.strokeStyle='rgba(244,191,117,.22)';x.lineWidth=1;x.beginPath();x.arc(...n,14,0,TAU);x.stroke();dot(x,...n,2.6,C.au)}
+  const add=()=>{const hit=Fo.n++%14===9,n=N[floor(random()*rows)];Fo.p.push({x:-8,y:hit?n[1]+(random()-.5)*3:20+random()*(h-40),vx:190,vy:0,tr:[]})},step=d=>{for(const p of Fo.p){for(const n of N){const dx=p.x-n[0],dy=p.y-n[1],r2=dx*dx+dy*dy;if(r2<700){const f=8e5/(r2+4)**2*d;p.vx+=f*dx;p.vy+=f*dy}}const v=190/hypot(p.vx,p.vy);p.vx*=v;p.vy*=v;p.x+=p.vx*d;p.y+=p.vy*d;p.tr.push([p.x,p.y]);if(p.tr.length>26&&dt)p.tr.shift()}Fo.p=Fo.p.filter(p=>p.x>-30&&p.x<w+60&&p.y>-60&&p.y<h+60||!dt)};
+  if(dt){Fo.acc+=dt*7;while(Fo.acc>1){Fo.acc--;add()}for(let i=0;i<4;i++)step(dt/4)}else{Fo.p=[];Fo.n=0;for(let i=0;i<20;i++)add();for(let i=0;i<520;i++)step(.0045)}
+  x.lineCap='round';for(const p of Fo.p){x.strokeStyle=p.vx<0?'#ff8f6b':'rgba(110,168,254,.75)';x.lineWidth=2;x.beginPath();for(const q of p.tr)x.lineTo(...q);x.stroke();if(dt)dot(x,p.x,p.y,3.4,p.vx<0?'#ff8f6b':'#cfe0ff')}
+  txt(x,'Alpha particles',12,h-16,{a:'left',halo:1});txt(x,'Gold atoms',fx,h-16,{halo:1,c:C.au});
+});
+
+/* ---------- 7. electricity ---------- */
+const MT=[['Silver',C.ag,15.87,10.49],['Copper',C.cu,16.78,8.96],['Gold',C.au,22.14,19.3],['Iron',C.fe,96.1,7.87],['Steel',C.st,143,7.85]];
+const El={old:0,e:MT.map(()=>Array.from({length:26},()=>({u:random(),y:random()*2-1,j:random()*9})))};
+const S6=scene('elV','Five wires of silver, copper, gold, iron and steel. Electrons drift fastest in silver and slowest in steel.',(s,dt)=>{
+  const x=s.x,{w,h}=s,H=h/5,gap=w-74;
+  MT.forEach(([n,c,r],i)=>{const y=H*i+H*.62,R=min(17,H*.23),film=El.old&&i!==2,v=15.87/r*.34*(film?.35:1);
+    x.fillStyle=c+'2e';x.strokeStyle=c;x.lineWidth=1.5;x.beginPath();x.roundRect(12,y-R,gap-16,2*R,6);x.fill();x.stroke();x.beginPath();x.roundRect(gap+4,y-R,w-gap-16,2*R,6);x.fill();x.stroke();
+    if(film){x.fillStyle=i>2?'#8a4a2a':i?'#3f6b57':'#2b2d33';x.fillRect(gap-6,y-R-2,12,2*R+4)}
+    for(let k=0;k<w/26;k++){const px=26+k*26;if(px<w-16&&abs(px-gap)>12)dot(x,px,y+(k%2?-R*.45:R*.45),2.4,c+'88')}
+    for(const e of El.e[i]){e.u=(e.u+v*dt*(.8+.4*sin(s.t*3+e.j)))%1;const px=14+e.u*(w-28);dot(x,px,y+R*.72*sin(e.y*3+s.t*(5+e.j*.4)*.8+e.u*20),3,'#fff')}
+    txt(x,n,12,y-R-12,{a:'left',w:600,c})
+  });txt(x,'contact',gap,14,{c:C.mute,s:13});
+});
+const elT=()=>{$('elP').textContent=El.old?'Now look at the join. Silver has tarnished, copper has oxidised and iron has rusted, and each film gets in the way. Gold stays bare. That is why plugs and chip contacts are gold-plated: the metal only has to touch well, for years. The slowdown shown here is an illustration, not a measurement.':'Try ageing the contacts to see why plugs are plated with gold anyway.'};
+seg('elS',v=>{El.old=+v;elT();redraw(S6)});elT();
+$('elB').innerHTML=MT.map(([n,c,r])=>`<div><span>${n}</span><i style="width:${1587/r}%;background:${c}"></i><b>${(1587/r).toFixed(0)}%</b></div>`).join('');
+
+/* ---------- 8. magnetism ---------- */
+const S7=scene('magV','A magnet between a hanging gold ball and a hanging iron ball. The gold leans very slightly away and the iron swings in.',(s,dt)=>{
+  const x=s.x,{w,h}=s,q=+$('magD').value/100,cx=w/2,cy=h*.6,L=cy-14,mw=26,mh=74;
+  const gx=w*.2,ix=w*.8,ga=-.1*q,ia=min(.95,2.2*q*q)*atan2(ix-cx-mw-21,L)*.98;
+  x.lineWidth=1.3;for(const sd of[-1,1])for(let i=1;i<6;i++){const r=18*i+8*i*i*.35;x.strokeStyle=`rgba(110,168,254,${(.6-.08*i)*(.15+q)})`;x.beginPath();x.ellipse(cx+sd*(mw/2+r*.5),cy,r*.62,mh/2+r*.42,0,0,TAU);x.stroke()}
+  if(dt)for(const sd of[-1,1])for(let i=1;i<6;i++){const r=18*i+8*i*i*.35,a=sd*(s.t*1.1+i);x.globalAlpha=.8*q;dot(x,cx+sd*(mw/2+r*.5)+r*.62*cos(a),cy+(mh/2+r*.42)*sin(a),2.2,'#cfe0ff')}x.globalAlpha=1;
+  x.fillStyle='#c9473c';x.fillRect(cx-mw/2,cy-mh/2,mw,mh/2);x.fillStyle='#3a6fd8';x.fillRect(cx-mw/2,cy,mw,mh/2);txt(x,'N',cx,cy-mh/4,{w:600});txt(x,'S',cx,cy+mh/4,{w:600});
+  x.strokeStyle=C.line;x.beginPath();x.moveTo(0,14);x.lineTo(w,14);x.stroke();
+  const hang=(X,a,c)=>{const px=X+L*sin(a),py=14+L*cos(a);x.setLineDash([3,5]);x.strokeStyle=C.line;x.beginPath();x.moveTo(X,14);x.lineTo(X,cy);x.stroke();x.setLineDash([]);x.strokeStyle=C.mute;x.beginPath();x.moveTo(X,14);x.lineTo(px,py);x.stroke();ball(x,px,py,18,c);return px};
+  hang(gx,ga,C.au);hang(ix,-ia,C.fe);txt(x,'Gold: pushed away',10,h-32,{a:'left',c:C.au,halo:1});txt(x,'(hugely exaggerated)',10,h-14,{a:'left',c:C.mute,s:13,halo:1});txt(x,'Iron: pulled in',w-10,h-32,{a:'right',halo:1});
+});
+const magT=()=>{$('magO').textContent=$('magD').value+'%'};$('magD').addEventListener('input',()=>{magT();redraw(S7)});magT();
+const Dr={y:[0,0,0],v:[0,0,0],wait:0};
+const PL=[['Plastic','#5a6072',0],['Gold',C.au,1/22.14],['Copper',C.cu,1/16.78]];
+const S8=scene('dropV','Three magnets dropped beside plastic, gold and copper plates. The ones beside metal fall slowly.',(s,dt)=>{
+  const x=s.x,{w,h}=s,top=44,bot=h-40,cw=w/3;
+  if(dt){let done=true;PL.forEach((p,i)=>{for(let k=0;k<8;k++){const g=2.6;Dr.v[i]+=(g-p[2]*300*Dr.v[i])*dt/8;Dr.y[i]=min(1,Dr.y[i]+Dr.v[i]*dt/8)}if(Dr.y[i]<1)done=false});if(done&&(Dr.wait+=dt)>1.6)drop()}
+  else Dr.y=[1,.36,.28];
+  PL.forEach(([n,c,k],i)=>{const X=cw*i+cw/2,px=X+16,my=lerp(top+18,bot-20,Dr.y[i]);x.fillStyle=c+'55';x.strokeStyle=c;x.lineWidth=1.5;x.beginPath();x.roundRect(px,top,16,bot-top,3);x.fill();x.stroke();
+    if(k&&Dr.y[i]<1)for(const d of[-1,1]){const yy=my+d*26;x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.ellipse(px+8,yy,7,16,0,0,TAU);x.stroke();const a=(s.t*6)*d;dot(x,px+8+7*cos(a),yy+16*sin(a),3,C.acc)}
+    x.fillStyle='#c9473c';x.fillRect(X-22,my-18,28,18);x.fillStyle='#3a6fd8';x.fillRect(X-22,my,28,18);
+    txt(x,n,X,20,{w:600});if(k&&Dr.y[i]<1){x.strokeStyle='#8fd0a5';x.lineWidth=3;x.beginPath();x.moveTo(X-34,my+16);x.lineTo(X-34,my-16);x.moveTo(X-40,my-9);x.lineTo(X-34,my-17);x.lineTo(X-28,my-9);x.stroke()}});
+  x.strokeStyle=C.line;x.beginPath();x.moveTo(0,bot);x.lineTo(w,bot);x.stroke();txt(x,'White loops: eddy currents. Green arrow: the push back.',w/2,h-18,{c:C.mute,s:w<380?12.5:14});
+});
+function drop(){Dr.y=[0,0,0];Dr.v=[0,0,0];Dr.wait=0;redraw(S8)}
+$('dropB').addEventListener('click',drop);
+
+/* ---------- 9. density ---------- */
+const De={m:0,to:0},DO=[2,0,1,3,4].map(i=>MT[i]);
+const denSvg=$('den');
+function den(){const W=denSvg.clientWidth||360,nar=W<620,U=nar?W/3:W/5,base=nar?172:216,k=min(1.55,U/118),m=ease(De.m);denSvg.setAttribute('viewBox',`0 0 ${W} ${nar?base*2+76:base+64}`);
+  denSvg.innerHTML=DO.map(([n,c,,d],i)=>{const row=nar&&i>2?1:0,X=nar?(row?W/2+(i-3.5)*U:(i+.5)*U):(i+.5)*U,Y=base-20+row*(base+36),a=lerp(10,Math.cbrt(1000/d)*1.75,m)*6.2*k,kg=d;
+    const s1=`${kg} kg`,s2=`${Math.cbrt(1000/d).toFixed(1)} cm`;return iso(X,Y,a,c)+`<text x="${X}" y="${Y+22}" text-anchor="middle" font-size="16" font-weight="600">${n}</text><text x="${X}" y="${Y+42}" text-anchor="middle" font-size="15" class="m">${De.to?s2+' wide':s1}</text>`}).join('');
+  $('denP').textContent=De.to?'One kilogram of each, drawn 1.75 times larger than in the other view. A kilo of gold is a cube only 3.7 cm wide. The same kilo of steel needs more than twice the space.':'Each cube is 10 cm wide. The gold one weighs 19.3 kg, nearly twice the silver and about two and a half times the iron or steel.'}
+{let w=0;new ResizeObserver(()=>{const n=denSvg.clientWidth;if(n!==w){w=n;requestAnimationFrame(den)}}).observe(denSvg.parentElement)}
+seg('denS',v=>{De.to=+v;if(calm()){De.m=De.to;return den()}const a=De.m,t0=performance.now(),f=t=>{const u=min(1,(t-t0)/600);De.m=lerp(a,De.to,u);den();if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+function tub(){const p=+$('mix').value/100,V=1000*((1-p)/19.3+p/10.49),V0=1000/19.3,k=min(1,V/95.4);$('mixO').textContent=`${p*100|0}%`;
+  const c=[lerp(244,201,p),lerp(191,211,p),lerp(117,230,p)].map(floor),lev=150-98*k*.9;
+  svg('tub',`<path d="M20 74v112q0 14 14 14h140q14 0 14-14V74" fill="none" stroke="${C.mute}" stroke-width="4"/><path d="M22 82h164v104q0 12-12 12H34q-12 0-12-12z" fill="#2f62b8" opacity=".55"/><g transform="translate(104 150)"><path d="M-40 26v-46l18 20 22-32 22 32 18-20v46z" fill="rgb(${c})"/><path d="M-40 34h80" stroke="rgb(${c})" stroke-width="7" stroke-linecap="round"/></g>
+  <path d="M188 80q26 0 28 22v20" fill="none" stroke="#4f8fe8" stroke-width="5"/><path d="M200 60v0M236 60v126q0 10 10 10h60q10 0 10-10V60" fill="none" stroke="${C.mute}" stroke-width="4"/><path d="M216 122q0 4 20 4" fill="none"/><path d="M238 ${188-V*1.12}h76V186q0 8-8 8h-60q-8 0-8-8z" fill="#4f8fe8" opacity=".8"/><path d="M232 ${188-V0*1.12}h88" stroke="${C.au}" stroke-width="2" stroke-dasharray="5 4"/>`
+  +T('1 kg crown',104,60,'text-anchor="middle"')+T(V.toFixed(0)+' ml',276,50,'text-anchor="middle" font-weight="600" style="font-size:18px"')+T('pure gold',276,212,`text-anchor="middle" style="fill:${C.au}"`));
+  $('mixP').textContent=`A crown of pure gold weighing 1 kg pushes out 52 ml. ${p?`With ${p*100|0}% silver it pushes out ${V.toFixed(0)} ml.`:'Slide in some silver and watch the level.'}`}
+$('mix').addEventListener('input',tub);tub();
+}
+</script>
+{% endraw %}
