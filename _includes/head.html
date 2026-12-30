@@ -16,7 +16,7 @@
 
   {% feed_meta %}
 
-  {% if site.cloudflare_analytics_token and site.cloudflare_analytics_token != "" %}
+  {% if site.cloudflare_analytics_token and site.cloudflare_analytics_token != "" and page.analytics != false %}
   <!-- Cloudflare Web Analytics: no cookies, nothing stored in the browser -->
   <script
     defer
@@ -25,7 +25,7 @@
   ></script>
   {% endif %}
 
-  {% if site.analytics_id and site.analytics_id != "" %}
+  {% if site.analytics_id and site.analytics_id != "" and page.analytics != false %}
   <!-- Google tag (gtag.js) -->
   <script
     async

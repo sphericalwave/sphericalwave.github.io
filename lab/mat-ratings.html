@@ -1,0 +1,34 @@
+---
+layout: page
+title: Mat Ratings
+permalink: /lab/mat-ratings/
+image: /public/lab/mat-ratings.jpg
+analytics: false
+description: "Elo ratings for a jiu-jitsu team, kept in your own browser. Pick two people, tap who won and watch the ratings move, or try a simulated team of 48 from white belt to black."
+---
+{% comment %} People type real names here, so this page leaves out analytics (analytics: false, read by _includes/head.html). {% endcomment %}
+
+<div class="sw-home sw-math">
+
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Jiu-jitsu</span>
+    </span>
+    <h1 class="sw-home__title">Mat Ratings</h1>
+    <p class="sw-home__lead">Elo ratings for a jiu-jitsu team. Pick two people, tap who won, and points move from one to the other. Add your own team, or try the sample: 48 made-up people from white belt to black, rated by simulated matches.</p>
+  </section>
+
+</div>
+
+<style>
+  #mat { margin: 1.5rem 0; position: relative; z-index: 1; }
+  #mat iframe { display: block; width: 100%; height: 480px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; background: #101114; box-sizing: content-box; max-width: calc(100% - 2px); }
+  #mat p { margin: .75rem 0 0; text-align: center; }
+</style>
+<div id="mat">
+  <iframe src="/public/lab/mat-ratings/" title="Mat Ratings" allow="clipboard-write; web-share"></iframe>
+  <p>At the gym, <a href="/public/lab/mat-ratings/">open it full screen</a>. Names stay in your browser, and this page has no analytics.</p>
+</div>
+
+{% include lab_related.html %}
