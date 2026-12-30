@@ -26,7 +26,7 @@
   .step { width:34px; padding:0; }
   .views { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:12px; }
   .levels { grid-template-columns:1fr 1fr; margin-top:0; } .levels button { padding:0; }
-  .levels button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .levels button[aria-pressed=true], #seasons button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
   #checks { margin-top:10px; padding:8px 10px; border-radius:6px; background:#e4f0e6; }
   #checks.bad { background:#fbe6dc; } #checks ul { margin:4px 0 0; padding-left:18px; }
   #picked { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); display:none; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 8px 8px 14px; box-shadow:0 2px 10px #0002; white-space:nowrap; }
@@ -40,6 +40,9 @@
   #status { position:absolute; right:216px; top:16px; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px 12px; display:none; max-width:60%; }
   #help { position:absolute; right:12px; bottom:12px; display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink); background:#ffffffd9; border-radius:8px; padding:5px 6px 5px 10px; }
   #help button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  #flow { position:absolute; left:12px; top:12px; max-width:min(300px, 60%); background:#ffffffe6; border-radius:8px; padding:8px 12px; pointer-events:none; }
+  #flow[hidden] { display:none; } #flow b { display:block; } #flow i, #flowRows i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
+  #flowRows { margin-top:8px; } #flowRows div { display:flex; justify-content:space-between; gap:8px; padding:2px 0; } #flowRows p { margin:6px 0 0; }
   .tag { font-size:11px; line-height:1.25; text-align:center; background:#ffffffd9; border-radius:4px; padding:1px 4px; color:var(--ink); white-space:nowrap; }
   .tag div { display:none; } .plan .tag div { display:block; }
   @media (max-width:760px) {  /* phone: model on top, controls scroll below */
@@ -61,6 +64,10 @@
   <h1>Two-Storey House</h1>
   <div id="area" class="muted"></div>
   <div class="views" id="views"></div>
+  <h2>Heat flow</h2>
+  <div class="views" id="seasons" role="group" aria-label="Heat flow" style="grid-template-columns:repeat(3,1fr);margin-top:0">
+    <button data-season="" style="padding:0">Off</button><button data-season="winter" style="padding:0">Winter</button><button data-season="summer" style="padding:0">Summer</button></div>
+  <div id="flowRows" aria-live="polite"></div>
   <h2>Level</h2>
   <div class="views levels" id="levels" role="group" aria-label="Level"></div>
   <h2>Show</h2>
@@ -73,6 +80,7 @@
 </div>
 <div id="stage">
   <div id="labels"></div>
+  <div id="flow" hidden></div>
   <div id="help"><span>Right-drag orbits · middle-drag or Ctrl + right-drag slides · scroll zooms · left-drag:</span>
     <button id="orbit">Orbit</button><button id="slide">Slide</button></div>
   <div id="cube">
@@ -88,7 +96,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { toCreasedNormals, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 const $ = id => document.getElementById(id);
@@ -98,8 +106,8 @@ const stage = $('stage');
 
 // What is hidden survives rebuilds and page reloads
 const saved = JSON.parse(localStorage.getItem('two-storey-house') || '{}');
-const ui = { off: new Set(saved.off || []), hidden: new Set(saved.hidden || []), cut: saved.cut ?? null, level: saved.level || 'all' };
-const save = () => localStorage.setItem('two-storey-house', JSON.stringify({ off: [...ui.off], hidden: [...ui.hidden], cut: ui.cut, level: ui.level }));
+const ui = { off: new Set(saved.off || []), hidden: new Set(saved.hidden || []), cut: saved.cut ?? null, level: saved.level || 'all', season: new URLSearchParams(location.search).get('season') ?? saved.season ?? '' };
+const save = () => localStorage.setItem('two-storey-house', JSON.stringify({ off: [...ui.off], hidden: [...ui.hidden], cut: ui.cut, level: ui.level, season: ui.season }));
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(devicePixelRatio);
@@ -111,7 +119,8 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color('#dfe8eb');
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.45;
-scene.add(new THREE.HemisphereLight('#ffffff', '#9a9486', 1.1));
+const skyLight = new THREE.HemisphereLight('#ffffff', '#9a9486', 1.1);
+scene.add(skyLight);
 const sun = new THREE.DirectionalLight('#fff1da', 2.6);
 sun.position.set(-20, 60, 41); sun.target.position.set(10, 0, -4);
 sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
@@ -290,7 +299,7 @@ $('isometric').onclick = () => { cubeMenu(false); lookFrom(new THREE.Vector3(1, 
 $('fit').onclick = () => {
   cubeMenu(false);
   const box = new THREE.Box3();  // the buildings, not the whole lawn
-  for (const o of group.children) if (o.visible && !o.isCSS2DObject && o.userData.layer !== 'site') box.expandByObject(o);
+  for (const o of group.children) if (o.visible && !o.isCSS2DObject && o !== flakes && o.userData.layer !== 'site') box.expandByObject(o);
   if (box.isEmpty()) return;
   const ball = box.getBoundingSphere(new THREE.Sphere()), dir = camera.position.clone().sub(controls.target).normalize();
   controls.target.copy(ball.center);
@@ -321,14 +330,16 @@ function refresh() {
   $('cutText').textContent = cut >= max ? 'full height' : `${cut} ft`;
   for (const o of group.children) {
     const level = o.userData.level;
+    if (o === flakes) continue;
     if (o.isCSS2DObject) { o.visible = inside && !ui.off.has('labels') && level === floor; continue; }
     const there = (!level || ui.level === 'all' || level === ui.level) && !(floor === 'main' && level === 'second' && cut < max);  // cut the main floor: lift the one above off
     const mats = looks(o), plane = mats[0].clippingPlanes?.[0];
     if (plane) plane.constant = cut < max && level === floor ? cut * FT + o.userData.z0 : 1000;
     const roofOff = o.userData.layer === 'roof' && inside;
     o.visible = there && !roofOff && !ui.off.has(o.userData.layer) && !ui.hidden.has(o.name);
-    for (const m of mats) m.emissive.set(selected && o.name === selected.name ? '#1d6480' : m.userData.glow || '#000000');
+    for (const m of mats) m.emissive.set(selected && o.name === selected.name ? '#1d6480' : o.userData.layer === 'glass' && ui.season === 'winter' ? '#e8851f' : m.userData.glow || '#000000');
   }
+  showArrows(inside, floor, cut < max ? cut * FT + model.floorZ[floor] : Infinity);
   if (selected && !selected.visible) selected = null;
   $('picked').style.display = selected ? 'flex' : 'none';
   $('pickedName').textContent = selected?.name ?? '';
@@ -428,6 +439,171 @@ function buildScene() {
     const t = new CSS2DObject(el); t.position.set(l.x, l.y + 0.3, l.z); t.userData.level = l.level; group.add(t);
   }
   scene.add(group);
+  model.floorZ = Object.fromEntries(model.labels.map(l => [l.level, l.y]));
+  flakes = arrows = null;  // made again when a season is picked
+}
+
+// ---- Heat flow: winter and summer. Numbers and arrow paths come from flows.py ----
+const LOOKS = {
+  '': { sky: '#dfe8eb', light: '#fff1da', power: 2.6, ambient: 1.1, room: .45, sun: [-30, 60, 45] },
+  winter: { sky: '#c3ced8', light: '#f0f4ff', power: 2, ambient: 1.35, room: .4, sun: [-30, 38, 45], fog: [45, 150] },
+  summer: { sky: '#8fc9ee', light: '#ffe9bf', power: 3.4, ambient: 1.1, room: .5 },
+};
+const HUES = { heat: '#ff5a1f', out: '#a21caf', cool: '#1583e6' };
+const kindOf = k => k === 'out' || k === 'cool' ? k : 'heat';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let flows = null, arrows = null, flakes = null, extras = null, clock = 0, onScreen = true;
+new IntersectionObserver(e => { onScreen = e.at(-1).isIntersecting; }).observe(stage);
+
+// Snow lies on whatever faces up: the same triangles, raised, with a skirt down the open edges
+function snowOn(o, depth, keep = () => true) {
+  const p = o.geometry.attributes.position.array, run = o.geometry.groups[0], out = [], edges = new Map();
+  const key = v => v.map(c => Math.round(c * 500)).join();
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const rise = v => depth * (1 + .25 * Math.sin(v[0] * 1.7) * Math.cos(v[2] * 1.3));
+  const up = v => [v[0], v[1] + rise(v), v[2]];
+  for (let i = run ? run.start * 3 : 0, end = run ? (run.start + run.count) * 3 : p.length; i < end; i += 9) {
+    const t = [0, 3, 6].map(k => [p[i + k], p[i + k + 1], p[i + k + 2]]);
+    a.set(...t[0]); b.set(...t[1]).sub(a); c.set(...t[2]).sub(a);
+    if (b.cross(c).normalize().y < .5 || !keep((t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][2] + t[1][2] + t[2][2]) / 3)) continue;
+    out.push(...t.flatMap(up));
+    for (const [u, v] of [[t[0], t[1]], [t[1], t[2]], [t[2], t[0]]]) {
+      const back = key(v) + '|' + key(u);
+      if (edges.has(back)) edges.delete(back); else edges.set(key(u) + '|' + key(v), [u, v]);
+    }
+  }
+  for (const [u, v] of edges.values()) out.push(...u, ...v, ...up(v), ...u, ...up(v), ...up(u));
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
+  const m = new THREE.Mesh(toCreasedNormals(g, .7), new THREE.MeshStandardMaterial({ color: '#fafcff', roughness: .85 }));
+  m.receiveShadow = true; m.userData.snow = true; o.add(m);
+}
+function layDownSnow() {
+  const cleared = (x, z) => (x > -.3 && x < 6.5 && z > 3.2) || (x > -.4 && x < 7.2 && z < -8.5 && z > -14.4);  // driveway shovelled, patio under the deck
+  const depth = { 'Roof 1': .2, 'Lawn': .17, 'Deck': .14, 'Raised bed soil': .16, 'Chimney cap': .12, 'Heat pump': .1 };
+  for (const o of group.children) if (depth[o.name] && !o.children.some(c => c.userData.snow)) snowOn(o, depth[o.name], o.name === 'Lawn' ? (x, z) => !cleared(x, z) : undefined);
+}
+function startFlakes() {
+  const n = 2600, at = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) at.set([-22 + Math.random() * 58, -3 + Math.random() * 19, -30 + Math.random() * 50], i * 3);
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const x = c.getContext('2d'), soft = x.createRadialGradient(16, 16, 2, 16, 16, 15); soft.addColorStop(0, '#fff'); soft.addColorStop(1, '#fff0');
+  x.fillStyle = soft; x.fillRect(0, 0, 32, 32);
+  flakes = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(at, 3)),
+    new THREE.PointsMaterial({ map: new THREE.CanvasTexture(c), size: .2, transparent: true, depthWrite: false, fog: false }));
+  flakes.frustumCulled = false; group.add(flakes); flakes.userData.layer = 'flakes'; flakes.name = 'Snowflakes';
+}
+function fall(dt) {
+  const p = flakes.geometry.attributes.position, a = p.array;
+  for (let i = 0; i < a.length; i += 3) {
+    a[i + 1] -= dt * (.9 + (i % 7) * .08); a[i] += dt * .35 * Math.sin(clock + i);
+    const indoors = a[i] > 0 && a[i] < 13.8 && a[i + 2] < 3.3 && a[i + 2] > -9.9 && a[i + 1] < 5;
+    if (a[i + 1] < -3 || indoors) a[i + 1] = 16;
+  }
+  p.needsUpdate = true;
+}
+
+function buildArrows() {
+  if (arrows) { scene.remove(arrows); arrows.geometry.dispose(); }
+  const list = flows[ui.season].arrows, above = new THREE.Raycaster(), roof = group.children.filter(o => o.name === 'Roof 1');
+  const shaft = new THREE.CylinderGeometry(.028, .028, .3, 6).translate(0, -.12, 0), tip = new THREE.ConeGeometry(.085, .2, 8).translate(0, .12, 0);
+  arrows = new THREE.InstancedMesh(mergeGeometries([shaft, tip]), new THREE.MeshBasicMaterial({ toneMapped: false, fog: false }), list.length);
+  arrows.frustumCulled = false;
+  arrows.userData.paths = list.map(([level, kind, flat], i) => {
+    let pts = []; for (let k = 0; k < flat.length; k += 3) pts.push(new THREE.Vector3(flat[k], flat[k + 1], flat[k + 2]));
+    if (kind === 'roof') {  // heights are above the roof
+      above.set(new THREE.Vector3(pts[0].x, 20, pts[0].z), new THREE.Vector3(0, -1, 0));
+      const y = above.intersectObjects(roof, false)[0]?.point.y ?? 5; pts.forEach(q => q.y += y + (ui.season === 'winter' ? .2 : 0));
+    }
+    const far = [0]; pts.forEach((q, k) => { if (k) far.push(far[k - 1] + q.distanceTo(pts[k - 1])); });
+    arrows.setColorAt(i, new THREE.Color(HUES[kindOf(kind)]));
+    return { level, kind, pts, far, phase: Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, top: kind === 'out' ? pts[1].y : Math.max(pts[0].y, pts.at(-1).y), on: true };
+  });
+  scene.add(arrows);
+}
+const mat = new THREE.Matrix4(), spin = new THREE.Quaternion(), way = new THREE.Vector3(), spot = new THREE.Vector3(), size = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+function moveArrows() {
+  arrows.userData.paths.forEach((a, i) => {
+    const long = a.far.at(-1), t = (a.phase + clock * .55 / long) % 1, d = t * long;
+    let k = 1; while (k < a.far.length - 1 && a.far[k] < d) k++;
+    way.subVectors(a.pts[k], a.pts[k - 1]).normalize();
+    spot.copy(a.pts[k - 1]).addScaledVector(way, d - a.far[k - 1]);
+    size.setScalar(a.on ? (a.kind === 'out' ? 1 : 1.35) * Math.min(1, 5 * t, 5 * (1 - t)) : 0);
+    arrows.setMatrixAt(i, mat.compose(spot, spin.setFromUnitVectors(UP, way), size));
+  });
+  arrows.instanceMatrix.needsUpdate = true;
+}
+function showArrows(inside, floor, top) {
+  if (!arrows) return;
+  for (const a of arrows.userData.paths) {
+    a.on = ui.season && (ui.level === 'all' || a.level === ui.level) && !(inside && a.kind === 'roof')
+      && !(top < Infinity && (a.level === floor ? a.top > top + .6 && a.kind !== 'out' && a.kind !== 'cool' : ui.level === 'all' && floor === 'main' && a.level === 'second'));
+  }
+  if (flakes) flakes.visible = ui.season === 'winter' && !inside;
+  if (extras) for (const e of extras.children) e.visible = ui.level === 'all' || e.userData.level === ui.level;
+  moveArrows();
+}
+
+// Indoor heads and the pipe covers down the outside wall
+function buildPumps() {
+  if (extras) return;
+  extras = new THREE.Group();
+  const white = new THREE.MeshStandardMaterial({ color: '#f3f3f0', roughness: .5 });
+  const add = (level, w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), white); m.position.set(x, y, z); m.userData.level = level; extras.add(m); };
+  const [, uy, uz] = flows.unit;
+  for (const [level, [x, y, z]] of Object.entries(flows.heads)) {
+    add(level, .22, .3, .85, x - .05, y, z);
+    const x1 = 13.8, low = uy + .15;
+    add(level, .07, Math.abs(y - low) + .08, .08, x1, (y + low) / 2, z); add(level, .07, .08, Math.abs(z - uz) + .08, x1, low, (z + uz) / 2);
+  }
+  scene.add(extras);
+}
+
+const swatch = c => `<i style="background:${c}"></i>`, kw = v => `${v.toFixed(1)} kW`, deg = v => `${v}`.replace('-', '−') + ' °C';
+function showSeason() {
+  const s = ui.season, look = LOOKS[s], f = flows?.[s];
+  for (const b of $('seasons').children) b.setAttribute('aria-pressed', b.dataset.season === s);
+  scene.background.set(look.sky); scene.fog = look.fog ? new THREE.Fog(look.sky, ...look.fog) : null;
+  sun.color.set(look.light); sun.intensity = look.power; skyLight.intensity = look.ambient; scene.environmentIntensity = look.room;
+  const d = s === 'summer' ? new THREE.Vector3(...f.sun).normalize().multiplyScalar(80) : new THREE.Vector3(...look.sun);
+  sun.position.copy(sun.target.position).add(d);
+  for (const o of group.children) for (const c of o.children) if (c.userData.snow) c.visible = s === 'winter';
+  if (extras) extras.visible = s === 'summer';
+  if (arrows) arrows.visible = !!s;
+  $('flow').hidden = !s;
+  if (!s) { $('flowRows').replaceChildren(); return; }
+  const row = ([k, v]) => `<div><span>${k}</span><span>${kw(v)}</span></div>`;
+  if (s === 'winter') {
+    $('flow').innerHTML = `<b>Cold day, ${deg(f.outside)} outside</b>${swatch(HUES.heat)}Heat escaping, whole house: ${kw(f.total)}`;
+    $('flowRows').innerHTML = f.rows.map(row).join('') + `<p class="muted">Each arrow is ${flows.watts} W. Heat lost to the ground is hidden: untick Ground + street to see it.</p>`;
+  } else {
+    $('flow').innerHTML = `<b>Hot afternoon, ${deg(f.outside)} outside</b>${swatch(HUES.heat)}Heat coming in<br>${swatch(HUES.cool)}Cool air inside<br>${swatch(HUES.out)}Heat pumped out, whole house: ${kw(f.out)}`;
+    $('flowRows').innerHTML = f.rows.map(row).join('') + `<p class="muted">Each arrow is ${flows.watts} W. The heat pumps take ${kw(f.cooling)} out of the rooms. What leaves outside also includes moisture and the ${kw(f.power)} of electricity they use. The house itself soaks up the rest until evening. Pick a level to see the cool air.</p>`;
+  }
+}
+async function setSeason(s, move) {
+  ui.season = LOOKS[s] ? s : '';
+  if (ui.season) {
+    try { flows ??= await (await fetch('flows.json')).json(); }
+    catch (e) { console.error(e); ui.season = ''; status('The heat flow did not load. Try again.'); }
+  }
+  if (ui.season) buildArrows();
+  if (ui.season === 'winter') { layDownSnow(); if (!flakes) startFlakes(); }
+  if (ui.season === 'summer') buildPumps();
+  showSeason(); refresh();
+  if (move && ui.season) setView(ui.season === 'summer' ? { at: [8, 0, -5], from: [32, 11, -23] } : { at: [7, .3, -3.5], from: [23, 9, 21] });
+  if (ui.season && !still) { cancelAnimationFrame(ticking); last = performance.now(); ticking = requestAnimationFrame(tick); }
+}
+for (const b of $('seasons').children) b.onclick = () => setSeason(b.dataset.season, true);
+let ticking = 0, last = 0;
+function tick(now) {
+  if (!ui.season) return;
+  ticking = requestAnimationFrame(tick);
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (!onScreen || document.hidden) return;
+  clock += dt; moveArrows();
+  if (flakes?.visible) fall(dt);
+  renderer.render(scene, camera);
 }
 
 function buildPanel() {
@@ -459,7 +635,7 @@ async function load() {
       model = await (await fetch('model.json')).json(); version = v;
       buildScene();
     }
-    if (model) { buildPanel(); refresh(); }
+    if (model) { buildPanel(); refresh(); if (ui.season) await setSeason(ui.season); }
   } catch (e) { console.error(e); status(LIVE ? 'Viewer server is not running. Start it with: uv run python serve.py' : 'The model did not load. Reload the page to try again.'); }
 }
 
@@ -472,7 +648,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   const b = renderer.domElement.getBoundingClientRect();
   pt.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2);
   ray.setFromCamera(pt, camera);
-  const hit = ray.intersectObjects(group.children.filter(o => o.visible && !o.isCSS2DObject), true)
+  const hit = ray.intersectObjects(group.children.filter(o => o.visible && !o.isCSS2DObject && o !== flakes), true)
     .map(h => { while (h.object.parent !== group) h.object = h.object.parent; return h; })
     .find(h => { const p = looks(h.object)[0].clippingPlanes?.[0]; return !p || h.point.y <= p.constant + 1e-4; });
   selected = hit?.object === selected ? null : hit?.object ?? null;
@@ -489,7 +665,8 @@ $('showAll').onclick = () => { ui.hidden.clear(); refresh(); };
 $('cut').oninput = e => { ui.cut = +e.target.value >= +e.target.max ? null : +e.target.value; refresh(); };
 
 await load();
-setView(VIEWS['From above']);
+if (ui.season) setSeason(ui.season, true); else setView(VIEWS['From above']);
+showSeason();
 // Pick up edits saved in house.py
 if (LIVE) setInterval(async () => {
   if (document.hidden) return;
