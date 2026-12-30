@@ -1,0 +1,47 @@
+---
+layout: page
+title: Two-Storey House
+permalink: /lab/house-design/
+image: /public/lab/house-design.jpg
+description: "A residential design study in 3D: walk round the house, take the roof off, cut through the walls and read the floor plans."
+---
+
+<div class="sw-home sw-math">
+
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Design</span>
+    </span>
+    <h1 class="sw-home__title">Two-Storey House</h1>
+    <p class="sw-home__lead">Turn the house, choose a level to lift the roof off, or cut the walls down and look in. The floor plans are below.</p>
+  </section>
+
+</div>
+
+<style>
+  #house, #plans { margin: 1.5rem 0; position: relative; z-index: 1; }
+  #house iframe { display: block; width: 100%; height: min(760px, 82vh); border: 0; border-radius: 16px; background: #dfe8eb; }
+  #house p { margin: .75rem 0 0; text-align: center; }
+  #plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.25rem; }
+  #plans figure { margin: 0; }
+  #plans img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  #plans figcaption { margin-top: .5rem; text-align: center; }
+</style>
+
+<div id="house">
+  <iframe title="3D model of the house" src="/public/lab/house-design/?embed" allow="fullscreen"></iframe>
+  <p><a href="/public/lab/house-design/">Open full screen</a></p>
+</div>
+
+<div class="sw-home sw-math"><h2 id="floor-plans">Floor plans</h2></div>
+<div id="plans">
+  {% assign levels = "main:Main floor,second:Second floor,basement:Basement" | split: "," %}
+  {% for l in levels %}{% assign p = l | split: ":" %}
+  <figure>
+    <a href="/public/lab/house-design/plans/{{ p[0] }}.svg"><img src="/public/lab/house-design/plans/{{ p[0] }}.svg" alt="{{ p[1] }} plan with room names and sizes" width="1030" height="1040" loading="lazy"></a>
+    <figcaption>{{ p[1] }}</figcaption>
+  </figure>{% endfor %}
+</div>
+
+{% include lab_related.html %}

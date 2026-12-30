@@ -55,13 +55,13 @@ description: "Design and build under one contract — CAD drawings, engineered p
     </article>
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
-      <a class="sw-home__pick-media sw-home__pick-media--photo" href="/design-build/9-wheatstone/">
-        <img src="/public/contracting/9-wheatstone.jpg" alt="Stone patio at 9 Wheatstone" loading="lazy">
+      <a class="sw-home__pick-media sw-home__pick-media--photo" href="/design-build/stone-patio/">
+        <img src="/public/contracting/stone-patio.jpg" alt="Stone patio" loading="lazy">
       </a>
-      <span class="sw-home__label">9 Wheatstone</span>
+      <span class="sw-home__label">Stone patio</span>
       <h3>Stone patio</h3>
       <p class="mb-3">A paver patio, curved walkway, and porch step — designed brick by brick in CAD.</p>
-      <a href="/design-build/9-wheatstone/" class="sw-home__btn sw-home__btn--ghost">See the job</a>
+      <a href="/design-build/stone-patio/" class="sw-home__btn sw-home__btn--ghost">See the job</a>
     </article>
 
   </div>
