@@ -34,10 +34,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .seg{display:inline-flex;background:var(--fill);border-radius:10px;padding:3px}
 .seg button{padding:0 14px;min-height:40px;border-radius:8px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
 #bare,#poise{min-height:44px;padding:0 14px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px}#bare[hidden]{display:none}#poise[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
-/* The view cube: click a face, edge or corner to look from there; drag it to orbit. */
-#cube{position:absolute;top:26px;right:30px;width:84px;height:84px;perspective:520px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#cube>div{position:absolute;inset:0;transform-style:preserve-3d}#cube .face{position:absolute;inset:0;display:grid;grid-template:20px 1fr 20px/20px 1fr 20px;background:var(--bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 45%,transparent);backface-visibility:hidden;-webkit-backface-visibility:hidden;opacity:.94}
-#cube button{padding:0;min-width:0;min-height:0;border:0;border-radius:3px;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer}#cube button:hover,#cube button:focus-visible{background:var(--line);color:#fff}
+/* The view cube: click a face, edge or corner to look from there; drag it to orbit; the arrows turn 15 degrees. */
+#cube{position:absolute;right:8px;top:8px;width:200px;height:200px;user-select:none;-webkit-user-select:none}
+#cube canvas{position:absolute;inset:20px;cursor:pointer;touch-action:none}
+#cube button{position:absolute;width:32px;height:32px;min-width:0;min-height:0;padding:0;border:0;background:none;color:var(--soft);font-size:17px;line-height:32px}#cube button:hover,#cube button:focus-visible{color:var(--line)}
+@media(max-width:700px){#cube{transform:scale(.65);transform-origin:top right}#cube button{display:none}}
 #play{min-width:76px;min-height:44px;background:var(--ink);color:var(--bg);border-radius:10px;font-weight:700}
 #scrub{flex:1;min-width:120px;height:44px;accent-color:var(--ink)}
 ul{list-style:none;margin:0;padding:0}li{padding:3px 0;display:flex;gap:9px;align-items:baseline}
@@ -72,13 +73,13 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
  <section>
   <div class="bar"><div class="seg" id="mode" role="group" aria-label="Highlight"><button data-v="muscles">Muscles</button><button data-v="line">Line</button><button data-v="both">Both</button></div>
    <div class="seg" id="rest" role="group" aria-label="Body style"><button data-v="glass">See-through</button><button data-v="figure">Figure</button><button data-v="muscles">All muscles</button><button data-v="bones">Skeleton</button></div><button id="bare"></button><button id="poise" aria-pressed="false" title="Centre of mass, its line to the floor, and the outline of what holds him up">Balance</button></div>
-  <div id="stage"><canvas id="c" aria-label="3D figure performing the movement. Drag to turn."></canvas><div id="cube" role="group" aria-label="View cube"><div></div></div><div id="wait">Unpacking the figure…</div></div>
+  <div id="stage"><canvas id="c" aria-label="3D figure performing the movement. Drag to turn."></canvas><div id="cube" role="group" aria-label="View cube"><button data-turn="0,1" title="Tilt up" style="left:84px;top:0">▲</button><button data-turn="0,-1" title="Tilt down" style="left:84px;bottom:0">▼</button><button data-turn="-1,0" title="Turn left" style="left:0;top:84px">◀</button><button data-turn="1,0" title="Turn right" style="right:0;top:84px">▶</button></div><div id="wait">Unpacking the figure…</div></div>
   <div class="bar"><button id="play">Pause</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position in the rep">
    <div class="seg" id="view" role="group" aria-label="View"><button data-v="best">Best</button><button data-v="0">Front</button><button data-v="90">Side</button><button data-v="180">Back</button></div></div>
  </section>
  <aside><h2 id="name"></h2><div class="seg" id="tab" role="group" aria-label="Panel"><button data-v="anatomy">Anatomy</button><button data-v="loads">Joint loads</button></div><div id="vary" hidden></div><div id="loads"></div><div id="movers"></div>
   <h3>Myofascial line</h3><div class="seg" id="side" role="group" aria-label="Side of the line"><button data-v="both">Both</button><button data-v="left">Left</button><button data-v="right">Right</button></div><div id="lines"></div>
-  <footer><small>Muscle roles and line routes come from AnatomyKit and are still a draft reading, not yet checked against the sources. Lines after Thomas Myers, Anatomy Trains.<br><br>Muscles and bones: BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC Attribution 4.0 International</a>, simplified and posed, with missing muscles added.</small></footer></aside>
+  <footer><small>Lines after Thomas Myers. Muscles and bones: BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC Attribution 4.0 International</a>, modified.</small></footer></aside>
 </main>
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
@@ -1054,7 +1055,7 @@ function makeLoads(pose) {
     controls.target.copy(c); camera.position.copy(c).addScaledVector(Z, far); controls.update();
   }
   // The view cube. Its sides are named for the figure's own left and right.
-  let turning = null; const cube = $("cube").firstChild, about = () => { const d = camera.position.clone().sub(controls.target); return { az: Math.atan2(d.x, d.z), el: Math.atan2(d.y, Math.hypot(d.x, d.z)), far: d.length(), c: controls.target.clone() }; };
+  let turning = null; const about = () => { const d = camera.position.clone().sub(controls.target); return { az: Math.atan2(d.x, d.z), el: Math.atan2(d.y, Math.hypot(d.x, d.z)), far: d.length(), c: controls.target.clone() }; };
   function stand({ az, el, far, c }) { controls.target.copy(c); camera.position.copy(c).add(v3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(far)); }
   function from(view) {
     const a = about(); S.view = view; look(); press("view", view); const b = about(); b.az = a.az + Math.atan2(Math.sin(b.az - a.az), Math.cos(b.az - a.az));
@@ -1062,24 +1063,54 @@ function makeLoads(pose) {
   }
   function turn(now) {
     if (turning) { const { a, b, t } = turning, k = Math.min(1, Math.max(0, (now - t) / 300)), f = k * k * (3 - 2 * k), mix = n => a[n] + (b[n] - a[n]) * f; stand({ az: mix("az"), el: mix("el"), far: mix("far"), c: a.c.clone().lerp(b.c, f) }); if (k === 1) turning = null; }
-    controls.update(); camera.updateMatrixWorld(); const e = camera.matrixWorldInverse.elements, m = [...e]; for (const i of [1, 4, 6, 9]) m[i] = -m[i]; m[12] = m[13] = m[14] = 0; cube.style.transform = `matrix3d(${m.map(x => x.toFixed(5)).join()})`;
+    controls.update(); drawCube();
   }
-  for (const [name, css, at] of [["Front", "", (i, j) => [i, -j, 1]], ["Back", "rotateY(180deg)", (i, j) => [-i, -j, -1]], ["Left", "rotateY(90deg)", (i, j) => [1, -j, -i]], ["Right", "rotateY(-90deg)", (i, j) => [-1, -j, i]], ["Top", "rotateX(90deg)", (i, j) => [i, 1, j]], ["Under", "rotateX(-90deg)", (i, j) => [i, -1, -j]]]) {
-    const face = cube.appendChild(document.createElement("div")); face.className = "face"; face.style.transform = css + " translateZ(42px)";
-    for (const j of [-1, 0, 1]) for (const i of [-1, 0, 1]) {
-      const b = face.appendChild(document.createElement("button")), [x, y, z] = at(i, j), words = [y > 0 ? "top" : y < 0 ? "under" : "", z > 0 ? "front" : z < 0 ? "back" : "", x > 0 ? "left" : x < 0 ? "right" : ""].filter(Boolean).join(" "); b.title = "From " + words; b.setAttribute("aria-label", "View from " + words);
-      if (i || j) b.tabIndex = -1; else b.textContent = name;
-      // From straight above or below, keep facing the way he is seen now, to the nearest quarter turn.
-      b.onclick = () => { if (!pulled) from([x || z ? Math.atan2(x, z) * 180 / Math.PI : Math.round(about().az / (Math.PI / 2)) * 90, Math.max(-89.9, Math.min(89.9, Math.atan2(y, Math.hypot(x, z)) * 180 / Math.PI))]); };
+  const cube = { scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(28, 1, 1, 30), gl: new THREE.WebGLRenderer({ antialias: true, alpha: true }), parts: [], hot: null, was: new THREE.Quaternion(0, 0, 0, 0) };
+  cube.gl.setPixelRatio(Math.min(2, devicePixelRatio)); cube.gl.setSize(160, 160); $("cube").prepend(cube.gl.domElement);
+  {
+    const NAMES = { "1,0,0": "Left", "-1,0,0": "Right", "0,1,0": "Top", "0,-1,0": "Under", "0,0,1": "Front", "0,0,-1": "Back" }, inner = .7;
+    const label = text => {
+      const c = document.createElement("canvas"); c.width = c.height = 256;
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 256, 256);
+      x.fillStyle = "#20343c"; x.font = "600 84px system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, 128, 132);
+      const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+    };
+    // 26 flat pieces: six faces, and a cut across every edge and corner.
+    for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) {
+      const d = [x, y, z], used = d.filter(Boolean).length; if (!used) continue;
+      const dir = v3(x, y, z).normalize(), up = Math.abs(y) && !x && !z ? v3(0, 0, -y) : v3(0, 1, 0), right = up.clone().cross(dir).normalize(), pts = [];
+      d.forEach((v, axis) => {                           // a piece's points: one axis at full size, the others at the inner edge
+        if (!v) return; const rest = [0, 1, 2].filter(i => i !== axis), ends = i => d[i] ? [d[i] * inner] : [-inner, inner];
+        for (const a of ends(rest[0])) for (const b of ends(rest[1])) { const p = [0, 0, 0]; p[axis] = v; p[rest[0]] = a; p[rest[1]] = b; pts.push(v3(...p)); }
+      });
+      const high = dir.clone().cross(right), angle = p => Math.atan2(p.dot(high), p.dot(right)); pts.sort((a, b) => angle(a) - angle(b));
+      const g = new THREE.BufferGeometry().setFromPoints(pts); g.setAttribute("uv", new THREE.Float32BufferAttribute(pts.flatMap(p => [p.dot(right) / inner / 2 + .5, p.dot(high) / inner / 2 + .5]), 2)); g.setIndex(pts.length === 3 ? [0, 1, 2] : [0, 1, 2, 0, 2, 3]);
+      const base = used === 1 ? "#ffffff" : used === 2 ? "#ccd6da" : "#b3c1c6", m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: base, map: used === 1 ? label(NAMES[d]) : null, side: THREE.DoubleSide }));
+      m.userData = { at: d, base }; cube.parts.push(m); cube.scene.add(m);
     }
   }
-  let pull = null, pulled = false; const box3 = $("cube");
-  box3.onpointerdown = e => { pull = [e.clientX, e.clientY]; pulled = false; };
-  addEventListener("pointermove", e => {
-    if (!pull) return; const dx = e.clientX - pull[0], dy = e.clientY - pull[1]; if (!pulled && Math.hypot(dx, dy) < 5) return;
-    pulled = true; turning = null; pull = [e.clientX, e.clientY]; const p = about(); stand({ ...p, az: p.az - dx * .014, el: Math.max(-1.569, Math.min(1.569, p.el + dy * .014)) });
-  });
-  addEventListener("pointerup", () => pull = null); addEventListener("pointercancel", () => pull = null); $("c").addEventListener("pointerdown", () => turning = null);
+  function drawCube(force) {
+    if (!force && cube.was.equals(camera.quaternion)) return; cube.was.copy(camera.quaternion);
+    cube.camera.position.copy(camera.position).sub(controls.target).setLength(9.6); cube.camera.quaternion.copy(camera.quaternion); cube.gl.render(cube.scene, cube.camera);
+  }
+  const cubeRay = new THREE.Raycaster();
+  function cubeHit(e) { const b = cube.gl.domElement.getBoundingClientRect(); cubeRay.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cube.camera); return cubeRay.intersectObjects(cube.parts)[0]?.object ?? null; }
+  function cubeHover(part) { if (part === cube.hot) return; cube.hot?.material.color.set(cube.hot.userData.base); part?.material.color.set("#8fd0e6"); cube.hot = part; drawCube(true); }
+  // From straight above or below, keep facing the way he is seen now, to the nearest quarter turn.
+  const lookFrom = ([x, y, z]) => from([x || z ? Math.atan2(x, z) * 180 / Math.PI : Math.round(about().az / (Math.PI / 2)) * 90, Math.max(-89.9, Math.min(89.9, Math.atan2(y, Math.hypot(x, z)) * 180 / Math.PI))]);
+  let pull = null; const pad = cube.gl.domElement;
+  pad.onpointerdown = e => { pull = { x: e.clientX, y: e.clientY, moved: false }; pad.setPointerCapture(e.pointerId); };
+  pad.onpointermove = e => {
+    if (!pull) return cubeHover(cubeHit(e)); const dx = e.clientX - pull.x, dy = e.clientY - pull.y; if (!pull.moved && Math.hypot(dx, dy) < 5) return;
+    turning = null; pull = { x: e.clientX, y: e.clientY, moved: true }; const p = about(); stand({ ...p, az: p.az - dx * .014, el: Math.max(-1.569, Math.min(1.569, p.el + dy * .014)) });
+  };
+  pad.onpointerup = e => { const part = pull && !pull.moved && cubeHit(e); pull = null; if (part) lookFrom(part.userData.at); };
+  pad.onpointercancel = () => pull = null; pad.onpointerleave = () => cubeHover(null);
+  for (const b of $("cube").querySelectorAll("button")) b.onclick = () => {
+    const [x, y] = b.dataset.turn.split(",").map(Number), a = turning ? turning.b : about(), by = Math.PI / 12;
+    turning = { a: about(), b: { ...a, az: a.az + x * by, el: Math.max(-1.569, Math.min(1.569, a.el + y * by)) }, t: performance.now() };
+  };
+  $("c").addEventListener("pointerdown", () => turning = null);
   function size() { const r = $("stage").getBoundingClientRect(), pr = renderer.getPixelRatio(); if (!r.width) return; renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); const [w, h] = [Math.floor(r.width * pr), Math.floor(r.height * pr)]; heat.setSize(w, h); eyeView.setSize(w, h); shellSkin.uniforms.res.value.set(w, h); for (const t of [glowA, glowB]) t.setSize(Math.ceil(w / 6), Math.ceil(h / 6)); { const k = r.height * pr / 6, d = .0042 * Math.min(1, r.width / r.height); across.value.set(d * r.height / r.width, 0); upward.value.set(0, d); } look(); }
 
   // ---------------------------------------------------------------- panel
