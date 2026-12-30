@@ -11,7 +11,7 @@ description: "What sphericalwave.com records about visitors, what the email list
 <article class="sw-note">
 <header class="sw-home__hero sw-enter sw-note__head">
   <h1 class="sw-home__title">Privacy</h1>
-  <p class="sw-note__meta">Last updated December 28, 2026</p>
+  <p class="sw-note__meta">Last updated December 30, 2026</p>
 </header>
 
 <div class="sw-note__body" markdown="1">
@@ -62,8 +62,8 @@ The site is hosted on GitHub Pages. GitHub [logs visitors' IP addresses](https:/
 
 When a page loads something from another company, that company sees your IP address and browser type.
 
-{% if google %}- **Most pages, but not the app pages:** Google, for the visitor statistics above.
-{% endif %}- **Every page:** jsDelivr, which serves some of the code for layout and menus. A few Lab pages also load drawing code from jsDelivr or Cloudflare's cdnjs.
+{% if google %}- **Most pages, but not the app pages or Mat Ratings:** Google, for the visitor statistics above.
+{% endif %}- **Every page except Mat Ratings:** jsDelivr, which serves some of the code for layout and menus. A few Lab pages also load drawing code from jsDelivr or Cloudflare's cdnjs.
 - **Notes with a video:** YouTube (Google), in its privacy-enhanced mode. It doesn't set cookies when the page loads. Once you press play, YouTube's own rules apply.
 - **House of Wolverines:** Google, for the video list and thumbnails.
 - **Merch:** Fourthwall, which runs the shop. It supplies the products and photos, and handles checkout and payment.
@@ -74,7 +74,7 @@ Links to other sites, such as my booking page on Cal.com or my social accounts, 
 
 ## Saved in your browser
 
-Some pages remember things on your own device: the shopping cart, your settings in a few Lab tools, and your best game score. That stays in your browser and isn't sent to me. Clearing your site data removes it.
+Some pages remember things on your own device: the shopping cart, your settings in a few Lab tools, the names and matches you enter in [Mat Ratings](/lab/mat-ratings/), and your best game score. That stays in your browser and isn't sent to me. Clearing your site data removes it.
 
 ## If you email me
 
