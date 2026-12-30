@@ -452,7 +452,7 @@ const LOOKS = {
 const HUES = { heat: '#ff5a1f', out: '#a21caf', cool: '#1583e6' };
 const kindOf = k => k === 'out' || k === 'cool' ? k : 'heat';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let flows = null, arrows = null, flakes = null, extras = null, clock = 0, onScreen = true;
+let flows = null, arrows = null, flakes = null, clock = 0, onScreen = true;
 new IntersectionObserver(e => { onScreen = e.at(-1).isIntersecting; }).observe(stage);
 
 // Snow lies on whatever faces up: the same triangles, raised, with a skirt down the open edges
@@ -540,23 +540,7 @@ function showArrows(inside, floor, top) {
       && !(top < Infinity && (a.level === floor ? a.top > top + .6 && a.kind !== 'out' && a.kind !== 'cool' : ui.level === 'all' && floor === 'main' && a.level === 'second'));
   }
   if (flakes) flakes.visible = ui.season === 'winter' && !inside;
-  if (extras) for (const e of extras.children) e.visible = ui.level === 'all' || e.userData.level === ui.level;
   moveArrows();
-}
-
-// Indoor heads and the pipe covers down the outside wall
-function buildPumps() {
-  if (extras) return;
-  extras = new THREE.Group();
-  const white = new THREE.MeshStandardMaterial({ color: '#f3f3f0', roughness: .5 });
-  const add = (level, w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), white); m.position.set(x, y, z); m.userData.level = level; extras.add(m); };
-  const [, uy, uz] = flows.unit;
-  for (const [level, [x, y, z]] of Object.entries(flows.heads)) {
-    add(level, .22, .3, .85, x - .05, y, z);
-    const x1 = 13.8, low = uy + .15;
-    add(level, .07, Math.abs(y - low) + .08, .08, x1, (y + low) / 2, z); add(level, .07, .08, Math.abs(z - uz) + .08, x1, low, (z + uz) / 2);
-  }
-  scene.add(extras);
 }
 
 const swatch = c => `<i style="background:${c}"></i>`, kw = v => `${v.toFixed(1)} kW`, deg = v => `${v}`.replace('-', '−') + ' °C';
@@ -568,7 +552,6 @@ function showSeason() {
   const d = s === 'summer' ? new THREE.Vector3(...f.sun).normalize().multiplyScalar(80) : new THREE.Vector3(...look.sun);
   sun.position.copy(sun.target.position).add(d);
   for (const o of group.children) for (const c of o.children) if (c.userData.snow) c.visible = s === 'winter';
-  if (extras) extras.visible = s === 'summer';
   if (arrows) arrows.visible = !!s;
   $('flow').hidden = !s;
   if (!s) { $('flowRows').replaceChildren(); return; }
@@ -589,7 +572,6 @@ async function setSeason(s, move) {
   }
   if (ui.season) buildArrows();
   if (ui.season === 'winter') { layDownSnow(); if (!flakes) startFlakes(); }
-  if (ui.season === 'summer') buildPumps();
   showSeason(); refresh();
   if (move && ui.season) setView(ui.season === 'summer' ? { at: [8, 0, -5], from: [32, 11, -23] } : { at: [7, .3, -3.5], from: [23, 9, 21] });
   if (ui.season && !still) { cancelAnimationFrame(ticking); last = performance.now(); ticking = requestAnimationFrame(tick); }
