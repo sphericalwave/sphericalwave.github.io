@@ -19,16 +19,107 @@ description: "Elo ratings for a jiu-jitsu team, kept in your own browser. Pick t
     <p class="sw-home__lead">Elo ratings for a jiu-jitsu team. Pick two people, tap who won, and points move from one to the other. Add your own team, or try the sample: 48 made-up people from white belt to black, rated by simulated matches.</p>
   </section>
 
+  <nav class="sw-gold__nav" aria-label="Parts of this page">
+    <a href="#mat">Ratings</a><a href="#equation">The Elo equation</a>
+  </nav>
+
 </div>
 
 <style>
   #mat { margin: 1.5rem 0; position: relative; z-index: 1; }
   #mat iframe { display: block; width: 100%; height: 480px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; background: #101114; box-sizing: content-box; max-width: calc(100% - 2px); }
+  .elo math { font-size: 1.25rem; color: var(--m-ink); margin: 0; text-align: left; }
+  .elo__eq { display: grid; gap: 10px; overflow: auto hidden; padding: 6px 0 10px; }
+  .elo__run { background: var(--m-soft); border-radius: 12px; padding: 16px; display: grid; gap: 14px; }
+  .elo__run p, .elo__key p { margin: 0; }
+  .elo__two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .elo__two span { display: block; font-size: 15px; color: var(--m-mute); }
+  .elo__two b { font-size: 32px; line-height: 1.1; color: var(--m-ink); font-variant-numeric: tabular-nums; }
+  .elo__two i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; }
+  .elo__chart svg { display: block; width: 100%; height: 240px; overflow: visible; }
+  .elo__chart text { font-size: 13px; fill: var(--m-mute); }
   #mat p { margin: .75rem 0 0; text-align: center; }
 </style>
 <div id="mat">
   <iframe src="/public/lab/mat-ratings/" title="Mat Ratings" allow="clipboard-write; web-share"></iframe>
   <p>At the gym, <a href="/public/lab/mat-ratings/">open it full screen</a>. Names stay in your browser, and this page has no analytics.</p>
 </div>
+
+<div class="sw-home sw-math elo">
+  <section class="sw-math__band sw-math__stage" id="equation" aria-labelledby="eqh">
+    <div class="sw-math__ctl">
+      <h2 id="eqh">The Elo equation</h2>
+      <p>First, the score Blue is expected to get. Two equal ratings give 0.5. A lead of 400 points gives about 0.91.</p>
+      <div class="elo__eq"><math display="block"><msub><mi>E</mi><mtext>blue</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mrow><mo>(</mo><msub><mi>R</mi><mtext>red</mtext></msub><mo>−</mo><msub><mi>R</mi><mtext>blue</mtext></msub><mo>)</mo><mo>/</mo><mn>400</mn></mrow></msup></mrow></mfrac></math></div>
+      <p>Then the rating moves by how far the result was from that.</p>
+      <div class="elo__eq"><math display="block"><msub><mi>R</mi><mtext>new</mtext></msub><mo>=</mo><mi>R</mi><mo>+</mo><mi>K</mi><mo>×</mo><mo>(</mo><mi>S</mi><mo>−</mo><mi>E</mi><mo>)</mo></math></div>
+      <p class="sw-math__muted">R is the rating. S is the score: 1 for a win, 0.5 for a draw, 0 for a loss. K is the most one match can move a rating, 32 here. Whatever one person gains, the other loses.</p>
+    </div>
+    <div class="sw-math__ctl">
+      <h2>Watch it run</h2>
+      <div class="elo__run">
+        <div class="elo__two"><div><span><i style="background:#6b8dff"></i>Blue</span><b id="eloA"></b></div><div><span><i style="background:#e0526a"></i>Red</span><b id="eloB"></b></div></div>
+        <p id="eloSay" role="status"></p>
+        <div class="elo__eq" id="eloSum"></div>
+      </div>
+      <div class="sw-math__seg"><button data-elo="1">Blue wins</button><button data-elo="0.5">Draw</button><button data-elo="0">Red wins</button></div>
+      <div class="sw-math__seg"><button id="eloPlay">Run 40 matches</button><button id="eloReset">Start again</button></div>
+      <div class="elo__chart"><svg id="eloLine" role="img" aria-label="Both ratings after each match"></svg></div>
+      <p class="sw-math__muted">Red starts 200 points ahead. In the 40-match run Blue really wins 3 times in 4, so Blue climbs past Red. Over time the gap should hover around 190, which is what 3 in 4 works out to.</p>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var K = 32, START = [1500, 1700], log, last, timer = 0;
+  function $(id) { return document.getElementById(id); }
+  function expected(a, b) { return 1 / (1 + Math.pow(10, (b - a) / 400)); }
+  function n(x, d) { return "<mn>" + x.toFixed(d) + "</mn>"; }
+  function o(x) { return "<mo>" + x + "</mo>"; }
+  function play(s) {
+    var a = log[log.length - 1][0], b = log[log.length - 1][1], e = expected(a, b), move = K * (s - e);
+    last = { a: a, b: b, e: e, s: s };
+    log.push([a + move, b - move]);
+    draw();
+  }
+  function reset() { stop(); log = [START]; last = null; draw(); }
+  function stop() { clearInterval(timer); timer = 0; $("eloPlay").textContent = "Run 40 matches"; }
+  function draw() {
+    var now = log[log.length - 1], m = last || { a: now[0], b: now[1], e: expected(now[0], now[1]) };
+    $("eloA").textContent = now[0].toFixed(1);
+    $("eloB").textContent = now[1].toFixed(1);
+    $("eloSay").textContent = last ? "Match " + (log.length - 1) + ": " + (m.s === 1 ? "Blue won." : m.s ? "a draw." : "Red won.") + " Blue's numbers:" : "Before the first match, Blue is expected to score:";
+    // The same two equations with this match's numbers in them.
+    $("eloSum").innerHTML = '<math display="block"><mi>E</mi>' + o("=") + "<mfrac><mn>1</mn><mrow><mn>1</mn>" + o("+") + "<msup><mn>10</mn><mrow>" + o("(") + n(m.b, 0) + o("−") + n(m.a, 0) + o(")") + o("/") + "<mn>400</mn></mrow></msup></mrow></mfrac>" + o("=") + n(m.e, 3) + "</math>" +
+      (last ? '<math display="block">' + n(m.a, 1) + o("+") + n(K, 0) + o("×") + o("(") + "<mn>" + m.s + "</mn>" + o("−") + n(m.e, 3) + o(")") + o("=") + n(now[0], 1) + "</math>" : "");
+    var W = $("eloLine").clientWidth, H = 240, L = 42, R = 44, T = 14, B = 26, all = [].concat.apply([], log);
+    var lo = Math.floor((Math.min.apply(null, all) - 20) / 100) * 100, hi = Math.ceil((Math.max.apply(null, all) + 20) / 100) * 100, span = Math.max(40, log.length - 1);
+    function x(i) { return L + i * (W - L - R) / span; }
+    function y(v) { return T + (hi - v) * (H - T - B) / (hi - lo); }
+    var out = "";
+    for (var v = lo; v <= hi; v += 100) out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="rgba(180,197,255,.14)"/><text x="0" y="' + (y(v) + 4) + '">' + v + "</text>";
+    out += '<text x="' + L + '" y="' + (H - 4) + '">Start</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + span + " matches</text>";
+    ["#6b8dff", "#e0526a"].forEach(function (c, i) {
+      var end = log.length - 1, gap = Math.abs(y(now[0]) - y(now[1])), nudge = gap < 16 ? (16 - gap) / 2 * (now[i] >= now[1 - i] ? -1 : 1) : 0;
+      out += '<polyline fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round" points="' + log.map(function (p, k) { return x(k) + "," + y(p[i]); }).join(" ") + '"/>' +
+        '<circle cx="' + x(end) + '" cy="' + y(now[i]) + '" r="5" fill="' + c + '" stroke="#111" stroke-width="2"/><text x="' + (x(end) + 9) + '" y="' + (y(now[i]) + 4 + nudge) + '">' + ["Blue", "Red"][i] + "</text>";
+    });
+    $("eloLine").innerHTML = out;
+  }
+  document.querySelectorAll("[data-elo]").forEach(function (b) { b.addEventListener("click", function () { stop(); play(+b.dataset.elo); }); });
+  $("eloReset").addEventListener("click", reset);
+  $("eloPlay").addEventListener("click", function () {
+    if (timer) { stop(); return; }
+    reset();
+    var left = 40, quick = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function step() { play(Math.random() < 0.75 ? 1 : 0); if (!--left) stop(); }
+    if (quick) { while (left) step(); return; }
+    $("eloPlay").textContent = "Stop";
+    timer = setInterval(step, 350);
+  });
+  new ResizeObserver(draw).observe($("eloLine").parentNode);
+  reset();
+})();
+</script>
 
 {% include lab_related.html %}

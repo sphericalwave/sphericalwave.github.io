@@ -264,23 +264,32 @@ function clearSample(state) {
 
 const BELTS = ['white', 'blue', 'purple', 'brown', 'black'];
 
-// Used only to simulate the sample team. These numbers are guesses, not data:
-// belts and stripes count most, then weight and a fixed personal edge, then a little for height.
+// Used only to simulate the sample team. The higher rank always wins: belt first, then stripes.
+const rankOf = p => BELTS.indexOf(p.belt) * 10 + p.stripes;
+
+// Between equal ranks, size and a fixed personal edge set the odds. These numbers are guesses, not data.
 function strength(p) {
   let h = 7;
   for (const c of p.name) h = (h * 31 + c.charCodeAt(0)) % 100003;
-  const edge = (h * 48271 % 100003 / 100003 - 0.5) * 220;
-  return [600, 850, 1050, 1220, 1380][BELTS.indexOf(p.belt)] + 35 * p.stripes + 4 * (p.kg - 75) + 1.5 * (p.cm - 173) + edge;
+  return 4 * p.kg + 1.5 * p.cm + (h * 48271 % 100003 / 100003) * 220;
 }
 
-// Random pairs. The stronger person usually wins; 1 match in 10 is a draw.
-function simulate(people, count, rnd, firstTime, gap, newId) {
-  return Array.from({length: count}, (_, i) => {
-    const x = Math.floor(rnd() * people.length), y = (x + 1 + Math.floor(rnd() * (people.length - 1))) % people.length;
-    const a = people[x], b = people[y];
-    const s = rnd() < 0.1 ? 0.5 : rnd() < expected(strength(a), strength(b)) ? 1 : 0;
-    return {id: newId(i), t: firstTime + i * gap, a: a.id, b: b.id, s};
-  });
+// One round: everyone meets everyone once, in a random order. Only equal ranks can draw, 1 time in 10.
+function simulateRound(people, rnd, firstTime, gap, newId) {
+  const seats = people.map(p => [rnd(), p]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  if (seats.length % 2) seats.push(null); // whoever meets the empty seat sits out
+  const n = seats.length, matches = [];
+  for (let turn = 0; turn < n - 1; turn++) {
+    for (let i = 0; i < n / 2; i++) {
+      const a = seats[i], b = seats[n - 1 - i];
+      if (!a || !b) continue;
+      const lead = rankOf(a) - rankOf(b);
+      const s = lead ? +(lead > 0) : rnd() < 0.1 ? 0.5 : rnd() < expected(strength(a), strength(b)) ? 1 : 0;
+      matches.push({id: newId(matches.length), t: firstTime + matches.length * gap, a: a.id, b: b.id, s});
+    }
+    seats.splice(1, 0, seats.pop());
+  }
+  return matches;
 }
 
 const validStart = x => Number.isFinite(x) && x >= 0 && x <= 10000;
@@ -360,10 +369,10 @@ function sampleState() {
     const [name, stripes, kg, cm] = x.split('|');
     return {name, belt, stripes: +stripes, kg: +kg, cm: +cm, sample: true};
   })).map((p, i) => ({id: 'sample' + i, ...p}));
-  let seed = 11;
+  let seed = 1;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const count = people.length * 15, gap = 2 * 36e5;
-  return {people, matches: simulate(people, count, rnd, Date.now() - count * gap, gap, i => 'samplematch' + i)};
+  const size = people.length * (people.length - 1) / 2, gap = 40 * 6e4, from = Date.now() - 2 * size * gap;
+  return {people, matches: [0, 1].flatMap(n => simulateRound(people, rnd, from + n * size * gap, gap, i => `samplematch${n}-${i}`))};
 }
 const simulated = () => state.people.filter(p => p.sample && p.belt && !p.gone);
 
@@ -431,7 +440,7 @@ function renderNote() {
   const late = unsaved(), now = Date.now();
   const nudge = now - state.snooze > 864e5 && (late.length >= 10 || late.some(m => now - m.t > 7 * 864e5));
   $('note').innerHTML = trouble ? `<span>${esc(trouble)}</span><button id="noteexport">Back up</button>`
-    : state.people.some(p => p.sample) ? `<span>Sample team</span>${simulated().length > 1 ? '<button id="simulate">Simulate 100 more</button>' : ''}<button id="wipe">Clear</button>`
+    : state.people.some(p => p.sample) ? `<span>Sample team</span>${simulated().length > 1 ? '<button id="simulate">Run another round</button>' : ''}<button id="wipe">Clear</button>`
     : nudge ? `<span>${plural(late.length, 'match', 'matches')} not backed up</span><button id="later">Later</button><button id="noteexport">Back up</button>` : '';
 }
 
@@ -540,7 +549,7 @@ function renderMore() {
   const team = simulated().map(p => byId.get(p.id));
   const average = BELTS.map(b => [b, team.filter(p => p.belt === b && p.n)]).filter(([, g]) => g.length)
     .map(([b, g]) => `${b} ${Math.round(g.reduce((sum, p) => sum + p.rating, 0) / g.length)}`).join(', ');
-  $('simnote').innerHTML = average ? `<h3>How the sample was simulated</h3><p>Everyone starts at the same rating and is paired at random. The winner is drawn by chance. Higher belts and more stripes help most, then weight and a personal edge, then height. 1 match in 10 is a draw. Those odds are guesses, not real results. The ratings see only who won.</p><p>Average rating by belt now: ${average}.</p>` : '';
+  $('simnote').innerHTML = average ? `<h3>How the sample was simulated</h3><p>Everyone starts at the same rating and meets everyone else once per round. The higher rank always wins: belt first, then stripes. Between equal ranks, weight, height and a personal edge set the odds, and 1 match in 10 is a draw. Real rolls are less tidy. The ratings see only who won.</p><p>Average rating by belt now: ${average}.</p>` : '';
   $('start0').placeholder = state.settings.start;
   $('k0').placeholder = state.settings.k;
 }
@@ -643,10 +652,11 @@ document.addEventListener('click', ev => {
   else if (b.id === 'sample') { commit(sampleState()); toast(`Sample team loaded with ${state.matches.length} simulated matches.`); }
   else if (b.id === 'simulate') {
     const last = state.matches.reduce((max, m) => Math.max(max, m.t + 1), Date.now() - 100);
-    commit({matches: [...state.matches, ...simulate(simulated(), 100, Math.random, last, 1, () => newId('m'))]});
+    const round = simulateRound(simulated(), Math.random, last, 1, () => newId('m'));
+    commit({matches: [...state.matches, ...round]});
     setTab('rank');
     toTop();
-    toast(`100 more matches simulated. ${state.matches.length} in all.`);
+    toast(`Everyone met once more: ${round.length} matches.`);
   }
   else if (b.id === 'wipe') {
     const left = clearSample(state), n = state.matches.length - left.matches.length;
