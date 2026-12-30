@@ -428,9 +428,17 @@ function buildScene() {
     if (wall) {  // back faces in solid dark make a cut wall read as solid
       o.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#4b5358', side: THREE.BackSide, clippingPlanes: [cutPlane(m.z0)] })));
     }
-    if (m.name === 'Sewer line') {  // buried: in the basement view it shows faintly through the ground
-      const ghost = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#23282b', transparent: true, opacity: .45, depthTest: false }));
-      ghost.renderOrder = 5; ghost.userData.ghost = true; o.add(ghost);
+    const drain = m.name.startsWith('French drain');
+    if (drain || m.name === 'Sewer line') {  // buried: in the basement view it shows through the ground
+      const ghost = (shape, color, opacity, order) => {
+        const s = new THREE.Mesh(shape, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false }));
+        s.renderOrder = order; s.userData.ghost = true; o.add(s);
+      };
+      if (drain) {  // white pipe with a dark edge, so it reads on snow
+        const wide = g.clone(), p = wide.attributes.position, n = wide.attributes.normal;
+        for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * .05, p.getY(i) + n.getY(i) * .05, p.getZ(i) + n.getZ(i) * .05);
+        ghost(wide, '#23282b', .6, 5); ghost(g, '#ffffff', 1, 6);
+      } else ghost(g, '#23282b', .45, 5);
     }
     o.name = m.name; o.userData.layer = m.layer; o.userData.level = m.level; o.userData.z0 = m.z0;
     if (m.layer === 'floors') o.position.y = -0.005;  // else floors flicker against wall bases
