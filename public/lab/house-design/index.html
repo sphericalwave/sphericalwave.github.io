@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Storey House</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink:#1f2a30; --soft:#5d6b72; --line:#d5dbdd; --panel:#fbfbf9; --accent:#1d6480; }
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; display:flex; font:14px/1.4 -apple-system,system-ui,sans-serif; color:var(--ink); }
+  #panel { width:300px; flex:none; overflow-y:auto; background:var(--panel); border-right:1px solid var(--line); padding:16px; }
+  #stage { flex:1; position:relative; overflow:hidden; background:#dfe8eb; }
+  #stage canvas, #labels { position:absolute; inset:0; }
+  #labels { pointer-events:none; }
+  h1 { font-size:18px; margin:0; } h2 { font-size:13px; margin:22px 0 6px; }
+  .muted { color:var(--soft); }
+  .row { display:flex; align-items:center; gap:8px; min-height:34px; }
+  .row label { flex:1; cursor:pointer; display:flex; align-items:center; gap:8px; min-height:34px; }
+  input[type=checkbox] { width:18px; height:18px; accent-color:var(--accent); margin:0; }
+  input[type=range] { width:100%; accent-color:var(--accent); height:28px; }
+  input[type=number] { width:62px; height:32px; text-align:right; font:inherit; border:1px solid var(--line); border-radius:6px; padding:0 6px; background:#fff; color:inherit; }
+  button { font:inherit; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:6px; min-height:34px; padding:0 12px; cursor:pointer; }
+  button:hover { border-color:var(--accent); } button:disabled { opacity:.45; cursor:default; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  .step { width:34px; padding:0; }
+  .views { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:12px; }
+  .levels { grid-template-columns:1fr 1fr; margin-top:0; } .levels button { padding:0; }
+  .levels button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  #checks { margin-top:10px; padding:8px 10px; border-radius:6px; background:#e4f0e6; }
+  #checks.bad { background:#fbe6dc; } #checks ul { margin:4px 0 0; padding-left:18px; }
+  #picked { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); display:none; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 8px 8px 14px; box-shadow:0 2px 10px #0002; white-space:nowrap; }
+  #cube { position:absolute; right:8px; top:8px; width:200px; height:200px; }
+  #cube canvas { position:absolute; inset:20px; cursor:pointer; }
+  #cube button { position:absolute; min-height:0; width:32px; height:32px; padding:0; border:0; background:none; color:#7d8b91; font-size:17px; line-height:32px; }
+  #cube button:hover { color:var(--accent); }
+  #cubeMenu { position:absolute; right:12px; top:206px; display:flex; flex-direction:column; }
+  #cubeMenu[hidden] { display:none; }
+  #cubeMenu button { border-radius:0; text-align:left; margin-top:-1px; }
+  #status { position:absolute; right:216px; top:16px; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px 12px; display:none; max-width:60%; }
+  #help { position:absolute; right:12px; bottom:12px; display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink); background:#ffffffd9; border-radius:8px; padding:5px 6px 5px 10px; }
+  #help button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .tag { font-size:11px; line-height:1.25; text-align:center; background:#ffffffd9; border-radius:4px; padding:1px 4px; color:var(--ink); white-space:nowrap; }
+  .tag div { display:none; } .plan .tag div { display:block; }
+  @media (max-width:760px) {  /* phone: model on top, controls scroll below */
+    body { flex-direction:column-reverse; }
+    #panel { width:auto; flex:0 0 42%; border-right:0; border-top:1px solid var(--line); }
+    #stage { min-height:0; }
+    #help { display:none; } #cube { transform:scale(.6); transform-origin:top right; } #cubeMenu { top:130px; }
+    #status { right:12px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./three/three.module.js",
+  "three/addons/": "./three/addons/" } }
+</script>
+</head>
+<body>
+<div id="panel">
+  <h1>Two-Storey House</h1>
+  <div id="area" class="muted"></div>
+  <div class="views" id="views"></div>
+  <h2>Level</h2>
+  <div class="views levels" id="levels" role="group" aria-label="Level"></div>
+  <h2>Show</h2>
+  <div id="layers"></div>
+  <h2>Cut walls at <span id="cutText"></span></h2>
+  <input type="range" id="cut" min="0.5" step="0.5" aria-label="Wall cut height">
+  <h2>Hidden pieces</h2>
+  <div id="hiddenList" class="muted"></div>
+  <button id="showAll">Show all pieces</button>
+</div>
+<div id="stage">
+  <div id="labels"></div>
+  <div id="help"><span>Right-drag orbits · middle-drag or Ctrl + right-drag slides · scroll zooms · left-drag:</span>
+    <button id="orbit">Orbit</button><button id="slide">Slide</button></div>
+  <div id="cube">
+    <button data-turn="0,1" title="Tilt up" style="left:84px;top:0">▲</button><button data-turn="0,-1" title="Tilt down" style="left:84px;bottom:0">▼</button>
+    <button data-turn="-1,0" title="Turn left" style="left:0;top:84px">◀</button><button data-turn="1,0" title="Turn right" style="right:0;top:84px">▶</button>
+    <button id="cubeMore" title="View menu" aria-expanded="false" style="right:0;bottom:0;font-size:24px">▾</button>
+  </div>
+  <div id="cubeMenu" hidden><button id="isometric">Isometric</button><button id="fit">Zoom to fit</button></div>
+  <div id="status" role="status"></div>
+  <div id="picked"><span id="pickedName"></span><button id="hide">Hide (H)</button></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const $ = id => document.getElementById(id);
+const FT = 0.3048;
+const LIVE = false;
+const stage = $('stage');
+
+// What is hidden survives rebuilds and page reloads
+const saved = JSON.parse(localStorage.getItem('two-storey-house') || '{}');
+const ui = { off: new Set(saved.off || []), hidden: new Set(saved.hidden || []), cut: saved.cut ?? null, level: saved.level || 'all' };
+const save = () => localStorage.setItem('two-storey-house', JSON.stringify({ off: [...ui.off], hidden: [...ui.hidden], cut: ui.cut, level: ui.level }));
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+renderer.localClippingEnabled = true;
+stage.prepend(renderer.domElement);
+const tags = new CSS2DRenderer({ element: $('labels') });
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#dfe8eb');
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.45;
+scene.add(new THREE.HemisphereLight('#ffffff', '#9a9486', 1.1));
+const sun = new THREE.DirectionalLight('#fff1da', 2.6);
+sun.position.set(-20, 60, 41); sun.target.position.set(10, 0, -4);
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+Object.assign(sun.shadow.camera, { left: -42, right: 42, top: 36, bottom: -36, near: 1, far: 160 });
+scene.add(sun, sun.target);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;  // nothing moves by itself, so only after a change
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+
+const persp = new THREE.PerspectiveCamera(40, 1, 0.3, 1000);
+const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000);
+let camera = persp;
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.zoomToCursor = true;
+if (new URLSearchParams(location.search).has('embed')) {  // inside another page: scroll moves that page until the model is clicked
+  controls.enableZoom = false;
+  stage.addEventListener('pointerdown', () => controls.enableZoom = true);
+  document.documentElement.addEventListener('pointerleave', () => controls.enableZoom = false);
+}
+// Same as Onshape: right-drag orbits, middle-drag or Ctrl + right-drag slides
+controls.mouseButtons.RIGHT = THREE.MOUSE.ROTATE;
+controls.mouseButtons.MIDDLE = THREE.MOUSE.PAN;
+
+const cutPlanes = {};  // one per floor height, so the cut is the same distance above every floor
+const cutPlane = z0 => cutPlanes[z0] ??= new THREE.Plane(new THREE.Vector3(0, -1, 0), 1000);
+let group = null, model = null, selected = null, version = null;
+
+function draw() { renderer.render(scene, camera); tags.render(scene, camera); drawCube(); }
+controls.addEventListener('change', draw);
+
+// What a left-drag does, for trackpads. Right and middle always work the Onshape way.
+function dragMode(slide) {
+  controls.mouseButtons.LEFT = slide ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+  controls.touches.ONE = slide ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+  $('orbit').setAttribute('aria-pressed', !slide); $('slide').setAttribute('aria-pressed', slide);
+}
+$('orbit').onclick = () => dragMode(false);
+$('slide').onclick = () => dragMode(true);
+dragMode(false);
+
+let view = {};
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h); tags.setSize(w, h);
+  persp.aspect = w / h; persp.updateProjectionMatrix();
+  const fit = view.fit || [1, 1];  // metres to show each way from the centre
+  const half = Math.max(fit[1], fit[0] * h / w);
+  ortho.top = half; ortho.bottom = -half; ortho.left = -half * w / h; ortho.right = half * w / h;
+  ortho.updateProjectionMatrix();
+  draw();
+}
+addEventListener('resize', resize);
+
+const VIEWS = {
+  'Floor plan': { ortho: true, at: [7, 0, -3.4], from: [7, 100, -3.399], fit: [9, 7.6] },
+  'Site plan': { ortho: true, at: [7, 0, -1], from: [7, 100, -0.999], fit: [16, 16] },
+  'Front': { at: [7, 1.5, -3], from: [8, 2.5, 20] },
+  'Back': { at: [7, 0.5, -8], from: [8, 1, -34] },
+  'Garage side': { at: [3, 1, -4], from: [-20, 6, 8] },
+  'From above': { at: [7, 0, -4], from: [-14, 20, 24] },
+};
+function setView(v) {
+  view = v;
+  camera = v.ortho ? ortho : persp;
+  controls.object = camera;
+  $('labels').classList.toggle('plan', !!v.ortho);
+  camera.zoom = 1; camera.position.set(...v.from); controls.target.set(...v.at);
+  resize(); controls.update(); draw();
+}
+for (const [name, v] of Object.entries(VIEWS)) {
+  const b = document.createElement('button');
+  b.textContent = name; b.onclick = () => {
+    if (v.ortho && ui.cut === null) { ui.cut = 5; refresh(); }  // cut below door height so doorways show
+    setView(v);
+  };
+  $('views').append(b);
+}
+
+// View cube, like Onshape's: click a face, edge or corner to look from there. Front faces the street.
+const cube = { scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(28, 1, 1, 30), gl: new THREE.WebGLRenderer({ antialias: true, alpha: true }), parts: [], hot: null };
+cube.gl.setPixelRatio(devicePixelRatio); cube.gl.setSize(160, 160);
+$('cube').prepend(cube.gl.domElement);
+{
+  const NAMES = { '1,0,0': 'Right', '-1,0,0': 'Left', '0,1,0': 'Top', '0,-1,0': 'Bottom', '0,0,1': 'Front', '0,0,-1': 'Back' };
+  const label = text => {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = '#20343c'; x.font = '600 84px system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 132);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  };
+  const inner = 0.7, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) {
+    const d = [x, y, z], used = d.filter(Boolean).length;
+    if (!used) continue;
+    const dir = V(x, y, z).normalize(), up = Math.abs(y) && !x && !z ? V(0, 0, -y) : V(0, 1, 0), right = up.clone().cross(dir).normalize();
+    // Every corner of the piece: one axis at full size, the others at the inner edge
+    const pts = [];
+    d.forEach((v, axis) => {
+      if (!v) return;
+      const rest = [0, 1, 2].filter(i => i !== axis), ends = i => d[i] ? [d[i] * inner] : [-inner, inner];
+      for (const a of ends(rest[0])) for (const b of ends(rest[1])) { const p = [0, 0, 0]; p[axis] = v; p[rest[0]] = a; p[rest[1]] = b; pts.push(V(...p)); }
+    });
+    const high = dir.clone().cross(right), angle = p => Math.atan2(p.dot(high), p.dot(right));
+    pts.sort((a, b) => angle(a) - angle(b));
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(pts.flatMap(p => [p.dot(right) / inner / 2 + .5, p.dot(high) / inner / 2 + .5]), 2));
+    g.setIndex(pts.length === 3 ? [0, 1, 2] : [0, 1, 2, 0, 2, 3]);
+    const base = used === 1 ? '#ffffff' : used === 2 ? '#ccd6da' : '#b3c1c6';
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: base, map: used === 1 ? label(NAMES[d]) : null, side: THREE.DoubleSide }));
+    m.userData = { dir, base }; cube.parts.push(m); cube.scene.add(m);
+  }
+  for (const [text, colour, to] of [['X', '#c8433c', V(1, 0, 0)], ['Y', '#3f8f46', V(0, 0, -1)], ['Z', '#3569c4', V(0, 1, 0)]]) {
+    const from = V(-1.15, -1.15, 1.15), tip = from.clone().addScaledVector(to, 2.3);
+    cube.scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([from, tip]), new THREE.LineBasicMaterial({ color: colour })));
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d'); x.fillStyle = colour; x.font = '700 52px system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 32, 34);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
+    s.position.copy(from).addScaledVector(to, 2.55); s.scale.setScalar(.55); cube.scene.add(s);
+  }
+}
+function drawCube() {
+  cube.camera.position.copy(camera.position).sub(controls.target).setLength(9.6);
+  cube.camera.quaternion.copy(camera.quaternion);
+  cube.gl.render(cube.scene, cube.camera);
+}
+// Swing around the current target to an angle (radians); zoom and target stay put
+let swing = 0;
+function swingTo(theta, phi) {
+  cancelAnimationFrame(swing);
+  const a = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)), start = performance.now();
+  const turn = Math.atan2(Math.sin(theta - a.theta), Math.cos(theta - a.theta));
+  phi = Math.min(Math.PI - 1e-4, Math.max(1e-4, phi));
+  const step = now => {
+    const t = Math.min(1, (now - start) / 300), k = t * t * (3 - 2 * t);
+    camera.position.setFromSpherical(new THREE.Spherical(a.radius, a.phi + (phi - a.phi) * k, a.theta + turn * k)).add(controls.target);
+    controls.update(); draw();
+    if (t < 1) swing = requestAnimationFrame(step);
+  };
+  swing = requestAnimationFrame(step);
+}
+const lookFrom = d => swingTo(d.x || d.z ? Math.atan2(d.x, d.z) : 0, Math.acos(d.y));
+const cubeRay = new THREE.Raycaster();
+function cubeHit(e) {
+  const b = cube.gl.domElement.getBoundingClientRect();
+  cubeRay.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cube.camera);
+  return cubeRay.intersectObjects(cube.parts)[0]?.object ?? null;
+}
+function cubeHover(part) {
+  if (part === cube.hot) return;
+  cube.hot?.material.color.set(cube.hot.userData.base); part?.material.color.set('#8fd0e6');
+  cube.hot = part; drawCube();
+}
+// Click to look from there, or drag the cube to orbit
+let grab = null;
+cube.gl.domElement.onpointerdown = e => { grab = { x: e.clientX, y: e.clientY, moved: false }; cube.gl.domElement.setPointerCapture(e.pointerId); };
+cube.gl.domElement.onpointermove = e => {
+  if (!grab) return cubeHover(cubeHit(e));
+  const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
+  if (!grab.moved && Math.hypot(dx, dy) < 4) return;
+  cancelAnimationFrame(swing);
+  Object.assign(grab, { x: e.clientX, y: e.clientY, moved: true });
+  const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+  s.theta -= dx * .015; s.phi -= dy * .015; s.makeSafe();
+  camera.position.setFromSpherical(s).add(controls.target); controls.update(); draw();
+};
+cube.gl.domElement.onpointerup = e => { const part = grab && !grab.moved && cubeHit(e); grab = null; if (part) lookFrom(part.userData.dir); };
+cube.gl.domElement.onpointerleave = () => cubeHover(null);
+for (const b of document.querySelectorAll('[data-turn]')) b.onclick = e => {  // 15 degrees; Shift 90, Ctrl 5
+  const [x, y] = b.dataset.turn.split(',').map(Number), by = (e.shiftKey ? 90 : e.ctrlKey ? 5 : 15) * Math.PI / 180;
+  const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+  swingTo(s.theta + x * by, s.phi - y * by);
+};
+function cubeMenu(open) { $('cubeMenu').hidden = !open; $('cubeMore').setAttribute('aria-expanded', open); }
+$('cubeMore').onclick = () => cubeMenu($('cubeMenu').hidden);
+$('isometric').onclick = () => { cubeMenu(false); lookFrom(new THREE.Vector3(1, 1, 1).normalize()); };
+$('fit').onclick = () => {
+  cubeMenu(false);
+  const box = new THREE.Box3();  // the buildings, not the whole lawn
+  for (const o of group.children) if (o.visible && !o.isCSS2DObject && o.userData.layer !== 'site') box.expandByObject(o);
+  if (box.isEmpty()) return;
+  const ball = box.getBoundingSphere(new THREE.Sphere()), dir = camera.position.clone().sub(controls.target).normalize();
+  controls.target.copy(ball.center);
+  const half = Math.min(1, stage.clientWidth / stage.clientHeight);
+  camera.position.copy(ball.center).addScaledVector(dir, ball.radius * .8 / Math.sin(persp.fov * Math.PI / 360) / half);
+  if (camera === ortho) { ortho.zoom = ortho.top * half / ball.radius; ortho.updateProjectionMatrix(); }
+  controls.update(); draw();
+};
+
+// One storey up or down keeps the same camera angle
+const LEVELS = { all: 'House', second: 'Second', main: 'Main', basement: 'Basement' };
+for (const [k, name] of Object.entries(LEVELS)) {
+  const b = document.createElement('button');
+  b.textContent = name; b.dataset.level = k;
+  b.onclick = () => { ui.level = k; refresh(); };
+  $('levels').append(b);
+}
+
+function refresh() {
+  if (!model) return;
+  const floor = ui.level === 'all' ? 'main' : ui.level;  // the storey that labels and the wall cut belong to
+  for (const b of $('levels').children) b.setAttribute('aria-pressed', b.dataset.level === ui.level);
+  const max = model.ceilings[floor], cut = Math.min(ui.cut ?? max, max);
+  const inside = ui.level !== 'all' || cut < max;  // roofs come off to look in
+  const roofBox = document.querySelector('[data-layer=roof]');
+  if (roofBox) roofBox.checked = !inside && !ui.off.has('roof');
+  $('cut').max = max; $('cut').value = cut;
+  $('cutText').textContent = cut >= max ? 'full height' : `${cut} ft`;
+  for (const o of group.children) {
+    const level = o.userData.level;
+    if (o.isCSS2DObject) { o.visible = inside && !ui.off.has('labels') && level === floor; continue; }
+    const there = (!level || ui.level === 'all' || level === ui.level) && !(floor === 'main' && level === 'second' && cut < max);  // cut the main floor: lift the one above off
+    const mats = looks(o), plane = mats[0].clippingPlanes?.[0];
+    if (plane) plane.constant = cut < max && level === floor ? cut * FT + o.userData.z0 : 1000;
+    const roofOff = o.userData.layer === 'roof' && inside;
+    o.visible = there && !roofOff && !ui.off.has(o.userData.layer) && !ui.hidden.has(o.name);
+    for (const m of mats) m.emissive.set(selected && o.name === selected.name ? '#1d6480' : m.userData.glow || '#000000');
+  }
+  if (selected && !selected.visible) selected = null;
+  $('picked').style.display = selected ? 'flex' : 'none';
+  $('pickedName').textContent = selected?.name ?? '';
+  $('hiddenList').replaceChildren(...[...ui.hidden].map(n => {
+    const row = document.createElement('div'), b = document.createElement('button');
+    row.className = 'row'; b.textContent = 'Show';
+    b.onclick = () => { ui.hidden.delete(n); refresh(); };
+    const t = document.createElement('span'); t.textContent = n; t.style.flex = 1;
+    row.append(t, b); return row;
+  }));
+  if (!ui.hidden.size) $('hiddenList').textContent = 'Click any wall, floor or item, then Hide.';
+  $('showAll').style.display = ui.hidden.size ? '' : 'none';
+  renderer.shadowMap.needsUpdate = true;
+  save(); draw();
+}
+
+const looks = o => o.userData.mats ??= [].concat(o.material);
+
+// Photo materials, the same ones Blender uses. Plain colours if assets/textures is empty.
+const loadTexture = new THREE.TextureLoader(), textures = {};
+function texture(name, size, colour) {
+  return textures[name] ??= loadTexture.load(`assets/textures/${name}.jpg`, t => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / size, 1 / size); t.anisotropy = 8;
+    if (colour) t.colorSpace = THREE.SRGBColorSpace;
+    t.needsUpdate = true; draw();
+  });
+}
+function look(name, m, opts) {
+  if (!name) return new THREE.MeshStandardMaterial({ color: m.color, roughness: m.layer === 'glass' ? 0.05 : 0.6, ...opts });
+  const [colour, roughness, metalness, glow] = model.materials[name], photo = model.surfaces[name];
+  const o = new THREE.MeshStandardMaterial({ color: colour, roughness, metalness, ...opts });
+  if (photo) {
+    const [file, size, tint, gain] = photo;
+    if (tint) { o.color.set(tint).multiplyScalar(gain); o.map = texture(file + '_color', size, true); o.roughnessMap = texture(file + '_rough', size); o.roughness = 1; }
+    o.normalMap = texture(file + '_normal', size);
+    if (!tint) o.normalScale.set(0.6, 0.6);
+  }
+  if (glow) o.emissive.set(o.userData.glow = new THREE.Color(colour).multiplyScalar(Math.min(1, glow)));
+  return o;
+}
+
+// Metres across each face, level on walls and roofs, so photos keep their true size
+function faceUVs(g) {
+  const p = g.attributes.position.array, uv = new Float32Array(p.length / 3 * 2);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3(), u = new THREE.Vector3(), v = new THREE.Vector3();
+  for (let i = 0; i < p.length; i += 9) {
+    a.fromArray(p, i); b.fromArray(p, i + 3); c.fromArray(p, i + 6);
+    n.subVectors(b, a).cross(v.subVectors(c, a)).normalize();
+    u.set(n.z, 0, -n.x); if (u.lengthSq() < 1e-6) u.set(1, 0, 0); u.normalize(); v.crossVectors(n, u);
+    [a, b, c].forEach((q, k) => { uv[(i / 3 + k) * 2] = q.dot(u); uv[(i / 3 + k) * 2 + 1] = q.dot(v); });
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+
+function buildScene() {
+  if (group) {
+    for (const o of [...group.children]) { o.geometry?.dispose(); group.remove(o); }
+    scene.remove(group);
+  }
+  const was = selected?.name; selected = null;
+  group = new THREE.Group();
+  for (const m of model.meshes) {
+    let g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(m.pos, 3));
+    g.setIndex(m.idx);
+    g = g.toNonIndexed(); faceUVs(g);  // flat faces
+    if (m.layer === 'furniture') g = toCreasedNormals(g, 0.6); else g.computeVertexNormals();
+    if (m.tint) {  // several materials: sort the triangles into one run each
+      const order = m.tint.map((_, i) => i).sort((x, y) => m.tint[x] - m.tint[y]);
+      for (const [name, attr] of Object.entries(g.attributes)) {
+        const w = attr.itemSize * 3, out = new Float32Array(attr.array.length);
+        order.forEach((t, k) => out.set(attr.array.subarray(t * w, t * w + w), k * w));
+        g.setAttribute(name, new THREE.BufferAttribute(out, attr.itemSize));
+      }
+      let from = 0;
+      m.mats.forEach((_, n) => { const count = m.tint.filter(t => t === n).length * 3; g.addGroup(from, count, n); from += count; });
+    }
+    const opacity = model.layers[m.layer].opacity, wall = m.layer.startsWith('walls');
+    const opts = { opacity, transparent: opacity < 1, depthWrite: opacity === 1,
+      clippingPlanes: wall || m.layer === 'glass' || m.layer === 'doors' ? [cutPlane(m.z0)] : [] };
+    const mats = m.mats.map(n => look(n, m, opts));
+    const o = new THREE.Mesh(g, mats.length > 1 ? mats : mats[0]);
+    o.castShadow = opacity === 1 && m.layer !== 'site'; o.receiveShadow = opacity === 1;
+    if (wall) {  // back faces in solid dark make a cut wall read as solid
+      o.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#4b5358', side: THREE.BackSide, clippingPlanes: [cutPlane(m.z0)] })));
+    }
+    o.name = m.name; o.userData.layer = m.layer; o.userData.level = m.level; o.userData.z0 = m.z0;
+    if (m.layer === 'floors') o.position.y = -0.005;  // else floors flicker against wall bases
+    if (m.name === was) selected = o;
+    group.add(o);
+  }
+  for (const l of model.labels) {
+    const el = document.createElement('div');
+    el.className = 'tag'; el.textContent = l.text;
+    el.append(Object.assign(document.createElement('div'), {
+      textContent: l.d ? `${+l.w.toFixed(1)} × ${+l.d.toFixed(1)} ft` : `${l.w} ft across` }));
+    const t = new CSS2DObject(el); t.position.set(l.x, l.y + 0.3, l.z); t.userData.level = l.level; group.add(t);
+  }
+  scene.add(group);
+}
+
+function buildPanel() {
+  const a = model.areas;
+  $('area').textContent = `Room area: basement ${Math.round(a.basement)}, main ${Math.round(a.main)} (with garage), second ${Math.round(a.second)} ft².`;
+  const layers = { ...model.layers, labels: { label: 'Room names' } };
+  $('layers').replaceChildren(...Object.entries(layers).map(([k, l]) => {
+    const row = document.createElement('div'), lab = document.createElement('label'), i = document.createElement('input');
+    row.className = 'row'; i.type = 'checkbox'; i.checked = !ui.off.has(k); i.dataset.layer = k;
+    i.onchange = () => {
+      ui.off[i.checked ? 'delete' : 'add'](k);
+      if (k === 'roof' && i.checked) {  // roofs only fit on the whole, uncut house
+        ui.level = 'all'; ui.cut = null;
+        for (const o of group.children) if (o.userData.layer === 'roof') ui.hidden.delete(o.name);
+      }
+      refresh();
+    };
+    lab.append(i, l.label); row.append(lab); return row;
+  }));
+}
+
+function status(text) { $('status').textContent = text || ''; $('status').style.display = text ? 'block' : 'none'; }
+
+async function load() {
+  try {
+    const { v, error } = LIVE ? await (await fetch('version')).json() : { v: 'published' };
+    status(error);
+    if (v && v !== version) {
+      model = await (await fetch('model.json')).json(); version = v;
+      buildScene();
+    }
+    if (model) { buildPanel(); refresh(); }
+  } catch (e) { console.error(e); status(LIVE ? 'Viewer server is not running. Start it with: uv run python serve.py' : 'The model did not load. Reload the page to try again.'); }
+}
+
+// A click selects; a drag only moves the camera
+let down = null;
+const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => {
+  if (e.button || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+  const b = renderer.domElement.getBoundingClientRect();
+  pt.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2);
+  ray.setFromCamera(pt, camera);
+  const hit = ray.intersectObjects(group.children.filter(o => o.visible && !o.isCSS2DObject), true)
+    .map(h => { while (h.object.parent !== group) h.object = h.object.parent; return h; })
+    .find(h => { const p = looks(h.object)[0].clippingPlanes?.[0]; return !p || h.point.y <= p.constant + 1e-4; });
+  selected = hit?.object === selected ? null : hit?.object ?? null;
+  refresh();
+});
+function hideSelected() { if (selected) { ui.hidden.add(selected.name); refresh(); } }
+$('hide').onclick = hideSelected;
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.target.type === 'number') return;
+  if (e.key.toLowerCase() === 'h' && !e.metaKey && !e.ctrlKey) hideSelected();
+  if (e.key === 'Escape') { selected = null; refresh(); }
+});
+$('showAll').onclick = () => { ui.hidden.clear(); refresh(); };
+$('cut').oninput = e => { ui.cut = +e.target.value >= +e.target.max ? null : +e.target.value; refresh(); };
+
+await load();
+setView(VIEWS['From above']);
+// Pick up edits saved in house.py
+if (LIVE) setInterval(async () => {
+  if (document.hidden) return;
+  try {
+    const { v, error } = await (await fetch('version')).json();
+    if (v !== version && !error) await load(); else if (error) status(error);
+  } catch { /* shown on the next change */ }
+}, 1500);
+</script>
+</body>
+</html>
