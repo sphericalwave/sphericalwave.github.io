@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mat Ratings: Elo for a jiu-jitsu team</title>
+<!-- Blocks every network request except the icon, so names cannot leave the phone. Keep analytics off this page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Keep Elo ratings for a jiu-jitsu team from your phone. Pick two people, tap who won, and the ratings update. Names and matches stay in your own browser.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mat Ratings">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="canonical" href="https://sphericalwave.com/lab/mat-ratings/">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101114);--ink:light-dark(#121317,#f3f3f5);--soft:light-dark(#5a5d66,#a9acb6);--line:light-dark(#dfe0e4,#2c2e35);--field:light-dark(#f1f1f3,#1d1f24);--blue:light-dark(#1c57c9,#1c57c9);--red:light-dark(#c4122f,#b3142d);--series:light-dark(#1c57c9,#86a5ff);--bad:light-dark(#b00f29,#ff8a98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0;cursor:pointer;text-align:start}
+button:active{opacity:.75}
+:focus-visible{outline:3px solid var(--series);outline-offset:-3px}
+h2{font-size:24px;line-height:1.1;margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
+small{font-size:14px;color:var(--soft)}
+.note{background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:4px;padding:0 4px 0 16px;font-size:15px}
+.note:empty{display:none}.note span{flex:1;padding:8px 0}.note button{min-height:48px;padding:0 12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#toast{position:fixed;left:16px;right:16px;bottom:76px;margin:auto;max-width:420px;padding:14px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s;z-index:1;white-space:pre-line}
+#toast.on{opacity:1}
+main{grid-row:2;min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
+section{min-height:0;display:flex;flex-direction:column}
+@media(max-width:899px){main>section{display:none}body[data-tab=match] #match,body[data-tab=rank] #rank,body[data-tab=people] #people,body[data-tab=more] #more{display:flex}}
+
+.board{display:grid;grid-template-columns:1fr 1fr;flex:none}
+.corner{color:#fff;padding:14px 16px;min-height:152px;display:flex;flex-direction:column;align-items:flex-start}
+.corner:focus-visible{outline-color:#fff}
+.a{background:var(--blue)}.b{background:var(--red)}
+.corner b{font-size:21px;line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.corner strong{font-size:44px;line-height:1;font-weight:800;margin-top:auto;padding-top:8px;letter-spacing:-.02em}
+.corner span{font-size:15px}
+.said{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);flex:none}
+.said p{margin:0;flex:1;font-weight:600}
+.pill{min-height:48px;padding:0 20px;border-radius:12px;background:var(--field);font-weight:700;flex:none;text-align:center}
+
+.find{padding:12px 16px;flex:none}
+.find input{width:100%;height:52px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:0 16px;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:var(--soft);opacity:1}
+.rows{overflow-y:auto;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rows li{border-top:1px solid var(--line)}
+.pick{width:100%;min-height:60px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:19px;font-weight:600}
+.pick span:last-child{color:var(--soft);font-weight:500}
+.empty{padding:24px 16px;color:var(--soft)}
+
+.results{flex:1;min-height:0;padding:16px;display:grid;grid-template:minmax(90px,240px) minmax(68px,92px)/1fr 1fr;gap:12px;align-content:end}
+.results button{border-radius:18px;color:#fff;text-align:center;font-weight:800;font-size:22px;line-height:1.15;padding:12px;overflow-wrap:anywhere;overflow:hidden}
+.results button span{display:block;font-size:30px}
+.results .draw{grid-column:1/-1;background:var(--field);color:var(--ink);font-size:26px}
+
+.top2{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 6px 16px;flex:none;min-height:64px}
+.start{display:grid;gap:12px;padding:24px 16px}.start p{margin:0 0 4px}.start .pill{width:100%}
+.go{background:var(--blue);color:#fff}
+.form{padding:0 16px 14px;display:grid;gap:10px;flex:none}
+label{font-weight:600}
+textarea,.num{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:12px 16px;-webkit-appearance:none;appearance:none}
+textarea{height:96px;resize:vertical;display:block}
+::placeholder{color:var(--soft);opacity:1}
+.sub{padding:20px 16px 8px;font-size:15px;font-weight:600;color:var(--soft)}
+.pad{overflow-y:auto;padding:0 16px 32px}
+.pad h3{font-size:19px;margin:22px 0 6px}.pad p{margin:0 0 12px;max-width:62ch}
+.pad .pill{width:100%;margin-bottom:10px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}.two label{display:grid;gap:6px;align-content:space-between}
+.pad a{color:var(--series)}
+.lb{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) 78px 58px;gap:8px;align-items:center;padding:8px 16px;min-height:60px}
+.lb.head{min-height:0;padding-block:6px;font-size:14px;color:var(--soft);flex:none}
+.lb>:nth-child(n+3){text-align:end}
+.lb .r{font-weight:800;font-size:20px;color:var(--soft)}
+.lb .n{font-weight:600;font-size:18px;overflow-wrap:anywhere}
+.lb .n small{display:block;font-weight:400}
+.lb .v{font-weight:800;font-size:20px}
+.top .r{color:var(--ink)}
+
+nav{grid-row:3;display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;border-top:1px solid var(--line);background:var(--bg)}
+nav button{font-size:16px;min-height:60px;text-align:center;font-weight:700;color:var(--soft);border-top:4px solid transparent}
+nav [aria-current]{color:var(--ink);border-color:var(--series)}
+
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+#person{width:100%;max-width:560px;height:100%;max-height:100%;margin:0 0 0 auto}
+#person>div{height:100%;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px}
+.ph h2{flex:1;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:auto auto 1fr;gap:28px;padding:0 16px 8px;margin:0}
+.facts dt{font-size:14px;color:var(--soft)}.facts dd{margin:0;font-size:28px;font-weight:800;line-height:1.1;white-space:nowrap}
+.chart{padding:4px 16px 12px;position:relative;touch-action:pan-y}
+.chart p{margin:0;font-size:14px;min-height:20px;color:var(--soft)}
+svg{display:block;width:100%;height:150px;overflow:visible}
+svg text{font-size:13px;fill:var(--soft)}
+.hm{display:grid;grid-template-columns:44px minmax(0,1fr) auto 72px;gap:8px;align-items:center;padding:6px 8px 6px 16px;min-height:60px}
+.hm .res{font-weight:800}
+.hm .opp{font-weight:600;overflow-wrap:anywhere}.hm small{display:block;font-weight:400}
+.hm .chg{text-align:end;font-weight:700}
+.del{min-height:48px;text-align:center;color:var(--bad);font-size:15px;font-weight:600}
+#ask,#edit{width:min(calc(100% - 32px),400px);border-radius:18px;padding:20px;margin:auto}
+#ask p{margin:10px 0 20px}#edit .num{margin:14px 0 20px;height:52px}
+#ask div,#edit div{display:grid;gap:10px}
+.yes{background:var(--red);color:#fff}
+@media(max-height:620px){.corner{min-height:112px}.corner strong{font-size:34px}}
+@media(min-width:900px){
+ main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ main>section:not(#match){display:none;border-left:1px solid var(--line)}
+ body[data-tab=match] #rank,body[data-tab=rank] #rank,body[data-tab=people] #people,body[data-tab=more] #more{display:flex}
+ nav{margin-left:calc(100% * 1.15 / 2.15);border-left:1px solid var(--line);grid-template-columns:1.4fr 1fr 1fr}
+ nav [data-tab=match]{display:none}
+ body[data-tab=match] nav [data-tab=rank]{color:var(--ink);border-color:var(--series)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-tab="match">
+<div class="note" id="note" role="status"></div>
+<main>
+  <section id="match" aria-label="Log a match">
+    <div class="board" id="board"></div>
+    <div class="said" id="said" role="status"></div>
+    <div class="find" id="find"><input id="q" type="search" placeholder="Search names" aria-label="Search names" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>
+    <ul class="rows" id="picks"></ul>
+    <div class="start" id="start"></div>
+    <div class="results" id="results"></div>
+  </section>
+  <section id="rank" aria-label="Leaderboard">
+    <div class="top2"><h2>Leaderboard</h2><button class="pill" id="copy">Copy</button></div>
+    <div class="lb head"><span>#</span><span>Name</span><span>W-L-D</span><span>Rating</span></div>
+    <ol class="rows" id="table"></ol>
+  </section>
+  <section id="people" aria-label="People">
+    <div class="top2"><h2>People</h2></div>
+    <form class="form" id="add"><label for="names">Add names, one per line</label><textarea id="names" autocapitalize="words" autocomplete="off" spellcheck="false"></textarea><button class="pill go">Add people</button></form>
+    <ul class="rows" id="roster"></ul>
+  </section>
+  <section id="more" aria-label="Settings and backup">
+    <div class="top2"><h2>Settings and backup</h2></div>
+    <div class="pad">
+      <h3>Backup</h3>
+      <p id="when"></p>
+      <button class="pill go" id="export">Back up now</button>
+      <button class="pill" id="import">Restore from a backup</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <p>Everything is kept only in this browser. iPhone Safari can clear it if you don't open this page for a week of Safari use. To make that less likely, tap Share, then Add to Home Screen, and use it from there. The home screen copy starts empty, so back up here first and restore there.</p>
+      <h3>Ratings</h3>
+      <form id="settings">
+        <div class="two"><label for="start0">Starting rating<input class="num" id="start0" inputmode="decimal" autocomplete="off"></label><label for="k0">K<input class="num" id="k0" inputmode="decimal" autocomplete="off"></label></div>
+        <p>K is the most one match can move a rating. Higher reacts faster and jumps around more. Lower is steadier. 32 suits a new team. Changing either number works out every rating again from the match history.</p>
+        <button class="pill">Save ratings settings</button>
+      </form>
+      <h3>About</h3>
+      <p>Two people with equal ratings are each expected to score 50%. Beating someone rated higher earns more. Ratings are provisional until someone has 5 matches.</p>
+      <p>No account and no analytics on this page. Names and matches never leave your browser unless you share a backup or a copied leaderboard.</p>
+      <p><a href="/lab/">Back to the Lab</a></p>
+    </div>
+  </section>
+</main>
+<nav id="nav"><button data-tab="match">Match</button><button data-tab="rank">Leaderboard</button><button data-tab="people">People</button><button data-tab="more">More</button></nav>
+<dialog id="person" aria-labelledby="pname"><div id="pbody"></div></dialog>
+<dialog id="edit" aria-labelledby="edith"><form method="dialog" id="editf"><h2 id="edith">Edit name</h2><input class="num" id="newname" aria-label="Name" maxlength="60" autocapitalize="words" autocomplete="off" spellcheck="false"><div><button class="pill go">Save name</button><button type="button" class="pill" id="remove">Remove from team</button><button type="button" class="pill" id="editno">Cancel</button></div></form></dialog>
+<dialog id="ask" aria-labelledby="askh"><h2 id="askh"></h2><p id="askp"></p><div><button class="pill yes" id="askyes"></button><button class="pill" id="askno">Cancel</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script id="elo">
+// Pure functions: no page, storage or clock access. elo.test.js runs this block in node.
+// The match log is the source of truth; ratings are always worked out from it.
+// match = {id, t, a, b, s}: s is a's score, 1 win, 0.5 draw, 0 loss.
+const DEFAULTS = {start: 1000, k: 32};
+const PROVISIONAL = 5;
+
+function expected(ra, rb) { return 1 / (1 + 10 ** ((rb - ra) / 400)); }
+
+function rate(ra, rb, s, k) {
+  const change = k * (s - expected(ra, rb));
+  return [ra + change, rb - change];
+}
+
+function replay(matches, {start, k} = DEFAULTS) {
+  const stats = new Map();
+  const stat = id => {
+    if (!stats.has(id)) stats.set(id, {rating: start, w: 0, l: 0, d: 0, n: 0, last: 0, log: []});
+    return stats.get(id);
+  };
+  for (const m of [...matches].sort((x, y) => x.t - y.t)) {
+    const a = stat(m.a), b = stat(m.b);
+    const [na, nb] = rate(a.rating, b.rating, m.s, k);
+    for (const [me, after, opp, s] of [[a, na, m.b, m.s], [b, nb, m.a, 1 - m.s]]) {
+      me.log.push({match: m, opp, s, before: me.rating, after});
+      me.rating = after;
+      me.n++;
+      me.last = m.t;
+      me[s === 1 ? 'w' : s === 0 ? 'l' : 'd']++;
+    }
+  }
+  return stats;
+}
+
+// People with no matches go last, without a rank. Equal ratings share a rank.
+function leaderboard(people, stats, start = DEFAULTS.start) {
+  const rows = people.map(p => ({...p, ...(stats.get(p.id) || {rating: start, w: 0, l: 0, d: 0, n: 0, last: 0, log: []})}));
+  rows.sort((x, y) => (y.n > 0) - (x.n > 0) || y.rating - x.rating || x.name.localeCompare(y.name));
+  rows.forEach((r, i) => {
+    const up = rows[i - 1];
+    r.rank = !r.n ? null : up && Math.abs(up.rating - r.rating) < 1e-6 ? up.rank : i + 1;
+  });
+  return rows;
+}
+
+const nameKey = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+// One name per line; bullets and "1." numbering are dropped.
+function parseNames(text) {
+  return text.split(/\r?\n/).map(l => l.replace(/^\s*(?:[-*•–]|\d+[.)])\s+/, '').replace(/\s+/g, ' ').trim().slice(0, 60)).filter(Boolean);
+}
+
+// A name already on the team is skipped; someone who was removed comes back with their matches.
+function addNames(people, names, newId) {
+  const out = people.map(p => ({...p})), byKey = new Map(out.map(p => [nameKey(p.name), p]));
+  const added = [], back = [], dup = [];
+  for (const name of names) {
+    const old = byKey.get(nameKey(name));
+    if (!old) { const p = {id: newId(), name}; out.push(p); byKey.set(nameKey(name), p); added.push(name); }
+    else if (old.gone) { delete old.gone; back.push(old.name); }
+    else dup.push(name);
+  }
+  return {people: out, added, back, dup};
+}
+
+// Someone with matches is only hidden, because other people's ratings depend on those matches.
+function removePerson(people, matches, id) {
+  return matches.some(m => m.a === id || m.b === id)
+    ? people.map(p => p.id === id ? {...p, gone: true} : p) : people.filter(p => p.id !== id);
+}
+
+function clearSample(state) {
+  const sample = new Set(state.people.filter(p => p.sample).map(p => p.id));
+  return {...state, people: state.people.filter(p => !p.sample), matches: state.matches.filter(m => !sample.has(m.a) && !sample.has(m.b))};
+}
+
+const validStart = x => Number.isFinite(x) && x >= 0 && x <= 10000;
+const validK = x => Number.isFinite(x) && x > 0 && x <= 400;
+
+// Reads a backup or the saved copy. Throws rather than accept a file it would only half understand.
+function parseState(text) {
+  let d;
+  try { d = JSON.parse(text); } catch { throw new Error('That file is not a Mat Ratings backup.'); }
+  if (d?.app !== 'mat-ratings' || !Array.isArray(d.people) || !Array.isArray(d.matches)) throw new Error('That file is not a Mat Ratings backup.');
+  if (d.v !== 1) throw new Error('That backup comes from a newer version of this page.');
+  const bad = () => { throw new Error('That backup is damaged, so nothing was changed.'); };
+  const okId = x => typeof x === 'string' && /^[\w-]{1,40}$/.test(x);
+  const ids = new Set(), seen = new Set();
+  const people = d.people.map(p => {
+    if (!okId(p?.id) || ids.has(p.id) || typeof p.name !== 'string' || !p.name.trim()) bad();
+    ids.add(p.id);
+    return {id: p.id, name: p.name.trim().slice(0, 60), ...(p.gone && {gone: true}), ...(p.sample && {sample: true})};
+  });
+  const matches = d.matches.map(m => {
+    if (!okId(m?.id) || seen.has(m.id) || !ids.has(m.a) || !ids.has(m.b) || m.a === m.b || ![0, 0.5, 1].includes(m.s) || !(Math.abs(m.t) < 8e15)) bad();
+    seen.add(m.id);
+    return {id: m.id, t: m.t, a: m.a, b: m.b, s: m.s};
+  });
+  const {start, k} = d.settings || {};
+  if (!validStart(start) || !validK(k)) bad();
+  return {people, matches, settings: {start, k}, backup: +d.backup || 0, snooze: +d.snooze || 0};
+}
+const stateText = state => JSON.stringify({app: 'mat-ratings', v: 1, ...state});
+
+function leaderboardText(rows, date) {
+  return [`Leaderboard, ${date}`, ...rows.filter(r => r.n).map(r =>
+    `${r.rank}. ${r.name} ${Math.round(r.rating)} (${r.w}-${r.l}-${r.d})${r.n < PROVISIONAL ? ' provisional' : ''}`)].join('\n');
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const signed = x => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(1);
+const day = t => new Date(t).toLocaleDateString(undefined, {day: 'numeric', month: 'short'});
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+// Sample team: made-up names, same results on every load.
+function sampleState() {
+  const people = 'Ana P.,Ben O.,Carla V.,Dev S.,Elena M.,Farid K.,Grace L.,Hugo T.,Imani W.,Jonas B.,Kira N.,Leo F.,Mina C.,Noah D.,Olive R.,Priya G.,Quinn H.,Rosa E.,Sam A.,Sam J.,Tomas Z.,Uma Y.,Victor I.,Wren Q.'
+    .split(',').map((name, i) => ({id: 'sample' + i, name, sample: true}));
+  let seed = 11;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const skill = people.map(() => 800 + rnd() * 500), matches = [], N = 90;
+  for (let i = 0; i < N; i++) {
+    const a = Math.floor(rnd() ** 1.4 * 23), b = (a + 1 + Math.floor(rnd() * 21)) % 23;
+    const e = expected(skill[a], skill[b]), r = rnd();
+    matches.push({id: 'samplematch' + i, t: Date.now() - (N - i) * 7 * 36e5, a: 'sample' + a, b: 'sample' + b, s: r < .12 ? .5 : rnd() < e ? 1 : 0});
+  }
+  return {people, matches};
+}
+
+// Saved in this browser only.
+const KEY = 'mat-ratings', TAB = 'mat-ratings-tab';
+const EMPTY = {people: [], matches: [], settings: DEFAULTS, backup: 0, snooze: 0};
+let state = EMPTY, trouble = '';
+function load() {
+  let text = null;
+  try { text = localStorage.getItem(KEY); } catch { trouble = 'This browser is not letting the page save. Back up before you close it.'; return; }
+  if (!text) { state = EMPTY; return; }
+  try { state = parseState(text); }
+  catch {
+    // Keep the unreadable copy: the next save would otherwise write over it.
+    try { localStorage.setItem(KEY + '-unreadable-' + Date.now(), text); localStorage.removeItem(KEY); } catch {}
+    state = EMPTY;
+    trouble = 'The saved data could not be read. A copy was kept. Restore your last backup.';
+  }
+}
+function commit(change) {
+  state = {...state, ...change};
+  try { localStorage.setItem(KEY, stateText(state)); trouble = ''; }
+  catch { trouble = 'Not saved: this browser refused. Back up before you close the page.'; }
+  refresh();
+}
+
+let picks = [null, null], done = null, open = null, editing = null, askRun = null, stats, rows, byId;
+
+function compute() {
+  stats = replay(state.matches, state.settings);
+  rows = leaderboard(state.people.filter(p => !p.gone), stats, state.settings.start);
+  byId = new Map([...leaderboard(state.people, stats, state.settings.start).map(r => ({...r, rank: null})), ...rows].map(r => [r.id, r]));
+}
+const name = id => byId.get(id).name + (byId.get(id).gone ? ' (removed)' : '');
+const sentence = m => m.s === .5 ? `${name(m.a)} drew with ${name(m.b)}`
+  : m.s === 1 ? `${name(m.a)} beat ${name(m.b)}` : `${name(m.b)} beat ${name(m.a)}`;
+
+let toastTimer;
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('on'), 3500);
+}
+function ask(title, text, yes, run) {
+  $('askh').textContent = title; $('askp').textContent = text; $('askyes').textContent = yes;
+  askRun = run;
+  $('ask').showModal();
+  $('askno').focus();
+}
+
+function unsaved() {
+  const sample = new Set(state.people.filter(p => p.sample).map(p => p.id));
+  return state.matches.filter(m => m.t > state.backup && !sample.has(m.a) && !sample.has(m.b));
+}
+function renderNote() {
+  const late = unsaved(), now = Date.now();
+  const nudge = now - state.snooze > 864e5 && (late.length >= 10 || late.some(m => now - m.t > 7 * 864e5));
+  $('note').innerHTML = trouble ? `<span>${esc(trouble)}</span><button id="noteexport">Back up</button>`
+    : state.people.some(p => p.sample) ? '<span>These are sample people.</span><button id="wipe">Clear them</button>'
+    : nudge ? `<span>${plural(late.length, 'match', 'matches')} not backed up</span><button id="later">Later</button><button id="noteexport">Back up</button>` : '';
+}
+
+function renderMatch() {
+  const both = picks[0] && picks[1], m = done && state.matches.find(x => x.id === done);
+  const ids = m ? [m.a, m.b] : picks;
+  const e = both && !m ? expected(byId.get(ids[0]).rating, byId.get(ids[1]).rating) : null;
+  $('board').innerHTML = ids.map((id, i) => {
+    const cls = 'corner ' + 'ab'[i];
+    if (!id) return `<div class="${cls}"><b>${i ? 'Second person' : 'First person'}</b><strong>?</strong><span>Tap a name</span></div>`;
+    const p = byId.get(id);
+    if (m) {
+      const h = p.log.find(x => x.match.id === m.id);
+      return `<div class="${cls}"><b>${esc(p.name)}</b><strong>${signed(h.after - h.before)}</strong><span>${h.before.toFixed(1)} → ${h.after.toFixed(1)}</span></div>`;
+    }
+    const label = e === null ? '' : `<strong>${Math.round((i ? 1 - e : e) * 100)}%</strong><span>expected score</span>`;
+    return `<button class="${cls}" data-clear="${i}" aria-label="Change ${esc(p.name)}"><b>${esc(p.name)}</b><span>${Math.round(p.rating)}${p.n < PROVISIONAL ? ' provisional' : ''}</span>${label || '<strong>✓</strong><span>Tap to change</span>'}</button>`;
+  }).join('');
+  $('said').style.display = m || both ? '' : 'none';
+  $('said').innerHTML = m ? `<p>${esc(sentence(m))}</p><button class="pill" id="undo">Undo</button>`
+    : both ? '<p>Who won?</p><button class="pill" id="cancel">Cancel</button>' : '';
+  const few = rows.length < 2;
+  $('find').style.display = $('picks').style.display = both || few ? 'none' : '';
+  $('board').style.display = few ? 'none' : '';
+  $('start').style.display = few ? '' : 'none';
+  $('start').innerHTML = rows.length ? '<h2>Add one more person</h2><p>You need two people to log a match.</p><button class="pill go" data-tab="people">Add people</button>'
+    : `<h2>Elo ratings for your team</h2><p>Add your team, then after each round tap who won. Everything stays in this browser.</p><button class="pill go" data-tab="people">Add people</button>${state.people.length ? '' : '<button class="pill" id="sample">Try with sample people</button>'}`;
+  $('results').style.display = both ? '' : 'none';
+  if (both) $('results').innerHTML = picks.map((id, i) =>
+    `<button class="${'ab'[i]}" data-score="${1 - i}">${esc(name(id))}<span>won</span></button>`).join('') + '<button class="draw" data-score="0.5">Draw</button>';
+  else renderPicks();
+}
+
+function found() {
+  const q = nameKey($('q').value);
+  const list = rows.filter(p => !picks.includes(p.id) && nameKey(p.name).includes(q));
+  const starts = p => nameKey(p.name).startsWith(q);
+  return list.sort((x, y) => (q ? starts(y) - starts(x) : 0) || y.last - x.last || x.name.localeCompare(y.name));
+}
+function renderPicks() {
+  $('picks').innerHTML = found().map(p =>
+    `<li><button class="pick" data-pick="${p.id}"><span>${esc(p.name)}</span><span>${Math.round(p.rating)}</span></button></li>`).join('')
+    || '<li class="empty">No one by that name.</li>';
+}
+function pick(id) {
+  if (done) { done = null; picks = [null, null]; }
+  picks[picks[0] ? 1 : 0] = id;
+  const typing = $('q').value !== '';
+  $('q').value = '';
+  if (picks[0] && picks[1]) $('q').blur(); else if (typing) $('q').focus();
+  renderMatch();
+  $('picks').scrollTop = 0;
+}
+
+function renderTable() {
+  $('table').innerHTML = rows.map(p => `<li><button class="lb ${p.rank && p.rank < 4 ? 'top' : ''}" data-person="${p.id}"><span class="r">${p.rank ?? '–'}</span><span class="n">${esc(p.name)}${p.n < PROVISIONAL ? '<small>provisional</small>' : ''}</span><span>${p.w}-${p.l}-${p.d}</span><span class="v">${Math.round(p.rating)}</span></button></li>`).join('') || '<li class="empty">No one yet.</li>';
+  $('copy').style.display = rows.some(p => p.n) ? '' : 'none';
+}
+
+function renderPerson() {
+  const p = byId.get(open);
+  const top = $('hist')?.scrollTop || 0;
+  $('pbody').innerHTML = `<div class="ph"><h2 id="pname">${esc(name(p.id))}</h2><button class="pill" id="close">Close</button></div>
+    <dl class="facts"><div><dt>Rating</dt><dd>${Math.round(p.rating)}</dd></div><div><dt>Rank</dt><dd>${p.rank ?? '–'}</dd></div><div><dt>W-L-D</dt><dd>${p.w}-${p.l}-${p.d}</dd></div></dl>
+    ${p.n ? `<div class="chart"><p id="tip"></p><svg id="line" role="img" aria-label="Rating after each match; the same numbers are in the list below"></svg></div>` : ''}
+    <ul class="rows" id="hist">${[...p.log].reverse().map(h => `<li class="hm"><span class="res">${h.s === 1 ? 'Won' : h.s ? 'Draw' : 'Lost'}</span><span class="opp">${esc(name(h.opp))}<small>${day(h.match.t)}</small></span><span class="chg">${signed(h.after - h.before)}<small>${h.after.toFixed(1)}</small></span><button class="del" data-del="${h.match.id}" aria-label="Delete match against ${esc(name(h.opp))}">Delete</button></li>`).join('') || `<li class="empty">No matches yet.${p.n < PROVISIONAL ? ' The rating is provisional until 5 matches.' : ''}</li>`}</ul>`;
+  $('hist').scrollTop = top;
+  if (p.n) drawLine(p);
+}
+function drawLine(p, at = null) {
+  const svg = $('line'), W = svg.clientWidth, H = 150, L = 42, R = 14, T = 12, B = 12;
+  const v = [state.settings.start, ...p.log.map(h => h.after)];
+  const lo = Math.min(...v), hi = Math.max(...v);
+  const x = i => L + i * (W - L - R) / (v.length - 1), y = r => T + (hi - r) * (H - T - B) / (hi - lo || 1);
+  const i = at ?? v.length - 1;
+  // Label only the levels that sit far enough apart to read.
+  const marks = [hi, lo, state.settings.start].filter((r, n, all) => all.slice(0, n).every(o => Math.abs(y(o) - y(r)) > 16));
+  svg.innerHTML = marks.map(r => `<line x1="${L}" x2="${W - R}" y1="${y(r)}" y2="${y(r)}" stroke="var(--line)"/><text x="0" y="${y(r) + 4}">${Math.round(r)}</text>`).join('')
+    + (at === null ? '' : `<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}" stroke="var(--soft)"/>`)
+    + `<polyline points="${v.map((r, n) => x(n) + ',' + y(r)).join(' ')}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<circle cx="${x(i)}" cy="${y(v[i])}" r="5" fill="var(--series)" stroke="var(--bg)" stroke-width="2"/>`;
+  $('tip').textContent = at === null ? 'Slide along the line to see each match.'
+    : i === 0 ? `Start: ${v[0]}` : `${v[i].toFixed(1)} after ${p.log[i - 1].s === 1 ? 'beating' : p.log[i - 1].s ? 'drawing with' : 'losing to'} ${name(p.log[i - 1].opp)}, ${day(p.log[i - 1].match.t)}`;
+  const move = ev => {
+    const n = Math.round((ev.clientX - svg.getBoundingClientRect().left - L) / ((W - L - R) / (v.length - 1)));
+    drawLine(p, Math.max(0, Math.min(v.length - 1, n)));
+  };
+  svg.onpointerdown = svg.onpointermove = move;
+  svg.onpointerleave = () => drawLine(p);
+}
+
+function renderRoster() {
+  const by = (x, y) => x.name.localeCompare(y.name);
+  const gone = state.people.filter(p => p.gone).sort(by);
+  $('roster').innerHTML = [...rows].sort(by).map(p => `<li><button class="pick" data-edit="${p.id}"><span>${esc(p.name)}</span><span>Edit</span></button></li>`).join('')
+    + (gone.length ? '<li class="sub">Removed. Their matches still count.</li>' + gone.map(p => `<li><button class="pick" data-back="${p.id}"><span>${esc(p.name)}</span><span>Put back</span></button></li>`).join('') : '');
+}
+function renderMore() {
+  const n = unsaved().length;
+  $('when').textContent = (state.backup ? `Last backup: ${day(state.backup)}.` : 'No backup yet.') + (n ? ` ${plural(n, 'match', 'matches')} since then.` : '');
+  if (!state.backup && n) $('when').textContent = `No backup yet. ${plural(n, 'match', 'matches')} would be lost if this browser cleared its data.`;
+  $('start0').placeholder = state.settings.start;
+  $('k0').placeholder = state.settings.k;
+}
+
+async function exportBackup() {
+  const now = Date.now(), d = new Date(now), pad = x => String(x).padStart(2, '0');
+  const file = new File([stateText({...state, backup: now, snooze: 0})], `mat-ratings-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`, {type: 'application/json'});
+  // On a phone the share sheet offers Save to Files. Elsewhere it is a normal download.
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files: [file]})) {
+    try { await navigator.share({files: [file]}); }
+    catch (e) { if (e.name === 'AbortError') { toast('No backup was made.'); return; } download(file); }
+  } else download(file);
+  commit({backup: now, snooze: 0});
+  toast('Backed up. Keep the file somewhere safe.');
+}
+function download(file) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+async function importBackup(file) {
+  let next;
+  try { next = parseState(await file.text()); } catch (e) { toast(e.message || 'That file could not be read.'); return; }
+  const run = () => { done = null; picks = [null, null]; commit({...next, backup: Date.now(), snooze: 0}); setTab('rank'); toast('Backup restored.'); };
+  const size = x => `${plural(x.people.length, 'person', 'people')} and ${plural(x.matches.length, 'match', 'matches')}`;
+  if (!state.people.length) run();
+  else ask('Replace everything here?', `This page has ${size(state)}. The backup has ${size(next)}. Restoring replaces what is here and can't be undone.`, 'Replace with backup', run);
+}
+
+function setTab(tab) {
+  try { localStorage.setItem(TAB, tab); } catch {}
+  document.body.dataset.tab = tab;
+  for (const b of $('nav').children) b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+}
+function refresh() {
+  compute();
+  if (done && !state.matches.some(m => m.id === done)) { done = null; picks = [null, null]; }
+  picks = picks.map(id => id && byId.has(id) && !byId.get(id).gone ? id : null);
+  if (!picks[0]) picks = [picks[1], null];
+  if (open && !byId.has(open)) $('person').close();
+  renderMatch();
+  renderTable();
+  renderRoster();
+  renderMore();
+  renderNote();
+  if (open && byId.has(open)) renderPerson();
+}
+
+// A message never hides what is being tapped.
+document.addEventListener('pointerdown', () => $('toast').classList.remove('on'), true);
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.tab) setTab(d.tab);
+  else if (d.pick) pick(d.pick);
+  else if (d.clear) { picks[d.clear] = null; if (!picks[0]) picks = [picks[1], null]; renderMatch(); }
+  else if (d.score) {
+    // Always later than the last match, even if the phone's clock was moved back.
+    const t = state.matches.reduce((max, m) => Math.max(max, m.t + 1), Date.now());
+    const m = {id: newId('m'), t, a: picks[0], b: picks[1], s: +d.score};
+    done = m.id; picks = [null, null];
+    commit({matches: [...state.matches, m]});
+    $('picks').scrollTop = 0;
+  }
+  else if (b.id === 'cancel') { picks = [null, null]; renderMatch(); }
+  else if (b.id === 'undo') {
+    // Put the pair back on the board so a mis-tap takes one more tap to fix.
+    const m = state.matches.find(x => x.id === done);
+    done = null; picks = [m.a, m.b];
+    commit({matches: state.matches.filter(x => x !== m)});
+  }
+  else if (d.person) { open = d.person; $('person').showModal(); renderPerson(); $('hist').scrollTop = 0; }
+  else if (b.id === 'close') $('person').close();
+  else if (d.del) {
+    const m = state.matches.find(x => x.id === d.del);
+    ask('Delete this match?', `${sentence(m)}, ${day(m.t)}. Every rating after it will be worked out again.`, 'Delete match',
+      () => commit({matches: state.matches.filter(x => x.id !== m.id)}));
+  }
+  else if (b.id === 'askno') $('ask').close();
+  else if (b.id === 'askyes') { $('ask').close(); askRun(); }
+  else if (b.id === 'copy') {
+    navigator.clipboard.writeText(leaderboardText(rows, day(Date.now())))
+      .then(() => toast('Leaderboard copied.'), () => toast('This browser did not allow copying.'));
+  }
+  else if (d.edit) { editing = d.edit; $('newname').value = byId.get(editing).name; $('edit').showModal(); }
+  else if (b.id === 'editno') $('edit').close();
+  else if (b.id === 'remove') {
+    const id = editing, p = byId.get(id);
+    $('edit').close();
+    ask(`Remove ${p.name}?`, p.n ? `They leave the lists. Their ${plural(p.n, 'match', 'matches')} stay in the history so everyone else's rating stays right. You can put them back.` : 'They have no matches, so nothing else changes.', 'Remove',
+      () => commit({people: removePerson(state.people, state.matches, id)}));
+  }
+  else if (d.back) commit({people: state.people.map(({gone, ...p}) => p.id === d.back || !gone ? p : {...p, gone})});
+  else if (b.id === 'sample') { commit(sampleState()); toast('Sample people loaded. Clear them any time.'); }
+  else if (b.id === 'wipe') {
+    const left = clearSample(state), n = state.matches.length - left.matches.length;
+    ask('Clear the sample people?', `This deletes them and the ${plural(n, 'match', 'matches')} they are in. ${left.people.length ? 'People you added stay.' : ''}`, 'Clear sample', () => { done = null; commit(left); setTab('match'); });
+  }
+  else if (b.id === 'later') commit({snooze: Date.now()});
+  else if (b.id === 'export' || b.id === 'noteexport') exportBackup();
+  else if (b.id === 'import') $('file').click();
+});
+$('file').addEventListener('change', () => { const f = $('file').files[0]; $('file').value = ''; if (f) importBackup(f); });
+$('add').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const names = parseNames($('names').value);
+  if (!names.length) { $('names').focus(); return; }
+  const {people, added, back, dup} = addNames(state.people, names, () => newId('p'));
+  $('names').value = '';
+  commit({people});
+  navigator.storage?.persist?.().catch(() => {});
+  toast([added.length && `Added ${plural(added.length, 'person', 'people')}.`, back.length && `Put back ${back.join(', ')}.`, dup.length && `Already here: ${dup.slice(0, 5).join(', ')}${dup.length > 5 ? ` and ${dup.length - 5} more` : ''}.`].filter(Boolean).join('\n'));
+});
+$('editf').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const name = parseNames($('newname').value)[0];
+  if (!name) { $('newname').focus(); return; }
+  const clash = state.people.find(p => p.id !== editing && nameKey(p.name) === nameKey(name));
+  if (clash) { $('edith').textContent = clash.gone ? 'A removed person has that name' : 'Someone already has that name'; return; }
+  $('edit').close();
+  commit({people: state.people.map(p => p.id === editing ? {...p, name} : p)});
+});
+$('edit').addEventListener('close', () => $('edith').textContent = 'Edit name');
+$('settings').addEventListener('submit', ev => {
+  ev.preventDefault();
+  // An empty field keeps the number shown in grey.
+  const read = (id, old) => $(id).value.trim() ? +$(id).value.trim().replace(',', '.') : old;
+  const start = read('start0', state.settings.start), k = read('k0', state.settings.k);
+  if (!validStart(start)) { toast('Starting rating must be from 0 to 10000.'); $('start0').focus(); return; }
+  if (!validK(k)) { toast('K must be above 0 and at most 400.'); $('k0').focus(); return; }
+  $('start0').value = $('k0').value = '';
+  document.activeElement?.blur();
+  commit({settings: {start, k}});
+  toast('Saved. Ratings are up to date.');
+});
+// Another tab, or coming back to a page Safari kept in memory: show what is really saved.
+const reload = () => { load(); refresh(); };
+addEventListener('storage', ev => { if (ev.key === KEY || ev.key === null) reload(); });
+addEventListener('pageshow', ev => { if (ev.persisted) reload(); });
+// Safari can leave the page pushed up after the keyboard closes.
+addEventListener('focusout', () => scrollTo(0, 0));
+$('person').addEventListener('close', () => open = null);
+$('q').addEventListener('input', renderPicks);
+$('q').addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter') return;
+  const first = $('q').value && found()[0];
+  if (first) pick(first.id); else $('q').blur();
+});
+addEventListener('resize', () => open && byId.get(open).n && drawLine(byId.get(open)));
+
+load();
+let tab = 'match';
+try { tab = localStorage.getItem(TAB) || tab; } catch {}
+setTab(['match', 'rank', 'people', 'more'].includes(tab) ? tab : 'match');
+refresh();
+}
+</script>
+</body>
+</html>
