@@ -20,4 +20,10 @@ Every rating is worked out from the full match history, so if you delete a match
 
 It ignores belts, weight and how the match was won. For now, a win is a win.
 
-Names and matches stay in your own browser, and the page has no analytics. Back up now and then, because a browser can clear its data. To see how it works first, load the sample team.
+Names and matches stay in your own browser, and the page has no analytics. Back up now and then, because a browser can clear its data.
+
+## The sample team
+
+To see it work first, load the sample: 48 made-up people from white belt to three-stripe black, each with a weight and height. The page simulates 720 matches between random pairs, and the ratings come out of who won. Tap "Simulate 100 more" to keep going.
+
+The odds behind the simulation are my guesses: belt and stripes count most, then weight and a personal edge, then height. The ratings never see any of that. The belts still sort themselves out on average, with a few upsets.

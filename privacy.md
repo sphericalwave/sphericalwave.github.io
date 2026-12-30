@@ -63,7 +63,7 @@ The site is hosted on GitHub Pages. GitHub [logs visitors' IP addresses](https:/
 When a page loads something from another company, that company sees your IP address and browser type.
 
 {% if google %}- **Most pages, but not the app pages or Mat Ratings:** Google, for the visitor statistics above.
-{% endif %}- **Every page except Mat Ratings:** jsDelivr, which serves some of the code for layout and menus. A few Lab pages also load drawing code from jsDelivr or Cloudflare's cdnjs.
+{% endif %}- **Every page:** jsDelivr, which serves some of the code for layout and menus. A few Lab pages also load drawing code from jsDelivr or Cloudflare's cdnjs.
 - **Notes with a video:** YouTube (Google), in its privacy-enhanced mode. It doesn't set cookies when the page loads. Once you press play, YouTube's own rules apply.
 - **House of Wolverines:** Google, for the video list and thumbnails.
 - **Merch:** Fourthwall, which runs the shop. It supplies the products and photos, and handles checkout and payment.
