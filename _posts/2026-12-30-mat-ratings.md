@@ -24,6 +24,10 @@ Names and matches stay in your own browser, and the page has no analytics. Back 
 
 ## The sample team
 
-To see it work first, load the sample: 48 made-up people from white belt to three-stripe black, each with a weight and height. The page simulates 720 matches between random pairs, and the ratings come out of who won. Tap "Simulate 100 more" to keep going.
+To see it work first, load the sample: 48 made-up people from white belt to three-stripe black, each with a weight and height. Everyone meets everyone else twice, 2,256 simulated matches, and the ratings come out of who won. Tap "Run another round" to keep going.
 
-The odds behind the simulation are my guesses: belt and stripes count most, then weight and a personal edge, then height. The ratings never see any of that. The belts still sort themselves out on average, with a few upsets.
+In the simulation the higher rank always wins: belt first, then stripes. Weight, height and a personal edge only matter between equal ranks. Real rolls are less tidy. The ratings never see a belt, only who won, and they still put everyone in rank order.
+
+## The equation
+
+Below the ratings, the page shows [the Elo equation](/lab/mat-ratings/#equation) with real numbers in it. Pick a winner and watch each step, or run 40 matches and see two ratings trade places.
