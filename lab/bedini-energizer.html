@@ -1,0 +1,580 @@
+---
+layout: page
+title: The Bedini Energizer
+permalink: /lab/bedini-energizer/
+image: /public/lab/bedini-energizer.jpg
+description: "An interactive model of the Bedini SG pulse motor: watch a magnet wheel fire its own coil, follow the energy between two batteries, and work out how many batteries would run a house."
+---
+
+{% raw %}<div class="sw-home sw-math sw-bed">
+<div class="top"><nav aria-label="Pages"><a href="#machine" id="tm">The machine</a><a href="#house" id="th">House batteries</a></nav></div>
+
+<div id="vm">
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Magnetism</span>
+    </span>
+    <h1 class="sw-home__title">The Bedini Energizer</h1>
+    <p class="sw-home__lead">A wheel of magnets switches its own coil on and off. Each pulse turns the wheel, and what’s left in the coil’s field goes into a second battery. The handbooks call it a self-rotating energizer. In engineering terms it’s a pulse motor that recovers part of its energy.</p>
+  </section>
+  <p class="small">This is the bicycle-wheel machine from the <i>Bedini SG</i> handbooks: 18 magnets and one coil of seven strands. <a href="#s-b1">[1]</a> <a href="#s-b3">[3]</a> The circuit shows one strand; the other six are the same.</p>
+
+  <div class="stage" id="s1">
+    <div class="view"><svg id="mach" viewBox="0 0 360 404" role="img" aria-label="A ring of magnets turns above a coil. The coil is wired to a run battery, a transistor and a charge battery."></svg></div>
+    <div class="side">
+      <div class="seg" id="play1"><button id="go1" aria-pressed="false">Play</button><button id="slow1" aria-pressed="false">Slow motion</button><button id="prev" aria-label="Previous step">‹ Step</button><button id="next">Step ›</button></div>
+      <p class="say" id="say1" role="status"></p>
+      <div class="view"><canvas id="scope" style="height:236px" role="img" aria-label="Scope trace of trigger voltage, coil voltage and coil current over one magnet pass"></canvas></div>
+      <div class="seg" role="group" aria-label="Running mode"><button id="mPull" aria-pressed="true">Attraction mode</button><button id="mPush" aria-pressed="false">Repulsion mode</button></div>
+      <p class="small" id="modeSay" style="margin:0"></p>
+      <div class="seg" role="group" aria-label="Charge battery"><button id="plug" aria-pressed="true">Charge battery on</button><button id="unplug" aria-pressed="false">Unplugged</button></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="mh">
+    <h2 id="mh">Where the energy goes</h2>
+    <p>One magnet pass, filling as the wheel turns. The two bars always match.</p>
+    <div class="meter">
+      <div class="rl"><span>Out of the run battery</span><b id="eIn"></b></div><div class="bar"><i id="bIn" style="background:var(--run)"></i></div>
+      <div class="rl"><span>Where it is now</span><b id="eOut"></b></div><div class="bar" id="bOut"></div>
+      <div class="keys" id="eKeys"></div>
+      <p class="small" id="eSay"></p>
+    </div>
+    <h3 style="margin:26px 0 6px">Against the handbooks’ own measurements</h3>
+    <table><thead><tr><th></th><th class="n">This model</th><th class="n">Handbooks</th></tr></thead><tbody id="vs"></tbody></table>
+    <p class="small" style="margin-top:12px">The model was tuned to the attraction figures, so those agree by design. The repulsion figures weren’t used. <span id="twoSpeeds"></span></p>
+  </section>
+
+  <section aria-labelledby="uh">
+    <h2 id="uh">From a toy to a bigger machine</h2>
+    <div class="cols" style="margin-bottom:20px">
+      <div><h3>The toy</h3><p>Around 2000, Bedini coached a 10-year-old through a science fair project: four magnets on a roller-skate wheel, a 9 V battery and one strand of power wire. <a href="#s-b1">[1, p. 9–15]</a></p></div>
+      <div><h3>The bigger coil</h3><p>The handbook scales up the coil, not the circuit. Seven power strands and one trigger strand are twisted together and wound on one spool. Each power strand gets its own transistor, resistor, neon and pair of diodes. <a href="#s-b1">[1, p. 57–63]</a></p></div>
+    </div>
+    <p>From there, add whole coils around the wheel. Here every coil is a full handbook coil with its own trigger strand.</p>
+    <div class="stage" id="s2">
+      <div class="view"><svg id="big" viewBox="0 0 360 372" role="img" aria-label="Magnet wheel seen from above with coils around it"></svg></div>
+      <div class="side">
+        <div class="seg" id="nseg"><button data-n="1">1 coil</button><button data-n="3">3 coils</button><button data-n="10">10 coils</button></div>
+        <div class="seg"><button id="go2" aria-pressed="false">Play</button><button id="slow2" aria-pressed="false">Slow motion</button></div>
+        <div class="view"><svg id="wire" viewBox="0 0 360 236" role="img" aria-label="Every strand has its own transistor and diode between the two batteries"></svg></div>
+        <p class="small" id="wsay" style="margin:0"></p>
+        <div class="read" id="nread" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:26px">
+      <div><h3>What changes</h3><ul id="chg"></ul></div>
+      <div><h3>What doesn’t</h3><ul id="same"></ul></div>
+    </div>
+    <h3 style="margin:14px 0 10px">Share of the run battery’s energy</h3>
+    <div class="rows" id="shares"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="dh">
+    <h2 id="dh">Bigger machines aren’t all wired alike</h2>
+    <div class="cols">
+      <div><h3>The handbook coil, repeated</h3><p>One transistor for each strand, seven for each coil. That is what’s drawn above. <a href="#s-b1">[1, p. 63]</a></p></div>
+      <div><h3>The 2010 “Ferris wheel”</h3><p>Bedini’s 14-foot machine had three large coils side by side at the bottom, ran on 36 V and used a different, two-way switch. Its batteries boiled, so it never ran more than 30 minutes at full power. <a href="#s-b3">[3, p. 86–87]</a></p></div>
+      <div><h3>One transistor for each coil</h3><p>A 2024 four-coil board feeds all its transistors from one shared trigger. <a href="#s-board">[5]</a></p></div>
+      <div><h3>No trigger winding at all</h3><p>Renaissance Charge’s 2012 four-coil kit uses a Hall sensor and one MOSFET, plus separate generator coils. <a href="#s-kit">[6]</a></p></div>
+    </div>
+    <p class="small" style="margin:14px 0 0">The handbooks don’t describe a 10-coil machine. The 10-coil layout follows a CAD drawing titled “Bedini 10 Pole”, which shows no wiring.</p>
+  </section>
+
+  <section aria-labelledby="ah">
+    <h2 id="ah">What the next two handbooks add</h2>
+    <div class="cols">
+      <div><h3>Fine tuning</h3><p>Match the seven transistors so they switch off together, then trim the trigger resistance for the most speed at the least current. <a href="#s-b2">[2, p. 8–13]</a></p></div>
+      <div><h3>A capacitor</h3><p>Spikes fill a 60,000 µF capacitor to about 24 V. About twice a second it empties into the charge battery in a pulse of around 72 A. <a href="#s-b3">[3, p. 20–30]</a></p></div>
+      <div><h3>Generator mode</h3><p>One more wire and diode send the coil’s current back through the run battery on its way out. The capacitor then fills twice as often, for about 1.5 times the input current. <a href="#s-b3">[3, p. 21–33]</a></p></div>
+      <div><h3>A generator coil</h3><p>An extra coil lit 40 LEDs while the wheel slowed from 370 to 365 rpm. Some other loads stalled it. <a href="#s-b3">[3, p. 39–54]</a></p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ch">
+    <h2 id="ch">Does it put out more than it takes in?</h2>
+    <div class="cols">
+      <div><h3>The claim</h3><p>The handbooks say yes: a best result above 1.25 times the input for this machine, and above 2 when several methods are combined. <a href="#s-b2">[2, p. 46]</a> <a href="#s-b3">[3, p. 97]</a> They say the gain can’t be measured at the machine. It shows up in how the battery charges.</p></div>
+      <div><h3>What their meters show</h3><p>Less out than in. They give about 50% to the charge circuit and 35% to the wheel: <b>85% in all</b>. <a href="#s-b2">[2, p. 60–62]</a> Multiply the readings from their 2014 demo and you get about 18 W in and 8 W out. In generator mode it’s about 28 W in and 16 W out. <a href="#s-b3">[3, p. 27–32]</a></p></div>
+      <div><h3>The battery evidence</h3><p>One golf cart battery finished charging 24% sooner than it had the day before. <a href="#s-b2">[2, p. 51–55]</a> But the day before was a slow one, after a long weekend. Against the week before, it was 4 to 8% sooner. Time to reach a voltage isn’t energy, and none of the three books reports discharging the charge battery to count what came back.</p></div>
+      <div><h3>An outside test that did</h3><p>A 2015 student project at Nanyang Technological University charged a second battery, then discharged it through a resistor. It got back <b>a quarter</b> of the energy used, on average. <a href="#s-ntu">[7]</a></p></div>
+      <div><h3>Why voltage misleads</h3><p>A battery’s voltage is not a fuel gauge. Just after charging it reads high from surface charge, and makers advise resting lead-acid for 24 hours first. <a href="#s-bu">[8]</a> A rested run battery also recovers some voltage without gaining energy.</p></div>
+      <div><h3>What it does well</h3><p>It switches itself with no sensor, catches energy that a plain switch would waste, and makes a good hands-on lesson in how coils work.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="tt">
+    <h2 id="tt">Test it yourself</h2>
+    <p>Count watt-hours, not volts. You need two matched 12 V batteries, a DC watt-hour meter and a fixed load.</p>
+    <ol>
+      <li><b>Measure both batteries.</b> Charge fully with a normal charger, rest 24 hours, then discharge through the load to a fixed cut-off, such as 11.8 V. Write down the watt-hours. Recharge.</li>
+      <li><b>Run the machine.</b> Discharge the charge battery to the cut-off first. Log the watt-hours leaving the run battery. A large capacitor across the meter’s output smooths the pulses so it reads true.</li>
+      <li><b>Measure what arrived.</b> Rest the charge battery 24 hours. Discharge it through the same load to the same cut-off.</li>
+      <li><b>Divide.</b> Watt-hours recovered ÷ watt-hours used. Above 1 would be extraordinary.</li>
+      <li><b>Swap and repeat</b> at least five times, with no other charger. If more comes out than goes in, the two batteries together keep gaining. If not, their total falls with every swap.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="hz">
+    <h2 id="hz">If you build one</h2>
+    <div class="cols">
+      <div><h3>The spike</h3><p>With no charge battery connected, the spike passes 100 V, enough to light the neons and give you a shock. Connect that battery first, and keep your hands off the clips. <a href="#s-b1">[1, p. 66–67]</a></p></div>
+      <div><h3>The batteries</h3><p>Charging lead-acid makes hydrogen, which explodes from about 4% in air. <a href="#s-ccohs">[9]</a> Ventilate, keep sparks away, wear eye protection, and fuse both batteries at the terminal.</p></div>
+      <div><h3>The magnets</h3><p>A loose magnet at speed is a projectile. Glue the magnets, wrap the rim in strapping tape <a href="#s-b1">[1, p. 56]</a>, put a guard around the wheel, and stay out of its plane.</p></div>
+      <div><h3>Pacemakers</h3><p>Keep strong magnets well away from pacemakers and other implants.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <details><summary>How the model works, and what’s assumed</summary>
+      <p>The traces come from stepping the coil’s equation, u = L·di/dt + e, through one magnet pass. Here e is the voltage the magnet makes, and u is what the battery, transistor and diodes leave across the turns. The wheel settles where the push equals the drag.</p>
+      <table><thead><tr><th>Value</th><th class="n">Used</th><th>Basis</th></tr></thead><tbody id="vals"></tbody></table>
+      <p class="small" style="margin-top:12px">Left out: heat in the iron core, the pull between magnets and core (it averages out over a pass), leakage ringing on the spike, and losses inside the batteries. The handbooks say the transistor switches off when the magnet reaches the core and the field stops changing. In the model it lets go a little differently: when the coil current outgrows what the base current can hold.</p>
+    </details>
+    <details><summary>Sources, opened 30 December 2026</summary>
+      <ol class="src">
+        <li id="s-b1"><i>Bedini SG: The Complete Beginner’s Handbook</i>, Peter Lindemann and Aaron Murakami, A&amp;P Electronic Media, version 1.13, 2013. The main source for this page.</li>
+        <li id="s-b2"><i>Bedini SG: The Complete Intermediate Handbook</i>, Lindemann and Murakami, 2013.</li>
+        <li id="s-b3"><i>Bedini SG: The Complete Advanced Handbook</i>, Lindemann, 2014. Meter and scope readings from the 2014 demonstration machine.</li>
+        <li><a href="https://patents.google.com/patent/US6545444B2/en">US patent 6,545,444</a>, John C. Bedini, 2003. The version with a capacitor and a timed switch.</li>
+        <li id="s-board"><a href="https://impulsecircuitboards.com/wp-content/uploads/2024/08/4-Coil-SSG-circuit-build.pdf">4-coil SSG circuit build</a> (PDF), M. Crosswhite, 2024.</li>
+        <li id="s-kit">Renaissance Charge, Four Dualpole Motor Energizer Kit, electrical schematic, 9 December 2012 (paper copy).</li>
+        <li id="s-ntu"><a href="https://dr.ntu.edu.sg/handle/10356/64469">The development of the Bedini SSG energizer</a>, E. S. H. Tan, 2015. Only the abstract is public.</li>
+        <li id="s-bu"><a href="https://batteryuniversity.com/article/how-to-measure-state-of-charge">How to measure state of charge</a>, Battery University.</li>
+        <li id="s-ccohs"><a href="https://www.ccohs.ca/oshanswers/safety_haz/battery-charging.html">Battery charging, lead-acid</a>, Canadian Centre for Occupational Health and Safety.</li>
+      </ol>
+    </details>
+  </section>
+</div>
+
+<div id="vh" hidden>
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Magnetism</span>
+    </span>
+    <h1 class="sw-home__title">How many batteries to run a house?</h1>
+    <p class="sw-home__lead">A house in Halifax or Dartmouth, heated by heat pumps with electric backup. A battery only stores energy: something else has to charge it, such as the grid, solar panels or a generator. <span id="eg"></span></p>
+  </section>
+  <div class="ans" role="status"><b id="aN"></b><span id="aS"></span></div>
+  <div class="cells" id="cells" aria-hidden="true"></div>
+  <section class="read" style="margin:22px 0" id="hread"></section>
+
+  <section style="margin-top:30px" aria-labelledby="fh"><h2 id="fh">Your house</h2>
+    <div class="form">
+      <div class="f" style="grid-column:1/-1"><span class="lb">Weather</span><div class="seg" id="days"><button data-t="5">Mild, 5 °C</button><button data-t="-4.1">Average January, −4 °C</button><button data-t="-16">Design cold, −16 °C</button></div>
+        <label for="temp">Outdoor temperature <output id="tempO"></output></label><input type="range" id="temp" min="-25" max="15" step="0.1"></div>
+      <div class="f"><span class="lb">Heat needed</span><div class="seg" id="mode"><button data-v="size">From house size</button><button data-v="loss">I know the heat loss</button></div></div>
+      <div class="f" id="fArea"><label for="area">Heated floor area <output id="areaO"></output></label><input type="range" id="area" min="50" max="400" step="5"></div>
+      <div class="f" id="fLevel"><label for="level">Insulation</label><select id="level"><option value="leaky">Older and drafty</option><option value="average">Average</option><option value="good">Well insulated</option><option value="tight">Very well insulated and airtight</option></select></div>
+      <div class="f" id="fLoss"><label for="loss">Heat loss at −16 °C <output id="lossO"></output></label><input type="range" id="loss" min="1" max="25" step="0.5"></div>
+      <div class="f"><label for="quality">Heat pump <output id="copO"></output></label><select id="quality"><option value="1">Average, as measured in homes</option><option value="1.2">20% better than average</option><option value="1.4">40% better than average</option></select></div>
+      <div class="f"><label for="start">Backup starts helping below <output id="startO"></output></label><input type="range" id="start" min="-16" max="10" step="1"></div>
+      <div class="f"><label for="share">Backup’s share of heat at −16 °C <output id="shareO"></output></label><input type="range" id="share" min="0" max="100" step="5"></div>
+      <div class="f"><label for="other">Everything else <output id="otherO"></output></label><input type="range" id="other" min="0" max="80" step="1"></div>
+      <div class="f"><label for="otherPeak">Everything else at its busiest <output id="otherPeakO"></output></label><input type="range" id="otherPeak" min="0" max="20" step="0.5"></div>
+      <div class="f"><label for="hours">Time to run without charging</label><select id="hours"><option value="4">4 hours</option><option value="12">12 hours</option><option value="24">1 day</option><option value="48">2 days</option><option value="72">3 days</option><option value="168">1 week</option></select></div>
+      <div class="f"><span class="lb">Battery type</span><div class="seg" id="type"><button data-v="lfp">Lithium iron phosphate</button><button data-v="lead">Lead-acid</button></div></div>
+      <div class="f"><label for="size">Size of one battery, kWh</label><input type="number" id="size" min="0.1" max="100" step="0.01" inputmode="decimal"><span class="small" id="sizeS"></span></div>
+      <div class="f"><label for="inverter">Lost in the inverter <output id="inverterO"></output></label><input type="range" id="inverter" min="0" max="25" step="1"></div>
+      <div class="f"><button id="reset">Reset to the example house</button></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cmp"><h2 id="cmp">Three ways to heat, three kinds of day</h2>
+    <p>Same house and battery, for <span id="cH"></span>. Batteries needed:</p>
+    <div class="rows" id="cRows"></div>
+    <p class="small" style="margin-top:12px">“Heat pump alone” assumes a heat pump big enough to carry the whole house in the cold. If a heat pump fails on a cold night, plan for the baseboard line.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="wh"><h2 id="wh">The sum, with your numbers</h2><div id="work"></div>
+    <p class="small" style="margin:0">Take the larger of the two answers.</p></section>
+
+  <section aria-labelledby="nh"><h2 id="nh">Before you buy anything</h2>
+    <ul>
+      <li>This is an estimate, not an electrical design. A home battery needs a licensed electrician and a permit.</li>
+      <li>Cost covers the batteries alone. The inverter, wiring, cabinets and installation are extra.</li>
+      <li>Lithium iron phosphate can’t be charged below 0 °C, so it belongs indoors or needs heating.</li>
+      <li>Heating less of the house, or heating it to 17 °C in an outage, cuts the count more than any other choice.</li>
+    </ul>
+    <details><summary>Where the numbers come from, checked 30 December 2026</summary>
+      <ul class="src">
+        <li><b>Cold day, −16 °C:</b> January 2.5% design temperature for Dartmouth and Halifax, <a href="https://cbhcc-cchcc.ca/eng/public-review/2023_2/pcfs/necb20_divb_appc_001732.html">national code climate table</a> (2023 proposed-change document).</li>
+        <li><b>Average January, −4.1 °C,</b> with nights 4.2 °C colder: <a href="https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?searchType=stnProv&amp;lstProvince=NS&amp;txtCentralLatMin=0&amp;txtCentralLatSec=0&amp;txtCentralLongMin=0&amp;txtCentralLongSec=0&amp;climate_id=8205090&amp;dispBack=0">Shearwater normals, 1991–2020</a>. The mild day is close to the November average there.</li>
+        <li><b>Heat pump COP:</b> 1.77 at −15 °C, 2.18 at −8 °C and 2.86 at 8 °C. These are averages for ductless units measured in cold-climate homes by <a href="https://www.osti.gov/servlets/purl/2000471">Brookhaven National Laboratory, 2023</a> (PDF, table 7). Single units ranged from 1.3 to 2.7 at −15 °C, and brochures quote higher.</li>
+        <li><b>House size and other use:</b> about 152 m² and 23 kWh a day, hot water included, from <a href="https://oee.nrcan.gc.ca/corporate/statistics/neud/dpa/showTable.cfm?type=CP&amp;sector=res&amp;juris=ns&amp;year=2021&amp;rn=2&amp;page=0">Natural Resources Canada, Nova Scotia homes, 2021</a>.</li>
+        <li><b>Heat loss levels:</b> assumed here, 70, 40, 28 and 15 W for each m² at −16 °C. The average is set to roughly match the space heating in that same table. Heat from people, sun and appliances isn’t counted, so the result leans high.</li>
+        <li><b>Lithium iron phosphate:</b> about C$254 and 9 kg per kWh. Listed 48 V 100 Ah packs: <a href="https://ca.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-server-rack-battery-3u-size-with-bluetooth-wifi">Eco-Worthy C$1,180 on sale, 47 kg</a>, <a href="https://marketliva.com/48v-server-rack-battery-canada/">WattCycle C$1,300, 42 kg</a>, <a href="https://canadianoffgrid.com/products/eg4-lifepower4-48v-v2-100ah-server-rack-battery">EG4 C$1,527, 45 kg</a>.</li>
+        <li><b>Lead-acid:</b> about C$207 and 21 kg per kWh, from a 6 V 225 Ah Trojan T-105 at <a href="https://www.mastersgolfcarts.com/batteries-and-prices">$280 from an Ontario dealer</a> and <a href="https://www.modernoutpost.com/product/trojan-t-105-deep-cycle-battery-golf-cart/">28 kg</a>.</li>
+        <li><b>Steady power from each battery:</b> assumed here, half its kWh in kW for lithium and a fifth for lead-acid.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+<script id="model">
+/* ---------- machine model: one magnet pass, stepped through time ----------
+   Two windings share one core. im is the magnetising current (sets the field), ip the power-winding
+   current, it the trigger-winding current. u is the voltage across the power turns inside the coil.
+     u = L dim/dt + e        e = the passing magnet's EMF      ip = im + n·it
+   Every joule out of the run battery is booked to exactly one place. */
+// Seven matched strands work as one, so they are lumped: currents are totals for the whole coil.
+const STRANDS=7;
+const MACHINE={
+  Vrun:12.9,Vchg:13.2,Rchg:.03,  // battery terminals: run volts, charge volts and its internal ohms
+  L:.002,Rp:1.32/STRANDS,n:1,    // power winding: henries, ohms (130 ft of 20 gauge each); trigger to power turns ratio
+  Rb:470/STRANDS+2.65,beta:70,Vbe:.7,Vsat:.4, // base resistors plus trigger wire, transistor gain, base-emitter volts, volts lost when on
+  Vd:.85,Vneon:100,              // diode drop, neon clamp
+  magnets:18,radius:.285,        // rotor
+  flux:.012,width:.012,          // magnet flux linked by the power winding (Wb·turns), its spread (m)
+  drag0:.0912,drag2:6.24e-5      // bearing torque (N·m), air drag (N·m per (rad/s)²)
+};
+// 'pull' = attraction mode, 'push' = repulsion mode: the coil wound the other way round.
+const LEAD={pull:.62,push:.28}; // each pass starts with the magnet this share of a gap short of the coil
+function pass(w,p=MACHINE,o={}){ // one coil, one magnet pass at w rad/s; o.trace keeps samples; o.open = no charge battery; o.mode = pull or push
+  const T=2*Math.PI/p.magnets/w,v=w*p.radius,steps=o.steps||8000,dt=T/steps,mode=o.mode||'pull',flux=mode==='pull'?-p.flux:p.flux,s2=p.width**2;
+  const E={run:0,charge:0,shaft:0,copper:0,switch:0,diode:0,base:0,neon:0,field:0},tr=[],fires=[];
+  let im=0,on=false,flying=false,peak=0;
+  for(let k=0;k<steps;k++){
+    const t=k*dt,x=v*(t-LEAD[mode]*T),e=flux*x/s2*Math.exp(-x*x/2/s2)*v; // minus the rate of change of the magnet's flux
+    let u,ma=im,ip=0,it=0,vc,st='idle';
+    const mid=f=>{for(let j=0;j<4;j++){u=f(ma);ma=Math.max(0,im+(u-e)/p.L*dt/2)}}; // work at the middle of the step, so the energy closes
+    if(!on&&!flying&&im<1e-9&&p.n*e>p.Vbe&&!o.off){on=true;fires.push({on:t})}
+    if(on){ // saturated: solve u with the trigger current it causes
+      mid(m=>(p.Vrun-p.Vsat-p.Rp*(m-p.n*p.Vbe/p.Rb))/(1+p.Rp*p.n*p.n/p.Rb));it=(p.n*u-p.Vbe)/p.Rb;ip=ma+p.n*it;
+      if(it<=0||ip>p.beta*it){on=false;flying=true;fires[fires.length-1].off=t;it=ip=0;ma=im} // base can't hold it: snaps off
+      else{vc=p.Vsat;st='on'}
+    }
+    if(!on&&flying){ // field collapses: current keeps going through the diode (or the neon)
+      const V=o.open?p.Vneon-p.Vrun:p.Vchg+p.Vd,R=p.Rp+(o.open?0:p.Rchg);
+      mid(m=>-(V+R*(m+p.n*p.Vbe/p.Rb))/(1+R*p.n*p.n/p.Rb));it=(p.n*u+p.Vbe)/p.Rb;ip=ma+p.n*it;
+      if(ip<=0){flying=false;fires[fires.length-1].end=t;ip=it=0;ma=im}
+      else{vc=p.Vrun-u-p.Rp*ip;st='fly';if(o.open)vc=p.Vneon}
+    }
+    if(!on&&!flying){ // only the clamp diode on the base can carry current
+      ip=0;
+      if(im>1e-9||p.n*e<-p.Vbe){mid(m=>(-m/p.n*p.Rb-p.Vbe)/p.n);it=-ma/p.n}
+      else{it=0;u=e;im=ma=0}
+      vc=p.Vrun-u;
+    }
+    const im1=Math.max(0,2*ma-im);
+    if(st==='on'){E.run+=p.Vrun*ip*dt;E.copper+=p.Rp*ip*ip*dt;E.switch+=p.Vsat*ip*dt;E.base+=p.n*u*it*dt}
+    else if(st==='fly'){
+      E.copper+=p.Rp*ip*ip*dt;E.base+=p.n*u*it*dt;
+      if(o.open){E.run+=p.Vrun*ip*dt;E.neon+=p.Vneon*ip*dt}
+      else{E.charge+=(p.Vchg+p.Rchg*ip)*ip*dt;E.diode+=p.Vd*ip*dt}
+    }else E.base+=p.n*u*it*dt;
+    E.shaft+=e*ma*dt;im=im1;E.field=.5*p.L*im*im;peak=Math.max(peak,ip);
+    if(o.trace&&k%o.trace===0)tr.push({t,x,vc,ip,im,vt:p.n*u,it,st,E:{...E,heat:E.copper+E.switch+E.diode+E.base+E.neon}});
+  }
+  E.heat=E.copper+E.switch+E.diode+E.base+E.neon;
+  return{T,E,tr,fires,peak};
+}
+const dragTorque=(w,p=MACHINE)=>p.drag0+p.drag2*w*w;
+const passes=(p=MACHINE)=>p.magnets/(2*Math.PI); // passes per radian, for each coil
+const netTorque=(w,coils,p,o)=>coils*pass(w,p,{...o,steps:3000}).E.shaft*passes(p)-dragTorque(w,p);
+function settle(coils,p=MACHINE,o={}){ // top speed: the fastest one where the push from every coil just covers drag. o.from starts the search lower
+  let b=o.from||90;while(b>6&&netTorque(b-1,coils,p,o)<=0)b--;
+  let a=b-1;for(let i=0;i<18;i++){const m=(a+b)/2;netTorque(m,coils,p,o)>0?a=m:b=m}
+  return(a+b)/2;
+}
+const machineFor=N=>N===10?{...MACHINE,magnets:20}:MACHINE; // 20 magnets line up with 10 coils, 18 with 1 or 3
+/* ---------- house battery model ---------- */
+const TIN=21,TCOLD=-16; // indoor °C; National Building Code January 2.5 % design temperature for Dartmouth and Halifax
+const COPS=[[-15,1.77],[-8.3,2.18],[8.3,2.86]]; // measured averages, nine ductless heat pumps (5, 17 and 47 °F)
+const BATT={
+  lfp:{name:'lithium iron phosphate',size:5.12,depth:.9,rate:.5,kg:9,cad:254},   // per kWh; rate = steady kW for each kWh
+  lead:{name:'lead-acid',size:1.35,depth:.5,rate:.2,kg:20.7,cad:207}
+};
+const LEVELS={leaky:70,average:40,good:28,tight:15}; // heat loss at -16 °C, W for each m²
+const HOUSE={mode:'size',area:150,level:'average',loss:6,temp:-16,quality:1,start:-8,share:30,other:23,otherPeak:5,hours:24,type:'lfp',size:5.12,inverter:10};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function copAt(T,q=1){ // straight lines between the measured points, carried on past the ends
+  const[a,b,c]=COPS,[p,r]=T<b[0]?[a,b]:[b,c];
+  return clamp((p[1]+(r[1]-p[1])*(T-p[0])/(r[0]-p[0]))*q,1,5);
+}
+const designLoss=h=>h.mode==='size'?h.area*LEVELS[h.level]/1000:h.loss;
+const heatKW=(h,T)=>Math.max(0,designLoss(h)*(TIN-T)/(TIN-TCOLD));
+const backupShare=(h,T)=>h.start<=TCOLD?(T<=h.start?h.share/100:0):clamp((h.start-T)/(h.start-TCOLD),0,1)*h.share/100; // grows from nothing at the start temperature
+const heatingKW=(h,T,sys)=>{const q=heatKW(h,T),s=sys==='board'?1:sys==='pump'?0:backupShare(h,T);return q*s+q*(1-s)/copAt(T,h.quality)};
+const nightT=T=>Math.min(T,Math.max(T-4.2,TCOLD)); // coldest hour of that day
+function size(h,sys='both',T=h.temp){
+  const b=BATT[h.type],eff=1-h.inverter/100,day=heatingKW(h,T,sys)*24+h.other,energy=day*h.hours/24;
+  const peak=heatingKW(h,nightT(T),sys)+h.otherPeak,usable=h.size*b.depth*eff,power=h.size*b.rate*eff;
+  const nE=Math.ceil(energy/usable-1e-9),nP=Math.ceil(peak/power-1e-9),n=Math.max(nE,nP);
+  return{day,energy,peak,usable,power,nE,nP,n,by:nP>nE?'power':'energy',kg:n*h.size*b.kg,cad:n*h.size*b.cad,heat:heatKW(h,T)*24,cop:copAt(T,h.quality),share:sys==='board'?1:sys==='pump'?0:backupShare(h,T)};
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',still=matchMedia('(prefers-reduced-motion:reduce)');
+const css=n=>getComputedStyle(document.querySelector('.sw-bed')).getPropertyValue(n).trim();
+const C={run:css('--run'),spike:css('--spike'),trig:css('--trig'),heat:css('--heat'),shaft:css('--shaft'),ink:css('--ink'),dim:css('--dim'),mute:css('--mute'),line:css('--line')};
+const nf=(x,d=0)=>x.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d}),deg=x=>nf(x,Number.isInteger(x)?0:1).replace('-','−')+' °C';
+
+/* ---------- solved runs, one for each number of coils ---------- */
+const runs={};
+function run(N,open=false,mode='pull'){
+  const k=N+(open?'o':'')+mode;if(runs[k])return runs[k];
+  const p=machineFor(N),w=open?run(N,false,mode).w:settle(N,p,{mode}),r=pass(w,p,{trace:8,open,mode});
+  return runs[k]={...r,N,w,p,mode,rpm:w*30/Math.PI,rate:1/r.T,fire:r.fires[0],at:t=>r.tr[Math.min(r.tr.length-1,Math.max(0,Math.floor(t/r.T*r.tr.length)))]};
+}
+const one=()=>run(1,open1,mode1);
+
+/* ---------- clock: holds the time inside one magnet pass ---------- */
+class Clock{
+  constructor(){this.t=0;this.k=0;this.mode='stop';this.until=null;this.flow=0}
+  move(dt,R){ // dt is machine time
+    let left=dt;
+    while(left>0){const d=Math.min(left,R.T/60);this.flow+=R.at(this.t).ip*d;this.t+=d;left-=d;if(this.t>=R.T){this.t-=R.T;this.k++}}
+  }
+  tick(ms,R){
+    if(this.mode==='stop')return false;
+    if(this.until!==null){const d=Math.min(this.left,this.span*ms/1300);this.move(d,R);this.left-=d;if(this.left<=1e-9){this.t=this.until;this.until=null;this.mode='stop'}return true}
+    this.move(ms/1000/(this.mode==='slow'?600:60),R);return true;
+  }
+  goTo(t,R){if(still.matches){if(t<this.t)this.k++;this.t=t;this.mode='stop';this.until=null;return}
+    this.until=t;this.left=this.span=(t-this.t+R.T)%R.T||R.T;this.mode='step'}
+}
+const wheelAngle=(c,R)=>c.k*360/R.p.magnets+R.at(c.t).x/R.p.radius*180/Math.PI;
+
+/* ---------- drawing helpers ---------- */
+const el=(p,n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;p.append(e);return e};
+function wheel(p,cx,cy,r,mag,n){ // every magnet has its north pole facing out
+  const g=el(p,'g');el(g,'circle',{cx,cy,r:r-2,fill:'#171b24',stroke:'#59607a','stroke-width':2});
+  for(let i=0;i<5;i++){const a=i*Math.PI/5,q=r-mag-6;el(g,'line',{x1:cx-q*Math.cos(a),y1:cy-q*Math.sin(a),x2:cx+q*Math.cos(a),y2:cy+q*Math.sin(a),stroke:'#343a4b','stroke-width':3})}
+  for(let i=0;i<n;i++){const m=el(g,'g',{transform:`rotate(${i*360/n} ${cx} ${cy})`}),w=2*Math.PI*r/n*.5;
+    el(m,'rect',{x:cx-w/2,y:cy+r-mag,width:w,height:mag/2,fill:'#8b93a8'});el(m,'rect',{x:cx-w/2,y:cy+r-mag/2,width:w,height:mag/2,rx:1,fill:'#d9534a'});
+    if(i===0)el(m,'circle',{cx,cy:cy+r-mag-9,r:3,fill:C.ink})}
+  el(g,'circle',{cx,cy,r:7,fill:'#59607a'});return g;
+}
+const battery=(p,x,y,c,label,ly)=>{ // plus on top, minus below; tall plate is plus
+  el(p,'rect',{x:x-19,y,width:38,height:52,rx:4,fill:'#171b24',stroke:c,'stroke-width':2});el(p,'rect',{x:x-6,y:y-5,width:12,height:5,fill:c});
+  el(p,'text',{x,y:y+19,'text-anchor':'middle',style:'font-size:17px;font-weight:600;fill:'+c},'+');el(p,'text',{x,y:y+44,'text-anchor':'middle',style:'font-size:17px;font-weight:600'},'−');
+  label.forEach((s,i)=>el(p,'text',{x,y:ly+i*15,'text-anchor':'middle',style:'fill:'+c},s))};
+const flowPath=(p,d,c)=>el(p,'path',{d,fill:'none',stroke:c,'stroke-width':4.5,'stroke-linecap':'round','stroke-dasharray':'.1 11',opacity:0});
+
+/* ---------- single-coil picture ---------- */
+const M={};
+{
+  const s=$('mach'),wire=(d,c='#59607a')=>el(s,'path',{d,fill:'none',stroke:c,'stroke-width':2,'stroke-linejoin':'round'});
+  el(s,'defs').innerHTML='<radialGradient id="gl"><stop offset="0" stop-color="#6ea8fe" stop-opacity=".75"/><stop offset="1" stop-color="#6ea8fe" stop-opacity="0"/></radialGradient>';
+  M.glow=el(s,'circle',{cx:180,cy:164,r:58,fill:'url(#gl)',opacity:0});
+  M.wheel=wheel(s,180,78,68,13,MACHINE.magnets);
+  M.dir=el(s,'path',{d:'M266 46a92 92 0 0 1 6 50m-6-8 5 9 8-6',fill:'none',stroke:C.mute,'stroke-width':2});
+  wire('M46 246V176H164');wire('M196 238H232V284');wire('M46 303V372H270V348');wire('M232 326V372');
+  wire('M164 200H92V372');wire('M164 226H128V306H212');wire('M168 306V372');
+  wire('M232 238H322V262');wire('M322 319V392H14V176H46');wire('M270 238V312');
+  // coil: iron core with both windings on one spool
+  el(s,'rect',{x:173,y:153,width:14,height:98,rx:2,fill:'#6d7488'});
+  for(let i=0;i<9;i++)el(s,'rect',{x:158,y:167+i*8.6,width:44,height:5.6,rx:2.8,fill:i%2?C.trig:'#e08b4a'});
+  M.pole=el(s,'text',{x:213,y:172,style:'font-weight:600;font-size:15px;fill:'+C.run},'');
+  M.push=el(s,'path',{d:'',stroke:C.ink,'stroke-width':3,fill:'none','stroke-linecap':'round'});
+  battery(s,46,251,C.run,['Run','battery'],0);battery(s,322,267,C.spike,['Charge battery'],0);
+  s.querySelectorAll('text').forEach(t=>{if(t.textContent==='Run'){t.setAttribute('x',46);t.setAttribute('y',336)}if(t.textContent==='battery'){t.setAttribute('x',46);t.setAttribute('y',351)}if(t.textContent==='Charge battery'){t.setAttribute('x',312);t.setAttribute('y',227)}});
+  // base resistor
+  el(s,'rect',{x:121,y:246,width:14,height:34,rx:2,fill:'#171b24',stroke:C.trig,'stroke-width':2});
+  el(s,'text',{x:141,y:268},'470 Ω');
+  // clamp diode on the base
+  el(s,'path',{d:'M161 346h14l-7-12zM161 334h14',fill:'#8b93a8',stroke:'#8b93a8','stroke-width':2});
+  // transistor
+  M.tr=el(s,'circle',{cx:226,cy:305,r:22,fill:'#171b24',stroke:'#8b93a8','stroke-width':2});
+  el(s,'path',{d:'M212 306h6M218 293v25M218 299l14-11v-6M218 312l14 11v6M225 322l7 2-2-7',fill:'none',stroke:C.ink,'stroke-width':2});
+  M.sw=el(s,'text',{x:200,y:290,'text-anchor':'end',style:'font-weight:600'},'');
+  // neon
+  M.neon=el(s,'circle',{cx:270,cy:330,r:11,fill:'#171b24',stroke:'#8b93a8','stroke-width':2});el(s,'path',{d:'M265 326h10M265 334h10M270 312v14M270 334v14',stroke:C.ink,'stroke-width':1.6});
+  el(s,'text',{x:276,y:364},'Neon');
+  // diode to the charge battery
+  M.d2=el(s,'path',{d:'M284 230v16l14-8zM298 230v16',fill:C.spike,stroke:C.spike,'stroke-width':2});
+  el(s,'text',{x:206,y:190},'Coil');el(s,'text',{x:206,y:205,style:'font-size:13px;fill:#e08b4a'},'power');el(s,'text',{x:206,y:220,style:'font-size:13px;fill:'+C.trig},'trigger');
+  el(s,'text',{x:14,y:20},'All magnets');el(s,'text',{x:14,y:36},'north out');
+  M.fDrive=flowPath(s,'M46 246V176H164V238H232V372H46V303',C.run);
+  M.fTrig=flowPath(s,'M164 226H128V306H212L232 326V372H92V200H164',C.trig);
+  M.fSpike=flowPath(s,'M164 176V238H322V262M322 319V392H14V176H164',C.spike);
+  M.fNeon=flowPath(s,'M164 176V238H270V372H46V303M46 246V176H164',C.heat);
+  M.off=el(s,'g');el(M.off,'path',{d:'M310 246l24 -14M310 232l24 14',stroke:C.heat,'stroke-width':4,'stroke-linecap':'round'});
+}
+let open1=false,mode1='pull';const c1=new Clock();
+const dash=(e,on,k)=>{e.setAttribute('opacity',on);e.setAttribute('stroke-dashoffset',-(k%11.1))};
+function drawMachine(){
+  const R=one(),q=R.at(c1.t),i=q.ip/R.peak;
+  M.wheel.setAttribute('transform',`rotate(${wheelAngle(c1,R)} 180 78)`);
+  M.glow.setAttribute('opacity',Math.min(1,q.im/R.peak));
+  const live=q.im>R.peak*.04;M.pole.textContent=live?(mode1==='pull'?'S':'N'):'';M.pole.style.fill=mode1==='pull'?'#c9cede':'#ff8078';
+  const deg1=q.x/MACHINE.radius,mx=180-Math.sin(deg1)*68,my=78+Math.cos(deg1)*68,push=q.im>R.peak*.08&&(mode1==='pull'?q.x<-.003:q.x>.003);
+  M.push.setAttribute('d',push?`M${mx-14} ${my+4}l-${10+22*q.im/R.peak} -4m7 -6l-8 6 7 7`:'');
+  M.tr.setAttribute('stroke',q.st==='on'?C.run:'#8b93a8');M.tr.setAttribute('fill',q.st==='on'?'#1e3a78':'#171b24');M.sw.textContent=q.st==='on'?'On':'Off';M.sw.style.fill=q.st==='on'?C.run:C.mute;
+  M.neon.setAttribute('fill',q.st==='fly'&&open1?'#ff7a3c':'#171b24');M.off.style.display=open1?'':'none';
+  const k=c1.flow*5500;
+  dash(M.fDrive,q.st==='on'?.35+.65*i:0,k);dash(M.fTrig,q.st==='on'?.9:0,k);dash(M.fSpike,q.st==='fly'&&!open1?.35+.65*i:0,k);dash(M.fNeon,q.st==='fly'&&open1?.35+.65*i:0,k);
+}
+
+/* ---------- scope ---------- */
+const cv=$('scope'),cx=cv.getContext('2d');let SW=0,SH=236;
+function drawScope(){
+  if(!SW)return;const D=devicePixelRatio||1,R=one(),L=48,W=SW-L-10,vmax=open1?115:32;
+  if(cv.width!==Math.round(SW*D)){cv.width=Math.round(SW*D);cv.height=SH*D}
+  cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,SW,SH);cx.font='13px '+css('--body');
+  const lanes=[['Trigger voltage',C.trig,q=>q.vt,open1?-98:-18,18,22,50,open1?[-87,0]:[0,12]],['Voltage at the coil’s switched end',C.spike,q=>q.vc,0,vmax,94,54,open1?[0,100]:[0,27]],['Coil current, all seven strands',C.run,q=>q.ip,0,11.5,168,46,[0,10]]];
+  const X=t=>L+t/R.T*W;
+  for(const[name,c,f,a,b,y,h,ticks]of lanes){
+    const Y=v=>y+h-(clamp(v,a,b)-a)/(b-a)*h;
+    cx.textBaseline='middle';cx.textAlign='right';
+    for(const v of ticks){cx.strokeStyle='#2a2f3b';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(L+W,Y(v));cx.stroke();cx.fillStyle=C.mute;cx.fillText(String(v).replace('-','−')+(name.startsWith('Coil')?' A':' V'),L-6,Y(v))}
+    cx.textAlign='left';cx.fillStyle=c;cx.fillText(name,L,y-9);
+    const line=(to,al,w)=>{cx.beginPath();let first=true;for(const q of R.tr){if(q.t>to)break;first?cx.moveTo(X(q.t),Y(f(q))):cx.lineTo(X(q.t),Y(f(q)));first=false}cx.globalAlpha=al;cx.strokeStyle=c;cx.lineWidth=w;cx.lineJoin='round';cx.stroke();cx.globalAlpha=1};
+    line(R.T,.28,1.5);line(c1.t,1,2.2);cx.beginPath();cx.arc(X(c1.t),Y(f(R.at(c1.t))),3.5,0,7);cx.fillStyle=C.ink;cx.fill();
+  }
+  cx.strokeStyle='#e6e6ec55';cx.beginPath();cx.moveTo(X(c1.t),8);cx.lineTo(X(c1.t),216);cx.stroke();
+  cx.fillStyle=C.mute;cx.textAlign='left';cx.fillText('0',L,227);cx.textAlign='right';cx.fillText(nf(R.T*1000,1)+' ms',L+W,227);
+}
+
+/* ---------- energy meter ---------- */
+const PARTS=[['charge','Into the charge battery',C.spike],['shaft','Turning the wheel',C.shaft],['heat','Heat in wire and parts',C.heat],['field','Still in the coil’s field','#dfe6ff']];
+$('bOut').innerHTML=PARTS.map(p=>`<i id="b_${p[0]}" style="background:${p[2]}"></i>`).join('');
+$('eKeys').innerHTML=PARTS.map(p=>`<div><span style="--c:${p[2]}">${p[1]}</span><b id="k_${p[0]}"></b></div>`).join('');
+const mJ=x=>(nf(Math.abs(x)<5e-4?0:x*1000)+' mJ').replace('-','−');
+function drawMeter(){
+  const R=one(),E=R.at(c1.t).E,all=R.E.run,pc=x=>Math.max(0,x/all*100)+'%';
+  $('bIn').style.width=pc(E.run);$('eIn').textContent=mJ(E.run);$('eOut').textContent=mJ(E.charge+E.shaft+E.heat+E.field);
+  for(const[k]of PARTS){$('b_'+k).style.width=pc(E[k]);$('k_'+k).textContent=mJ(E[k])}
+}
+function meterWords(){const R=one(),E=R.E,p=k=>nf(E[k]/E.run*100)+'%';
+  $('eSay').textContent=`Over a full pass: ${p('charge')} reaches the charge battery, ${p('shaft')} turns the wheel and ends as friction, ${p('heat')} is heat${open1?', most of it in the neon':''}. At ${nf(R.rpm)} rpm that is ${nf(E.run*R.rate,1)} W out of the run battery and ${nf(E.charge*R.rate,1)} W into the other.`;$('modeSay').textContent=mode1==='pull'?'The handbooks’ recommended mode. The coil switches on early and pulls the next magnet in.':'The same coil wound the other way. It switches on late and pushes the magnet away.'}
+
+/* ---------- steps ---------- */
+function steps(){const R=one(),f=R.fire,on=f.off-f.on,fl=f.end-f.off,find=x=>R.tr.find(q=>q.x>=x).t,pk=nf(R.peak,1);
+  const pull=mode1==='pull';
+  return[pull?[f.on*.3,'Magnet approaches','The iron core draws the magnet in. The transistor is off, so nothing leaves the run battery.']:[find(-1.3*MACHINE.width),'Magnet approaches','Its field through the core grows. The trigger winding makes a voltage of the wrong sign, so the transistor stays off.'],
+  pull?[f.on-R.T*.004,'Trigger voltage rises','The magnet’s field through the core grows fast enough to make the trigger voltage the transistor needs.']:[f.on-R.T*.004,'Trigger voltage flips','The magnet is over the core. As it starts to leave, its field in the core falls and the trigger voltage turns positive.'],
+  [f.on+on*.15,'Transistor on','A few milliamps into each base let the run battery drive the power strands. Current starts to climb.'],
+  pull?[f.off-on*.25,'Coil pulls','The coil’s top is now a south pole facing the magnet’s north, so it pulls the magnet in. Energy also builds up in the coil’s field.']:[f.on+on*.7,'Coil pushes','The coil’s top is now a north pole facing the magnet’s north, so it pushes the magnet away. Energy also builds up in the coil’s field.'],
+  [f.off+fl*.03,'Transistor off',`At about ${pk} A in all, the base current can’t hold the transistors on. They let go, and the trigger voltage snaps negative, so they shut off fast.`],
+  [f.off+fl*.4,'Field collapses',open1?'The current can’t stop at once. With no battery to go to, the voltage jumps until the neon lights and takes it. Without the neon it could destroy the transistor.':'The current can’t stop at once. The coil raises its own voltage until the diode opens: that is the spike.'],
+  [f.off+fl*.85,open1?'Spike wasted in the neon':'Spike feeds the charge battery',open1?'The coil’s energy turns to light and heat. On a real machine, always connect the charge battery first.':`The battery holds the spike to about ${nf(R.at(f.off+fl*.3).vc)} V and takes the coil’s energy until the current runs out.`]]}
+let stepNo=-1;
+function phase(){const S=steps();let n=0;S.forEach((s,i)=>{if(c1.t>=s[0]-1e-9)n=i});if(c1.t>one().fire.end)n=0;return n}
+let said='';
+function words(){let h;
+  if(c1.mode==='play')h=`<b>${nf(one().rpm)} rpm, shown 60 times slower</b>Each passing magnet fires the coil ${one().fires.length>1?'more than once here, because the neon empties it so quickly':'once'}. Use the steps to follow a single pass.`;
+  else{const n=c1.mode==='slow'?phase():stepNo<0?phase():stepNo,s=steps()[n];h=`<b>${n+1} of 7: ${s[1]}</b>${s[2]}`}
+  if(h!==said){said=h;$('say1').innerHTML=h}}
+function buttons(){for(const[c,g,s]of[[c1,'go1','slow1'],[c2,'go2','slow2']]){$(g).textContent=c.mode==='play'?'Pause':'Play';$(g).setAttribute('aria-pressed',c.mode==='play');$(s).setAttribute('aria-pressed',c.mode==='slow')}}
+const goStep=d=>{stepNo=((stepNo<0?phase():stepNo)+d+7)%7;const t=steps()[stepNo][0];if(d<0){c1.t=t;c1.mode='stop';c1.until=null}else c1.goTo(t,one());refresh()};
+
+/* ---------- 1, 3 or 10 coils ---------- */
+const c2=new Clock();let N=3,B={};
+function build(){
+  const s=$('big');s.textContent='';B={coils:[],drive:[],spike:[],col:[]};
+  const spots=[...Array(N).keys()].map(i=>i*360/N),cols=N===1?STRANDS:N;
+  for(const j of spots){const g=el(s,'g',{transform:`rotate(${j} 180 180)`}),glow=el(g,'circle',{cx:180,cy:304,r:34,fill:'url(#gl)',opacity:0});
+    el(g,'rect',{x:174,y:291,width:12,height:44,rx:2,fill:'#6d7488'});for(let i=0;i<5;i++)el(g,'rect',{x:162,y:299+i*7,width:36,height:4.8,rx:2.4,fill:i%2?C.trig:'#e08b4a'});B.coils.push(glow)}
+  B.wheel=wheel(s,180,180,104,18,machineFor(N).magnets);
+  el(s,'text',{x:180,y:360,'text-anchor':'middle',style:'fill:'+C.trig},N===1?'One coil: seven power strands, one trigger':'Every coil has seven power strands and a trigger');
+  // wiring strip
+  const w=$('wire');w.textContent='';const wl=(d,c='#59607a',n=2)=>el(w,'path',{d,fill:'none',stroke:c,'stroke-width':n});
+  const x0=14,x1=346,step=(x1-x0)/cols,pitch=Math.min(step,86),left=180-pitch*cols/2;
+  wl(`M${x0} 26H${x1}`,C.spike);wl(`M${x0} 62H${x1}`,C.run);wl(`M${x0} 184H${x1}`);if(N===1)wl(`M${x0} 212H${x1}`,C.trig);else for(let j=0;j<cols;j++)wl(`M${left+pitch*(j+.5)-20>x0?left+pitch*(j+.5)-20:x0} 212h${Math.min(26,pitch-8)}`,C.trig);
+  for(let j=0;j<cols;j++){const x=left+pitch*(j+.5)+1;
+    wl(`M${x} 62v8M${x} 104V130M${x} 156V184`);for(let i=0;i<4;i++)el(w,'rect',{x:x-7,y:70+i*8.5,width:14,height:5.5,rx:2.7,fill:'#e08b4a'});
+    wl(`M${x} 114h10V26`);el(w,'path',{d:`M${x+5} 50h10l-5-9zM${x+5} 41h10`,fill:C.spike,stroke:C.spike,'stroke-width':1.6});
+    wl(`M${x-13} 212V143h6`,C.trig,1.6);el(w,'rect',{x:x-16,y:160,width:6,height:16,rx:1,fill:'#171b24',stroke:C.trig,'stroke-width':1.5});
+    B.col.push(el(w,'circle',{cx:x,cy:143,r:9.5,fill:'#171b24',stroke:'#8b93a8','stroke-width':2}));el(w,'path',{d:`M${x-4} 137v12M${x-4} 141l5-5M${x-4} 145l5 5`,stroke:C.ink,'stroke-width':1.4,fill:'none'});
+    B.drive.push(flowPath(w,`M${x} 62V184`,C.run));B.spike.push(flowPath(w,`M${x} 66V114h10V26`,C.spike))}
+  const tx=(y,t,c)=>el(w,'text',{x:x0,y,style:'fill:'+c},t);tx(18,'To charge battery +',C.spike);tx(230,N===1?'One trigger strand feeds all 7':'A trigger strand for each coil',C.trig);el(w,'text',{x:x1,y:18,'text-anchor':'end',style:'fill:'+C.run},'Run battery +');
+  el(w,'text',{x:x1,y:230,'text-anchor':'end'},'Run battery −');
+  document.querySelectorAll('#nseg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N));
+  $('wsay').textContent=N===1?'Seven strands of the one coil, each with its own transistor and diode. Neons and base diodes are left out here.':'Each column stands for one coil: seven strands, seven transistors and seven diodes.';
+  const R=run(N),A=run(1),W=k=>R.E[k]*R.rate*N;
+  $('nread').innerHTML=[[nf(R.rpm)+' rpm','Wheel speed'],[nf(W('run'),1)+' W','Out of the run battery'],[nf(W('charge'),1)+' W','Into the charge battery'],[nf(R.at(R.fire.off+(R.fire.end-R.fire.off)*.3).vc)+' V','Spike at every transistor']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+  const T=run(10);
+  const hrs=35/(T.E.run*T.rate*10/MACHINE.Vrun);
+  $('chg').innerHTML=[`Power drawn climbs with the coils: ${nf(A.E.run*A.rate)} W with 1, ${nf(T.E.run*T.rate*10)} W with 10. That would flatten the handbook’s 35 Ah battery in about ${nf(hrs,1)} hours.`,`The wheel settles faster, but not by much: ${nf(A.rpm)} rpm with 1 coil, ${nf(T.rpm)} with 10.`,`Each coil has less turning to do, so more of its energy returns to the charge battery and less goes into the wheel.`].map(x=>`<li>${x}</li>`).join('');
+  $('same').innerHTML=[`Each coil still peaks near ${nf(A.peak)} A, set by its base resistors and transistors.`,`The spike voltage. The charge battery holds it down, however many coils feed it.`,`The energy balance. Every watt still comes from the run battery, and less than that reaches the other one.`].map(x=>`<li>${x}</li>`).join('');
+}
+$('shares').innerHTML=[1,3,10].map(n=>{const E=run(n).E;return`<div><div class="rl"><span>${n} coil${n>1?'s':''}</span><span><b>${nf(E.charge/E.run*100)}%</b> into the charge battery</span></div><div class="bar">${PARTS.slice(0,3).map(p=>`<i style="width:${E[p[0]]/E.run*100}%;background:${p[2]}"></i>`).join('')}</div></div>`}).join('')+`<div class="keys" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0">${PARTS.slice(0,3).map(p=>`<div><span style="--c:${p[2]}">${p[1]}</span></div>`).join('')}</div>`;
+function drawBig(){const R=run(N),q=R.at(c2.t),i=q.ip/R.peak,k=c2.flow*4200;
+  B.wheel.setAttribute('transform',`rotate(${wheelAngle(c2,R)} 180 180)`);
+  B.coils.forEach(c=>c.setAttribute('opacity',Math.min(1,q.im/R.peak)));for(let j=0;j<B.col.length;j++){B.col[j].setAttribute('fill',q.st==='on'?'#1e56d0':'#171b24');dash(B.drive[j],q.st==='on'?.35+.65*i:0,k);dash(B.spike[j],q.st==='fly'?.35+.65*i:0,k)}}
+
+/* ---------- loop: runs only for what is on screen ---------- */
+const seen={s1:true,s2:false};let last=0,raf=0;
+function paint1(){drawMachine();drawScope();drawMeter();words()}
+function frame(now){raf=0;const ms=Math.min(50,now-(last||now));last=now;let go=false;
+  if(seen.s1&&c1.mode!=='stop'){const m=c1.mode;c1.tick(ms,one());paint1();if(c1.mode!==m)buttons();go=go||c1.mode!=='stop'}
+  if(seen.s2&&c2.mode!=='stop'){c2.tick(ms,run(N));drawBig();go=true}
+  if(go)wake()}
+function wake(){if(!raf&&!document.hidden)raf=requestAnimationFrame(frame);}
+function refresh(){buttons();paint1();drawBig();last=0;wake()}
+const eyes=new IntersectionObserver(es=>{for(const e of es)e.target.dataset.on=e.isIntersecting?1:'';
+  seen.s1=!!($('s1').dataset.on||$('eKeys').dataset.on);seen.s2=!!$('s2').dataset.on;last=0;wake()});
+[$('s1'),$('eKeys'),$('s2')].forEach(e=>eyes.observe(e));
+document.addEventListener('visibilitychange',()=>{last=0;wake()});
+const sizer=new ResizeObserver(()=>{SW=cv.clientWidth;drawScope()});sizer.observe(cv);
+const mode=(c,m)=>()=>{c.until=null;c.mode=c.mode===m?'stop':m;if(c===c1)stepNo=-1;refresh()};
+$('go1').onclick=mode(c1,'play');$('slow1').onclick=mode(c1,'slow');$('go2').onclick=mode(c2,'play');$('slow2').onclick=mode(c2,'slow');
+$('next').onclick=()=>goStep(1);$('prev').onclick=()=>goStep(-1);
+const setup=(o,m)=>()=>{const f=c1.t/one().T;open1=o??open1;mode1=m??mode1;c1.t=f*one().T;c1.until=null;if(c1.mode==='step')c1.mode='stop';if(stepNo>=0)c1.t=steps()[stepNo][0];for(const[i,v]of[['plug',!open1],['unplug',open1],['mPull',mode1==='pull'],['mPush',mode1==='push']])$(i).setAttribute('aria-pressed',v);meterWords();refresh()};
+$('plug').onclick=setup(false);$('unplug').onclick=setup(true);$('mPull').onclick=setup(undefined,'pull');$('mPush').onclick=setup(undefined,'push');
+$('nseg').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;const f=c2.t/run(N).T;N=n;c2.t=f*run(N).T;build();refresh()};
+const P=MACHINE;
+$('vals').innerHTML=[['Run battery',P.Vrun+' V','meter photo [3, p. 27]'],['Charge battery while charging',P.Vchg+' V, '+P.Rchg+' Ω','meter photo [3, p. 29]; ohms assumed'],['Each power strand','1.32 Ω','130 ft of 20 gauge copper [1, p. 57]'],['Trigger strand','2.65 Ω','130 ft of 23 gauge copper [1, p. 57]'],['Trigger to power turns','1 to 1','wound together [1, p. 58]'],['Base resistors','470 Ω each','[1, p. 64]'],['Neon holds at',P.Vneon+' V','[1, p. 28]'],['Wheel',P.magnets+' magnets, '+P.radius*200+' cm across','[3, p. 12], [1, p. 55]. The books also use 21 and 24.'],['Drops: base, switch, diode',[P.Vbe,P.Vsat,P.Vd].join(', ')+' V','typical'],['Coil inductance',P.L*1000+' mH','fitted'],['Transistor gain',P.beta,'fitted'],['Magnet field in the coil',P.flux*1000+' mWb·turns over '+P.width*1000+' mm','fitted'],['Bearing and air drag','sets the speed','fitted to 365 rpm']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td style="padding-left:14px">${r[2]}</td></tr>`).join('');
+
+{const a=run(1),b=run(1,false,'push'),pc=(R,k)=>nf(R.E[k]/R.E.run*100)+'%',low=settle(1,MACHINE,{from:28});
+$('vs').innerHTML=[['Wheel speed',nf(a.rpm)+' rpm','365 rpm'],['Peak coil current',nf(a.peak)+' A','10 A'],['Average current in',nf(a.E.run*a.rate/P.Vrun,1)+' A','1.4 A on the meter, 1.8 A on the scope'],['Attraction: to the charge side',pc(a,'charge'),'about 50%'],['Attraction: to the wheel',pc(a,'shaft'),'about 35%'],['Repulsion: to the charge side',pc(b,'charge'),'about 35%'],['Repulsion: to the wheel',pc(b,'shaft'),'about 28%']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+$('twoSpeeds').textContent=`The model finds little between the two modes, where the handbooks measured a clear gap. It does settle at a second, slower speed, near ${nf(low*30/Math.PI)} rpm, with every magnet firing the coil twice. The handbooks saw that too and call it double triggering.`}
+
+/* ---------- house batteries ---------- */
+let H={...HOUSE};try{H={...H,...JSON.parse(localStorage.getItem('bedini-house')||'{}')}}catch{}
+const RANGES=['temp','area','loss','start','share','other','otherPeak','inverter'],SELECTS=['level','quality','hours'];
+const DAYS=[[5,'Mild day'],[-4.1,'Average January day'],[-16,'Design cold day']],SYS=[['pump','Heat pump alone',C.trig],['both','Heat pump and backup',C.run],['board','All baseboard',C.heat]];
+const span=h=>h%24?h+' hours':h===24?'1 day':h===168?'1 week':h/24+' days',money=x=>'C$'+nf(Math.round(x/100)*100),mass=x=>x>=1000?nf(x/1000,1)+' tonnes':nf(x)+' kg';
+function house(){
+  const r=size(H),b=BATT[H.type],h=H;
+  $('aN').textContent=nf(r.n)+(r.n===1?' battery':' batteries');
+  const sets=h.type==='lead'&&Math.abs(h.size-1.35)<.01?` At 6 V each they go in rows of 8, so buy ${nf(Math.ceil(r.n/8)*8)}.`:'';
+  $('aS').textContent=`${b.name}, ${h.size} kWh each, for ${span(h.hours)} at ${deg(h.temp)}. ${r.by==='energy'?'Energy':'Peak power'} decides.${sets}`;
+  $('cells').className='cells'+(r.by==='power'?' p':'');$('cells').innerHTML='<i></i>'.repeat(Math.min(r.n,250));
+  $('hread').innerHTML=[[nf(r.day)+' kWh','a day'],[nf(r.peak,1)+' kW','at the peak'],[nf(r.nE)+' / '+nf(r.nP),'batteries for energy / for peak power'],[money(r.cad),'and about '+mass(r.kg)+', batteries only']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+  $('eg').textContent=`The Energizer can’t run the house. The one-coil machine modelled here puts ${nf(run(1).E.charge*run(1).rate)} W into its charge battery, and takes more than that from another one.`;
+  const O={temp:deg(h.temp),area:nf(h.area)+' m², '+nf(Math.round(h.area*10.764/10)*10)+' sq ft',loss:nf(h.loss,1)+' kW',start:deg(h.start),share:h.share+'%',other:h.other+' kWh a day',otherPeak:nf(h.otherPeak,1)+' kW',inverter:h.inverter+'%'};
+  for(const k in O)$(k+'O').textContent=O[k];
+  $('copO').textContent='COP '+nf(r.cop,1)+' at '+deg(h.temp);
+  $('fArea').hidden=$('fLevel').hidden=h.mode!=='size';$('fLoss').hidden=h.mode!=='loss';
+  for(const[id,k]of[['mode','mode'],['type','type']])document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===h[k]));
+  document.querySelectorAll('#days button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.t===h.temp));
+  $('sizeS').textContent=`${nf(b.depth*100)}% of it usable, about ${money2(h.size*b.cad)} and ${nf(h.size*b.kg)} kg each`;
+  $('cH').textContent=span(h.hours);
+  const all=DAYS.map(d=>SYS.map(s=>size(h,s[0],d[0]))),top=Math.max(...all.flat().map(x=>x.n));
+  $('cRows').innerHTML=DAYS.map((d,i)=>`<div><h3>${d[1]}, ${deg(d[0])}</h3>${SYS.map((s,j)=>{const x=all[i][j];return`<div class="rl"><span>${s[1]}</span><span><b>${nf(x.n)}</b> · ${nf(x.day)} kWh a day</span></div><div class="bar" style="height:12px;margin:2px 0 8px"><i style="width:${x.n/top*100}%;background:${s[2]}"></i></div>`}).join('')}</div>`).join('');
+  const q=r.heat/24,s=r.share,el1=heatingKW(h,h.temp,'both'),tn=nightT(h.temp);
+  $('work').innerHTML=[['Heat the house loses',`${nf(designLoss(h),1)} kW × (21 − ${h.temp<0?'('+deg(h.temp).replace(' °C','')+')':deg(h.temp).replace(' °C','')}) ÷ 37 = ${nf(q,2)} kW`],
+   [`Electricity for that heat: ${nf(s*100)}% backup at COP 1, the rest from the heat pump`,`${nf(q,2)} × ${nf(s,2)} + ${nf(q,2)} × ${nf(1-s,2)} ÷ ${nf(r.cop,2)} = ${nf(el1,2)} kW`],
+   ['Energy for a day, plus everything else',`${nf(el1,2)} × 24 + ${h.other} = ${nf(r.day,1)} kWh`],
+   ['What one battery delivers',`${h.size} × ${b.depth} × ${nf(1-h.inverter/100,2)} = ${nf(r.usable,2)} kWh`],
+   ['Batteries for energy',`${nf(r.day,1)} × ${nf(h.hours/24,2)} ÷ ${nf(r.usable,2)} → ${nf(r.nE)}`],
+   [`Batteries for peak power: heating at ${deg(tn)}, the coldest hour, plus everything else at its busiest`,`(${nf(r.peak-h.otherPeak,1)} + ${nf(h.otherPeak,1)}) ÷ (${h.size} × ${b.rate} × ${nf(1-h.inverter/100,2)}) → ${nf(r.nP)}`]].map(a=>`<div class="eq"><span>${a[0]}</span>${a[1]}</div>`).join('');
+  try{localStorage.setItem('bedini-house',JSON.stringify(h))}catch{}
+}
+const money2=x=>'C$'+nf(Math.round(x/10)*10);
+function fill(){for(const k of[...RANGES,...SELECTS,'size'])$(k).value=H[k];house()}
+for(const k of RANGES)$(k).oninput=e=>{H[k]=+e.target.value;house()};
+for(const k of SELECTS)$(k).onchange=e=>{H[k]=k==='level'?e.target.value:+e.target.value;house()};
+$('size').oninput=e=>{const v=parseFloat(e.target.value);if(v>=.1&&v<=1000){H.size=v;house()}};
+$('size').onblur=()=>{$('size').value=H.size};
+$('days').onclick=e=>{if(e.target.dataset.t){H.temp=+e.target.dataset.t;fill()}};
+$('mode').onclick=e=>{const v=e.target.dataset.v;if(v){if(v==='loss'&&H.mode==='size')H.loss=clamp(Math.round(designLoss(H)*2)/2,1,25);H.mode=v;fill()}};
+$('type').onclick=e=>{const v=e.target.dataset.v;if(v&&v!==H.type){H.type=v;H.size=BATT[v].size;fill()}};
+$('reset').onclick=()=>{H={...HOUSE};fill()};
+
+/* ---------- pages ---------- */
+function show(jump){const h=location.hash,tgt=h.length>1&&$(h.slice(1));if(jump&&tgt&&$('vm').contains(tgt)){const d=tgt.closest('details');if(d)d.open=true;tgt.scrollIntoView({block:'center'});return}
+  const hs=h==='#house';$('vm').hidden=hs;$('vh').hidden=!hs;$('tm').toggleAttribute('aria-current',!hs);$('th').toggleAttribute('aria-current',hs);if(jump)scrollTo(0,0)}
+addEventListener('hashchange',()=>show(true));
+build();fill();meterWords();c1.t=steps()[3][0];stepNo=3;c2.t=run(N).fire.on+(run(N).fire.off-run(N).fire.on)*.7;
+if(!still.matches){c1.mode='play';c2.mode='play';stepNo=-1}
+show(false);refresh();
+}
+</script>
+</div>{% endraw %}
