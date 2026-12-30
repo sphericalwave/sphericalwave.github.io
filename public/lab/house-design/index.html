@@ -332,10 +332,11 @@ function refresh() {
   for (const o of group.children) {
     const level = o.userData.level;
     if (o === flakes) continue;
-    if (o.isCSS2DObject) { o.visible = inside && !ui.off.has('labels') && level === floor; continue; }
+    if (o.isCSS2DObject) { o.visible = inside && !ui.off.has('labels') && !ui.off.has(o.userData.layer) && level === floor; continue; }
     const there = (!level || ui.level === 'all' || level === ui.level) && !(floor === 'main' && level === 'second' && cut < max);  // cut the main floor: lift the one above off
     const mats = looks(o), plane = mats[0].clippingPlanes?.[0];
     if (plane) plane.constant = cut < max && level === floor ? cut * FT + o.userData.z0 : 1000;
+    for (const c of o.children) if (c.userData.ghost) c.visible = ui.level === 'basement';
     const roofOff = o.userData.layer === 'roof' && inside;
     o.visible = there && !roofOff && !ui.off.has(o.userData.layer) && !ui.hidden.has(o.name);
     for (const m of mats) m.emissive.set(selected && o.name === selected.name ? '#1d6480' : o.userData.layer === 'glass' && ui.season === 'winter' ? '#e8851f' : m.userData.glow || '#000000');
@@ -407,7 +408,7 @@ function buildScene() {
     g.setAttribute('position', new THREE.Float32BufferAttribute(m.pos, 3));
     g.setIndex(m.idx);
     g = g.toNonIndexed(); faceUVs(g);  // flat faces
-    if (m.layer === 'furniture') g = toCreasedNormals(g, 0.6); else g.computeVertexNormals();
+    if (m.layer === 'furniture' || m.layer === 'services') g = toCreasedNormals(g, 0.6); else g.computeVertexNormals();
     if (m.tint) {  // several materials: sort the triangles into one run each
       const order = m.tint.map((_, i) => i).sort((x, y) => m.tint[x] - m.tint[y]);
       for (const [name, attr] of Object.entries(g.attributes)) {
@@ -427,6 +428,10 @@ function buildScene() {
     if (wall) {  // back faces in solid dark make a cut wall read as solid
       o.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#4b5358', side: THREE.BackSide, clippingPlanes: [cutPlane(m.z0)] })));
     }
+    if (m.name === 'Sewer line') {  // buried: in the basement view it shows faintly through the ground
+      const ghost = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#23282b', transparent: true, opacity: .45, depthTest: false }));
+      ghost.renderOrder = 5; ghost.userData.ghost = true; o.add(ghost);
+    }
     o.name = m.name; o.userData.layer = m.layer; o.userData.level = m.level; o.userData.z0 = m.z0;
     if (m.layer === 'floors') o.position.y = -0.005;  // else floors flicker against wall bases
     if (m.name === was) selected = o;
@@ -435,9 +440,9 @@ function buildScene() {
   for (const l of model.labels) {
     const el = document.createElement('div');
     el.className = 'tag'; el.textContent = l.text;
-    el.append(Object.assign(document.createElement('div'), {
+    if (l.w) el.append(Object.assign(document.createElement('div'), {
       textContent: l.d ? `${+l.w.toFixed(1)} × ${+l.d.toFixed(1)} ft` : `${l.w} ft across` }));
-    const t = new CSS2DObject(el); t.position.set(l.x, l.y + 0.3, l.z); t.userData.level = l.level; group.add(t);
+    const t = new CSS2DObject(el); t.position.set(l.x, l.y + (l.lift ?? 0.3), l.z); t.userData.level = l.level; t.userData.layer = l.layer; group.add(t);
   }
   scene.add(group);
   model.floorZ = Object.fromEntries(model.labels.map(l => [l.level, l.y]));
