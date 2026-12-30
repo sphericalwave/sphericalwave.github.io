@@ -14,7 +14,7 @@ description: "A residential design study in 3D: walk round the house, take the r
       <span class="sw-home__label"><a href="/lab/">Lab</a> · Design</span>
     </span>
     <h1 class="sw-home__title">Two-Storey House</h1>
-    <p class="sw-home__lead">Turn the house, choose a level to lift the roof off, or cut the walls down and look in. The floor plans are below.</p>
+    <p class="sw-home__lead">Turn the house, choose a level to lift the roof off, or cut the walls down and look in. The floor plans and a year of heating are below.</p>
   </section>
 
 </div>
@@ -43,5 +43,135 @@ description: "A residential design study in 3D: walk round the house, take the r
     <figcaption>{{ p[1] }}</figcaption>
   </figure>{% endfor %}
 </div>
+
+<div class="sw-home sw-math" id="energy">
+  <h2>Heat and electricity</h2>
+  <p>What it takes to keep the house warm, worked out for every hour of ten years of cold coastal weather. Compare electric baseboards alone with a ductless heat pump on each of the three levels, where baseboards still heat the closed rooms.</p>
+  <div class="sw-math__seg" id="eS" role="group" aria-label="Heating system"><button data-v="hp" aria-pressed="true">Heat pumps + baseboards</button><button data-v="baseboard" aria-pressed="false">Baseboards only</button></div>
+  <div class="hl-tiles" id="eT" aria-live="polite"></div>
+  <div class="hl-charts">
+    <figure><h3>Electricity each month</h3><div class="hl-key" id="eK1"></div><div class="hl-plot" id="eC1"></div></figure>
+    <figure><h3>Highest hour each month</h3><div class="hl-key" id="eK2"></div><div class="hl-plot" id="eC2"></div></figure>
+  </div>
+  <div class="hl-charts">
+    <div><h3 id="eDT"></h3><div class="hl-scroll"><table id="eD"></table></div></div>
+    <div><h3>Where the heat goes</h3><div class="hl-scroll"><table id="eL"></table></div></div>
+  </div>
+  <p class="sw-math__muted" id="eN"></p>
+  <details><summary>Month by month</summary><div class="hl-scroll"><table id="eM"></table></div></details>
+  <details><summary>How it was worked out</summary>
+    <ul>
+      <li>Wall, window and roof areas come from the 3D model. The garage isn't heated.</li>
+      <li>Insulation, air leakage and household use are typical figures, not measurements. Walls are RSI 2.1 (R-12), attic RSI 5 (R-28), windows U 2.0, and air leakage 6 air changes an hour at 50 Pa.</li>
+      <li>The main floor is held at 21 °C, the other levels at 20 °C. Sun, four people and appliances supply part of the heat.</li>
+      <li>The heat pump figures include a little summer cooling, about 140 kWh a year. Baseboards alone give none.</li>
+      <li>Heat pumps deliver 2.3 units of heat per unit of electricity at −15 °C and 3.1 at 9 °C, the range Natural Resources Canada measured on a mini-split in a test house. Newer cold-climate units can do better.</li>
+      <li>One indoor unit per level is taken to reach 85% of the main floor, 70% of the basement and 65% of the second floor. Baseboards do the rest.</li>
+      <li id="eV"></li>
+      <li>This is a design estimate, not a permit calculation.</li>
+    </ul>
+  </details>
+</div>
+<style>
+  #energy { margin-top: 3rem; }
+  #energy h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
+  #energy figure { margin: 0; }
+  .hl-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 1.25rem 0 2rem; }
+  .hl-tiles div { padding: 14px 16px; border-radius: 12px; background: var(--sw-surface-container); }
+  .hl-tiles b { display: block; font: 600 1.6rem/1.2 var(--sw-font-display); color: var(--sw-on-surface); }
+  .hl-tiles span { color: var(--sw-on-surface-variant); font-size: 15px; }
+  .hl-charts { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); margin-bottom: 2rem; }
+  @media (min-width: 860px) { .hl-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hl-plot { position: relative; padding: 12px 8px 4px; border-radius: 12px; background: var(--sw-surface-container); }
+  .hl-plot svg { display: block; width: 100%; height: auto; }
+  .hl-plot text { font: 13px var(--sw-font-body); fill: var(--sw-on-surface-variant); }
+  .hl-key { display: flex; flex-wrap: wrap; gap: 4px 16px; min-height: 28px; margin-bottom: 8px; color: var(--sw-on-surface-variant); font-size: 15px; }
+  .hl-key i, .hl-tip i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 3px; }
+  .hl-tip { position: absolute; top: 8px; z-index: 2; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--sw-outline); background: var(--sw-surface-lowest); color: var(--sw-on-surface); font-size: 14px; line-height: 1.5; white-space: nowrap; pointer-events: none; }
+  .hl-scroll { overflow-x: auto; }
+  #energy table { width: 100%; border-collapse: collapse; font-size: 15px; color: var(--sw-on-surface-variant); }
+  #energy th, #energy td { padding: 8px 10px 8px 0; border: 0; border-bottom: 1px solid var(--sw-outline); text-align: right; font-variant-numeric: tabular-nums; }
+  #energy tr { background: none; }
+  #energy th:first-child, #energy td:first-child { text-align: left; }
+  #energy th { color: var(--sw-on-surface); font-weight: 600; }
+  #energy summary { min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--sw-primary); }
+  #energy li { color: var(--sw-on-surface-variant); margin-bottom: .4rem; }
+</style>
+<script>
+(function () {
+  var D = {{ site.data.house_loads | jsonify }};
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], $ = function (i) { return document.getElementById(i); };
+  var n = function (v, r) { return (Math.round(v / (r || 1)) * (r || 1)).toLocaleString("en-CA"); };
+  var y = D.year, m = D.months, sys = "hp";
+  var C = { pump: "#338ced", base: "#e76624", water: "#00a888", other: "#d28e05" };
+  function series(s) {
+    var hw = { name: "Hot water", c: C.water, v: m["hot water"] }, ap = { name: "Lights + appliances", c: C.other, v: m.appliances };
+    return s === "hp" ? [{ name: "Heat pumps", c: C.pump, v: m.hp.map(function (v, i) { return v + m.cooling[i]; }) }, { name: "Baseboards", c: C.base, v: m.backup }, hw, ap]
+      : [{ name: "Baseboards", c: C.base, v: m["heat needed"] }, hw, ap];
+  }
+  var W = 520, H = 280, L = 46, B = 26, P = 10, band = (W - L - 6) / 12;
+  function frame(top, step, unit) {
+    var s = "";
+    for (var v = 0; v <= top; v += step) { var Y = H - B - v / top * (H - B - P); s += '<path d="M' + L + " " + Y + "H" + W + '" stroke="#434654" stroke-width="1"/><text x="' + (L - 8) + '" y="' + (Y + 4) + '" text-anchor="end">' + v.toLocaleString("en-CA") + "</text>"; }
+    M.forEach(function (t, i) { s += '<text x="' + (L + band * (i + .5)) + '" y="' + (H - 6) + '" text-anchor="middle">' + t + "</text>"; });
+    return s;
+  }
+  function key(el, list) { el.innerHTML = list.map(function (s) { return '<span><i style="background:' + s.c + '"></i>' + s.name + "</span>"; }).join(""); }
+  function plot(box, label, body, tip) {
+    box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + label + '">' + body + '<rect class="hl-hit" y="0" width="' + band + '" height="' + (H - B) + '" fill="#fff" opacity="0"/></svg><div class="hl-tip" hidden></div>';
+    var svg = box.firstChild, hit = svg.querySelector(".hl-hit"), t = box.lastChild;
+    box.onpointermove = box.onpointerdown = function (e) {
+      var r = svg.getBoundingClientRect(), i = Math.floor(((e.clientX - r.left) / r.width * W - L) / band);
+      if (i < 0 || i > 11) return box.onpointerleave();
+      hit.setAttribute("x", L + band * i); hit.setAttribute("opacity", ".07");
+      t.innerHTML = tip(i); t.hidden = false;
+      var x = (L + band * (i + .5)) / W * r.width;
+      t.style.left = Math.max(0, i < 6 ? x + 24 : x - t.offsetWidth - 8) + "px";
+    };
+    box.onpointerleave = function () { t.hidden = true; hit.setAttribute("opacity", "0"); };
+  }
+  function draw() {
+    var list = series(sys), top = 6000, hp = sys === "hp", s = "", bw = 24;
+    M.forEach(function (_, i) {
+      var Y = H - B, x = L + band * i + (band - bw) / 2;
+      list.forEach(function (q, k) {
+        var h = q.v[i] / top * (H - B - P), last = k === list.length - 1, g = Math.max(h - (k ? 2 : 0), 0);
+        Y -= h;
+        if (g < .5) return;
+        s += last ? '<path d="M' + x + " " + (Y + g) + "V" + (Y + 4) + "q0 -4 4 -4h" + (bw - 8) + "q4 0 4 4V" + (Y + g) + 'z" fill="' + q.c + '"/>' : '<rect x="' + x + '" y="' + Y + '" width="' + bw + '" height="' + g + '" fill="' + q.c + '"/>';
+      });
+    });
+    key($("eK1"), list);
+    plot($("eC1"), "Monthly electricity in kWh, stacked by use", frame(top, 1500) + s, function (i) {
+      return "<b>" + M[i] + ": " + n(list.reduce(function (a, q) { return a + q.v[i]; }, 0), 10) + " kWh</b>" + list.slice().reverse().map(function (q) { return '<br><i style="background:' + q.c + '"></i>' + q.name + " " + n(q.v[i], 10); }).join("") + "<br>Average outside " + m.outdoor[i].toFixed(0).replace("-", "−") + " °C";
+    });
+    var total = hp ? y["total hp"] : y["total baseboard"], heat = hp ? y["hp heating"] : y["heat needed"];
+    $("eT").innerHTML = [[n(total, 100) + " kWh", "electricity a year"], [n(heat, 100) + " kWh", "of that for heating"], ["$" + n(total * D.rate + 12 * D.base, 100), "a year at " + Math.round(D.rate * 100) + "¢ a kWh, before tax"], [Math.round(hp ? y["peak hp"] : y["peak baseboard"]) + " kW", "highest hour in a typical year"]].map(function (q) { return "<div><b>" + q[0] + "</b><span>" + q[1] + "</span></div>"; }).join("");
+    [].forEach.call($("eS").children, function (b) { b.setAttribute("aria-pressed", b.dataset.v === sys); });
+  }
+  $("eS").onclick = function (e) { if (e.target.dataset.v) { sys = e.target.dataset.v; draw(); } };
+
+  var two = [{ name: "Baseboards only", c: C.base, v: m["peak baseboard"] }, { name: "Heat pumps + baseboards", c: C.pump, v: m["peak hp"] }];
+  var py = function (v) { return H - B - v / 16 * (H - B - P); };
+  key($("eK2"), two);
+  plot($("eC2"), "Highest hourly load each month in kW for both systems", frame(16, 4) + two.map(function (q) {
+    var pt = q.v.map(function (v, i) { return [L + band * (i + .5), py(v)]; });
+    return '<path d="M' + pt.join("L") + '" fill="none" stroke="' + q.c + '" stroke-width="2" stroke-linejoin="round"/>' + pt.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="' + q.c + '" stroke="#1e2024" stroke-width="2"/>'; }).join("");
+  }).join(""), function (i) { return "<b>" + M[i] + "</b>" + two.map(function (q) { return '<br><i style="background:' + q.c + '"></i>' + q.name + " " + q.v[i].toFixed(1) + " kW"; }).join(""); });
+
+  var row = function (c, t) { return "<tr>" + c.map(function (v) { return "<" + (t || "td") + ">" + v + "</" + (t || "td") + ">"; }).join("") + "</tr>"; };
+  var names = { main: "Main floor", second: "Second floor", basement: "Basement" }, d = D.design;
+  $("eDT").textContent = "Heat needed at " + d.outdoor.toFixed(0).replace("-", "−") + " °C outside";
+  $("eD").innerHTML = row(["Level", "Coldest-day heat", "Heat a year"], "th") + Object.keys(names).map(function (k) { return row([names[k], d.levels[k].toFixed(1) + " kW", n(D.levels[k], 100) + " kWh"]); }).join("") + row(["Whole house", d.total.toFixed(1) + " kW", n(y["heat needed"], 100) + " kWh"], "th");
+  $("eL").innerHTML = row(["Path", "Share of heat lost"], "th") + Object.keys(D.losses).sort(function (a, b) { return D.losses[b] - D.losses[a]; }).map(function (k) { return row([k, Math.round(D.losses[k] * 100) + "%"]); }).join("");
+  $("eN").textContent = "Insulation and air leakage are the big unknowns. A tighter house would need about " + n(D.range.tight[0], 1000) + " kWh of heat a year and a leakier one about " + n(D.range.loose[0], 1000) + ". A blower-door test would narrow that down.";
+  $("eV").textContent = "With " + d["baseboard installed W"] / 1000 + " kW of baseboards, three heat pumps, a range, a dryer and an electric water heater, Canadian Electrical Code demand factors give about " + n(D.service.amps, 5) + " A at 240 V, so a 200 A service fits. Have an electrician confirm it.";
+  $("eM").innerHTML = row(["Month", "Outside °C", "Heat needed", "Heat pumps", "Baseboards", "Hot water", "Lights + appliances", "Total", "Total, baseboards only"], "th") + M.map(function (t, i) {
+    var pump = m.hp[i] + m.cooling[i], rest = m["hot water"][i] + m.appliances[i];
+    return row([t, m.outdoor[i].toFixed(0).replace("-", "−"), n(m["heat needed"][i], 10), n(pump, 10), n(m.backup[i], 10), n(m["hot water"][i], 10), n(m.appliances[i], 10), n(pump + m.backup[i] + rest, 10), n(m["heat needed"][i] + rest, 10)]);
+  }).join("");
+  draw();
+})();
+</script>
 
 {% include lab_related.html %}
