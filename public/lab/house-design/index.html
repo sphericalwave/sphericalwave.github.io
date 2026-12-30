@@ -106,8 +106,9 @@ const stage = $('stage');
 
 // What is hidden survives rebuilds and page reloads
 const saved = JSON.parse(localStorage.getItem('two-storey-house') || '{}');
-const ui = { off: new Set(saved.off || []), hidden: new Set(saved.hidden || []), cut: saved.cut ?? null, level: saved.level || 'all', season: new URLSearchParams(location.search).get('season') ?? saved.season ?? '' };
-const save = () => localStorage.setItem('two-storey-house', JSON.stringify({ off: [...ui.off], hidden: [...ui.hidden], cut: ui.cut, level: ui.level, season: ui.season }));
+const inSeason = () => { const m = new Date().getMonth(); return m >= 5 && m <= 8 ? 'summer' : 'winter'; };  // June to September needs cooling
+const ui = { off: new Set(saved.off || []), hidden: new Set(saved.hidden || []), cut: saved.cut ?? null, level: saved.level || 'all', season: new URLSearchParams(location.search).get('season') ?? inSeason() };
+const save = () => localStorage.setItem('two-storey-house', JSON.stringify({ off: [...ui.off], hidden: [...ui.hidden], cut: ui.cut, level: ui.level }));
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(devicePixelRatio);
@@ -617,7 +618,7 @@ async function load() {
       model = await (await fetch('model.json')).json(); version = v;
       buildScene();
     }
-    if (model) { buildPanel(); refresh(); if (ui.season) await setSeason(ui.season); }
+    if (model) { buildPanel(); refresh(); if (group && !arrows && view.from && ui.season) await setSeason(ui.season); }
   } catch (e) { console.error(e); status(LIVE ? 'Viewer server is not running. Start it with: uv run python serve.py' : 'The model did not load. Reload the page to try again.'); }
 }
 
@@ -647,8 +648,8 @@ $('showAll').onclick = () => { ui.hidden.clear(); refresh(); };
 $('cut').oninput = e => { ui.cut = +e.target.value >= +e.target.max ? null : +e.target.value; refresh(); };
 
 await load();
-if (ui.season) setSeason(ui.season, true); else setView(VIEWS['From above']);
-showSeason();
+setView(VIEWS['From above']);
+if (model) await setSeason(ui.season, true);
 // Pick up edits saved in house.py
 if (LIVE) setInterval(async () => {
   if (document.hidden) return;
