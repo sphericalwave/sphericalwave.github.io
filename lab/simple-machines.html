@@ -1,0 +1,335 @@
+---
+layout: page
+title: Six Simple Machines
+permalink: /lab/simple-machines/
+image: /public/lab/simple-machines.jpg
+description: "Work the lever, wheel and axle, pulley, inclined plane, wedge and screw. Move the same 100 lb load with each one and watch force trade for distance."
+---
+
+<div class="sw-home sw-math sw-six">
+
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Mechanics</span>
+    </span>
+    <h1 class="sw-home__title">Six Simple Machines</h1>
+    <p class="sw-home__lead" style="margin-bottom:0">Each one moves the same 100 lb load. You can push less, but then you have to push farther. Force times distance never comes out ahead.</p>
+  </section>
+
+  <nav class="sw-gold__nav" aria-label="Parts of this page">
+    <a href="#lever">Lever</a><a href="#wheel">Wheel and axle</a><a href="#pulley">Pulley</a><a href="#plane">Inclined plane</a><a href="#wedge">Wedge</a><a href="#screw">Screw</a><a href="#compare">Compare</a>
+  </nav>
+
+  <p class="sw-six__key"><span><i class="e"></i>your effort</span><span><i class="l"></i>the load</span><span><i class="f"></i>friction</span></p>
+
+  <section class="sw-math__band sw-math__stage" id="lever" aria-labelledby="leverH">
+    <div data-fig="lever"></div>
+    <div class="sw-math__ctl">
+      <h2 id="leverH">Lever</h2>
+      <p>A lever balances turning effects: force times distance from the fulcrum. Stand twice as far away and you need half the force, but your end swings twice as far.</p>
+      <div data-rig="lever"></div>
+      <p class="sw-math__muted">Fulcrum in the middle: crowbar, seesaw. Load in the middle: wheelbarrow. Effort in the middle: your forearm, which gives up force to gain reach and speed.</p>
+    </div>
+    <div class="sw-six__area" data-area="lever"></div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" id="wheel" aria-labelledby="wheelH">
+    <div data-fig="wheel"></div>
+    <div class="sw-math__ctl">
+      <h2 id="wheelH">Wheel and axle</h2>
+      <p>This is a lever that never runs out of swing. The wheel's radius is the long arm, the axle's radius is the short one, and the centre is the fulcrum.</p>
+      <div data-rig="wheel"></div>
+      <p class="sw-math__muted">Screwdriver handles, doorknobs, winches, steering wheels.</p>
+    </div>
+    <div class="sw-six__area" data-area="wheel"></div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" id="pulley" aria-labelledby="pulleyH">
+    <div data-fig="pulley"></div>
+    <div class="sw-math__ctl">
+      <h2 id="pulleyH">Pulley</h2>
+      <p>One rope has the same tension all the way along. Loop it so several strands hold the load and each carries a share. To raise the load an inch, every one of those strands has to get an inch shorter.</p>
+      <div data-rig="pulley"></div>
+      <p class="sw-math__muted">With one strand the pulley only changes the direction of the pull. Cranes, sailboat rigging and cable machines use more.</p>
+    </div>
+    <div class="sw-six__area" data-area="pulley"></div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" id="plane" aria-labelledby="planeH">
+    <div data-fig="plane"></div>
+    <div class="sw-math__ctl">
+      <h2 id="planeH">Inclined plane</h2>
+      <p>A ramp holds up part of the weight for you. You only fight the part that points down the slope. The climb is the same height either way, so a gentler slope means a longer trip.</p>
+      <div data-rig="plane"></div>
+      <p class="sw-math__muted">Loading ramps, switchback roads, wheelchair ramps.</p>
+    </div>
+    <div class="sw-six__area" data-area="plane"></div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" id="wedge" aria-labelledby="wedgeH">
+    <div data-fig="wedge"></div>
+    <div class="sw-math__ctl">
+      <h2 id="wedgeH">Wedge</h2>
+      <p>A wedge is a ramp that moves. Drive it down and its sloped faces push sideways. A long, thin wedge multiplies force more, but opens a smaller gap for each inch you drive it.</p>
+      <div data-rig="wedge"></div>
+      <p class="sw-math__muted">Axes, chisels, knives, doorstops. Here two blocks are squeezed together with 100 lb.</p>
+    </div>
+    <div class="sw-six__area" data-area="wedge"></div>
+  </section>
+
+  <section class="sw-math__band sw-math__stage" id="screw" aria-labelledby="screwH">
+    <div data-fig="screw"></div>
+    <div class="sw-math__ctl">
+      <h2 id="screwH">Screw</h2>
+      <p>A screw is a ramp wrapped around a post. One full turn of the handle climbs one thread. Your hand goes all the way around while the load barely rises, so the trade is huge.</p>
+      <div data-rig="screw"></div>
+      <p class="sw-math__muted">Jacks, vises, clamps, bolts, jar lids.</p>
+    </div>
+    <div class="sw-six__area" data-area="screw"></div>
+  </section>
+
+  <section class="sw-math__band sw-home__glass sw-home__panel" id="compare" aria-labelledby="compareH">
+    <h2 id="compareH">Same load, six trades</h2>
+    <p>These numbers follow the settings you left above. Turn friction on and see how much each machine loses.</p>
+    <div class="sw-math__seg" style="margin-bottom:1rem"><button data-friction aria-pressed="false">Friction</button></div>
+    <table class="sw-six__table">
+      <thead><tr><th scope="col">Machine</th><th scope="col">Your force</th><th scope="col">You move, per inch</th><th scope="col">Work that gets through</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="sw-math__cols" style="margin-top:2rem">
+      <div><h3>Three are levers</h3><p>The lever, the wheel and axle, and the pulley all balance turning effects. A pulley is a wheel whose arms are equal, so the gain comes from the number of strands.</p></div>
+      <div><h3>Three are ramps</h3><p>The inclined plane, the wedge and the screw all trade a long, easy slope for a short, hard climb. One stands still, one is driven, one is wound up.</p></div>
+    </div>
+    <h3 style="margin-top:1.5rem">Waste can be useful</h3>
+    <p>With no friction, every one of these runs backwards when you let go. Add friction and the gentle ramps stay put. That is why a jack holds a car up and a bolt stays tight. The price is steep: a machine that holds itself this way loses about half your work or more.</p>
+  </section>
+
+  <section class="sw-math__band" id="sources" aria-labelledby="sourcesH">
+    <h2 id="sourcesH">How it's worked out</h2>
+    <p>Loads move slowly, so nothing goes into speeding them up. The parts and ropes weigh nothing. With friction on, every sliding surface has a friction coefficient of 0.2, and each pulley wheel passes on 95% of the rope's tension. The lever and the wheel turn on pins 1 inch thick. The screw is 3 inches thick, and I left out the rubbing between its top and the load. Real values vary a lot with material and grease. Longer arrows mean more force, but the very small and very large ones are capped so you can see them.</p>
+    <ul class="sw-gold__src">
+      <li>OpenStax College Physics, <a href="https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines">Simple Machines</a>.</li>
+      <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Simple_machine">Simple machine</a>: the history, and why machines that lock lose at least half the work.</li>
+    </ul>
+    <div class="sw-math__seg" style="margin-top:1rem"><a href="/notes/simple-machines/" class="sw-home__btn sw-home__btn--primary">Read the note</a><a href="/lab/triangle-lever/" class="sw-home__btn sw-home__btn--ghost">A Triangle Is Leverage Arrested</a></div>
+  </section>
+</div>
+
+{% raw %}
+<script>
+(function(){
+const PI=Math.PI, W=100, MU=.2, SHEAVE=.95, PIN=.5;   // lb, friction coefficient, share of tension each pulley wheel passes on, pin radius in inches
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const num=x=>x>=100?String(Math.round(x)):String(+x.toPrecision(3));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+// ---------- drawing ----------
+const line=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+const poly=(p,c)=>`<polygon points="${p.map(q=>q.join()).join(' ')}" class="${c}"/>`;
+const circ=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" class="${c}"/>`;
+const text=(x,y,s,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const size=f=>clamp(f*.8,34,125);
+// arrow of a given force; (x,y) is the tail, or the tip when tip is true
+function arrow(x,y,dx,dy,f,c,tip){
+  const n=Math.hypot(dx,dy),l=size(f);dx/=n;dy/=n;if(tip){x-=dx*l;y-=dy*l}
+  const hx=x+dx*l,hy=y+dy*l,bx=hx-dx*14,by=hy-dy*14;
+  return line(x,y,bx,by,'arrow '+c)+poly([[hx,hy],[bx-dy*8,by+dx*8],[bx+dy*8,by-dx*8]],'head '+c);
+}
+const box=(x,y,deg=0)=>`<g transform="translate(${x} ${y}) rotate(${deg})">${rect(-34,-48,68,48,'load')}${text(0,-18,'100 lb','on')}</g>`; // stands on (x,y)
+const ground=y=>line(20,y,580,y,'ground');
+
+// ---------- the machines ----------
+// solve(v,friction): f = effort in lb, d = inches of effort per inch of load, holds = stays put when released
+// draw(v,p,r): p runs 0 to 1. hand = where you hold it, pull = the whole stroke on screen
+const M={
+lever:{name:'Lever',xmax:10,v:{kind:1,arm:2},alt:'A 10 foot beam on a fulcrum lifting a 100 pound load',
+  ctl:[{k:'arm',label:v=>v.kind===3?'Fulcrum to your hand':'Fulcrum to load',min:1,max:9,step:.5,unit:'ft'}],
+  range:v=>v.kind===1?[1,5]:v.kind===2?[1,9]:[2,9],
+  arms:v=>v.kind===1?[10-v.arm,v.arm]:v.kind===2?[10,v.arm]:[v.arm,10],
+  solve(v,fr){const[a,b]=this.arms(v),c=fr?MU*PIN/12:0;
+    return{f:v.kind===1?W*(b+c)/(a-c):v.kind===2?W*(b+c)/(a+c):W*(b-c)/(a-c),d:a/b}},
+  eq(v){const[a,b]=this.arms(v);return`${W} lb × ${b} ft ÷ ${a} ft`},
+  draw(v,p,r){
+    const one=v.kind===1,px=one?50+50*v.arm:50,py=one?235:280,s=one?.22*(1-2*p):.02+.3*p,c=Math.sqrt(1-s*s),deg=(one?-1:-1)*Math.asin(s)*180/PI;
+    const at=u=>[px+u*50*c,py-u*50*s],[a,b]=this.arms(v),L=at(one?-b:b),H=at(a),e0=at(one?-b:0),e1=at(one?a:10);
+    const o=ground(one?295:340)+poly([[px,py+4],[px-28,one?295:340],[px+28,one?295:340]],'solid')+line(...e0,...e1,'beam')+circ(px,py,6,'pin')+box(L[0]+5*s,L[1]-5,deg);
+    const up=one?-1:1,ty=one?H[1]-10:H[1]-8;
+    return{s:o+(one?arrow(H[0],ty,0,1,r.f,'e',true):arrow(H[0],ty,0,-1,r.f,'e'))+text(clamp(H[0],60,540),one?ty-size(r.f)-10:Math.max(24,ty-size(r.f)-10),num(r.f)+' lb','e'),
+      hand:H,pull:one?[0,a*50*.44]:[0,-a*50*.3]}}},
+
+wheel:{name:'Wheel and axle',xmax:12,v:{R:18,r:3},alt:'A rope around a large wheel turns a small axle that winds up a 100 pound load',
+  ctl:[{k:'R',label:'Wheel radius',min:8,max:24,step:1,unit:'in'},{k:'r',label:'Axle radius',min:2,max:6,step:.5,unit:'in'}],
+  solve(v,fr){const c=fr?MU*PIN:0;return{f:W*(v.r+c)/(v.R-c),d:v.R/v.r}},
+  eq:v=>`${W} lb × ${v.r} in ÷ ${v.R} in`,
+  draw(v,p,r){
+    const x=290,y=145,R=v.R*5,q=v.r*5,t=140*p/R,rise=q*t,hy=y+40+140*p,by=325-rise;let sp='';
+    for(let i=0;i<6;i++){const a=t+i*PI/3;sp+=line(x,y,x+R*Math.cos(a),y+R*Math.sin(a),'spoke')}
+    return{s:line(120,12,470,12,'ground')+line(x,12,x,y,'post')+circ(x,y,R,'wheel')+sp+circ(x,y,q,'axle')+circ(x,y,3,'pin')
+      +line(x-q,y,x-q,by,'rope')+box(x-q,by+48)+line(x+R,y,x+R,hy,'rope e')+arrow(x+R,hy,0,1,r.f,'e')+text(x+R+16,hy+22,num(r.f)+' lb','e','start'),
+      hand:[x+R,hy],pull:[0,140]}}},
+
+pulley:{name:'Pulley',xmax:7,v:{n:4},alt:'A block and tackle lifting a 100 pound load, with the tension marked on each strand',
+  ctl:[{k:'n',label:'Strands holding the load',min:1,max:6,step:1,unit:''}],
+  solve(v,fr){let s=0;for(let k=1;k<=v.n;k++)s+=fr?SHEAVE**k:1;return{f:W/s,d:v.n}},
+  eq:v=>`${W} lb ÷ ${v.n} strand${v.n>1?'s':''}`,
+  draw(v,p,r,fr){
+    const n=v.n,w=52,X=i=>290+(i-n/2)*w,h=150*p/n,ty=62,my=268-h,hy=120+150*p,top=j=>(n-1-j)%2===0;let o='',l='';
+    const cx=(X(0)+X(n-1))/2;
+    o+=line(80,12,500,12,'ground');
+    for(let j=0;j<n;j++)if(top(j))o+=line(X(j)+w/2,12,X(j)+w/2,ty,'post');
+    if(n>1)o+=line(top(0)?X(0):X(0)+w/2,my,n===2||top(n-2)?X(n-1)-w/2:X(n-1)-w/2,my,'post')+line(cx,my,cx,my+42,'post');
+    o+=box(cx,my+88);
+    for(let i=0;i<n;i++){
+      const t=r.f*(fr?SHEAVE**(n-i):1);
+      o+=line(X(i),i===0&&!top(0)?12:ty,X(i),n===1?my+40:my,'rope');
+      l+=text(X(i),(ty+my)/2+6,num(+t.toPrecision(2)),'tag');
+    }
+    o+=line(X(n),ty,X(n),hy,'rope e');
+    for(let j=0;j<n;j++){
+      const x=X(j)+w/2,y=top(j)?ty:my,a=(top(j)?1:-1)*(j+1)*h/(w/2);
+      o+=circ(x,y,w/2-2,'wheel');
+      for(let k=0;k<3;k++){const b=a+k*PI/3,c=(w/2-4)*Math.cos(b),s=(w/2-4)*Math.sin(b);o+=line(x-c,y-s,x+c,y+s,'spoke')}
+      o+=`<path d="M${X(j)} ${y}A${w/2} ${w/2} 0 0 ${top(j)?1:0} ${X(j+1)} ${y}" class="rope"/>`+circ(x,y,3,'pin');
+    }
+    return{s:o+l+arrow(X(n),hy,0,1,r.f,'e')+text(X(n)+16,hy+22,num(r.f)+' lb','e','start'),hand:[X(n),hy],pull:[0,150]}}},
+
+plane:{name:'Inclined plane',xmax:6,v:{L:12},alt:'A 100 pound crate pushed up a ramp onto a 4 foot platform',
+  ctl:[{k:'L',label:'Ramp length, to a 4 ft platform',min:5,max:20,step:.5,unit:'ft'}],
+  solve(v,fr){const s=4/v.L,c=Math.sqrt(1-s*s),m=fr?MU:0;return{f:W*(s+m*c),d:v.L/4,holds:fr&&s/c<=MU,drag:W*m*c}},
+  eq:v=>`${W} lb × 4 ft ÷ ${v.L} ft`,
+  draw(v,p,r){
+    const k=20,s=4/v.L,c=Math.sqrt(1-s*s),x1=522,gy=330,x0=x1-v.L*c*k,ty=gy-4*k,l=36+(v.L*k-36)*p,x=x0+l*c,y=gy-l*s,deg=-Math.asin(s)*180/PI;
+    const on=(u,h)=>[x+u*c-h*s,y-u*s-h*c],C=on(0,24),B=on(-36,24),N=on(0,48),D=on(-36,3);
+    const tail=[B[0]-c*size(r.f),B[1]+s*size(r.f)];
+    return{s:ground(gy)+poly([[x0,gy],[x1,gy],[x1,ty]],'solid')+rect(x1,ty,58,4*k,'solid')
+      +arrow(...N,-s,-c,W*c,'n')+box(x,y,deg)+arrow(...C.map((q,i)=>q+(i?26:0)),0,1,W,'l')+arrow(...B,c,-s,r.f,'e',true)
+      +(r.drag?arrow(...on(-34,-9),-c,s,r.drag,'f'):'')
+      +text(Math.max(tail[0]-6,70),tail[1]+10,num(r.f)+' lb','e','end')+text(clamp(N[0]-s*size(W*c),130,470),N[1]-c*size(W*c)-10,`ramp holds ${num(W*c)} lb`,'n'),
+      hand:B,pull:[(v.L*k-36)*c,-(v.L*k-36)*s]}}},
+
+wedge:{name:'Wedge',xmax:11,v:{L:8,w:2},alt:'A wedge driven down between two blocks that are squeezed together with 100 pounds',
+  ctl:[{k:'L',label:'Wedge length',min:3,max:10,step:.5,unit:'in'},{k:'w',label:'Wedge thickness',min:1,max:3,step:.25,unit:'in'}],
+  solve(v,fr){const a=Math.atan(v.w/2/v.L),q=fr?Math.atan(MU):0;return{f:2*W*Math.tan(a+q),d:v.L/v.w,holds:fr&&Math.tan(a)<=MU}},
+  eq:v=>`${W} lb × ${v.w} in ÷ ${v.L} in`,
+  draw(v,p,r){
+    const k=16,x=300,y=222,L=v.L*k,w=v.w*k,dep=L*(.08+.87*p),g=dep*v.w/v.L/2,bt=y+dep-L;
+    return{s:ground(382)+rect(x-g-130,y,130,160,'wood')+rect(x+g,y,130,160,'wood')
+      +poly([[x-w/2,bt],[x+w/2,bt],[x,y+dep]],'steel')
+      +arrow(x-g-132,y+80,1,0,W,'l',true)+arrow(x+g+132,y+80,-1,0,W,'l',true)
+      +text(x-g-168,y+62,'100 lb','l')+text(x+g+168,y+62,'100 lb','l')
+      +arrow(x-g-2,y+16,-L,-w/2,W,'n')+arrow(x+g+2,y+16,L,-w/2,W,'n')
+      +arrow(x,bt-3,0,1,r.f,'e',true)+text(x+18,Math.max(24,bt-size(r.f)/2),num(r.f)+' lb','e','start'),
+      hand:[x,bt],pull:[0,L*.87]}}},
+
+screw:{name:'Screw',xmax:12,v:{R:12,t:1},alt:'A handle turning a screw jack that lifts a 100 pound load, beside one thread unrolled into a ramp',
+  ctl:[{k:'R',label:'Handle length',min:6,max:16,step:1,unit:'in'},{k:'t',label:'Climb per turn',min:.5,max:2,step:.25,unit:'in'}],
+  solve(v,fr){const r=1.5,a=Math.atan(v.t/(2*PI*r)),q=fr?Math.atan(MU):0;return{f:W*r*Math.tan(a+q)/v.R,d:2*PI*v.R/v.t,holds:fr&&Math.tan(a)<=MU}},
+  eq:v=>`${W} lb × ${v.t} in ÷ (2π × ${v.R} in)`,
+  draw(v,p,r){
+    const k=13,x=215,turns=4/v.t*p,py=205-4*k*p,q=1.5*k,R=v.R*k,a=.5-2*PI*turns,hx=x+R*Math.cos(a),hy=py+20+R*.2*Math.sin(a),sb=py+146,front=Math.sin(a)>0;let th='';
+    for(let y=370;y>py+20;y-=v.t*k){const e=y-v.t*k/2;if(y<sb&&e>py+28)th+=`<path d="M${x-q} ${y}C${x-q/2} ${y} ${x+q/2} ${e} ${x+q} ${e}" class="thread"/>`}
+    const arm=line(x,py+20,hx,hy,'arm')+circ(hx,hy,9,'knob');
+    const ar=arrow(hx,hy,Math.sin(a),-.2*Math.cos(a),r.f,'e');
+    // one turn of thread laid out flat
+    const ux=436,uy=250,uw=9.42*15,uh=v.t*15,f=turns>0&&turns%1===0?1:turns%1;
+    return{s:ground(372)+rect(x-q,py+4,q*2,sb-py-4,'shaft')+th+rect(x-62,262,124,34,'solid')+line(x-54,296,x-54,372,'post')+line(x+54,296,x+54,372,'post')
+      +(front?'':ar+arm)+rect(x-46,py-4,92,10,'solid')+box(x,py-4)+rect(x-q-4,py+10,q*2+8,20,'solid')+(front?arm+ar:'')
+      +poly([[ux,uy],[ux+uw,uy],[ux+uw,uy-uh]],'solid')+line(ux,uy,ux+uw,uy-uh,'thread')+circ(ux+uw*f,uy-uh*f,7,'dot')
+      +text(ux+uw/2,uy-uh-22,'One turn, unrolled')+text(ux+uw/2,uy+26,`${v.t} in up`,'l')+text(ux+uw/2,uy+50,'9.4 in around','n')
+      +text(ux+uw/2,120,num(r.f)+' lb','e big')+text(ux+uw/2,144,'at the handle','n'),
+      hand:[hx,hy],pull:[260,0]}}}
+};
+
+// ---------- force against distance: the area is the work ----------
+function chart(m,r){
+  const w=600,h=180,x0=44,y0=h-24,ymax=Math.max(120,m.v.kind===3?560:r.f*1.1),kx=(w-x0-6)/m.xmax,ky=(y0-8)/ymax,X=d=>x0+d*kx,Y=f=>y0-f*ky,ideal=W/r.d,over=r.d>m.xmax;let c='';
+  for(let d=W/ymax;d<=m.xmax;d+=m.xmax/90)c+=(c?'L':'M')+X(d).toFixed(1)+' '+Y(W/d).toFixed(1);
+  const ew=Math.min(r.d,m.xmax)*kx;
+  return`<rect x="${x0}" y="${Y(W)}" width="${kx}" height="${W*ky}" class="cl"/><rect x="${x0}" y="${Y(ideal)}" width="${ew}" height="${Math.max(1.5,ideal*ky)}" class="ce"/>`
+    +(r.f-ideal>.01?`<rect x="${x0}" y="${Y(r.f)}" width="${ew}" height="${(r.f-ideal)*ky}" class="cf"/>`:'')
+    +`<path d="${c}" class="curve"/>`+line(x0,4,x0,y0,'axis')+line(x0,y0,w,y0,'axis')
+    +text(w-4,h-4,'inches moved →','small','end')+`<text transform="translate(16 ${y0}) rotate(-90)" class="small">pounds →</text>`
+    +(over?text(w-4,Math.min(Y(r.f),Y(W/m.xmax))-12,`keeps going to ${num(r.d)} in →`,'small e','end'):'');
+}
+
+// ---------- wiring ----------
+let friction=false;const rigs=[];
+for(const[id,m]of Object.entries(M)){
+  const fig=document.querySelector(`[data-fig=${id}]`),el=document.querySelector(`[data-rig=${id}]`),area=document.querySelector(`[data-area=${id}]`),wedge=id==='wedge';
+  fig.className='sw-math__view sw-six__view';el.className='sw-math__ctl';
+  fig.innerHTML=`<svg viewBox="0 0 600 410" role="img" aria-label="${m.alt}"><g></g><circle class="grab" r="24"/></svg>`;
+  el.innerHTML=(id==='lever'?`<div class="sw-math__seg" role="group" aria-label="What sits in the middle"><button data-kind="1">Fulcrum in middle</button><button data-kind="2">Load in middle</button><button data-kind="3">Effort in middle</button></div>`:'')
+    +m.ctl.map(c=>`<div><label class="sw-orbit__lb" for="${id}-${c.k}"><span></span><output for="${id}-${c.k}"></output></label><input type="range" id="${id}-${c.k}" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}"></div>`).join('')
+    +`<div class="sw-math__seg"><button class="sw-six__go"></button><button data-friction aria-pressed="false">Friction</button></div>
+    <div><label class="sw-orbit__lb" for="${id}-p"><span>${wedge?'Drive':'Work'} it by hand</span></label><input type="range" id="${id}-p" data-p min="0" max="1" step="0.002" value="0"></div>
+    <div class="sw-six__nums"><div><b data-o="f"></b><small>your force</small></div><div><b data-o="d"></b><small>you move, per inch ${wedge?'of gap':'of lift'}</small></div><div><b data-o="x"></b><small>force multiplied</small></div></div>
+    <p class="sw-math__ex" data-o="eq"></p>
+`;
+  area.innerHTML=`<p class="sw-six__say" role="status"></p><svg viewBox="0 0 600 180" role="img" aria-label="Force against distance. The effort and load rectangles have the same area when there is no friction."></svg>`;
+  const svg=fig.firstChild,g=svg.firstChild,grab=svg.lastChild,o={},go=el.querySelector('.sw-six__go'),ps=el.querySelector('[data-p]');
+  el.querySelectorAll('[data-o]').forEach(n=>o[n.dataset.o]=n);o.say=area.firstChild;
+  let p=0,raf=0,tried=false,now;
+  const back=wedge?'Pull it out':'Bring it back';
+
+  function draw(){
+    const r=m.solve(m.v,friction);now=m.draw(m.v,p,r,friction);
+    g.innerHTML=now.s;grab.setAttribute('cx',now.hand[0]);grab.setAttribute('cy',now.hand[1]);ps.value=p;
+    go.textContent=p<1?(wedge?'Drive it':'Lift it'):tried?back:'Let go';
+  }
+  function say(){
+    const r=m.solve(m.v,friction),i=W/r.d,e=i/r.f;
+    o.say.textContent=tried?'It stays put. Friction is strong enough to hold the load.'
+      :friction?`${e>.985?'Nearly all':`About ${Math.round(e*100)}%`} of your work reaches the load. Friction takes the rest. Let go and ${r.holds?'it stays put':'it runs back'}.`
+      :`Both rectangles have the same area: ${num(r.f)} lb × ${num(r.d)} in is the same work as 100 lb × 1 in.`;
+  }
+  function show(){
+    const r=m.solve(m.v,friction),i=W/r.d;
+    for(const c of m.ctl){const inp=el.querySelector(`[data-k=${c.k}]`),lb=inp.previousElementSibling;
+      if(m.range){const q=m.range(m.v);inp.min=q[0];inp.max=q[1]}
+      inp.value=m.v[c.k];lb.firstChild.textContent=typeof c.label==='function'?c.label(m.v):c.label;lb.lastChild.textContent=(m.v[c.k]+' '+c.unit).trim()}
+    el.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kind===m.v.kind));
+    o.f.textContent=num(r.f)+' lb';o.d.textContent=num(r.d)+' in';o.x.textContent=num(W/r.f)+'×';
+    o.eq.textContent=`${m.eq(m.v)} = ${num(i)} lb`+(friction?`, plus ${num(Math.max(0,r.f-i))} lb for friction`:'');
+    area.lastChild.innerHTML=chart(m,r);say();draw();
+  }
+  function run(to){
+    cancelAnimationFrame(raf);if(still){p=to;draw();return}
+    const from=p,ms=Math.abs(to-from)*(to?3200:1600),t0=performance.now();
+    (function step(t){const q=ms?clamp((t-t0)/ms,0,1):1;p=from+(to-from)*(to?q*q*(3-2*q):q*q);if(q>=1)p=to;draw();if(q<1)raf=requestAnimationFrame(step)})(t0);
+  }
+  go.onclick=()=>{
+    if(p<1){tried=false;say();run(1)}
+    else if(!tried&&m.solve(m.v,friction).holds){tried=true;say();draw()}
+    else{tried=false;say();run(0)}
+  };
+  el.addEventListener('input',e=>{const t=e.target;tried=false;
+    if(t.dataset.k){m.v[t.dataset.k]=+t.value;show();table()}
+    if('p'in t.dataset){cancelAnimationFrame(raf);p=+t.value;say();draw()}});
+  el.addEventListener('click',e=>{const k=+e.target.dataset.kind;if(!k)return;m.v.kind=k;tried=false;const q=m.range(m.v);m.v.arm=clamp(k===3?4:k===2?3:2,...q);show();table()});
+  // drag the handle on the drawing
+  let last=null;
+  grab.onpointerdown=e=>{cancelAnimationFrame(raf);last=[e.clientX,e.clientY];grab.setPointerCapture(e.pointerId);e.preventDefault()};
+  grab.onpointermove=e=>{if(!last)return;const k=600/svg.clientWidth,[a,b]=now.pull;
+    p=clamp(p+((e.clientX-last[0])*a+(e.clientY-last[1])*b)*k/(a*a+b*b),0,1);last=[e.clientX,e.clientY];if(tried){tried=false;say()}draw()};
+  grab.onpointerup=grab.onpointercancel=()=>{last=null};
+  // run once when it first comes into view
+  new IntersectionObserver((x,io)=>{if(x[0].isIntersecting){io.disconnect();if(!still&&p===0)run(1)}},{threshold:.6}).observe(fig);
+  rigs.push({show,reset(){tried=false}});show();
+}
+function table(){
+  document.getElementById('rows').innerHTML=Object.entries(M).map(([id,m])=>{const r=m.solve(m.v,friction);
+    return`<tr><th scope="row"><a href="#${id}">${m.name}</a></th><td>${num(r.f)} lb</td><td>${num(r.d)} in</td><td>${friction?Math.min(99,Math.round(W/r.d/r.f*100)):100}%${friction?`<small>${r.holds?'stays put':'runs back'}</small>`:''}</td></tr>`}).join('');
+}
+document.querySelector('.sw-six').addEventListener('click',e=>{
+  if(!('friction'in e.target.dataset))return;friction=!friction;
+  document.querySelectorAll('[data-friction]').forEach(b=>b.setAttribute('aria-pressed',friction));
+  rigs.forEach(r=>{r.reset();r.show()});table();
+});
+table();
+})();
+</script>
+{% endraw %}
+
+{% include lab_related.html %}
