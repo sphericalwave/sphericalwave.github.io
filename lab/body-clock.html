@@ -1,0 +1,813 @@
+---
+layout: page
+title: "The Body's Daily Clock"
+permalink: /lab/body-clock/
+image: /public/lab/body-clock.jpg
+description: "An interactive 24-hour dial of light, melatonin, cortisol, temperature and strength, with Scott Sonnon's training rhythms, wave charts and hormone map checked against research."
+---
+{% comment %}
+  A private preview artifact is built from this file by ~/dev/artifacts/circadian-rhythms/build.js,
+  and test.js there checks the maths between MODEL-START and MODEL-END. Edit this file, not the copy.
+{% endcomment %}
+
+<div class="sw-home sw-math">
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Health</span>
+    </span>
+    <h1 class="sw-home__title">The Body's Daily Clock</h1>
+    <p class="sw-home__lead" style="margin-bottom:0">Drag the hand around the day to see what the body is doing.</p>
+  </section>
+</div>
+
+{% raw %}
+<style>
+.bc{--bg:#111318;--low:#0c0e12;--soft:#1e2024;--line:#434654;--ink:#e2e2e8;--dim:#c3c6d6;--mute:#9a9db0;--acc:#b4c5ff;--fill:#1e56d0;--run:#6ea8fe;
+--light:#f4bf75;--mel:#8f9bff;--cort:#ee7d62;--temp:#e9698f;--alert:#5fd3a6;--str:#ee9c51;--food:#a9c95f;--liver:#c9a4f5;--claim:#b9bcc9;--son:#5cc8d7;color:var(--dim);font:16px/1.6 var(--body);
+--disp:'Sora','Avenir Next','Segoe UI',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+.bc *{box-sizing:border-box;min-width:0}
+.bc h1,.bc h2,.bc h3{font-family:var(--disp);color:var(--ink);font-weight:600;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:0}
+.bc h1{font-size:clamp(30px,4.5vw,44px)}.bc h2{font-size:clamp(24px,4vw,34px);margin-bottom:10px}.bc h3{font-size:19px;font-weight:500;line-height:1.3;margin-bottom:4px}
+.bc p{margin:0 0 12px;max-width:68ch;color:inherit;font:inherit}.bc a{color:var(--run)}.bc b{color:var(--ink);font-weight:600}
+.bc section{margin:52px 0}
+.bc .lead{font-size:17px;margin-top:8px}.bc .small{font-size:14.5px;color:var(--mute)}
+.bc sup{line-height:0;font-size:12px}.bc sup a{text-decoration:none;padding:6px 2px}
+.bc button{font:500 16px/1.2 var(--body);min-height:46px;color:var(--ink)!important;background:var(--soft)!important;border:1px solid #b4c5ff40!important;border-radius:8px;padding:0 14px;cursor:pointer;touch-action:manipulation;font-size:16px!important}
+.bc button[aria-pressed=true]{background:var(--fill)!important;border-color:var(--fill)!important;color:#fff!important}
+@media(hover:hover){.bc button:hover{border-color:var(--acc)!important}}
+.bc :focus-visible{outline:2px solid var(--run);outline-offset:2px}
+.bc input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--run);display:block}
+.bc .f label{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}.bc output{color:var(--light);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bc .seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bc .view{background:radial-gradient(circle at 50% 45%,#1e56d02e,transparent 65%),var(--low);border:1px solid #b4c5ff14;border-radius:12px;overflow:hidden}
+.bc .view svg,.bc .chart{display:block;width:100%;height:auto}
+.bc svg text{font-family:var(--body);fill:var(--dim)}
+.bc .stage{display:grid;gap:16px 34px;align-items:start;margin-top:16px}
+.bc #dial{user-select:none;-webkit-user-select:none}
+.bc #grab{cursor:grab;touch-action:none}.bc #grab:active{cursor:grabbing}
+.bc #hand:focus-visible{outline:none}.bc #hand:focus-visible .knob{stroke:var(--run);stroke-width:4}
+.bc .now{min-height:8.6em}.bc .now h3{font-size:21px;font-weight:600}
+.bc .now p{margin-bottom:6px}
+.bc .trans{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;margin-bottom:14px}
+.bc .rings{display:grid;gap:6px}
+.bc .ring{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;width:100%;min-height:54px;padding:7px 12px;background:transparent!important;border-color:#b4c5ff24!important;color:var(--dim)!important}
+.bc .ring i{width:18px;height:18px;border-radius:5px;border:2px solid var(--c)}
+.bc .ring[aria-pressed=true]{background:var(--soft)!important;border-color:#b4c5ff59!important;color:var(--ink)!important}.bc .ring[aria-pressed=true] i{background:var(--c)}
+.bc .ring small{display:block;color:var(--mute);font-size:13.5px;font-weight:400;margin-top:2px}
+.bc .ev{font-size:13px;font-weight:500;white-space:nowrap;color:var(--dim)}
+.bc .ev::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1.5px solid var(--ink);vertical-align:-1px}
+.bc .ev.solid::before{background:var(--ink)}.bc .ev.mixed::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.bc .rows .ev{display:block;margin-bottom:2px}@media(max-width:699px){.bc .rows.stack>div{grid-template-columns:minmax(0,1fr)}}
+.bc .warn{border-left:3px solid var(--light);padding-left:14px;margin:18px 0}
+.bc .keys{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0}
+.bc .panel{background:#0a0a0b99;border:1px solid #b4c5ff1f;border-radius:10px;padding:clamp(18px,4vw,32px)}
+.bc .cols{display:grid;gap:22px 40px}
+.bc .rows{display:grid;gap:0;margin:0 0 14px}.bc .rows>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;padding:10px 0;border-top:1px solid #b4c5ff1f}
+.bc .rows b{font-variant-numeric:tabular-nums}
+.bc .big{font:600 clamp(22px,4.5vw,30px)/1.25 var(--disp);color:var(--ink);margin-bottom:6px}
+.bc .track{position:relative;height:34px;background:var(--soft);border-radius:6px;overflow:hidden;margin:2px 0 10px}
+.bc .track i{position:absolute;top:0;bottom:0;border-radius:4px}
+.bc .tl{font-size:14.5px;color:var(--ink)}
+.bc .hrs{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bc .night{display:flex;gap:3px;margin:14px 0 6px}.bc .night div{padding:12px 10px;border-radius:6px;color:#fff;font-size:14.5px;line-height:1.35}.bc .night b{display:block;color:#fff}
+.bc .src{padding-left:24px;margin:0}.bc .src li{font-size:14.5px;margin-bottom:8px;overflow-wrap:anywhere}
+.bc summary{cursor:pointer;min-height:46px;display:flex;align-items:center;color:var(--run);font-weight:500}
+@media(min-width:700px){.bc .cols{grid-template-columns:1fr 1fr}.bc .rows>div{grid-template-columns:150px minmax(0,1fr)}}
+@media(min-width:900px){.bc .stage{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.bc .sticky{position:sticky;top:12px}}
+@media(max-width:899px){.bc .sticky{width:100%;max-width:560px;margin-inline:auto}}
+.bc figure{margin:0}.bc figcaption{margin-bottom:6px;color:var(--ink)}.bc .waves{margin-top:18px;align-items:start}.bc .waves .small{margin-top:4px}
+.bc .hm{display:grid;gap:8px 34px;align-items:start}.bc .nd{cursor:pointer}.bc .nd:focus{outline:none}.bc .nd:focus-visible .bx{stroke:var(--run);stroke-width:3}
+@media(min-width:900px){.bc .hm{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.bc .hm .now{position:sticky;top:12px}}
+</style>
+<div class="bc">
+<div class="stage" id="clock">
+  <div class="sticky">
+    <div class="view" id="dialV"><svg id="dial" viewBox="0 0 400 400" role="group" aria-label="24-hour dial with noon at the top and midnight at the bottom"></svg></div>
+    <div class="trans" style="margin-top:12px"><button id="back">1 h back</button><button id="play" aria-pressed="false">Play the day</button><button id="fwd">1 h on</button></div>
+    <div class="now" id="now"></div>
+  </div>
+  <div>
+    <div class="cols" style="gap:4px 24px;margin-bottom:6px">
+      <div class="f"><label for="wake">Wake <output id="wakeO" for="wake"></output></label><input type="range" id="wake" min="3" max="9" step="0.25"></div>
+      <div class="f"><label for="bed">Bed <output id="bedO" for="bed"></output></label><input type="range" id="bed" min="18" max="26" step="0.25"></div>
+    </div>
+    <p class="small">The rings move with these times. That is an approximation: a real body clock follows light and habit, and people with the same bedtime can differ by hours.</p>
+    <h3 style="margin:16px 0 8px">Rings, from the inside out</h3>
+    <div class="rings" id="rings"></div>
+    <div class="keys"><span class="ev solid">Well established</span><span class="ev mixed">Mixed evidence</span><span class="ev claim">A claim</span></div>
+    <p class="small" style="margin-top:10px">Curves show typical shapes from studies, each scaled to its own low and high. They are not anyone's measurements.</p>
+  </div>
+</div>
+
+<section aria-labelledby="lh">
+  <h2 id="lh">Light sets the clock</h2>
+  <p>Light reaching the eyes is the strongest signal the body clock gets. Early light pulls the clock earlier. Late light pushes it later.</p>
+  <div class="panel">
+    <p class="big" id="sunSay"></p>
+    <p id="sunSay2"></p>
+    <svg id="year" class="chart" role="img" aria-label="Daylight in Halifax through the year, with wake and bed times drawn across it"></svg>
+    <div class="f" style="margin-top:8px"><label for="date">Date in Halifax <output id="dateO" for="date"></output></label><input type="range" id="date" min="0" step="1"></div>
+    <div class="seg" id="dates" style="margin:4px 0 0"><button data-d="now">Today</button><button data-d="5-21">Longest day</button><button data-d="11-21">Shortest day</button></div>
+  </div>
+
+  <div class="cols" style="margin-top:28px;align-items:start">
+    <div>
+      <h3>What bright light does at each hour</h3>
+      <svg id="prc" class="chart" role="img" aria-label="Curve showing bright light shifting the clock later in the evening and early night, and earlier in the morning"></svg>
+      <div class="f"><label for="lt">Bright light at <output id="ltO" for="lt"></output></label><input type="range" id="lt" min="0" max="23.75" step="0.25"></div>
+      <p id="ltSay" role="status" style="min-height:4.8em"></p>
+      <p class="small">Typical shape. The switch from “later” to “earlier” comes around the body's lowest temperature, estimated here as 3 hours before waking.<sup><a href="#s1">1</a> <a href="#s2">2</a></sup> Huberman puts it closer, 1.5 to 2 hours before.<sup><a href="#s47">47</a></sup></p>
+    </div>
+    <div>
+      <h3>A day of light</h3>
+      <div class="rows" id="lightDay"></div>
+      <p class="small">The minutes are Andrew Huberman's rules of thumb. His two pages give slightly different numbers.<sup><a href="#s3">3</a> <a href="#s4">4</a></sup> The lux targets come from a panel of light and sleep researchers, and are measured at the eye.<sup><a href="#s5">5</a></sup> Never look straight at the sun.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="nh">
+  <h2 id="nh">The night has two halves</h2>
+  <p>Deep sleep comes mostly in the first half, and the main burst of growth hormone tends to come with it. Dreaming (REM) sleep takes up more of the second half.<sup><a href="#s6">6</a> <a href="#s7">7</a></sup></p>
+  <div class="night" id="night"></div>
+  <p class="small">Some charts call these halves “physical repair” and “psychological repair”. The order is right, but the split isn't that clean. Deep sleep starts when you fall asleep, not at a set hour.</p>
+</section>
+
+<section aria-labelledby="th">
+  <h2 id="th">Food and training</h2>
+  <div class="seg" id="tMode" role="group" aria-label="Training time"><button data-t="eve">Train 18:00 to 20:30</button><button data-t="noon">Train at noon</button></div>
+  <div class="seg" id="mMode" role="group" aria-label="Main meal"><button data-m="before"></button><button data-m="after">Main meal after training</button></div>
+  <div class="panel">
+    <div id="tracks"></div>
+    <div class="cols" style="margin-top:18px">
+      <div><h3>What overlaps</h3><div class="rows" id="over"></div></div>
+      <div><h3 id="layH"></h3><div class="rows" id="layout"></div></div>
+    </div>
+    <p class="small" style="margin:0">General guidance, not medical advice. Noon training is drawn as 90 minutes.</p>
+  </div>
+  <div class="cols" style="margin-top:26px">
+    <div><h3>Why eat earlier</h3><p>The same meal raised blood sugar 17% more at 8 pm than at 8 am, even with sleep and meal schedules accounted for.<sup><a href="#s8">8</a></sup> Solid food also took about 54% longer to leave the stomach in the evening.<sup><a href="#s9">9</a></sup></p></div>
+    <div><h3>Carbs before bed: mixed</h3><p>Pooled studies found more deep sleep and less dreaming sleep after eating less carbohydrate.<sup><a href="#s7">7</a></sup> That's a shift between sleep stages, not proof of better recovery.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="oh">
+  <h2 id="oh">Scott Sonnon: exercise as a clock signal</h2>
+  <p>Coach Scott Sonnon times training to the day's hormones: a short, hard session early, then slower strength work before dinner.<sup><a href="#s29">29</a></sup> The idea is to switch stress on briefly and then fully off.</p>
+  <h3 style="margin-top:22px">The day as a wave</h3>
+  <p>The white line is the day itself: up from 6:00, over noon, down through midnight. The coloured lines are hormones. Move the time to compare all three.</p>
+  <div class="cols waves">
+    <figure><figcaption><b>1. His stressed day</b></figcaption><svg id="w1" class="chart" role="img" aria-label="Sonnon's stressed day. Stress hormones stay high past noon, drop at about 19:00, then follow the wave down to midnight."></svg><p class="small">He draws the night upside down, so further below the middle line means more. Read that way, stress hormones are high again by midnight.</p></figure>
+    <figure><figcaption><b>2. His calm day</b></figcaption><svg id="w2" class="chart" role="img" aria-label="Sonnon's calm day. Cortisol peaks at about 8:30 and is low by evening. Melatonin fills the night."></svg><p class="small">Cortisol peaks early and fades. Melatonin fills the night, and sleep is split into two kinds of repair.</p></figure>
+    <figure><figcaption><b>3. Day and night, from studies</b></figcaption><svg id="w3" class="chart" role="img" aria-label="Two arches for waking and sleeping hours. Cortisol peaks around waking and climbs again before waking. Melatonin rises before bed and is high through the night."></svg><p class="small">Both halves point up, so more is always higher. It uses your wake and bed times from the top of the page.</p></figure>
+    <div>
+      <div class="f"><label for="wt">Time <output id="wtO" for="wt"></output></label><input type="range" id="wt" min="6" max="30" step="0.25" value="9"></div>
+      <div class="rows" id="wtSay" role="status"></div>
+      <button id="sonShow">Show his day on the dial</button>
+    </div>
+  </div>
+  <p class="small" style="margin-top:16px">Charts 1 and 2 are redrawn from measurements of his 2014 chart.<sup><a href="#s64">64</a></sup> Chart 3 uses typical shapes, not anyone's measurements.</p>
+  <h3 style="margin-top:26px">What he does when</h3>
+  <div class="rows" id="sonDay"></div>
+  <h3 style="margin-top:26px">Does the timing hold up?</h3>
+  <p style="margin-bottom:0">Partly. The cortisol rhythm and slow breathing are solid. The exact testosterone and breakfast timing isn't.</p>
+  <details><summary>See all 10 claims checked</summary><div class="rows stack" id="sonT"></div></details>
+
+  <div class="panel" style="margin-top:28px">
+    <h3>Try it: his two-week trial</h3>
+    <p>Pick a time, hold it for two weeks, then judge it.</p>
+    <div class="f"><label for="tt">Training time <output id="ttO" for="tt"></output></label><input type="range" id="tt" min="5" max="20" step="0.25" value="6"></div>
+    <p id="ttSay" role="status" style="min-height:4.8em"></p>
+    <p style="margin-bottom:4px"><b>Note these on day 1 and day 14</b></p>
+    <div class="rows">
+      <div><b>Sleep</b><span>How well you slept, and how you felt on waking.</span></div>
+      <div><b>10 to 2</b><span>Energy from 10 am to 2 pm. If it sags, he says to move training earlier.</span></div>
+      <div><b>Output</b><span>What you managed in the session.</span></div>
+      <div><b>Water</b><span>Puffy eyes, a tight ring, sock marks or swollen ankles.</span></div>
+    </div>
+    <p class="small" style="margin:0">Two weeks is his rule of thumb. We found no study that tested it. Change only the training time, or you won't know what helped.</p>
+  </div>
+
+  <h2 style="margin-top:44px" id="hormones">The hormone map</h2>
+  <p>Sonnon's chart has a flow diagram showing stress stealing raw material from other hormones. Compare it with how the glands are laid out, and tap any box.</p>
+  <div class="seg" id="hmMode" role="group" aria-label="Choose a map"><button data-h="his">His version</button><button data-h="real">Corrected</button></div>
+  <div class="hm">
+    <svg id="hm" class="chart" role="group" aria-label="Flow diagram of hormones"></svg>
+    <div class="now" id="hmSay" role="status"></div>
+  </div>
+
+  <h2 style="margin-top:44px">His intensity wave</h2>
+  <p>Each day builds: no, low, moderate, then high intensity. Seven rounds make 28 days. There are no days off, because the “no intensity” day is the recovery.<sup><a href="#s50">50</a> <a href="#s51">51</a></sup> His BAD45 programme uses a different week, which peaks on day 5 and then eases down.<sup><a href="#s57">57</a></sup></p>
+  <div class="panel">
+    <div class="seg" id="wMode" role="group" aria-label="Wave type"><button data-w="4">Four-day wave</button><button data-w="7">Weekly</button><button data-w="45">BAD45 week</button></div>
+    <svg id="waveC" class="chart" role="img" aria-label="Bars for 28 days, rising from no intensity to high intensity and then dropping back"></svg>
+    <div class="f"><label for="wd">Day <output id="wdO" for="wd"></output></label><input type="range" id="wd" min="1" max="28" step="1" value="1"></div>
+    <div id="waveSay" role="status" style="min-height:9.5em"></div>
+    <p class="small" style="margin:0" id="waveN"></p>
+  </div>
+  <div class="cols" style="margin-top:22px">
+    <div><h3>Fitting real life around it</h3><p>Everything counts, sport included. He calls hard, competitive jiu-jitsu rounds moderate to high, and relaxed rolling with skilled partners low.<sup><a href="#s29">29</a></sup> Miss a day or two and carry on. Miss four and restart that round.<sup><a href="#s50">50</a></sup></p></div>
+    <div><h3>When to ease off</h3><p>His first rule: you may add recovery, but not intensity. Go lighter after poor sleep or a skipped meal, while crossing time zones, on heavy physical days and under emotional strain.<sup><a href="#s52">52</a> <a href="#s57">57</a></sup> He treats travel as a broken body clock, and says to stay light until you adjust.</p></div>
+    <div><h3>How it meets the daily plan</h3><p>The wave sets how hard. The clock sets when. The two don't fit together neatly: a hard session every morning would skip the easy days. In the talk he suggests keeping one training time for a whole cycle, with gentle mobility on waking.<sup><a href="#s29">29</a></sup></p></div>
+  </div>
+  <h3>Does the wave hold up?</h3>
+  <div class="rows stack" id="sonV"></div>
+
+  <h2 style="margin-top:44px">“Outflow”: letting go of held water</h2>
+  <p>Sonnon's idea is that stress and too little water both raise vasopressin, the hormone that tells the kidneys to keep water. Drink steadily, calm down, and the body stops holding on.</p>
+  <div class="cols" style="align-items:start">
+    <div><h3>His steps</h3><div class="rows" id="sonW"></div></div>
+    <div><h3>How fast do the kidneys adjust?</h3>
+      <p><b>Hours to days, not two weeks.</b> When women who drank little were given more water, vasopressin changed during the four days. It was back to their usual level within a day or two of stopping.<sup><a href="#s31">31</a></sup></p>
+      <p>So the effect lasts as long as the habit does. In a six-week study, a marker of vasopressin came down in people who drank more.<sup><a href="#s33">33</a></sup> The two weeks in his talk is for judging workout timing, not water.</p>
+      <h3>His signs of held water</h3>
+      <p>Puffy eyes, a tight ring, swollen ankles, and forearm veins that disappear. These have many causes, so they can't tell you that stress is the reason.</p></div>
+  </div>
+  <div class="warn"><p style="margin:0"><b>Don't drink a lot of plain water quickly.</b> In six resting adults the kidneys could clear only about 780 ml an hour. Drinking faster diluted their blood sodium.<sup><a href="#s34">34</a></sup> Swollen hands can also be a sign of too much water. With headache, nausea or dizziness, stop drinking. Confusion, vomiting or a seizure is an emergency.<sup><a href="#s35">35</a></sup> Ask a doctor first if you have heart, kidney or liver disease or take water pills, and about swelling that lasts.</p></div>
+  <h3>Does the water method hold up?</h3>
+  <p style="margin-bottom:0">The hormone part does. The big numbers and the parsley don't have studies behind them, and not drinking while you train is advice to skip.</p>
+  <details><summary>See all 8 claims checked</summary><div class="rows stack" id="sonO"></div></details>
+</section>
+
+<section aria-labelledby="vh">
+  <h2 id="vh">The liver's two shifts: the story and the studies</h2>
+  <p>A popular version says the liver makes bile from 3 am to 3 pm, then cleans the blood from 3 pm to 3 am. The liver does keep daily time. The studies don't show those two shifts.</p>
+  <div class="cols">
+    <div class="panel"><span class="ev claim">A claim</span><h3 style="margin-top:6px">The popular version</h3><svg id="lvA" class="chart" role="img" aria-label="Claimed liver rhythm: bile peaks at 9 am, blood cleaning peaks at 9 pm"></svg></div>
+    <div class="panel"><span class="ev mixed">Mixed evidence</span><h3 style="margin-top:6px">What people's livers did in studies</h3><svg id="lvB" class="chart" role="img" aria-label="Measured liver rhythm: bile acid production peaks about 1 pm and 9 pm, stored sugar falls overnight"></svg></div>
+  </div>
+  <div class="rows" style="margin-top:20px">
+    <div><b>Making bile</b><span>In 8 volunteers, bile acid production peaked at about 1 pm and again at 9 pm, then fell overnight.<sup><a href="#s10">10</a></sup> A review of four studies also found daytime peaks.<sup><a href="#s11">11</a></sup> The 9 pm peak falls in the middle of the supposed cleaning shift.</span></div>
+    <div><b>9 am</b><span>The gallbladder, which stores bile, was largest around 9 am in 15 people.<sup><a href="#s12">12</a></sup> That may be a grain of truth behind the 9 am peak, but it is storage, not production.</span></div>
+    <div><b>Cleaning blood</b><span>We found no human study showing a cleaning shift from 3 pm to 3 am, or that eating then greatly reduces it. Liver enzymes that break down drugs do vary through the day. One marker changed 2.8-fold in ten men.<sup><a href="#s13">13</a></sup></span></div>
+    <div><b>Storing sugar</b><span>This is the clearest daily swing. The liver's stored sugar is high after supper and well down by morning.<sup><a href="#s14">14</a></sup> It follows meals and the overnight fast.</span></div>
+  </div>
+  <h3>Where the story seems to come from</h3>
+  <p>In the 1920s the Swedish physician Erik Forsgren studied animal livers and described two alternating phases: one storing sugar, one secreting.<sup><a href="#s15">15</a></sup> Later natural-health writing put fixed hours on it. One example has storage starting at 3 pm and peaking at 3 am, then twelve hours of secretion.<sup><a href="#s16">16</a></sup> In these versions the second shift is storing, not cleaning. We didn't find who changed it, so this trail is our best reading, not a proven history.</p>
+  <p>It's also separate from the traditional Chinese body clock, which gives the liver 1 to 3 am.<sup><a href="#s17">17</a></sup></p>
+  <p><b>What still holds:</b> eating more of the day's food earlier is reasonable, for the blood sugar and digestion reasons above.</p>
+</section>
+
+<section aria-labelledby="ch">
+  <h2 id="ch">Two well-known charts, checked</h2>
+  <p>One is a common body-clock drawing. The other matches the melatonin and cortisol chart in Sonnon's 2014 programme.</p>
+  <div class="rows">
+    <div><b>Lowest temperature 4:30 am</b><span>Fits. In 172 young adults it averaged about 4 am for morning types, 5 am for those in between and 6 am for evening types.<sup><a href="#s18">18</a></sup></span></div>
+    <div><b>Strength peaks at 5 pm</b><span>Fits, as a wide window. Power and jump height are best between 1 and 8 pm.<sup><a href="#s19">19</a></sup></span></div>
+    <div><b>Melatonin starts at 9 pm</b><span>Too late for a 10 pm sleeper. In dim light it usually starts about 2.5 hours before sleep.<sup><a href="#s2">2</a></sup></span></div>
+    <div><b>Deepest sleep at 2 am</b><span>Depends on bedtime. Deep sleep gathers in the first half of the night.<sup><a href="#s7">7</a></sup></span></div>
+    <div><b>Melatonin below zero at night</b><span>Only a way of drawing it. Night is when melatonin is highest, and a level can't be negative.</span></div>
+    <div><b>Cortisol starts from zero at 6 am</b><span>It climbs through the late night, peaks around waking and is lowest in the late evening and early night.<sup><a href="#s20">20</a></sup></span></div>
+  </div>
+</section>
+
+<section aria-labelledby="sh">
+  <h2 id="sh">Sources</h2>
+  <p class="small">For most papers we read the published summary, not the full text.</p>
+  <details id="srcD"><summary>Show the 64 sources</summary><ol class="src" id="src"></ol></details>
+</section>
+</div>
+
+<script>
+/*MODEL-START*/
+const mod=(x,n=24)=>((x%n)+n)%n;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const span=(a,b)=>mod(b-a);                       // hours going forward from a to b
+const inWin=(t,a,b)=>span(a,t)<span(a,b);
+const overlap=(a,b,c,d)=>{                        // shared hours of two windows on the 24 h circle
+  const L=span(a,b),M=span(c,d);let s=0;
+  for(const k of[-24,0,24]){const c2=mod(c-a)+k;s+=Math.max(0,Math.min(L,c2+M)-Math.max(0,c2))}
+  return s};
+const fmt=h=>{const m=mod(Math.round(h*60),1440);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+const dur=h=>{const m=Math.round(Math.abs(h)*60),H=Math.floor(m/60),M=m%60;return[H?H+' h':'',M?M+' min':''].filter(Boolean).join(' ')||'0 min'};
+
+// Reference day: 0 = wake, 16 = bed, 24 = wake. Waking and sleeping parts stretch separately.
+const refHour=(t,W,B)=>{const day=span(W,B),u=span(W,t);return u<=day?u/day*16:16+(u-day)/(24-day)*8};
+const clockOf=(r,W,B)=>{const day=span(W,B);return mod(W+(r<=16?r/16*day:day+(r-16)/8*(24-day)))};
+
+// Smooth periodic curve through points (monotone, so it never overshoots the points)
+function curve(pts){
+  const n=pts.length,x=i=>pts[mod(i,n)][0]+24*Math.floor(i/n),y=i=>pts[mod(i,n)][1];
+  const d=i=>(y(i+1)-y(i))/(x(i+1)-x(i)),m=i=>{const a=d(i-1),b=d(i);return a*b<=0?0:2*a*b/(a+b)};
+  const M=pts.map((_,i)=>m(i));
+  return r=>{r=mod(r);let i=n-1;for(let k=0;k<n;k++)if(pts[k][0]<=r)i=k;if(r<pts[0][0]){r+=24}
+    const h=x(i+1)-x(i),s=(r-x(i))/h,a=M[i],b=M[mod(i+1,n)];
+    return y(i)*(1+2*s)*(1-s)**2+a*h*s*(1-s)**2+y(i+1)*s*s*(3-2*s)+b*h*s*s*(s-1)}}
+const C={
+  mel:curve([[1.5,.03],[12.5,.02],[13.5,.08],[16,.62],[18.5,.95],[20.3,1],[22,.82],[24-.001,.3]]),
+  cort:curve([[0,.84],[.7,1],[2.5,.68],[5,.44],[8,.34],[12,.18],[15,.08],[17.5,.03],[20,.22],[22,.55]]),
+  temp:curve([[0,.3],[4,.68],[8,.88],[12,1],[14,.92],[16,.68],[18.5,.24],[21,0]]),
+  alert:curve([[0,.42],[1.5,.74],[4,.96],[8,.7],[12.3,.93],[14,.72],[16,.38],[18.5,.1],[21,0],[23,.18]]),
+  str:curve([[0,.28],[3,.55],[7,.86],[10.8,1],[13,.95],[16,.62],[21,0]]),
+  food:curve([[0,.78],[2.5,1],[7,.82],[13,.5],[16,.35],[20,.18],[22.5,.45]]),
+  bile:curve([[0,.08],[3,.45],[6,1],[9.5,.5],[14,.95],[17,.45],[21,.1]]),
+  glyc:curve([[0,.12],[2,.4],[5,.45],[7,.7],[10,.66],[13.5,1],[16,.85],[20,.45]])
+};
+// Sleep pressure: builds toward 1 while awake, drains in sleep (time constants of the two-process model)
+const pressure=r=>{const a=Math.exp(-16/18.2),b=Math.exp(-8/4.2),s0=(1-a)*b/(1-a*b);
+  return r<=16?1-(1-s0)*Math.exp(-r/18.2):(1-(1-s0)*a)*Math.exp(-(r-16)/4.2)};
+// The popular liver claim: fixed clock hours
+const claimBile=t=>Math.max(0,Math.sin(Math.PI*(t-3)/12)),claimClean=t=>Math.max(0,Math.sin(Math.PI*(mod(t)-15)/12),Math.sin(Math.PI*(mod(t)+9)/12)*(mod(t)<3?1:0));
+
+// Sonnon's day, fixed clock hours. Heights measured from his 2014 chart, where 1 is noon and -1 is midnight.
+// He draws the night upside down, so the distance from the middle line is the level.
+const sonW={
+  cort:curve([[0,-.17],[2,-.16],[4,-.12],[5,-.08],[6,.05],[6.5,.52],[7,.69],[8,.84],[8.5,.85],[9,.82],[10,.69],[11,.5],[12,.35],[13,.29],[15,.18],[17,.07],[18,0],[19,-.06],[20,-.1],[22,-.16]]),
+  mel:curve([[0,-.9],[1.5,-.85],[3,-.71],[4,-.55],[5,-.31],[6,0],[7,.09],[8,.12],[10,.14],[12,.14],[14,.11],[16,.09],[18,0],[19,-.33],[20,-.6],[21,-.74],[22.5,-.86]]),
+  stress:curve([[6,.12],[7,.67],[8,.89],[9,.96],[11,1],[12,.94],[13,.83],[15,.75],[16,.6],[17,.38],[18,.25],[19,.05],[20,-.21],[21,-.55],[22,-.8],[23,-.93],[23.99,-1]])};   // his line stops at midnight
+const sonCalm=t=>Math.abs(sonW.cort(t));
+const SON=[[6,6.3,'Hard','Short and intense, 14 to 18 minutes, before breakfast.'],[16,18,'Strength','Slower, heavier strength work, before dinner.'],[18,22,'Wind down','Dim the lights.'],[22,2,'\u201cPhysical repair\u201d','The first part of sleep.'],[2,6,'\u201cPsychological repair\u201d','The later part of sleep.']];
+// His intensity wave over 28 days: 0 no, 1 low, 2 moderate, 3 high. n = 4 (four-day) or 7 (weekly)
+const wave=(d,n)=>n===4?(d-1)%4:[0,1,2,0,1,2,3][(d-1)%7];
+const bad45=d=>[0,1,2,4,8,7,5][(d-1)%7];          // his BAD45 Strength calendar, difficulty 0 to 8
+const sonNow=t=>SON.find(b=>inWin(mod(t),b[0],b[1]));
+
+const tempLow=W=>mod(W-3),melStart=B=>mod(B-2.5);
+// Effect of bright light by hours after the temperature low: + earlier, - later
+const prcCurve=curve([[0,0],[3,1],[6,.6],[10,.12],[13,-.06],[17,-.35],[21,-1]]);
+const shift=(t,W)=>prcCurve(span(tempLow(W),t));
+
+// ---- Sun. NOAA equations; Halifax. Offsets come from the browser's own time zone data.
+const HFX={lat:44.6488,lon:-63.5752,tz:'America/Halifax'};
+const rad=Math.PI/180;
+const tzf=new Intl.DateTimeFormat('en-CA',{timeZone:HFX.tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+const local=d=>{const o={};for(const p of tzf.formatToParts(d))o[p.type]=+p.value;return o};
+const offset=ms=>{const o=local(new Date(ms));return Math.round((Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)-ms)/6e4)/60};
+function solar(ms){                               // declination (deg) and equation of time (min)
+  const T=(ms/864e5+2440587.5-2451545)/36525;
+  const L=mod(280.46646+T*(36000.76983+T*.0003032),360),M=357.52911+T*(35999.05029-.0001537*T),e=.016708634-T*(.000042037+.0000001267*T);
+  const c=Math.sin(M*rad)*(1.914602-T*(.004817+.000014*T))+Math.sin(2*M*rad)*(.019993-.000101*T)+Math.sin(3*M*rad)*.000289;
+  const om=125.04-1934.136*T,lam=L+c-.00569-.00478*Math.sin(om*rad),ep=23+(26+(21.448-T*46.815)/60)/60+.00256*Math.cos(om*rad);
+  const y=Math.tan(ep/2*rad)**2;
+  return{dec:Math.asin(Math.sin(ep*rad)*Math.sin(lam*rad))/rad,
+    eot:4/rad*(y*Math.sin(2*L*rad)-2*e*Math.sin(M*rad)+4*e*y*Math.sin(M*rad)*Math.cos(2*L*rad)-.5*y*y*Math.sin(4*L*rad)-1.25*e*e*Math.sin(2*M*rad))}}
+function sunDay(y,m,d){                           // m is 0-based; times are local clock hours
+  const base=Date.UTC(y,m,d),noonMs=base+(12-HFX.lon/15)*36e5,off=offset(noonMs);
+  const edge=k=>{let ms=noonMs;for(let i=0;i<3;i++){const s=solar(ms),
+      H=Math.acos(Math.cos(90.833*rad)/(Math.cos(HFX.lat*rad)*Math.cos(s.dec*rad))-Math.tan(HFX.lat*rad)*Math.tan(s.dec*rad))/rad;
+      ms=base+(720-4*(HFX.lon-k*H)-s.eot)*6e4}return(ms-base)/36e5+off};
+  const s=solar(noonMs);
+  return{rise:edge(-1),set:edge(1),noon:(720-4*HFX.lon-s.eot)/60+off,dec:s.dec}}
+const altitude=(t,s)=>Math.asin(Math.sin(HFX.lat*rad)*Math.sin(s.dec*rad)+Math.cos(HFX.lat*rad)*Math.cos(s.dec*rad)*Math.cos((t-s.noon)*15*rad))/rad;
+const daylight=(t,s)=>{const a=altitude(t,s);return a<-6?0:a<0?.12*(a+6)/6:.12+.88*Math.sin(a*rad)/Math.sin(69*rad)};
+
+// ---- Food and training
+function plan(train,meal,W,B){
+  const T=train==='eve'?[18,20.5]:[12,13.5],items=[],bf=Math.min(W+1.5,T[0]-2);
+  items.push({t:bf,k:'meal',n:'Breakfast',s:'A real meal, with protein. Have it in bright light.'});
+  if(train==='eve'){
+    if(15.25-bf>=6)items.push({t:(bf+15.25)/2,k:'meal',n:'Lunch',s:'A good share of the day\u2019s food.'});
+    if(meal==='before'){items.push({t:15.25,k:'big',n:'Main meal',s:'Done about 2 hours before training.'});
+      items.push({t:20.75,k:'snack',n:'Light, with protein',s:'About 30 to 40 g of protein, plus fluids and salt. Easy to digest.'})}
+    else{items.push({t:15.5,k:'snack',n:'Snack',s:'Something light before training.'});items.push({t:21.5,k:'big',n:'Main meal',s:'An hour after training.'})}
+  }else{
+    if(T[0]-bf>=3.5)items.push({t:T[0]-2,k:'snack',n:'Snack',s:'Light, about 2 hours before training.'});
+    items.push({t:14.25,k:'big',n:'Main meal',s:'Soon after training, with protein.'});
+    const b=span(12,B)+12;if(b-3-15.25>=1.5)items.push({t:b-3.5,k:'meal',n:'Supper',s:'Lighter, finished about 3 hours before bed.'})}
+  return{T,items}}
+/*MODEL-END*/
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const css=v=>`var(--${v})`;
+const EV={solid:'Well established',mixed:'Mixed',claim:'Claim'};
+const R=[
+ {id:'light',n:'Daylight',ev:'solid',d:'Sun over Halifax on the chosen date',f:t=>daylight(t,sun)},
+ {id:'mel',n:'Melatonin',ev:'solid',d:'The body\u2019s signal for night',f:t=>C.mel(rh(t))},
+ {id:'cort',n:'Cortisol',ev:'solid',d:'Gets the body going, peaks around waking',f:t=>C.cort(rh(t))},
+ {id:'temp',n:'Body temperature',ev:'solid',d:'Core temperature, lowest late in the night',f:t=>C.temp(rh(t))},
+ {id:'alert',n:'Alertness',ev:'solid',d:'Dashed line: sleep pressure building up',f:t=>C.alert(rh(t)),g:t=>pressure(rh(t))},
+ {id:'str',n:'Strength and reactions',ev:'mixed',d:'Strong for power, weaker for grip and endurance',f:t=>C.str(rh(t))},
+ {id:'food',n:'Handling food',ev:'solid',d:'How well the body handles sugar',f:t=>C.food(rh(t))},
+ {id:'liver',n:'Liver, as measured',ev:'mixed',d:'Making bile acids. Dashed: stored sugar',f:t=>C.bile(rh(t)),g:t=>C.glyc(rh(t))},
+ {id:'claim',n:'Liver, popular version',ev:'claim',d:'Bile, then \u201cblood cleaning\u201d (dashed). Fixed hours',f:claimBile,g:claimClean},
+ {id:'son',n:'Sonnon\u2019s day',ev:'mixed',d:'His training hours and calm cortisol',f:sonCalm}
+];
+// state
+const S={W:5,B:21,on:['light','mel','cort'],train:'eve',meal:'before'};
+try{const o=JSON.parse(localStorage.getItem('body-clock')||'{}');
+  if(o.W>=3&&o.W<=9)S.W=o.W;if(o.B>=18&&o.B<=26)S.B=o.B;if(Array.isArray(o.on))S.on=o.on.filter(i=>R.some(r=>r.id===i));
+  if(o.train==='noon')S.train='noon';if(o.meal==='after')S.meal='after'}catch(e){}
+const save=()=>{try{localStorage.setItem('body-clock',JSON.stringify(S))}catch(e){}};
+const fit=k=>{let L=span(S.B,S.W);               // keep sleep between 5 and 11 hours
+  if(L>=5&&L<=11)return;const w=L<5?5:11;
+  if(k==='W'){S.B=clamp(S.W+24-w,18,26);if(span(S.B,S.W)<5)S.W=S.B-24+5}
+  else{S.W=clamp(S.B+w-24,3,9)}};
+fit('W');
+const here=local(new Date()),Y=here.year,days=(Date.UTC(Y+1,0,1)-Date.UTC(Y,0,1))/864e5;
+const dayNo=(m,d)=>(Date.UTC(Y,m,d)-Date.UTC(Y,0,1))/864e5;
+let day=dayNo(here.month-1,here.day),t=here.hour+here.minute/60,sun,lightT;
+const ofDay=n=>{const d=new Date(Date.UTC(Y,0,1+n));return[d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()]};
+const YEAR=Array.from({length:days},(_,i)=>sunDay(...ofDay(i)));sun=YEAR[day];lightT=mod(S.W+1);
+const rh=x=>refHour(x,S.W,S.B);
+const ref=n=>`<sup><a href="#s${n}">${n}</a></sup>`;
+
+// ---- dial. Noon at the top, midnight at the bottom, clockwise.
+const ang=x=>(x-12)*15*rad,P=(r,x)=>[200+r*Math.sin(ang(x)),200-r*Math.cos(ang(x))],pt=(r,x)=>P(r,x).map(v=>v.toFixed(1)).join(' ');
+const arc=(r,a,b)=>`M${pt(r,a)}A${r} ${r} 0 ${span(a,b)>12?1:0} 1 ${pt(r,b)}`;
+const R0=64,R1=150;
+const SC=['var(--str)','var(--str)','#7d86b8','#3f7bf0','#9a63dd'];
+const mix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-k)+parseInt(b.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
+const SKY=[[-18,'#070a15','#0b1022'],[-9,'#101a3d','#27305f'],[-3,'#2b3a72','#c4685a'],[1,'#4c6eae','#f3a663'],[8,'#5b93d6','#cfe0ee'],[30,'#3f86d8','#a9d0f2']];
+const sky=a=>{let i=0;while(i<SKY.length-2&&a>SKY[i+1][0])i++;const k=clamp((a-SKY[i][0])/(SKY[i+1][0]-SKY[i][0]),0,1);return[1,2].map(j=>mix(SKY[i][j],SKY[i+1][j],k))};
+const stars=Array.from({length:22},(_,i)=>{const a=i*2.4,r=12+48*Math.sqrt((i+.5)/22);return`<circle cx="${(200+r*Math.cos(a)).toFixed(1)}" cy="${(200+r*Math.sin(a)*.95).toFixed(1)}" r="${i%3?.7:1.1}" fill="#fff"/>`}).join('');
+$('dial').innerHTML=`<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0"/><stop id="s9" offset=".82"/></linearGradient><clipPath id="disc"><circle cx="200" cy="200" r="58"/></clipPath></defs>
+<g clip-path="url(#disc)"><rect x="140" y="140" width="120" height="120" fill="url(#sg)"/><g id="stars">${stars}</g><circle id="sunD" r="9" fill="#ffd98a"/><g id="moonD"><circle r="7.5" fill="#e9ecf7"/><circle id="shade" cx="3.6" cy="-2" r="6.6"/></g>
+<path id="hill2" d="M138 238Q165 222 192 234T262 226V262H138Z"/><path id="hill1" d="M138 248Q172 234 206 244T262 240V262H138Z"/></g>
+<circle cx="200" cy="200" r="58" fill="none" stroke="#b4c5ff40"/>
+<g id="bands"></g><g id="rim"></g><g id="handL"><line id="line" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+<text id="clk" x="200" y="244" text-anchor="middle" style="font:600 22px var(--disp);fill:#fff;paint-order:stroke;stroke:#0008;stroke-width:4px;stroke-linejoin:round"></text>
+<circle id="grab" cx="200" cy="200" r="170" fill="none" stroke="transparent" stroke-width="56" pointer-events="stroke"/>
+<g id="hand" tabindex="0" role="slider" aria-label="Time of day" aria-valuemin="0" aria-valuemax="1439" style="pointer-events:none"><circle class="knob" r="14" fill="#fff" stroke="#1e56d0" stroke-width="3"/><path d="M-5 -3.5 -8.5 0-5 3.5M5 -3.5 8.5 0 5 3.5" fill="none" stroke="#1e56d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+
+function area(f,a,h){let o='',n='';for(let i=0;i<=192;i++){const x=i/8,v=clamp(f(x),0,1);o+=(i?'L':'M')+pt(a+1+v*(h-3),x)}
+  for(let i=192;i>=0;i--)n+=(i<192?'L':'M')+pt(a,i/8);return[o,o+n.replace('M','L')+'Z']}
+function bands(){
+  const on=R.filter(r=>S.on.includes(r.id)),h=(R1-R0)/Math.max(on.length,2);
+  $('bands').innerHTML=on.map((r,i)=>{const a=R0+i*h,[l,p]=area(r.f,a,h),c=css(r.id);
+    let q='',low=9;for(let x=0;x<24;x+=.5){let v=0;for(let k=-3;k<=3;k++)v+=r.f(mod(x+k*.6))+(r.g?r.g(mod(x+k*.6))*.6:0);if(v<low){low=v;q=x}}
+    const flip=q<6||q>18,rr=a+h*.5+(flip?4.5:-4.5),w=5.5;
+    const lab=h>=20?`<path id="lp${i}" fill="none" d="${flip?`M${pt(rr,q+w)}A${rr} ${rr} 0 0 0 ${pt(rr,q-w)}`:arc(rr,q-w,q+w)}"/><text font-size="12.5" style="fill:${c};font-weight:600;paint-order:stroke;stroke:#0c0e12;stroke-width:4px;stroke-linejoin:round"><textPath href="#lp${i}" startOffset="50%" text-anchor="middle">${r.n.replace('Liver, as measured','Liver').replace('Liver, popular version','Liver claim').replace('Strength and reactions','Strength')}</textPath></text>`:'';
+    return`<circle cx="200" cy="200" r="${a}" fill="none" stroke="#ffffff1c"/><path d="${p}" fill="${c}" fill-opacity="${r.ev==='claim'?.18:.48}" fill-rule="evenodd"/><path d="${l}" fill="none" stroke="${c}" stroke-width="1.8"/>${r.g?`<path d="${area(r.g,a,h)[0]}" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 3"/>`:''}${lab}`}).join('')+
+    (S.on.includes('son')?SON.map((b,i)=>`<path d="${arc(150.5,b[0],b[1])}" fill="none" stroke="${SC[i]}" stroke-width="5"/>`).join(''):'')+
+    (on.length?'':'<text x="200" y="292" text-anchor="middle" font-size="14">Switch on a ring to see it here</text>');
+}
+function rim(){
+  const s=sun,pl=plan(S.train,S.meal,S.W,S.B);let h='';
+  h+=`<circle cx="200" cy="200" r="157" fill="none" stroke="#262a3d" stroke-width="7"/><path d="${arc(157,s.rise,s.set)}" fill="none" stroke="var(--light)" stroke-width="7"/>`;
+  h+=`<path d="${arc(157,S.B,S.W)}" fill="none" stroke="var(--run)" stroke-width="3"/>`;
+  for(let i=0;i<24;i++)h+=`<path d="M${pt(162,i)}L${pt(i%3?165:168,i)}" stroke="#9a9db0" stroke-width="1"/>`;
+  for(let i=0;i<24;i+=3){const[x,y]=P(180,i);h+=`<text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-size="14">${i}</text>`}
+  const mk=(x,l,o)=>{const[a,b]=P(157,x);return`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="5" fill="${o}" stroke="#0c0e12" stroke-width="1.5"><title>${l} ${fmt(x)}</title></circle>`};
+  $('rim').innerHTML=h+mk(S.W,'Wake','#fff')+mk(S.B,'Bed','var(--run)');
+}
+const PH=[ // [from reference hour, title, text]
+ [0,'Just awake','Cortisol is near its daily high and melatonin is clearing. Feeling groggy at first is normal.'],
+ [1.5,'Morning','Alertness and temperature are climbing. This is when the body handles sugar best.'],
+ [4,'Late morning','Alertness is close to its best and body temperature is still rising.'],
+ [7,'Early afternoon','Many people feel a dip about now. Body temperature keeps rising all the same.'],
+ [9.3,'Late afternoon','Power, strength and reactions tend to be at their best while the body is warm.'],
+ [12,'Early evening','The clock gives a last push to stay awake just before melatonin starts.'],
+ [13.5,'Winding down','Melatonin is rising and the body starts to cool. Bright light now holds that back.'],
+ [16,'First half of the night','Deep sleep comes mostly now, often with the main burst of growth hormone. Cortisol is near its lowest.'],
+ [20,'Deep in the night','Body temperature is near its lowest and melatonin is high. This is the hardest time to be awake.'],
+ [22.3,'Before waking','Dreaming sleep takes up more of the night now, and cortisol is climbing toward waking.']];
+const sunLine=x=>{const s=sun;return inWin(x,s.rise,s.set)?`Outside: daylight for another ${dur(span(x,s.set))}.`:`Outside: sun is down, back in ${dur(span(x,s.rise))}.`};
+function hand(){
+  const a=altitude(t,sun),[c0,c1]=sky(a),dark=clamp((-2-a)/8,0,1),r=rh(t);
+  $('s0').setAttribute('stop-color',c0);$('s9').setAttribute('stop-color',c1);$('stars').setAttribute('opacity',dark);
+  $('dialV').style.background=`linear-gradient(${mix(c0,'#0c0e12',.62)},${mix(c1,'#0c0e12',.74)})`;
+  $('sunD').setAttribute('cx',clamp(200+(mod(t-sun.noon+12)-12)*7.5,130,270));$('sunD').setAttribute('cy',226-a*.78);
+  $('moonD').setAttribute('transform',`translate(${200+(mod(t-sun.noon+24)-12)*5} ${166+Math.abs(mod(t-sun.noon+24)-12)*2.2})`);$('moonD').setAttribute('opacity',dark);$('shade').setAttribute('fill',c0);
+  $('hill1').setAttribute('fill',mix('#0a1016','#2f5138',1-dark));$('hill2').setAttribute('fill',mix('#121a26','#58805a',1-dark));
+  const[x1,y1]=P(60,t),[x2,y2]=P(158,t),[x3,y3]=P(172,t),l=$('line');
+  l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+  $('hand').setAttribute('transform',`translate(${x3.toFixed(1)} ${y3.toFixed(1)}) rotate(${((t-12)*15).toFixed(1)})`);
+  $('clk').textContent=fmt(t);
+  const i=PH.findLastIndex?PH.findLastIndex(p=>p[0]<=r):PH.filter(p=>p[0]<=r).length-1,p=PH[Math.max(0,i)];
+  $('now').innerHTML=`<h3>${fmt(t)} · ${p[1]}</h3><p>${p[2]}</p>${S.on.includes('son')&&sonNow(t)?`<p>Sonnon\u2019s plan: ${sonNow(t)[2].toLowerCase()}. ${sonNow(t)[3]}</p>`:''}<p class="small">${sunLine(t)}</p>`;
+  $('hand').setAttribute('aria-valuenow',Math.round(t*60)%1440);$('hand').setAttribute('aria-valuetext',`${fmt(t)}. ${p[1]}. ${p[2]}`);
+  for(const q of R)$('st-'+q.id).textContent=state(q);
+}
+const state=q=>{const v=q.f(t),d=q.f(mod(t+.4))-q.f(mod(t-.4));
+  if(q.id==='light')return altitude(t,sun)>-.833?(d>0?'Up, climbing':'Up, sinking'):altitude(t,sun)>-6?'Twilight':'Down';
+  if(q.id==='claim')return inWin(t,3,15)?'\u201cBile\u201d shift':'\u201cCleaning\u201d shift';
+  if(q.id==='son'&&sonNow(t))return sonNow(t)[2];
+  return v>.88?'High':v<.12?'Low':d>.004?'Rising':d<-.004?'Falling':'Steady'};
+$('rings').innerHTML=R.map(r=>`<button class="ring" data-r="${r.id}" style="--c:var(--${r.id})"><i></i><span>${r.n}<small>${r.d}</small></span><span style="text-align:right"><span class="ev ${r.ev}">${EV[r.ev]}</span><small id="st-${r.id}"></small></span></button>`).join('');
+const ringBtns=()=>{for(const b of document.querySelectorAll('.ring'))b.setAttribute('aria-pressed',S.on.includes(b.dataset.r))};
+$('rings').onclick=e=>{const b=e.target.closest('.ring');if(!b)return;const i=b.dataset.r;S.on=S.on.includes(i)?S.on.filter(x=>x!==i):[...S.on,i];ringBtns();bands();hand();save()};
+
+// drag, keys, play
+const fromEvent=e=>{const b=$('dial').getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;return mod(12+Math.atan2(x,-y)/rad/15)};
+const G=$('grab');let drag=false;
+G.addEventListener('pointerdown',e=>{drag=true;stop();G.setPointerCapture(e.pointerId);t=fromEvent(e);hand()});
+G.addEventListener('pointermove',e=>{if(drag){t=Math.round(fromEvent(e)*12)/12%24;hand()}});
+for(const n of['pointerup','pointercancel','lostpointercapture'])G.addEventListener(n,()=>{drag=false});
+G.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+const step=h=>{stop();t=mod(t+h);hand()};
+$('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1);
+$('hand').addEventListener('keydown',e=>{const k={ArrowRight:.25,ArrowUp:.25,ArrowLeft:-.25,ArrowDown:-.25,PageUp:1,PageDown:-1}[e.key];if(k){e.preventDefault();step(k)}});
+let playing=false,seen=true,raf=0,last=0,acc=0;
+function frame(ts){raf=0;if(!playing||!seen||document.hidden)return;const dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;
+  if(still){acc+=dt;if(acc>1.5){acc=0;t=mod(Math.floor(t)+1);hand()}}else{t=mod(t+dt*.9);hand()}
+  raf=requestAnimationFrame(frame)}
+const run=()=>{if(playing&&seen&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(frame)}};
+const label=()=>{$('play').textContent=playing?'Pause':'Play the day';$('play').setAttribute('aria-pressed',playing)};
+function stop(){if(playing){playing=false;label()}}
+$('play').onclick=()=>{playing=!playing;label();run()};
+const io=new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting;run()});io.observe($('dial'));document.addEventListener('visibilitychange',run);
+
+// ---- light
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function year(){
+  const el=$('year'),w=el.clientWidth||340,h=Math.min(300,Math.max(220,w*.42)),L=34,X=i=>L+(w-L-4)*i/(days-1),yy=v=>8+(h-32)*(1-v/24);
+  el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.setAttribute('height',h);
+  const ed=k=>YEAR.map((s,i)=>X(i).toFixed(1)+' '+yy(s[k]).toFixed(1));
+  let g=`<rect x="${L}" y="8" width="${w-L-4}" height="${h-32}" rx="4" fill="#171c33"/><path d="M${ed('rise').join('L')}L${ed('set').reverse().join('L')}Z" fill="var(--light)" fill-opacity=".85"/>`;
+  for(const v of[0,6,12,18,24])g+=`<text x="${L-6}" y="${yy(v)+4}" text-anchor="end" font-size="13">${v}</text>`;
+  const ev=w<520?2:1;for(let m=0;m<12;m+=ev)g+=`<text x="${X(dayNo(m,1))}" y="${h-6}" font-size="13">${MON[m]}</text>`;
+  const ln=(v,n,up)=>`<path d="M${L} ${yy(v)}H${w-4}" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/><text x="${L+8}" y="${yy(v)+(up?-6:16)}" font-size="13.5" style="fill:#fff;font-weight:600;paint-order:stroke;stroke:#171c33;stroke-width:4px">${n} ${fmt(v)}</text>`;
+  g+=ln(S.W,'Wake',0)+ln(mod(S.B),'Bed',mod(S.B)<23);
+  g+=`<path d="M${X(day)} 8V${h-24}" stroke="var(--fill)" stroke-width="3"/><circle cx="${X(day)}" cy="${yy(sun.rise)}" r="5" fill="#fff" stroke="var(--fill)" stroke-width="2.5"/><circle cx="${X(day)}" cy="${yy(sun.set)}" r="5" fill="#fff" stroke="var(--fill)" stroke-width="2.5"/>`;
+  el.innerHTML=g}
+function light(){
+  const[y,m,d]=ofDay(day),gap=sun.rise-S.W,up=YEAR.filter(s=>s.rise<=S.W).length;
+  $('date').value=day;$('dateO').textContent=`${MON[m]} ${d}`;
+  $('sunSay').textContent=`Sunrise ${fmt(sun.rise)}, sunset ${fmt(sun.set)}`;
+  $('sunSay2').textContent=(gap>0?`The sun comes up ${dur(gap)} after waking at ${fmt(S.W)}. Use bright indoor light first, then go outside once it's up.`:`The sun is already up when you wake at ${fmt(S.W)}, so step outside early.`)
+    +' '+(up===0?`Waking at ${fmt(S.W)} in Halifax is before sunrise every day of the year.`:up===days?`At ${fmt(S.W)} the sun is up every day of the year.`:`At ${fmt(S.W)} the sun is up on ${up} of ${days} days this year.`);
+  year();
+  const dim=mod(S.B-3);
+  $('lightDay').innerHTML=[
+    ['Morning',`Outside within an hour of waking, or once the sun is up: about 10 minutes if clear, 20 if cloudy, 30 to 60 if very overcast.${ref(3)}`],
+    ['Daytime',`As much daylight as you can. Indoors, aim for at least 250 lux.${ref(5)}`],
+    ['Before sunset',`Go outside again, briefly. Huberman treats this as a second anchor for the clock.${ref(4)}`],
+    [`From ${fmt(dim)}`,`Dim, warm, low lamps for the 3 hours before bed, under 10 lux.${ref(5)} Ordinary room light delayed melatonin in nearly everyone tested.${ref(21)}`],
+    ['Asleep',`As dark as possible.${ref(5)}${sun.set>mod(S.B)-.5&&mod(S.B)>12||sun.rise<S.W?' On this date it\u2019s still light at bedtime or before waking, so blackout curtains help.':''}`]
+  ].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}
+function prc(){
+  const el=$('prc'),w=el.clientWidth||340,h=190,X=x=>4+(w-8)*x/24,mid=84,A=62;
+  el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.setAttribute('height',h);
+  const seg=s=>{let p=`M${X(0)} ${mid}`;for(let i=0;i<=192;i++){const v=shift(i/8,S.W);p+=`L${X(i/8).toFixed(1)} ${(mid-A*(s>0?Math.max(0,v):Math.min(0,v))).toFixed(1)}`}return p+`L${X(24)} ${mid}Z`};
+  let g=`<rect x="4" y="8" width="${w-8}" height="152" rx="6" fill="var(--soft)"/>`;
+  const sl=(a,b)=>`<rect x="${X(a)}" y="8" width="${X(b)-X(a)}" height="152" fill="#1e56d0" fill-opacity=".22"/>`,b=mod(S.B);
+  g+=b>S.W?sl(b,24)+sl(0,S.W):sl(b,S.W);
+  g+=`<path d="${seg(1)}" fill="var(--light)"/><path d="${seg(-1)}" fill="var(--mel)"/><path d="M4 ${mid}H${w-4}" stroke="#9a9db0"/>`;
+  const v=shift(lightT,S.W);
+  g+=`<path d="M${X(lightT)} 8V160" stroke="#fff" stroke-width="2"/><circle cx="${X(lightT)}" cy="${mid-A*v}" r="6" fill="#fff" stroke="var(--fill)" stroke-width="3"/>`;
+  g+=`<text x="${w-12}" y="28" text-anchor="end" font-size="14" style="fill:var(--light);font-weight:600">Clock moves earlier ↑</text><text x="${X(12)}" y="150" text-anchor="middle" font-size="14" style="fill:#b3bbff;font-weight:600">Clock moves later ↓</text>`;
+  for(let i=0;i<=24;i+=6)g+=`<text x="${clamp(X(i),8,w-10)}" y="180" text-anchor="${i===0?'start':i===24?'end':'middle'}" font-size="13">${i}</text>`;
+  el.innerHTML=g;$('lt').value=lightT;$('ltO').textContent=fmt(lightT);
+  const near=Math.min(span(lightT,tempLow(S.W)),span(tempLow(S.W),lightT))<.75;
+  $('ltSay').textContent=near?'This is the tipping point. A little before it, light pushes the clock later. A little after, it pulls the clock earlier.'
+    :v>.45?'Strong pull earlier. Light now helps you feel sleepy sooner tonight and wake more easily tomorrow.'
+    :v>.12?'A gentle pull earlier.'
+    :v>-.12?'Little shift either way, but daylight now still helps you feel awake and marks the hour as day.'
+    :v>-.5?'A push later, and growing by the hour. Time to start turning lights down.'
+    :'Strong push later. Bright light now delays sleep tomorrow night too.'}
+function night(){const n=span(S.B,S.W),h=n/2,b=S.B;
+  $('night').innerHTML=[[3,'#3b4270','Wind down',`${fmt(b-3)} to ${fmt(b)}. Dim the lights.`],[h,'#1e56d0','More deep sleep',`${fmt(b)} to about ${fmt(b+h)}`],[h,'#6a3fa8','More dreaming sleep',`About ${fmt(b+h)} to ${fmt(S.W)}`]]
+    .map(([w,c,a,s])=>`<div style="flex:${w} 1 0;background:${c}"><b>${a}</b>${s}</div>`).join('')}
+
+// ---- food and training
+function training(){
+  const eve=S.train==='eve',meal=eve?S.meal:'before',{T,items}=plan(S.train,meal,S.W,S.B),b=S.B,ms=melStart(b),gap=b-T[1];
+  for(const x of document.querySelectorAll('[data-t]'))x.setAttribute('aria-pressed',x.dataset.t===S.train);
+  for(const x of document.querySelectorAll('[data-m]')){x.setAttribute('aria-pressed',x.dataset.m===S.meal);if(x.dataset.m==='before')x.textContent='Main meal before training'}
+  $('mMode').hidden=!eve;$('mMode').style.display=eve?'':'none';
+  const seg=(a,b2,c,o='')=>{a=mod(a);const L=span(a,b2)||24,p=[[a,Math.min(24,a+L)]];if(a+L>24)p.push([0,a+L-24]);return p.map(([x,y])=>`<i style="left:${x/.24}%;width:${(y-x)/.24}%;background:${c};${o}"></i>`).join('')};
+  const tr=(n,h)=>`<div class="tl">${n}</div><div class="track">${h}</div>`;
+  const wd={meal:.5,big:.75,snack:.3},food=items.map(i=>seg(i.t,i.t+wd[i.k],i.k==='big'?'var(--food)':'#7f9a45')).join('');
+  $('tracks').innerHTML=tr('Meals, largest in bright green',food)+tr('Training',seg(T[0],T[1],'var(--str)'))+tr('Best hours for power in studies',seg(13,20,'#8a5a2c'))+tr('Melatonin rising, then sleep',seg(ms,b,'#5a63b8')+seg(b,S.W,'var(--fill)'))
+    +`<div class="hrs"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`;
+  const o=[],pw=overlap(T[0],T[1],13,20),mo=overlap(T[0],T[1],ms,mod(b));
+  o.push(['Strength',pw>0?`${dur(pw)} of training falls in the hours when power is usually best.${ref(19)}`:`Training falls outside the hours when power is usually best.${ref(19)} Training at the same time you compete may matter more.${ref(22)}`]);
+  if(gap<=0)o.push(['Bedtime',`Bed at ${fmt(b)} comes before training ends. On these nights it has to move later.`]);
+  else if(gap<2)o.push(['Bedtime',`Only ${dur(gap)} between training and bed. Hard training that ends within an hour of bed can cost sleep.${ref(23)} Finishing 2 to 4 hours before bed didn\u2019t.${ref(24)} Bed around ${fmt(T[1]+2)} fits better on these nights.`]);
+  else o.push(['Bedtime',`${dur(gap)} between training and bed. That\u2019s plenty.${ref(24)}`]);
+  if(eve)o.push(['Body clock',`${mo>0?`${dur(mo)} of training overlaps the time melatonin should be rising, so bright gym lights work against it. `:''}Exercise from 7 to 10 pm also shifted the clock later in a study of 99 adults.${ref(25)}`]);
+  else o.push(['Body clock',`Exercise from 1 to 4 pm shifted the clock earlier in a study of 99 adults.${ref(25)} Outdoor light at noon helps too.`]);
+  if(eve&&meal==='after')o.push(['Main meal',b<=21.5?`At ${fmt(21.5)} it lands on or after a ${fmt(b)} bedtime.`:`At ${fmt(21.5)} it leaves ${dur(b-21.5)} before bed, when blood sugar handling is poorer.${ref(8)}`]);
+  else{const big=items.find(i=>i.k==='big').t,end=big+.75;o.push(['Main meal',eve?`Finished about ${dur(T[0]-end)} before training and ${dur(b-end)} before bed.`:`Finished about ${dur(b-end)} before bed.`])}
+  $('over').innerHTML=o.map(([a,c])=>`<div><b>${a}</b><span>${c}</span></div>`).join('');
+  $('layH').textContent=eve?'A layout for evening training':'A layout for noon training';
+  const lay=plan(S.train,'before',S.W,S.B).items.map(i=>[i.t,`${i.n}. ${i.s}${i.k==='snack'&&eve?ref(26):''}`]);
+  lay.push([T[0],'Train']);if(eve)lay.push([20.6,'Keep lights low from here on. Cool down, warm shower.']);lay.sort((x,y)=>x[0]-y[0]);
+  const bedT=eve?Math.max(b,T[1]+2):b;lay.push([bedT,bedT>b?`Bed, ${dur(bedT-b)} later than usual. With the same wake time, that leaves ${dur(span(bedT,S.W))} of sleep, so protect the other nights.`:'Bed']);
+  $('layout').innerHTML=lay.map(([a,c])=>`<div><b>${fmt(Math.round(a*4)/4)}</b><span>${c}</span></div>`).join('')}
+
+// ---- liver
+function liver(id,fs){const el=$(id),w=el.clientWidth||300,h=170,X=x=>4+(w-8)*x/24,Yy=v=>132-v*96;
+  el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.setAttribute('height',h);
+  el.innerHTML=`<path d="M4 132H${w-4}" stroke="#434654"/>`+fs.map(([f,c,n,lx,ly,da])=>{let p='';for(let i=0;i<=192;i++)p+=(i?'L':'M')+X(i/8).toFixed(1)+' '+Yy(clamp(f(mod(i/8===24?23.999:i/8)),0,1)).toFixed(1);
+    return`<path d="${p}L${X(24)} 132L4 132Z" fill="${c}" fill-opacity="${da?0:.22}"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.2" ${da?'stroke-dasharray="6 4"':''}/><text x="${X(lx)}" y="${ly}" text-anchor="middle" font-size="14" style="fill:${c};font-weight:600">${n}</text>`}).join('')
+    +[0,3,6,9,12,15,18,21,24].map(i=>`<text x="${clamp(X(i),8,w-10)}" y="154" font-size="13" text-anchor="middle">${i}</text>`).join('')}
+const refC=k=>x=>C[k](refHour(x,7,23));           // study volunteers' ordinary day
+function livers(){liver('lvA',[[claimBile,css('claim'),'Bile',9,26],[claimClean,'#8fb3d9','\u201cCleaning\u201d',20.4,26,1]]);
+  liver('lvB',[[refC('bile'),css('liver'),'Making bile acids',14.5,26],[refC('glyc'),css('light'),'Stored sugar',3.6,26,1]])}
+
+// ---- Sonnon
+const EVL={solid:'Well established',mixed:'Mixed evidence',claim:'A claim'};
+const rowsOf=(id,a)=>{$(id).innerHTML=a.map(([n,x,e])=>`<div><b>${n}</b><span>${e?`<span class="ev ${e}">${EVL[e]}</span>`:''}${x}</span></div>`).join('')};
+const NIGHT=[[18,22,'#7d86b8','Wind down'],[22,26,'#3f7bf0','\u201cPhysical repair\u201d'],[26,30,'#9a63dd','\u201cPsychological repair\u201d']];
+const sunI=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#ffd98a"/>`+[0,1,2,3,4,5,6,7].map(i=>`<path d="M0 -10V-13" transform="translate(${x} ${y}) rotate(${i*45})" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/>`).join('');
+const moonI=(x,y)=>`<path d="M${x+3} ${y-8}a8 8 0 1 0 5 11a7 7 0 0 1 -5 -11z" fill="#e9ecf7"/>`;
+const pathOf=(f,a,b,X,Yy)=>{let p='';const n=Math.round((b-a)*8);for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;p+=(i?'L':'M')+X(x).toFixed(1)+' '+Yy(f(x)).toFixed(1)}return p};
+let wT=9;
+function waveChart(id,lines,slices){                // his day: one wave, 6:00 to 6:00
+  const el=$(id),w=el.clientWidth||340,h=270,mid=128,A=92,X=x=>8+(w-16)*(x-6)/24,Yy=v=>mid-A*v,sine=x=>Math.sin((x-6)/12*Math.PI);
+  el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.setAttribute('height',h);
+  el.innerHTML=`<path d="${pathOf(sine,6,18,X,Yy)}Z" fill="var(--light)" fill-opacity=".12"/>`
+    +NIGHT.map(([a,b,c])=>`<path d="M${X(a)} ${mid}${pathOf(sine,a,b,X,Yy).replace('M','L')}L${X(b)} ${mid}Z" fill="${c}" fill-opacity="${slices?.5:.18}" stroke="#0c0e12"/>`).join('')
+    +`<path d="M8 ${mid}H${w-8}" stroke="#9a9db0"/><path d="${pathOf(sine,6,30,X,Yy)}" fill="none" stroke="#fff" stroke-width="3"/>`
+    +lines.map(([k,c,n,end,lx,ly])=>`<path d="${pathOf(x=>sonW[k](mod(Math.min(x,end-.02))),6,end,X,Yy)}" fill="none" stroke="#0c0e12" stroke-width="6"/><path d="${pathOf(x=>sonW[k](mod(Math.min(x,end-.02))),6,end,X,Yy)}" fill="none" stroke="${c}" stroke-width="3"/><text x="${X(lx)}" y="${ly}" text-anchor="middle" font-size="14" style="fill:${c};font-weight:600;paint-order:stroke;stroke:#0c0e12;stroke-width:4px">${n}</text>`).join('')
+    +sunI(X(12),17)+moonI(X(24),238)+`<path d="M${X(wT)} 30V226" stroke="#fff" stroke-opacity=".55" stroke-dasharray="3 4"/><circle cx="${X(wT)}" cy="${Yy(sine(wT))}" r="6" fill="#fff" stroke="var(--fill)" stroke-width="3"/>`
+    +[6,9,12,15,18,21,24,27,30].map(i=>`<text x="${clamp(X(i),12,w-12)}" y="264" font-size="13" text-anchor="middle">${i%24}</text>`).join('')}
+function archChart(){                               // waking arch and sleeping arch, from the study curves
+  const el=$('w3'),w=el.clientWidth||340,h=230,base=190,A=140,W=S.W,B=W+span(W,S.B),X=x=>8+(w-16)*(x-W)/24,Yy=v=>base-A*v;
+  const arch=(a,b)=>x=>Math.sin((x-a)/(b-a)*Math.PI),half=(B+W+24)/2,at=mod(wT-W)+W;
+  const slice=(a,b,f,c)=>`<path d="M${X(a)} ${base}${pathOf(f,a,b,X,Yy).replace('M','L')}L${X(b)} ${base}Z" fill="${c}" fill-opacity=".45" stroke="#0c0e12"/>`;
+  const day=arch(W,B),nt=arch(B,W+24),ln=(k,c,n,lx,ly)=>`<path d="${pathOf(x=>C[k](rh(mod(x))),W,W+24-.01,X,Yy)}" fill="none" stroke="#0c0e12" stroke-width="6"/><path d="${pathOf(x=>C[k](rh(mod(x))),W,W+24-.01,X,Yy)}" fill="none" stroke="${c}" stroke-width="3"/><text x="${X(lx)}" y="${ly}" text-anchor="middle" font-size="14" style="fill:${c};font-weight:600;paint-order:stroke;stroke:#0c0e12;stroke-width:4px">${n}</text>`;
+  el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.setAttribute('height',h);
+  el.innerHTML=`<path d="${pathOf(day,W,B,X,Yy)}Z" fill="var(--light)" fill-opacity=".12"/>`+slice(B-3,B,day,NIGHT[0][2])+slice(B,half,nt,NIGHT[1][2])+slice(half,W+24,nt,NIGHT[2][2])
+    +`<path d="M8 ${base}H${w-8}" stroke="#9a9db0"/><path d="${pathOf(day,W,B,X,Yy)}${pathOf(nt,B,W+24,X,Yy)}" fill="none" stroke="#fff" stroke-width="3"/>`
+    +ln('cort','var(--cort)','Cortisol',W+9,130)+ln('mel','#a9b3ff','Melatonin',W+14.4,66)+sunI(X((W+B)/2),24)+moonI(X(half),28)
+    +`<path d="M${X(at)} 40V${base}" stroke="#fff" stroke-opacity=".55" stroke-dasharray="3 4"/><circle cx="${X(at)}" cy="${Yy(at<B?day(at):nt(at))}" r="6" fill="#fff" stroke="var(--fill)" stroke-width="3"/>`
+    +[W,(W+B)/2,B,W+24].map((x,i)=>`<text x="${i===0?8:i===3?w-8:X(x)}" y="212" font-size="13" text-anchor="${i===0?'start':i===3?'end':'middle'}">${fmt(x)}</text>`).join('')}
+const lvl=v=>v>.66?'high':v>.33?'medium':v>.13?'low':'very low';
+function sonChart(){
+  waveChart('w1',[['stress','var(--cort)','Stress hormones',24,12,108]],0);
+  waveChart('w2',[['mel','#a9b3ff','Melatonin',30,24,186],['cort','var(--cort)','Cortisol',30,13.6,84]],1);archChart();
+  const c=mod(wT),a=k=>lvl(Math.abs(sonW[k](c)));$('wt').value=wT;$('wtO').textContent=fmt(wT);
+  rowsOf('wtSay',[['1. Stressed',wT<24?`Stress hormones ${a('stress')}.`:'He stops the line at midnight.'],['2. Calm',`Cortisol ${a('cort')}, melatonin ${a('mel')}.${wT>=18?` ${NIGHT.find(n=>wT<=n[1])[3]}.`:''}`],['3. Studies',`Cortisol ${lvl(C.cort(rh(c)))}, melatonin ${lvl(C.mel(rh(c)))}.`]])}
+$('wt').oninput=e=>{wT=+e.target.value;sonChart()};
+rowsOf('sonDay',SON.map((b,i)=>[i?`${b[0]}:00 to ${b[1]}:00`:'6:00',`<b style="color:${['var(--str)','var(--str)','#a5add8','#7ea8ff','#bf97f0'][i]}">${b[2]}.</b> ${b[3]}`]));
+rowsOf('sonT',[
+ ['Cortisol high early, falling all day',`It peaks around waking and falls through the day.${ref(20)}`,'solid'],
+ ['Stress keeps it high all day',`Severe or uncontrollable stress can give a high, flat pattern. Other studies find lower levels, especially as time passes.${ref(45)} A flatter daily fall goes with poorer health, but the link is small.${ref(44)}`,'mixed'],
+ ['Stress steals the raw material for other hormones',`His chart shows cortisol using up pregnenolone, leaving less for testosterone and others. An article from a hormone-testing lab says there is no shared pool to steal from, because each cell makes its own.${ref(58)} See the <a href="#hormones">hormone map</a>. Stress can still shift these hormones, through other signals, such as blood sugar and inflammation.`,'claim'],
+ ['Adrenal fatigue',`His nutrition guide warns of it.${ref(30)} A review of 58 studies found no support for it as a medical condition.${ref(59)} Lasting tiredness is worth a doctor\u2019s visit.`,'claim'],
+ ['Hard and fasted at 6 am',`An hour of exercise before breakfast raised fat burning over 24 hours in ten young men. After lunch or dinner it didn\u2019t.${ref(43)} That isn\u2019t proof of fat loss, and it wasn\u2019t a 14 to 18 minute session. Exercise around 7 am also moved the clock earlier.${ref(25)}`,'mixed'],
+ ['Strength at 4 to 6 pm',`It sits inside the hours when power is usually best.${ref(19)} Whether training then builds more is unclear.${ref(22)}`,'mixed'],
+ ['Long exhales to switch off',`Slow breathing raises heart signs of the calming side of the nervous system.${ref(48)}`,'solid'],
+ ['Testosterone peaks at 9 am',`It is highest in the morning. In men aged 30 to 40 it was already high at 8 am, and 20 to 25% lower by 4 pm.${ref(41)} We found nothing that singles out 9 am.`,'mixed'],
+ ['Two-hour receptor window after breakfast',`We found no study showing it. In 49 trained men, hormone rises after lifting didn\u2019t predict muscle or strength gains.${ref(42)}`,'claim'],
+ ['Any flash of light stops serotonin',`The hormone light holds back at night is melatonin. Repeated 2-millisecond flashes over an hour did shift the clock in six sleepers,${ref(46)} so there is something in it. One brief flash isn\u2019t shown to stop anything.`,'claim']]);
+rowsOf('sonW',[
+ ['On waking','About 240 ml (8 oz), before coffee.'],
+ ['Every hour','120 to 180 ml (4 to 6 oz), from a jar with chopped parsley and celery.'],
+ ['After training','240 ml straight away.'],
+ ['Meals','Nothing with food or for 15 minutes after, then 240 ml.'],
+ ['Morning','A sweaty workout before breakfast.'],
+ ['To finish','Slow, deep yoga with long exhales.'],
+ ['How much',`In the talk, more on stressful days. His book says a gallon (3.8 L) every day.${ref(30)}`]]);
+rowsOf('sonO',[
+ ['Low water raises vasopressin',`Yes, and drinking more lowers it.${ref(31)}${ref(33)} That is the body saving water when it is short, not proof that it stores extra.`,'solid'],
+ ['Stress raises vasopressin',`A marker of it rose during a short stress test in 20 healthy adults.${ref(32)} We found no study showing that everyday stress makes people visibly hold water.`,'mixed'],
+ ['14 lb of stress water','We found no study behind this number. That is over 6 kg. A gain like that needs a doctor, not a water routine.','claim'],
+ ['A fasted workout drops 4 to 5 lb',`Stored sugar does hold about 3 g of water per gram,${ref(36)} so using it up frees some. One short workout won\u2019t empty the stores, and most quick loss is sweat you need to replace.`,'mixed'],
+ ['Parsley and celery fix leaky capillaries',`Purified flavonoid tablets reduced ankle swelling in people with vein disease.${ref(37)} We found no trial of parsley and celery water.`,'claim'],
+ ['Don\u2019t drink during training',`Skip this one, above all in long sessions. Water starts reaching the blood within 5 minutes.${ref(38)} Sports medicine guidance is to drink enough to avoid losing more than 2% of body weight, without overdrinking.${ref(39)} For 2 hours or more, sip throughout and include some salt.`,'claim'],
+ ['Don\u2019t drink with meals',`Adding 100 ml of water to a test meal didn\u2019t change how fast the stomach emptied in 15 people.${ref(40)} Do what feels comfortable.`,'claim'],
+ ['A steady hourly amount',`Reasonable, and safer than catching up all at once. Huberman suggests a similar rhythm: about 240 ml an hour for the first 10 hours, and less before bed.${ref(49)} Needs vary with size, heat and food.`,'mixed']]);
+rowsOf('sonV',[
+ ['Mixing hard and easy days',`Planned variety gave better strength gains than unchanging training across 18 studies.${ref(53)} For endurance, how you split easy and hard made little difference to most results.${ref(54)}`,'mixed'],
+ ['High only every fourth day',`Leaving at least 48 hours after very hard work fits how long the heart\u2019s calming nerves take to recover.${ref(55)} That doesn\u2019t make four days a magic number.`,'mixed'],
+ ['It syncs with the nervous system',`He calls it a near-universal \u201cbiorhythm\u201d. We found no study of a four-day body rhythm, or of this wave against another plan. The daily clock runs on about 24 hours. This is a training pattern.`,'claim'],
+ ['The BAD45 number pattern',`He takes 0, 1, 2, 4, 8, 7, 5 from \u201cvortex based mathematics\u201d and links it to how cells renew.${ref(57)} We found no research supporting that. As a plan, building up and easing down is still sensible.`,'claim'],
+ ['Go lighter when stressed',`Letting a heart-rate reading decide the day\u2019s effort did about as well as a fixed plan, or slightly better.${ref(56)}`,'mixed']]);
+const WV=[['No intensity','under 40%','1 to 2','Joint mobility, tai chi, light stretching or a long walk.','#7d86b8'],['Low','40 to 60%','3 to 4','Yoga, deep stretching or an easy jog.','#5fd3a6'],['Moderate','60 to 80%','5 to 7','Strength practice, skills and steady conditioning. Good form first.','#f4bf75'],['High','80 to 100%','8 to 10','Sprints, intervals or very hard circuits. The peak of the wave.','#ee7d62']];
+const WB={0:['Recovery',0,'Progressive yoga drills.'],1:['Very light',1,'Five bodyweight exercises, four rounds.'],2:['Light',1,'Four bodyweight exercises, five rounds.'],4:['Moderate',2,'Four dumbbell exercises and a recovery drill, four rounds.'],5:['Moderate, easing down',2,'Five dumbbell exercises, four rounds.'],7:['Hard',3,'Four dumbbell exercises, five rounds.'],8:['Hardest',3,'Four dumbbell exercises, five sets of each.']};
+// ---- hormone map. Positions: x as a share of the width, y in px
+const HD={
+ 'Acetyl-CoA':'A small building block from food. The body uses it to make cholesterol, a step his diagram leaves out.',
+ 'Cholesterol':`The starting point for every steroid hormone. Each hormone-making cell takes in or makes its own.${ref(60)}${ref(61)}`,
+ 'Pregnenolone':`The first step after cholesterol, made inside the cell that will use it.${ref(60)} It isn\u2019t shared out from one big tank.${ref(58)}`,
+ 'Progesterone':'A hormone in its own right, and one of the steps on the way to aldosterone and cortisol.',
+ 'Aldosterone':`Tells the kidneys to hold on to salt. Made only in the adrenal gland\u2019s outer layer.${ref(60)}`,
+ 'Cortisol':`The main stress hormone. Made in the adrenal gland\u2019s middle layer when the brain signals with ACTH.${ref(60)}`,
+ 'DHEA':`Made in the adrenal gland\u2019s inner layer. Other tissues can turn it into testosterone and estrogens. In women the adrenal glands supply, directly or indirectly, 60 to 75% of testosterone.${ref(62)}`,
+ 'Testosterone':`In men it comes mainly from the testes, which start from their own cholesterol.${ref(63)} So cortisol made in the adrenal gland isn\u2019t using up its supply.`,
+ 'Estrone':'An estrogen, made mostly outside the adrenal glands. It can be turned into estradiol and back.',
+ 'Estradiol':'The strongest natural estrogen. The body also makes it straight from testosterone, an arrow his diagram leaves out.',
+ 'Estriol':'A weaker estrogen, made in large amounts in pregnancy.',
+ 'steal':`His idea: under long stress, pregnenolone is diverted to cortisol and the other hormones run short. In the body, those hormones are made in different cells, and no way is known for one to take pregnenolone from another.${ref(58)}`,
+ 'ACTH':`A signal from the pituitary gland, just below the brain. Stress raises it. It drives cortisol, and DHEA too.${ref(60)}`,
+ 'Salt signal':`Angiotensin and potassium in the blood run the outer layer, mostly apart from the stress signal.${ref(60)}`};
+const HM={
+ his:{h:470,say:'steal',nodes:{ac:['Acetyl-CoA',.6,28],pr:['Pregnenolone',.6,104],pg:['Progesterone',.25,180],dh:['DHEA',.6,180],al:['Aldosterone',.16,276],co:['Cortisol',.44,276,'cort'],te:['Testosterone',.84,276,'str'],eo:['Estrone',.6,352,'temp'],ed:['Estradiol',.28,436,'temp'],ei:['Estriol',.8,436,'temp']},
+  edges:[['ac','pr'],['pr','pg','side'],['pr','dh'],['pg','al','fan'],['pg','co','fan'],['dh','te','fan'],['dh','eo','fan'],['eo','ed','fan'],['ed','ei','across']],boxes:[]},
+ real:{h:640,say:'Pregnenolone',nodes:{s1:['Salt signal',.17,53,'run'],s2:['ACTH',.665,53,'run'],
+   c1:['Cholesterol',.17,152],c2:['Cholesterol',.5,152],c3:['Cholesterol',.83,152],p1:['Pregnenolone',.17,216],p2:['Pregnenolone',.5,216],p3:['Pregnenolone',.83,216],g1:['Progesterone',.17,280],g2:['Progesterone',.5,280],al:['Aldosterone',.17,350],co:['Cortisol',.5,350,'cort'],dh:['DHEA',.83,350,'str'],
+   c4:['Cholesterol',.25,470],t1:['Testosterone',.25,534,'str'],e1:['Estradiol',.25,602,'temp'],d2:['DHEA',.75,470,'str'],t2:['Testosterone',.75,534,'str'],e2:['Estrone',.75,602,'temp']},
+  edges:[['s1','c1',0,1],['s2','c2','fan',1],['s2','c3','fan',1],['c1','p1'],['c2','p2'],['c3','p3'],['p1','g1'],['p2','g2'],['g1','al'],['g2','co'],['p3','dh'],['c4','t1'],['t1','e1'],['dh','d2','fan'],['d2','t2'],['d2','e2','edge']],
+  boxes:[[.005,94,.325,284,'Outer layer'],[.337,94,.326,284,'Middle layer'],[.67,94,.325,284,'Inner layer'],[.005,412,.5,220,'Testes and ovaries'],[.535,412,.46,220,'Fat, skin, other tissue']]}};
+let hN='his',hOn='steal';
+function hormones(){const el=$('hm'),w=el.clientWidth||358,m=HM[hN],big=w>520,fs=big?15:13,H=34;
+  el.setAttribute('viewBox',`0 0 ${w} ${m.h}`);el.setAttribute('height',m.h);
+  const wd=n=>Math.max(62,n.length*(big?8.4:7.1)+(big?26:14)),q=k=>m.nodes[k],cx=k=>q(k)[1]*w,arrow=(x,y,d,c)=>`<path d="M-5 -8L0 0L5 -8" transform="translate(${x} ${y}) rotate(${d})" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const edge=([a,b,k,dash])=>{const x1=cx(a),y1=q(a)[2]+H/2,x2=cx(b),y2=dash?92:b==='d2'?410:q(b)[2]-H/2-2,c=dash?'var(--run)':'#9a9db0',st=`fill="none" stroke="${c}" stroke-width="2" ${dash?'stroke-dasharray="4 4"':''}`;
+    if(k==='side'){const y=q(a)[2];return`<path d="M${x1-wd(q(a)[0])/2} ${y}H${x2}V${y2}" ${st}/>`+arrow(x2,y2,0,c)}
+    if(k==='across'){const y=q(a)[2],e=x2-wd(q(b)[0])/2-2;return`<path d="M${x1+wd(q(a)[0])/2} ${y}H${e}" ${st}/>`+arrow(e,y,-90,c)}
+    if(k==='edge'){const e=x2+wd(q(b)[0])/2+2,y=q(b)[2],r=w*.965;return`<path d="M${x1+6} ${y1}V${y1+8}H${r}V${y}H${e}" ${st}/>`+arrow(e,y,90,c)}
+    const ym=k==='fan'&&Math.abs(x1-x2)>2?(y2>y1+140?y2-30:y1+(dash?9:20)):y2;return`<path d="M${x1} ${y1}V${ym}H${x2}V${y2}" ${st}/>`+arrow(x2,y2,0,c)};
+  const node=([n,x,y,c])=>{const W=wd(n),on=n===hOn;return`<g class="nd" role="button" tabindex="0" data-n="${n}" aria-pressed="${on}"><rect x="${x*w-Math.max(W,56)/2}" y="${y-24}" width="${Math.max(W,56)}" height="48" fill="transparent"/><rect class="bx" x="${x*w-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="7" fill="${on?'var(--fill)':'#1e2024'}" stroke="${c?`var(--${c})`:'#6d7086'}" stroke-width="${c?2:1.2}"/><text x="${x*w}" y="${y+5}" text-anchor="middle" font-size="${fs}" style="fill:#fff;font-weight:500">${n}</text></g>`};
+  let g=m.boxes.map(([x,y,W,h,n])=>`<rect x="${x*w}" y="${y}" width="${W*w}" height="${h}" rx="10" fill="#b4c5ff0d" stroke="#b4c5ff30"/><text x="${(x+W/2)*w}" y="${y+22}" text-anchor="middle" font-size="${fs}" style="font-weight:600">${n}</text>`).join('')+m.edges.map(edge).join('');
+  if(hN==='real')g+=`<text x="${w/2}" y="20" text-anchor="middle" font-size="${fs+1}" style="fill:var(--ink);font-weight:600">Adrenal gland: three layers, three supplies</text>`;
+  else{const X1=cx('pr')-wd('Pregnenolone')/2-2,X2=cx('pg')+14,Xc=cx('co'),y=112,on=hOn==='steal';
+    g+=`<path d="M${X1} ${y}H${X2}V${q('pg')[2]-H/2}M${X2} ${q('pg')[2]+H/2}V${q('co')[2]-H/2-26}H${Xc+8}V${q('co')[2]-H/2-2}" fill="none" stroke="var(--cort)" stroke-width="${on?4:2.5}" stroke-dasharray="7 5"/>`+arrow(Xc+8,q('co')[2]-H/2-2,0,'var(--cort)')
+      +`<g class="nd" role="button" tabindex="0" data-n="steal" aria-pressed="${on}" aria-label="Pregnenolone steal"><rect x="4" y="38" width="${w*.36}" height="50" rx="7" fill="${on?'var(--fill)':'#1e2024'}" stroke="var(--cort)" stroke-width="2" stroke-dasharray="7 5"/><text x="${4+w*.18}" y="59" text-anchor="middle" font-size="${fs}" style="fill:#fff;font-weight:600">\u201cPregnenolone</text><text x="${4+w*.18}" y="77" text-anchor="middle" font-size="${fs}" style="fill:#fff;font-weight:600">steal\u201d</text></g>`}
+  el.innerHTML=g+Object.values(m.nodes).map(node).join('');
+  for(const b of document.querySelectorAll('[data-h]'))b.setAttribute('aria-pressed',b.dataset.h===hN);
+  $('hmSay').innerHTML=`<span class="ev ${hN==='his'?'claim':'solid'}">${hN==='his'?'A claim':'Well established'}</span><h3 style="margin-top:6px">${hOn==='steal'?'\u201cPregnenolone steal\u201d':hOn}</h3><p>${HD[hOn]}</p><p class="small">${hN==='his'?`Redrawn from his 2014 chart.${ref(64)} The dashed line is the \u201csteal\u201d.`:`Simplified, with some steps left out. Each layer runs its own line from its own cholesterol. Stress still matters: it raises cortisol and can lower DHEA, but by changing signals and enzymes, not by draining a shared supply.${ref(58)}`}</p>`}
+const hTap=e=>{const n=e.target.closest('.nd');if(!n)return;hOn=n.dataset.n;hormones();const f=[...document.querySelectorAll('.nd')].find(x=>x.dataset.n===hOn);if(e.type==='keydown'&&f)f.focus()};
+$('hm').onclick=hTap;$('hm').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hTap(e)}};
+$('hmMode').onclick=e=>{const h=e.target.dataset.h;if(h){hN=h;hOn=HM[h].say;hormones()}};
+let wN=4,wDay=1;
+function waveDraw(){const el=$('waveC'),w=el.clientWidth||320,h=150,bw=w/28,B=wN===45,b5=WB[bad45(wDay)],v=B?[b5[0],'','',b5[2],WV[b5[1]][4]]:WV[wave(wDay,wN)],d=new Date(Date.UTC(Y,here.month-1,here.day+wDay-1));
+  el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.setAttribute('height',h);
+  el.innerHTML=Array.from({length:28},(_,k)=>{const lv=bad45(k+1),q=B?WB[lv][1]:wave(k+1,wN),H=B?14+lv*12.25:[14,42,76,112][q],on=k+1===wDay;return`<rect x="${(k*bw+1).toFixed(1)}" y="${124-H}" width="${(bw-2).toFixed(1)}" height="${H}" rx="2" fill="${WV[q][4]}" fill-opacity="${on?1:.5}" ${on?'stroke="#fff" stroke-width="2"':''}/>`}).join('')
+    +[1,8,15,22,28].map(k=>`<text x="${((k-.5)*bw).toFixed(1)}" y="144" font-size="13" text-anchor="${k===1?'start':k===28?'end':'middle'}">${k}</text>`).join('');
+  for(const b of document.querySelectorAll('[data-w]'))b.setAttribute('aria-pressed',+b.dataset.w===wN);
+  $('wd').value=wDay;$('wdO').textContent=`${wDay} of 28`;
+  $('waveSay').innerHTML=`<p class="big" style="color:${v[4]};margin-bottom:2px">${v[0]}</p><p style="margin-bottom:4px">${v[3]}</p><p style="margin-bottom:4px">${B?`Difficulty ${bad45(wDay)} on his scale of 0 to 8.`:`Heart rate ${v[1]}, effort ${v[2]} out of 10.`}</p><p class="small">If you start today, day ${wDay} is ${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()]}, ${MON[d.getUTCMonth()]} ${d.getUTCDate()}. ${wN===4?'The hard day lands on a different weekday each round.':'The hard day stays on the same weekday.'}</p>`;
+  $('waveN').textContent=B?'From the Strength level. Each session is 20 minutes: 30 seconds on, 30 seconds recovering.':'Heart rates are a share of your maximum. His books differ by about 5 points.'}
+$('wd').oninput=e=>{wDay=+e.target.value;waveDraw()};
+$('wMode').onclick=e=>{if(e.target.dataset.w){wN=+e.target.dataset.w;waveDraw()}};
+const trial=()=>{const x=+$('tt').value,e=new Date(Date.UTC(Y,here.month-1,here.day+14));$('ttO').textContent=fmt(x);
+  $('ttSay').textContent=`Start today and train at ${fmt(x)} until ${MON[e.getUTCMonth()]} ${e.getUTCDate()}. `+(x<=8?'Early exercise tends to move the body clock earlier.':x>=13&&x<=16?'Exercise from 1 to 4 pm also moved the clock earlier in one study.':x>=18.5?'Exercise from 7 to 10 pm moved the clock later in one study, so watch your sleep closely.':'This is a fairly neutral time for the body clock.')};
+$('tt').oninput=trial;trial();
+$('sonShow').onclick=()=>{if(!S.on.includes('son'))S.on.push('son');ringBtns();bands();hand();save();$('clock').scrollIntoView({behavior:still?'auto':'smooth'})};
+
+// ---- sources
+const pm=(n,t)=>[`https://pubmed.ncbi.nlm.nih.gov/${n}/`,t];
+const SRC=[
+ pm(12717008,'Khalsa and others, 2003. How single bright light exposures shift the human clock. Journal of Physiology.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC2829880/','Eastman and Burgess, 2009. How to travel the world without jet lag. Sleep Medicine Clinics.'],
+ ['https://www.hubermanlab.com/newsletter/toolkit-for-sleep','Huberman Lab. Toolkit for sleep.'],
+ ['https://www.hubermanlab.com/newsletter/using-light-for-health','Huberman Lab. Using light for health.'],
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548/','Brown and others, 2022. Recommendations for daytime, evening and nighttime indoor light. PLOS Biology.'],
+ pm(3406323,'Born and others, 1988. Sleep onset, slow wave sleep, growth hormone and cortisol. Psychoneuroendocrinology.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC9532617/','Benton and others, 2022. Carbohydrate and sleep: review and meta-analysis. Frontiers in Nutrition.'],
+ pm(25870289,'Morris and others, 2015. The circadian system and glucose tolerance. PNAS.'),
+ pm(3609660,'Goo and others, 1987. Circadian variation in gastric emptying of meals. Gastroenterology.'),
+ pm(16285946,'G\u00e4lman and others, 2005. Bile acid synthesis in humans has a rapid diurnal variation. Gastroenterology.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC6683063/','Schroor and others, 2019. Diurnal variation in cholesterol and bile acid synthesis: systematic review. Nutrients.'],
+ pm(11777077,'Gutenbrunner and others, 2001. Circadian variations of the human gallbladder. Chronobiology International.'),
+ pm(10805065,'Ohno and others, 2000. Circadian variation in a marker of liver CYP3A activity. European Journal of Clinical Pharmacology.'),
+ pm(32157774,'Iwayama and others, 2020. Diurnal variation in human liver glycogen. NMR in Biomedicine.'),
+ ['https://doi.org/10.1111/j.0954-6820.1929.tb10976.x','Forsgren, 1929. On the effect of insulin on the liver (in German). Acta Medica Scandinavica.'],
+ ['https://healthy.net/2000/12/06/the-importance-of-the-liver-for-healing/','Maret, 2000. The importance of the liver for healing. Healthy.net. A natural-health article, not a study.'],
+ ['https://www.healthline.com/health/chinese-body-clock','Healthline. The Chinese body clock.'],
+ pm(10849238,'Baehr and others, 2000. Individual differences in the human temperature rhythm. Journal of Sleep Research.'),
+ pm(34431827,'Knaier and others, 2022. Diurnal variation in maximum endurance and strength: meta-analysis. Medicine and Science in Sports and Exercise.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC8813037/','O\u2019Byrne and others, 2021. Sleep and circadian regulation of cortisol. Current Opinion in Endocrine and Metabolic Research.'],
+ pm(21193540,'Gooley and others, 2011. Room light before bedtime suppresses melatonin onset. Journal of Clinical Endocrinology and Metabolism.'),
+ pm(37208462,'Bruggisser and others, 2023. Best time of day for training? Meta-analysis. Sports Medicine Open.'),
+ pm(30374942,'Stutz and others, 2019. Evening exercise and sleep: meta-analysis. Sports Medicine.'),
+ pm(34416428,'Frimpong and others, 2021. Evening high-intensity exercise and sleep: meta-analysis. Sleep Medicine Reviews.'),
+ pm(30784068,'Youngstedt and others, 2019. Human circadian phase-response curves for exercise. Journal of Physiology.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC5188418/','Trommelen and van Loon, 2016. Pre-sleep protein. Nutrients. It suggests at least 40 g for a strong overnight effect.'],
+ pm(26762182,'Borb\u00e9ly and others, 2016. The two-process model of sleep regulation. Used for the alertness and sleep pressure ring.'),
+ pm(12388468,'Wright and others, 2002. Alertness, performance and body temperature. Used for the temperature and reactions rings.'),
+ ['','Scott Sonnon. Balance Your Hormones with Exercise. Recorded online talk, about 2014, 64 minutes. Timing at 22:00, two-week trial at 31:38, outflow at 7:10 to 13:44.'],
+ ['','Scott Sonnon. BAD45 nutrition guidebook, 2014. Timing on page 14, vasopressin on page 17, a gallon a day on page 28.'],
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC4882714/','Johnson and others, 2016. Hormones and thirst in women with different drinking habits. Nutrients.'],
+ pm(25249697,'Siegenthaler and others, 2014. Copeptin during psychological stress. European Journal of Endocrinology.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC6060834/','Lemetais and others, 2018. Increased water intake and copeptin in healthy adults. European Journal of Nutrition.'],
+ pm(11732457,'Noakes and others, 2001. Peak rates of diuresis during oral fluid overload. South African Medical Journal.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC12630018/','Armstrong and others, 2025. Exercise-associated hyponatremia. Open Access Journal of Sports Medicine.'],
+ pm(25911631,'Fern\u00e1ndez-El\u00edas and others, 2015. Muscle water and glycogen after exercise in the heat. European Journal of Applied Physiology.'),
+ pm(38131655,'Rabe and others, 2023. Purified flavonoids and leg swelling in vein disease: meta-analysis. International Angiology.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC3351614/','P\u00e9ronnet and others, 2012. Absorption of ingested water. European Journal of Applied Physiology.'],
+ pm(17277604,'American College of Sports Medicine, 2007. Exercise and fluid replacement. Medicine and Science in Sports and Exercise.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC165603/','Darwiche and others, 2003. Added gum or water and gastric emptying. BMC Gastroenterology.'],
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC2681273/','Brambilla and others, 2009. Diurnal variation in testosterone. Journal of Clinical Endocrinology and Metabolism.'],
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC4967245/','Morton and others, 2016. Load, hormones and gains in trained men. Journal of Applied Physiology.'],
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC4703705/','Iwayama and others, 2015. Exercise before breakfast and 24-hour fat burning. EBioMedicine.'],
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC5568897/','Adam and others, 2017. Daily cortisol slopes and health: meta-analysis. Psychoneuroendocrinology.'],
+ pm(17201569,'Miller and others, 2007. Chronic stress and cortisol: meta-analysis. Psychological Bulletin.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC5056587/','Zeitzer and others, 2014. Millisecond flashes of light during sleep. Journal of Biological Rhythms.'],
+ ['https://www.hubermanlab.com/episode/find-your-temperature-minimum-to-defeat-jetlag-shift-work-and-sleeplessness','Huberman Lab. Find your temperature minimum.'],
+ pm(35623448,'Laborde and others, 2022. Slow breathing and heart rate variability: meta-analysis. Neuroscience and Biobehavioral Reviews.'),
+ ['https://www.hubermanlab.com/newsletter/optimize-your-water-quality-and-intake-for-health','Huberman Lab. Optimize your water quality and intake.'],
+ ['','Scott Sonnon. Primal Stress. Four-day wave on pages 132 to 135.'],
+ ['','Scott Sonnon. TACFIT Warrior manual. Four-day wave and weekly version on pages 22 to 29.'],
+ ['https://tacfit.com/the-4-day-wave-of-optimal-workout-intensity-through-heart-rate-monitoring-by-scott-b-sonnon/','Scott Sonnon, 2023. The 4 day wave of optimal workout intensity. TACFIT.'],
+ pm(28497285,'Williams and others, 2017. Periodized and non-periodized strength training: meta-analysis. Sports Medicine.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC11329428/','Silva Oliveira and others, 2024. Polarized and other endurance training: meta-analysis. Sports Medicine.'],
+ pm(23912805,'Stanley and others, 2013. Cardiac parasympathetic reactivation following exercise. Sports Medicine.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC8507742/','Manresa-Rocamora and others, 2021. Training guided by heart rate variability: meta-analysis. International Journal of Environmental Research and Public Health.'],
+ ['','Scott Sonnon. BAD45 quick start up guide, 2014. Difficulty wave on pages 9 to 12, easing off on pages 15 and 16.'],
+ ['https://www.zrtlab.com/blog/archive/reassessing-pregnenolone-steal/','ZRT Laboratory. Reassessing pregnenolone steal. An article by a hormone testing company, not a study.'],
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC4997656/','Cadegiani and Kater, 2016. Adrenal fatigue does not exist: a systematic review. BMC Endocrine Disorders.'],
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC12832385/','Long and Azizan, 2025. The adrenal gland: anatomy, hormone making and regulation. Frontiers in Endocrinology.'],
+ pm(21051590,'Miller and Auchus, 2011. The molecular biology of human steroid hormones and its disorders. Endocrine Reviews.'),
+ pm(9536209,'McKenna and others, 1997. The origin and control of adrenal androgens. Bailli\u00e8re\u2019s Clinical Obstetrics and Gynaecology.'),
+ ['https://pmc.ncbi.nlm.nih.gov/articles/PMC2938463/','Svechnikov and others, 2010. Endocrine disruptors and Leydig cell function. Journal of Biomedicine and Biotechnology.'],
+ ['','Scott Sonnon. BAD45 timing chart, 2014. Three wave drawings and a hormone flow diagram.']
+];
+$('src').innerHTML=SRC.map(([u,x],i)=>`<li id="s${i+1}">${u?`<a href="${u}">${x}</a>`:x}</li>`).join('');
+
+document.addEventListener('click',e=>{if(e.target.closest('sup a'))$('srcD').open=true});
+
+// ---- wiring
+function sched(){$('wake').value=S.W;$('bed').value=S.B;$('wakeO').textContent=fmt(S.W);$('bedO').textContent=fmt(S.B);
+  bands();rim();hand();light();prc();night();training();sonChart();save()}
+$('wake').oninput=e=>{S.W=+e.target.value;fit('W');sched()};$('bed').oninput=e=>{S.B=+e.target.value;fit('B');sched()};
+const setDay=n=>{day=n;sun=YEAR[n];if(S.on.includes('light'))bands();rim();hand();light()};
+$('date').max=days-1;$('date').oninput=e=>setDay(+e.target.value);
+$('dates').onclick=e=>{const d=e.target.dataset.d;if(!d)return;if(d==='now')setDay(dayNo(here.month-1,here.day));else setDay(dayNo(...d.split('-').map(Number)))};
+$('lt').oninput=e=>{lightT=+e.target.value;prc()};
+$('tMode').onclick=e=>{if(e.target.dataset.t){S.train=e.target.dataset.t;training();save()}};
+$('mMode').onclick=e=>{if(e.target.dataset.m){S.meal=e.target.dataset.m;training();save()}};
+ringBtns();sched();livers();hormones();waveDraw();
+const ro=new ResizeObserver(()=>{year();prc();livers();sonChart();hormones();waveDraw()});ro.observe(document.querySelector('main'));
+}
+</script>
+{% endraw %}
+
+{% include lab_related.html %}
