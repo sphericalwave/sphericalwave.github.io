@@ -1,0 +1,18 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign docs = site.posts | where_exp: "d", "d.sitemap != false" | sort: "url" -%}
+{%- for d in docs %}
+<url><loc>{{ d.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc></url>
+{%- endfor -%}
+{%- assign docs = site.html_pages | where_exp: "d", "d.sitemap != false" | where_exp: "d", "d.url != '/404.html'" -%}
+{%- for d in docs %}
+<url><loc>{{ d.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc></url>
+{%- endfor -%}
+{%- assign docs = site.static_files | where_exp: "d", "d.sitemap != false" | where_exp: "d", "d.name != '404.html'" -%}
+{%- for d in docs %}{% if d.extname == ".html" or d.extname == ".pdf" %}
+<url><loc>{{ d.path | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc></url>
+{%- endif %}{% endfor %}
+</urlset>

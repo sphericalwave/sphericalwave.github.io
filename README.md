@@ -79,6 +79,13 @@ bundle exec jekyll serve --livereload --drafts
 Pushing to the default branch (`master`) triggers the GitHub Pages build
 automatically. The custom domain is set via the `CNAME` file.
 
+## Dates
+
+Post dates set the order but are never published. Keep them in file names and
+front matter only. The deploy strips dates and locations from photos
+(`.github/scripts/strip_photo_metadata.py`), then fails if a post's date shows up
+in the built site (`.github/scripts/check_no_dates.py`).
+
 ## Analytics, email list and privacy
 
 - **Analytics:** Google Analytics for now, set by `analytics_id` in `_config.yml`; set it to `""` to switch it off. Cloudflare Web Analytics replaces it once `cloudflare_analytics_token` is set.

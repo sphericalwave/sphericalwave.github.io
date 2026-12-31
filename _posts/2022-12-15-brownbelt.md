@@ -19,7 +19,7 @@ tags:
 <div class="row">
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/brown/dec2022_brown2.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/brown/brown2.jpeg" alt="image" class="img-thumbnail">
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
@@ -27,12 +27,12 @@ tags:
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/brown/dec2022_brown3.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/brown/brown3.jpeg" alt="image" class="img-thumbnail">
         Can you spot Alfred?
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/brown/dec2022_brown.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/brown/brown_2.jpeg" alt="image" class="img-thumbnail">
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
@@ -41,17 +41,17 @@ tags:
 
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/brown/forzac_may20232.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/brown/forzac_2.jpeg" alt="image" class="img-thumbnail">
     </div>
 
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/brown/forzac_may20233.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/brown/forzac_3.jpeg" alt="image" class="img-thumbnail">
     </div>
 
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/brown/forzac_may20234.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/brown/forzac_4.jpeg" alt="image" class="img-thumbnail">
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
@@ -59,19 +59,19 @@ tags:
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/brown/jan2023_yesgi.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/brown/yesgi.jpeg" alt="image" class="img-thumbnail">
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/brown/mar2023.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/brown/brown_3.jpeg" alt="image" class="img-thumbnail">
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/brown/brown_promos_jun291.png" alt="image" class="img-thumbnail">
+        <img src="/public/jits/brown/brown_promos_1.png" alt="image" class="img-thumbnail">
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/brown/brown_promos_jun293.png" alt="image" class="img-thumbnail">
+        <img src="/public/jits/brown/brown_promos_3.png" alt="image" class="img-thumbnail">
     </div>
 
 </div>

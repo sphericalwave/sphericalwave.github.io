@@ -101,8 +101,7 @@ author:
 plugins:
   - jekyll-avatar #don't think i need
   - jekyll-seo-tag
-  - jekyll-sitemap
-  - jekyll-feed
+  - jekyll-sitemap   # only makes robots.txt; sitemap.xml and feed.xml are our own, without dates
 
 defaults:
   - scope:

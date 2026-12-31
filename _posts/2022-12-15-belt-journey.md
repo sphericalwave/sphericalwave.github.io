@@ -52,26 +52,26 @@ Blue belt was when I really started to figure out jiu-jitsu. The main reason was
 Purple belt was a good time. Jiu-jitsu gets fun at this point. I changed gyms, competed a few times and watched a lot of instructionals. I finally started getting good at the mount, and by the end I was really good defensively. I completely abandoned gi grips, and I take plenty of flak for it.
 
 <div class="sw-note__gallery">
-  <figure><img src="/public/jits/purple/nov2020purple2.JPG" alt="Selfie before class the night I was promoted" loading="lazy"><figcaption>Selfie before class the night I was promoted</figcaption></figure>
-  <figure><img src="/public/jits/purple/nov2020purple.jpeg" alt="Thank you, Master Scott MacLean!" loading="lazy"><figcaption>Thank you, Master Scott MacLean!</figcaption></figure>
-  <figure><img src="/public/jits/purple/nov2020purple3.jpeg" alt="Blue belt looking haggard" loading="lazy"><figcaption>Blue belt looking haggard</figcaption></figure>
-  <figure><img src="/public/jits/purple/nov2020purple4.jpeg" alt="Master Chris!" loading="lazy"><figcaption>Master Chris!</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple2.JPG" alt="Selfie before class the night I was promoted" loading="lazy"><figcaption>Selfie before class the night I was promoted</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple_5.jpeg" alt="Thank you, Master Scott MacLean!" loading="lazy"><figcaption>Thank you, Master Scott MacLean!</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple3.jpeg" alt="Blue belt looking haggard" loading="lazy"><figcaption>Blue belt looking haggard</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple4.jpeg" alt="Master Chris!" loading="lazy"><figcaption>Master Chris!</figcaption></figure>
   <figure><img src="/public/jits/purple/fresh_purple.jpg" alt="Fresh purple" loading="lazy"><figcaption>Fresh purple</figcaption></figure>
-  <figure><img src="/public/jits/purple/jun292021.jpeg" alt="First stripe" loading="lazy"><figcaption>First stripe</figcaption></figure>
-  <figure><img src="/public/jits/purple/dec21.jpeg" alt="Last tournament at FitPlus" loading="lazy"><figcaption>Last tournament at FitPlus</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple_4.jpeg" alt="First stripe" loading="lazy"><figcaption>First stripe</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple.jpeg" alt="Last tournament at FitPlus" loading="lazy"><figcaption>Last tournament at FitPlus</figcaption></figure>
   <figure><img src="/public/jits/purple/luc_graeme.jpeg" alt="Graeme and Luc" loading="lazy"><figcaption>Graeme and Luc</figcaption></figure>
   <figure><img src="/public/jits/purple/rob_chris.JPG" alt="Iron Rob and Master Chris" loading="lazy"><figcaption>Iron Rob and Master Chris</figcaption></figure>
   <figure><img src="/public/jits/purple/mj_darcy.JPG" alt="MJ, Jett and Darcy" loading="lazy"><figcaption>MJ, Jett and Darcy</figcaption></figure>
   <figure><img src="/public/jits/purple/richard.JPG" alt="King Richard, Tim and Graeme" loading="lazy"><figcaption>King Richard, Tim and Graeme</figcaption></figure>
   <figure><img src="/public/jits/purple/iron_rob.jpeg" alt="Iron Rob" loading="lazy"><figcaption>Iron Rob</figcaption></figure>
   <figure><img src="/public/jits/purple/no_gi_matt.JPG" alt="Matt and I looking cool" loading="lazy"><figcaption>Matt and I looking cool</figcaption></figure>
-  <figure><img src="/public/jits/purple/jan2021_cam_flip.jpeg" alt="Cam flipping a brave white belt" loading="lazy"><figcaption>Cam flipping a brave white belt</figcaption></figure>
-  <figure><img src="/public/jits/purple/aug2022_1.jpg" alt="A-aron and Big 'Ron" loading="lazy"><figcaption>A-aron and Big 'Ron</figcaption></figure>
-  <figure><img src="/public/jits/purple/aug2022_stripe.jpeg" alt="Third stripe" loading="lazy"><figcaption>Third stripe</figcaption></figure>
-  <figure><img src="/public/jits/purple/aug2022.jpg" alt="Grants purples, double silver!" loading="lazy"><figcaption>Grants purples, double silver!</figcaption></figure>
-  <figure><img src="/public/jits/purple/jan2022.jpeg" alt="TJ, Jake, Brad, Kyle and Barnes" loading="lazy"><figcaption>TJ, Jake, Brad, Kyle and Barnes</figcaption></figure>
-  <figure><img src="/public/jits/purple/mar2022.jpg" alt="Leo seminar" loading="lazy"><figcaption>Leo seminar</figcaption></figure>
-  <figure><img src="/public/jits/purple/may2022.jpg" alt="Wes' brown belt" loading="lazy"><figcaption>Wes' brown belt</figcaption></figure>
+  <figure><img src="/public/jits/purple/cam_flip.jpeg" alt="Cam flipping a brave white belt" loading="lazy"><figcaption>Cam flipping a brave white belt</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple_2.jpg" alt="A-aron and Big 'Ron" loading="lazy"><figcaption>A-aron and Big 'Ron</figcaption></figure>
+  <figure><img src="/public/jits/purple/stripe.jpeg" alt="Third stripe" loading="lazy"><figcaption>Third stripe</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple.jpg" alt="Grants purples, double silver!" loading="lazy"><figcaption>Grants purples, double silver!</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple_2.jpeg" alt="TJ, Jake, Brad, Kyle and Barnes" loading="lazy"><figcaption>TJ, Jake, Brad, Kyle and Barnes</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple_3.jpg" alt="Leo seminar" loading="lazy"><figcaption>Leo seminar</figcaption></figure>
+  <figure><img src="/public/jits/purple/purple_4.jpg" alt="Wes' brown belt" loading="lazy"><figcaption>Wes' brown belt</figcaption></figure>
 </div>
 
 ## Brown belt
@@ -79,17 +79,17 @@ Purple belt was a good time. Jiu-jitsu gets fun at this point. I changed gyms, c
 TJ and Alex promoted me to brown in December 2022. It felt great to be bumped up. I was super happy all day, and that night was the gym's Christmas party. I'm not sure where to go with my jiu-jitsu right now. I've watched the Danaher scrolls quite a bit, so I'll keep picking away at it: reviewing and training. Time does its thing. The journey is the reward.
 
 <div class="sw-note__gallery">
-  <figure><img src="/public/jits/brown/dec2022_brown2.jpeg" alt="Training photo" loading="lazy"></figure>
+  <figure><img src="/public/jits/brown/brown2.jpeg" alt="Training photo" loading="lazy"></figure>
   <figure><img src="/public/jits/brown/brown_belt.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/dec2022_brown3.jpeg" alt="Can you spot Alfred?" loading="lazy"><figcaption>Can you spot Alfred?</figcaption></figure>
-  <figure><img src="/public/jits/brown/dec2022_brown.jpeg" alt="Training photo" loading="lazy"></figure>
+  <figure><img src="/public/jits/brown/brown3.jpeg" alt="Can you spot Alfred?" loading="lazy"><figcaption>Can you spot Alfred?</figcaption></figure>
+  <figure><img src="/public/jits/brown/brown_2.jpeg" alt="Training photo" loading="lazy"></figure>
   <figure><img src="/public/jits/brown/brown.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/forzac_may20232.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/forzac_may20233.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/forzac_may20234.jpeg" alt="Training photo" loading="lazy"></figure>
+  <figure><img src="/public/jits/brown/forzac_2.jpeg" alt="Training photo" loading="lazy"></figure>
+  <figure><img src="/public/jits/brown/forzac_3.jpeg" alt="Training photo" loading="lazy"></figure>
+  <figure><img src="/public/jits/brown/forzac_4.jpeg" alt="Training photo" loading="lazy"></figure>
   <figure><img src="/public/jits/brown/IMG_9334.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/jan2023_yesgi.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/mar2023.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/brown_promos_jun291.png" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/brown_promos_jun293.png" alt="Training photo" loading="lazy"></figure>
+  <figure><img src="/public/jits/brown/yesgi.jpeg" alt="Training photo" loading="lazy"></figure>
+  <figure><img src="/public/jits/brown/brown_3.jpeg" alt="Training photo" loading="lazy"></figure>
+  <figure><img src="/public/jits/brown/brown_promos_1.png" alt="Training photo" loading="lazy"></figure>
+  <figure><img src="/public/jits/brown/brown_promos_3.png" alt="Training photo" loading="lazy"></figure>
 </div>

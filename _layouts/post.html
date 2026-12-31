@@ -11,10 +11,7 @@ layout: default
         <span class="sw-home__label">Lab</span>
       </a>
       <h1 class="sw-home__title">{{ page.title }}</h1>
-      <p class="sw-note__meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-        {% if page.build_url %} · <a href="{{ page.build_url | relative_url }}">Open it</a>{% endif %}
-      </p>
+      {% if page.build_url %}<p class="sw-note__meta"><a href="{{ page.build_url | relative_url }}">Open it</a></p>{% endif %}
       {% assign post = page %}{% include tagCloud.html %}
     </header>
 

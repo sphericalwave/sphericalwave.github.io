@@ -2,7 +2,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  {% seo %}
+  {% comment %} Post dates stay out of the public page, so drop them from the SEO tags. {% endcomment %}
+  {% capture seo %}{% seo %}{% endcapture %}
+  {% if page.date %}
+    {% assign d = page.date | date_to_xmlschema %}
+    {% capture t %}<meta property="article:published_time" content="{{ d }}" />{% endcapture %}{% assign seo = seo | remove: t %}
+    {% capture t %}<meta property="article:modified_time" content="{{ d }}" />{% endcapture %}{% assign seo = seo | remove: t %}
+    {% capture t %}"dateModified":"{{ d }}",{% endcapture %}{% assign seo = seo | remove: t %}
+    {% capture t %}"datePublished":"{{ d }}",{% endcapture %}{% assign seo = seo | remove: t %}
+  {% endif %}
+  {{ seo }}
 
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
@@ -14,7 +23,7 @@
   <link rel="icon" type="image/png" href="{{ site.baseurl }}/favicon.png" />
   <link rel="apple-touch-icon" href="{{ site.baseurl }}/favicon.png" />
 
-  {% feed_meta %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}" />
 
   {% if site.cloudflare_analytics_token and site.cloudflare_analytics_token != "" and page.analytics != false %}
   <!-- Cloudflare Web Analytics: no cookies, nothing stored in the browser -->
