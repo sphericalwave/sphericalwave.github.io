@@ -109,6 +109,11 @@ defaults:
       path: ""
     values:
       image: /public/great-wave.png
+  # Unlisted: reachable by address only. Its pages also carry a noindex tag.
+  - scope:
+      path: "lakehouse"
+    values:
+      sitemap: false
   # Posts stay hidden unless their front matter says published: true.
   - scope:
       path: ""
