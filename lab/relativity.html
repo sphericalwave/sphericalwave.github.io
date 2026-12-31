@@ -1,0 +1,758 @@
+---
+layout: page
+title: "Relativity, Dimensions and Dark Matter"
+permalink: /lab/relativity/
+image: /public/lab/relativity.jpg
+description: "Fly from the Sun to the edge of the universe, slow a clock, turn a tesseract, weigh a real galaxy and ring the Earth. Real equations, plain words."
+---
+{% comment %}
+  Built by ~/dev/artifacts/relativity/build.js, which also holds the maths tests. Edit the parts there, then run: node build.js <this file>
+{% endcomment %}
+
+<div class="sw-home sw-math">
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Physics</span>
+    </span>
+    <h1 class="sw-home__title">Relativity, dimensions and dark matter</h1>
+    <p class="sw-home__lead" style="margin-bottom:0">Start with the size of it all. The Sun is in the middle and the edge is as far as we can see.</p>
+  </section>
+</div>
+
+{% raw %}
+<style>
+html{scroll-padding-top:64px}
+.rel{--bg:#111318;--low:#0c0e12;--soft:#1e2024;--line:#b4c5ff24;--ink:#e2e2e8;--dim:#c3c6d6;--mute:#9a9db0;--acc:#b4c5ff;--fill:#1e56d0;--blue:#6ea8fe;--gold:#f4bf75;--dark:#c9a4f5;--red:#ee7d62;
+--disp:'Sora','Avenir Next',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color:var(--dim);font:16px/1.6 var(--body)}
+.rel *{box-sizing:border-box;min-width:0}
+.rel h1,.rel h2,.rel h3{font-family:var(--disp);color:var(--ink);font-weight:600;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:0}
+.rel h1{font-size:clamp(30px,4.5vw,44px)}.rel h2{font-size:clamp(25px,4vw,36px)}.rel h3{font-size:19px;font-weight:500;line-height:1.3;margin:0 0 6px}
+.rel p{color:inherit;font:inherit;margin:0 0 12px;max-width:66ch}.rel a{color:var(--acc)}.rel b,.rel strong{color:var(--ink);font-weight:600}
+.rel .lead{font-size:17px;margin:10px 0 16px}.rel .idea{font-size:18px;line-height:1.5;color:var(--ink);margin:10px 0 18px}
+.rel .small{font-size:14.5px;color:var(--mute)}
+.rel .kick{font:500 14px var(--mono);color:var(--acc);margin:0 0 8px}
+.rel .toc{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;background:var(--bg);margin:0 -12px;padding:8px 12px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.rel .toc::-webkit-scrollbar{display:none}
+.rel .toc a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 13px;border-radius:7px;text-decoration:none;color:var(--dim);font-size:15px}
+.rel .toc a[aria-current]{background:var(--soft);color:var(--ink)}
+.rel section{margin:60px 0 0}.rel section.first{margin-top:14px}
+.rel button{font:500 15px/1.2 var(--body)!important;min-height:46px;padding:8px 14px;color:var(--ink)!important;background:var(--soft)!important;border:1px solid #b4c5ff40!important;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.rel button:hover{background:#2a2d34!important}.rel button[aria-pressed=true]{background:var(--fill)!important;border-color:var(--fill)!important;color:#fff!important}.rel button:disabled{opacity:.4;cursor:default}
+.rel button.go{background:var(--fill)!important;border-color:var(--fill)!important;color:#fff!important}
+.rel :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rel .seg{display:flex;flex-wrap:wrap;gap:8px}
+.rel .view{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1e56d02e,transparent 65%),var(--low)}
+.rel .view canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.rel .view .pp{position:absolute;right:8px;bottom:8px;width:46px;padding:0;background:#1e2024cc!important;display:grid;place-items:center}
+.rel .pp svg{width:18px;height:18px;fill:currentColor}
+.rel .drag canvas{cursor:grab}.rel .drag canvas:active{cursor:grabbing}
+.rel .stage{display:grid;gap:18px 40px;align-items:start}.rel .side{display:grid;gap:16px;align-content:start}
+.rel .cols{display:grid;gap:26px 44px;margin-top:26px}
+.rel label.f{display:grid;gap:0}.rel .f>span,.rel .lb{display:flex;justify-content:space-between;gap:12px;color:var(--ink);align-items:baseline}
+.rel output{font:500 16px var(--mono);color:var(--gold);text-align:right}
+.rel input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue);touch-action:pan-y}
+.rel input[type=number]{font:500 18px var(--mono);height:46px;width:100%;max-width:220px;color:var(--ink);background:var(--soft);border:1px solid #b4c5ff40;border-radius:8px;padding:0 12px}
+.rel .read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.rel .read div{font-size:14.5px;line-height:1.35;color:var(--mute)}.rel .read b{display:block;font:600 clamp(20px,3vw,27px)/1.25 var(--disp);font-variant-numeric:tabular-nums}
+.rel .where{min-height:5.2em}.rel .where b{display:block;font:600 clamp(23px,4vw,30px)/1.2 var(--disp);margin-bottom:4px}
+.rel details{border-top:1px solid var(--line);margin-top:22px}.rel details+details{margin-top:0}
+.rel summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:500;list-style:none}
+.rel summary::-webkit-details-marker{display:none}.rel summary::before{content:"+";font:500 22px/1 var(--mono);width:16px}.rel details[open]>summary::before{content:"−"}
+.rel details>div{padding:4px 0 18px}
+.rel .eq{overflow-x:auto;overflow-y:hidden;margin:2px 0 14px;padding:6px 0;color:var(--ink);font-size:19px}.rel .eq math{text-align:left;width:max-content;display:block math;margin:0}
+.rel math{font-size:1.06em}
+.rel .tag{display:inline-block;font:500 14px/1.3 var(--body);padding:4px 10px;border-radius:99px;border:1px solid;margin:0 0 6px}
+.rel .ok{color:#8fd0c3}.rel .open{color:var(--gold)}.rel .spec{color:var(--dark)}
+.rel .step{min-height:15.5em}.rel .step p{margin-bottom:8px}
+.rel .prog{display:flex;gap:5px;margin-bottom:12px}.rel .prog i{flex:1;height:5px;border-radius:3px;background:var(--soft)}.rel .prog i.on{background:var(--blue)}
+.rel .div{display:grid;gap:12px}.rel .div .bar{position:relative;height:14px;background:var(--soft);border-radius:3px;margin-top:3px}
+.rel .div .bar::after{content:"";position:absolute;left:25%;top:-4px;bottom:-4px;width:1px;background:var(--mute)}
+.rel .div .bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.rel .freq{display:grid;gap:14px}.rel .freq i{display:block;height:9px;border-radius:0 4px 4px 0;margin-top:3px}.rel .freq .lb{font-size:15px}
+.rel .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;margin:8px 0 0}.rel .key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.rel ul,.rel ol{margin:0 0 12px;padding-left:21px}.rel li{margin-bottom:8px;max-width:66ch}
+.rel .src li{font-size:14.5px;overflow-wrap:anywhere}
+.rel [hidden]{display:none!important}
+@media(min-width:700px){.rel .cols{grid-template-columns:1fr 1fr}.rel .three{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.rel .stage{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+</style>
+<div class="rel">
+
+<section class="first" id="map">
+  <div class="stage">
+    <div class="view drag" style="aspect-ratio:1"><canvas id="mapC" role="img" aria-label="Round map of the universe with the Sun at the centre. Planets, comets, stars, the Milky Way, galaxies and the cosmic web follow outward to the microwave background at the edge."></canvas></div>
+    <div class="side">
+      <div class="where" id="mapW" role="status"></div>
+      <div class="read"><div><b id="mapD"></b><span id="mapU"></span></div><div><b id="mapT"></b>for light to get here</div></div>
+      <label class="f"><span>Move outward</span><input type="range" id="mapS" min="0" max="1000" value="260"></label>
+      <div class="seg"><button class="go" id="mapF">Fly to the edge</button></div>
+      <div class="seg" id="mapV"><button data-v="0">All</button><button data-v="1">Planets</button><button data-v="2">Stars</button><button data-v="3">Galaxies</button></div>
+      <p class="small" style="margin:0"><b>How to read it:</b> each ring is 10 times farther from the Sun than the ring inside it. That’s a logarithmic scale, and it’s why Earth and the farthest galaxies fit in one picture.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>Looking out is looking back</h3><p>Light takes time to arrive, so you see the Sun as it was 8 minutes ago and Andromeda as it was 2.5 million years ago. That delay comes from the speed limit in the first chapter.</p></div>
+    <div><h3>Why 13.8 and 46 don’t match</h3><p>The oldest light has travelled for about 13.8 billion years. The places it left are about 46 billion light-years away today, because space kept expanding while the light was on its way.</p></div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Chapters" style="margin-top:34px"><a href="#speed">Speed limit</a><a href="#mass">E = mc²</a><a href="#gravity">Gravity</a><a href="#dimensions">Dimensions</a><a href="#dark">Dark matter</a><a href="#schumann">Schumann</a><a href="#sorted">Known or not</a></nav>
+
+<section id="speed">
+  <p class="kick">Special relativity, 1905</p>
+  <h2>The speed limit, and what it does to time</h2>
+  <p class="idea">Everyone measures the same speed for light. For that to work, time has to run at different rates.</p>
+  <div class="stage">
+    <div class="view" style="height:300px"><canvas id="clkC" role="img" aria-label="Two light clocks. In the clock at rest, light bounces straight up and down. In the moving clock, light follows a longer diagonal path, so it ticks more slowly."></canvas></div>
+    <div class="side">
+      <label class="f"><span>Speed of the ship <output id="clkO"></output></span><input type="range" id="clkS" min="0" max="990" value="800"></label>
+      <div class="read"><div><b id="clkG"></b>your time for 1 hour on the ship</div><div><b id="clkN"></b>ticks, yours and the ship’s</div></div>
+      <p style="margin:0">A light clock ticks each time light crosses between two mirrors. On a moving ship you see the light take a longer, slanted path. Light can’t speed up to make up for it, so each tick takes longer.</p>
+      <p class="small" style="margin:0">Aboard the ship, nothing feels slow. The crew see <em>your</em> clock run slow by the same amount.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Everything moves through spacetime at c</h3>
+      <div class="view" style="height:250px"><canvas id="dialC" role="img" aria-label="An arrow of fixed length. Sitting still it points straight along time. The faster you go through space, the more it tips over and the less it moves through time."></canvas></div>
+      <p style="margin-top:12px">The arrow always has the same length. Sit still and all of it goes through time. Move through space and it tips over, leaving less for time.</p>
+      <p class="small">It’s a picture of the “four-velocity”. The arithmetic is exact, but spacetime’s real geometry has a minus sign in it, so don’t read the angle literally.</p>
+    </div>
+    <div>
+      <h3>Why nothing with mass gets there</h3>
+      <div class="view" style="height:250px"><canvas id="enC" role="img" aria-label="Curve of the energy needed to reach a speed. It climbs without limit as the speed nears the speed of light."></canvas></div>
+      <p style="margin-top:12px">Each step closer to c costs more energy than the last, and the bill has no upper limit. Protons in the Large Hadron Collider get 7,250 times their rest energy and still fall about 3 metres per second short. <a href="#s6">[6]</a></p>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">How the limit was found</h3>
+  <ol>
+    <li><b>1865: one speed falls out of the equations.</b> Maxwell’s laws of electricity and magnetism predict waves with a single speed, set by two constants you can measure on a bench. It matched light. But speed relative to what?</li>
+    <li><b>1887: nobody could find the “what”.</b> Michelson and Morley looked for the Earth’s motion through an “aether” that carried light. They expected a shift of 0.4 of a fringe and saw 0.02 at most. <a href="#s2">[2]</a></li>
+    <li><b>1905: Einstein took both at face value.</b> The laws of physics are the same for everyone moving steadily, and light’s speed doesn’t depend on its source. <a href="#s1">[1]</a> Slow clocks and the speed limit follow from those two statements.</li>
+  </ol>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>The speed, from two constants</h3>
+      <div class="eq"><math display="block"><mrow><mi>c</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>ε</mi><mn>0</mn></msub></mrow></msqrt></mrow></mfrac><mo>=</mo><mn>299,792,458</mn><mspace width=".28em"/><mtext>m/s</mtext></mrow></math></div>
+      <p>μ₀ and ε₀ describe how empty space responds to magnetic and electric fields. <a href="#s3">[3]</a></p>
+      <h3>Slow clocks, from Pythagoras</h3>
+      <p>In one tick the ship’s crew see light go straight up, a distance <math><mrow><mi>c</mi><msub><mi>t</mi><mn>0</mn></msub></mrow></math>. You see it go <math><mrow><mi>c</mi><mi>t</mi></mrow></math> along a slant while the ship moves <math><mrow><mi>v</mi><mi>t</mi></mrow></math>. The height is the same for both:</p>
+      <div class="eq"><math display="block"><mrow><mo stretchy="false">(</mo><mi>c</mi><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>v</mi><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>c</mi><msub><mi>t</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></math></div>
+      <div class="eq"><math display="block"><mrow><mi>t</mi><mo>=</mo><mi>γ</mi><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><mi>γ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup><mo>/</mo><msup><mi>c</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math></div>
+      <p>At 0.8c, γ is 1.67. At 0.99c it’s 7.09.</p></div>
+    <div><h3>The fixed-length arrow</h3>
+      <p>Call τ the traveller’s own time. Divide the same Pythagoras by <math><mrow><msup><mi>t</mi><mn>2</mn></msup></mrow></math>:</p>
+      <div class="eq"><math display="block"><mrow><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>c</mi><mfrac><mrow><mi>d</mi><mi>τ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></math></div>
+      <p>Speed through space and rate of ageing always add up, as squares, to c².</p>
+      <h3>The energy bill</h3>
+      <div class="eq"><math display="block"><mrow><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>γ</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math></div>
+      <p>As v nears c, γ goes to infinity, and so does the energy.</p>
+      <h3>Was the aether ever found?</h3>
+      <p>Dayton Miller reported a small drift in the 1920s. A 1955 re-analysis of his data put it down to chance and temperature. Tests with optical resonators in 2009 saw no aether wind at 1 part in 10¹⁷. <a href="#s2">[2]</a></p></div>
+  </div></details>
+</section>
+
+<section id="mass">
+  <p class="kick">Special relativity, three months later</p>
+  <h2>E = mc²</h2>
+  <p class="idea">If something gives off energy, it gets lighter. Mass is energy that stays put.</p>
+  <div class="stage">
+    <div class="view" style="height:350px"><canvas id="boxC" role="img" aria-label="A lamp sends out two flashes of light in opposite directions, seen first at rest and then from a moving viewpoint."></canvas></div>
+    <div class="side">
+      <div class="prog" id="boxP" style="margin:0"></div>
+      <div class="step" id="boxT" role="status">
+        <div><h3>1. A lamp flashes both ways</h3><p>A lamp at rest sends out two equal flashes, left and right. The kicks cancel, so it stays put. It loses energy L.</p><div class="eq"><math display="block"><mrow><mi>Δ</mi><mi>E</mi><mo>=</mo><mi>L</mi></mrow></math></div></div>
+        <div hidden><h3>2. Watch the same thing while moving</h3><p>Now you drift past at speed v. The flash in the lamp’s direction of travel looks bluer and carries more energy. The other looks redder and carries less.</p><div class="eq"><math display="block"><mrow><mfrac><mrow><mi>L</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>γ</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>c</mi></mrow></mfrac><mo stretchy="false">)</mo><mo>+</mo><mfrac><mrow><mi>L</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>γ</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>v</mi></mrow><mrow><mi>c</mi></mrow></mfrac><mo stretchy="false">)</mo><mo>=</mo><mi>γ</mi><mi>L</mi></mrow></math></div></div>
+        <div hidden><h3>3. The totals disagree</h3><p>You see γL leave. Beside the lamp it was only L. The extra can only come from the lamp’s energy of motion, because motion is the only difference between the two views.</p><div class="eq"><math display="block"><mrow><mi>Δ</mi><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>γ</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>L</mi></mrow></math></div></div>
+        <div hidden><h3>4. Take a slow speed</h3><p><b>The assumption sits here.</b> Einstein kept only the first term, which is good when v is much less than c.</p><div class="eq"><math display="block"><mrow><mi>γ</mi><mo>−</mo><mn>1</mn><mo>≈</mo><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mspace width=".28em"/><mspace width=".28em"/><mo>⇒</mo><mspace width=".28em"/><mspace width=".28em"/><mi>Δ</mi><msub><mi>E</mi><mi>k</mi></msub><mo>≈</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mfrac><mrow><mi>L</mi></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><msup><mi>v</mi><mn>2</mn></msup></mrow></math></div></div>
+        <div hidden><h3>5. Something had to drop, and it was mass</h3><p>Energy of motion is ½mv². It went down, but the lamp never changed speed. So its mass went down, by L/c².</p><div class="eq"><math display="block"><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><mi>L</mi></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mspace width=".28em"/><mspace width=".28em"/><mo>⇒</mo><mspace width=".28em"/><mspace width=".28em"/><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math></div></div>
+      </div>
+      <div class="seg"><button id="boxB">Back</button><button class="go" id="boxN">Next step</button></div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:14px">This is Einstein’s own argument from September 1905. He neglected “magnitudes of fourth and higher orders”. <a href="#s4">[4]</a> With the full energy of motion, (γ − 1)mc², step 4 needs no approximation and the answer is the same.</p>
+  <div class="cols">
+    <div>
+      <h3>What’s in a gram?</h3>
+      <div class="lb" style="margin-top:8px"><label for="gN">Mass in grams</label></div>
+      <input type="number" id="gN" inputmode="decimal" min="0" step="any" value="1" style="margin-top:6px">
+      <input type="range" id="gS" min="-6" max="3" step="0.01" value="0" aria-label="Mass, from a millionth of a gram to a kilogram">
+      <div class="read" id="gR"></div>
+    </div>
+    <div>
+      <h3>What the c² is doing</h3>
+      <p>It’s an exchange rate. Mass and energy are the same thing in different units, and c² converts one to the other. It’s a huge number, 90 million billion joules per kilogram, so a little mass is a lot of energy.</p>
+      <h3>Why a gram of sand is safe</h3>
+      <p>Nearly all of it stays locked up. Splitting uranium releases about 0.1% of the mass. Fusing hydrogen into helium releases about 0.7%. Only matter meeting antimatter releases all of it.</p>
+      <p>It works in reverse too. A charged phone battery weighs about half a billionth of a gram more than a flat one.</p>
+    </div>
+  </div>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>The full version</h3><div class="eq"><math display="block"><mrow><mi>E</mi><mo>=</mo><mi>γ</mi><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math></div><div class="eq"><math display="block"><mrow><msup><mi>E</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>p</mi><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></math></div><p>p is momentum. It’s a right triangle: rest energy on one side, motion on the other, total energy on the slant.</p></div>
+    <div><h3>Two special cases</h3><p><b>Not moving:</b> p = 0, which leaves <math><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></math>.</p><p><b>No mass:</b> m = 0, which leaves <math><mrow><mi>E</mi><mo>=</mo><mi>p</mi><mi>c</mi></mrow></math>. That’s light. It has no mass but it still pushes, and it can only travel at c.</p></div>
+  </div></details>
+</section>
+
+<section id="gravity">
+  <p class="kick">General relativity, 1915</p>
+  <h2>Gravity is geometry</h2>
+  <p class="idea">Falling feels like floating. So maybe falling things aren’t being pulled, and are taking the straightest path through curved spacetime.</p>
+  <div class="stage">
+    <div class="view" style="height:360px"><canvas id="grC" role="img" aria-label="A curved grid around a heavy mass. A small body orbits it in a turning rosette and a ray of light bends as it passes."></canvas></div>
+    <div class="side">
+      <label class="f"><span>Light aims at <output id="grO"></output></span><input type="range" id="grS" min="530" max="3000" value="900"></label>
+      <div class="read"><div><b id="grB"></b>bend of the light</div><div><b id="grW"></b>simple formula says</div></div>
+      <div class="seg" id="grV"><button data-v="0">Tilted</button><button data-v="1">From above</button></div>
+      <p style="margin:0">This is next to a black hole, where the effects are big. The paths are worked out from Einstein’s equations. The orbit doesn’t close up, so it draws a rosette. Mercury does the same, by 43 arcseconds a century.</p>
+      <p class="small" style="margin:0">Light grazing our Sun bends by only 1.75 arcseconds, twice what Newton’s theory gives. The 1919 eclipse measurements favoured Einstein. <a href="#s7">[7]</a></p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>The thought that started it</h3><p>In a falling lift you’d float. In a rocket speeding up at 9.8 m/s², you’d feel your normal weight. Inside a small closed box, no experiment can tell gravity from acceleration. Einstein built the theory on that.</p></div>
+    <div><h3>What the rubber sheet gets wrong</h3><p>It uses gravity to explain gravity: balls only roll into the dip because something pulls them down. It also shows only space bending. For slow things like planets and apples, nearly all of gravity comes from <b>time</b> running slower lower down.</p></div>
+  </div>
+  <h3 style="margin-top:28px">You use this every day: GPS</h3>
+  <div class="stage" style="margin-top:8px">
+    <div class="side">
+      <label class="f"><span>Height of the satellite <output id="gpO"></output></span><input type="range" id="gpS" min="300" max="36000" step="10" value="20200"></label>
+      <div class="div" id="gpB"></div>
+    </div>
+    <div>
+      <p id="gpT" role="status"></p>
+      <p class="small">Low orbits come out negative and high ones positive. They balance about 3,190 km up, half an Earth radius, where the two effects cancel.</p>
+    </div>
+  </div>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>GPS clocks, per second</h3><p>Speed makes the satellite’s clock lose:</p><div class="eq"><math display="block"><mrow><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><mn>2</mn><mi>r</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div><p>Height makes it gain:</p><div class="eq"><math display="block"><mrow><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="false">(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>R</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>r</mi></mrow></mfrac><mo stretchy="false">)</mo></mrow></math></div><p>With R = 6,371 km, r = 26,571 km and 86,400 seconds in a day: −7.2 and +45.7, net <b>+38.5 µs a day</b>. The Earth’s own spin is left out. It changes the answer by about 0.1.</p></div>
+    <div><h3>Bending light</h3><div class="eq"><math display="block"><mrow><mi>α</mi><mo>≈</mo><mfrac><mrow><mn>4</mn><mi>G</mi><mi>M</mi></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup><mi>b</mi></mrow></mfrac></mrow></math></div><p>b is how far from the centre the light aims. Double the mass, double the bend. The formula only holds for small bends, and the picture above uses the full equation:</p><div class="eq"><math display="block"><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>u</mi></mrow><mrow><mi>d</mi><msup><mi>φ</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>u</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>G</mi><mi>M</mi></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><msup><mi>u</mi><mn>2</mn></msup><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><mi>u</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math></div><h3>The whole theory</h3><div class="eq"><math display="block"><mrow><msub><mi>G</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>+</mo><mi>Λ</mi><msub><mi>g</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>8</mn><mi>π</mi><mi>G</mi></mrow><mrow><msup><mi>c</mi><mn>4</mn></msup></mrow></mfrac><msub><mi>T</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow></math></div><p>Curvature on the left, matter and energy on the right.</p></div>
+  </div></details>
+</section>
+
+<section id="dimensions">
+  <p class="kick">Geometry</p>
+  <h2>Four dimensions and beyond</h2>
+  <p class="idea">A dimension is one more independent direction. Drag any shape sideways into a new direction and you get the next one.</p>
+  <div class="stage">
+    <div class="view drag" style="height:380px"><canvas id="dimC" role="img" aria-label="A shape you can drag to rotate: point, line, square, cube or four-dimensional tesseract."></canvas></div>
+    <div class="side">
+      <div class="seg" id="dimN"><button data-n="0">Point</button><button data-n="1">Line</button><button data-n="2">Square</button><button data-n="3">Cube</button><button data-n="4">Tesseract</button></div>
+      <p id="dimT" style="margin:0;min-height:6.4em" role="status"></p>
+      <div id="dim4" class="side">
+        <div class="seg" id="dimM"><button data-m="0">Its shadow</button><button data-m="1">A 3D slice</button></div>
+        <div class="seg" id="dimR"><button data-r="0">Drag turns it in 4D</button><button data-r="1">Drag turns it in 3D</button></div>
+        <label class="f" id="dimL"><span>Where the slice cuts <output id="dimO"></output></span><input type="range" id="dimS" min="-190" max="190" value="0"></label>
+      </div>
+    </div>
+  </div>
+  <div class="cols three">
+    <div><span class="tag ok">Established</span><h3>Time is the fourth dimension</h3><p>Relativity needs four numbers to place an event: three for where, one for when. But time isn’t a fourth direction in space. It enters with the opposite sign, and you can’t turn around in it. The tesseract above has four directions of <em>space</em>, which is a different idea.</p></div>
+    <div><span class="tag spec">Speculation</span><h3>String theory: 10 or 11</h3><p>If particles are tiny vibrating strings, the maths only works in 10 dimensions, nine of space and one of time. M-theory, which ties the versions together, needs 11. <a href="#s8">[8]</a></p></div>
+    <div><span class="tag spec">Speculation</span><h3>Where would they hide?</h3><p>Curled up small. From far off a hose looks like a line, but an ant can walk around it. So far no experiment has found one. Gravity follows its normal 3D law down to 52 millionths of a metre. <a href="#s9">[9]</a></p></div>
+  </div>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>Counting corners and edges</h3><p>Each new dimension doubles the corners, and every old corner grows a new edge. In n dimensions:</p><div class="eq"><math display="block"><mrow><mtext>corners</mtext><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><mtext>edges</mtext><mo>=</mo><mi>n</mi><mspace width=".28em"/><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></div><p>A tesseract has 16 corners, 32 edges, 24 squares and 8 cubes.</p><h3>The shadow</h3><p>It’s the same trick as drawing a cube on paper. Things farther away in w are drawn smaller:</p><div class="eq"><math display="block"><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo><mo>→</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mi>d</mi><mo>−</mo><mi>w</mi></mrow></mfrac><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math></div></div>
+    <div><h3>Space and time, with the sign</h3><p>Distance in four dimensions of space:</p><div class="eq"><math display="block"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><msup><mi>w</mi><mn>2</mn></msup></mrow></math></div><p>The separation between two events in spacetime:</p><div class="eq"><math display="block"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>c</mi><mi>Δ</mi><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mi>Δ</mi><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>Δ</mi><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mi>Δ</mi><msup><mi>z</mi><mn>2</mn></msup></mrow></math></div><p>Everyone agrees on that second value, however they’re moving. The minus signs are why clocks disagree and why c is a limit.</p></div>
+  </div></details>
+</section>
+
+<section id="dark">
+  <p class="kick">Astronomy</p>
+  <h2>Dark matter: the galaxy that spins too fast</h2>
+  <p class="idea">The outer stars go faster than the matter we can see could hold. Either there’s more matter, or gravity works differently out there.</p>
+  <div class="stage">
+    <div>
+      <div class="view" style="height:320px"><canvas id="galC" role="img" aria-label="A spinning spiral galaxy. Filled markers show how fast the chosen model moves stars. Open rings show the measured speed."></canvas></div>
+      <p class="key"><span><i style="--c:var(--gold)"></i>star in the model</span><span><i style="--c:transparent;border:2px solid #fff"></i>where the measured speed puts it</span></p>
+    </div>
+    <div class="side">
+      <div class="seg" id="galM"><button data-m="top">Solid top</button><button data-m="vis">Visible matter only</button><button data-m="dm">Add dark matter</button></div>
+      <p id="galT" style="margin:0;min-height:6.4em" role="status"></p>
+      <label class="f" id="galL"><span>Dark matter <output id="galO"></output></span><input type="range" id="galS" min="0" max="150" value="0"></label>
+      <div class="read"><div><b id="galV"></b>outer star in the model (measured: 149 km/s)</div><div><b id="galD"></b>of the mass is dark</div></div>
+    </div>
+  </div>
+  <h3 style="margin:24px 0 8px">Speed of the stars and gas, from centre to edge</h3>
+  <div class="view" style="height:300px"><canvas id="rotC" role="img" aria-label="Rotation curve of galaxy NGC 3198. Measured speeds stay flat near 150 kilometres per second. Visible matter alone would fall to 65."></canvas></div>
+  <p class="small" style="margin-top:10px">Real measurements of the spiral galaxy NGC 3198, about 45 million light-years away, from the SPARC database. <a href="#s10">[10]</a> The white bars show the measurement error. The dark matter is one simple round cloud, fitted to these points.</p>
+  <div class="cols">
+    <div><h3>A galaxy isn’t a spinning top</h3><p>It’s a natural first guess, and the logic is right: measure the spin, work out the mass. But a top is solid, so its edge must go fastest. In a galaxy each star orbits on its own, and its speed depends on the mass inside its orbit.</p><div class="eq"><math display="block"><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math></div></div>
+    <div><h3>How much is missing?</h3><p>You’ll sometimes hear 99%. Across the universe, dark matter is about <b>85% of all matter</b>. In NGC 3198 it’s about 81% within the measured area. Some tiny dwarf galaxies may pass 99%, such as Segue 1, though that estimate is debated. <a href="#s11">[11]</a> <a href="#s12">[12]</a></p></div>
+  </div>
+  <div class="cols three">
+    <div><span class="tag ok">Established</span><h3>Something doesn’t add up</h3><ul><li><b>Lensing:</b> galaxy clusters bend light more than their visible matter can.</li><li><b>Bullet Cluster:</b> two clusters collided. Most of the ordinary matter, hot gas, lagged behind, but most of the gravity didn’t. <a href="#s13">[13]</a></li><li><b>Microwave background:</b> the ripples in the oldest light fit about 5 times more dark matter than ordinary. <a href="#s11">[11]</a></li></ul></div>
+    <div><span class="tag open">Open question</span><h3>What is it?</h3><p>Nobody knows. Most physicists expect a new kind of particle, but none has been found. One of the most sensitive detectors, LUX-ZEPLIN, has looked and seen nothing so far. <a href="#s14">[14]</a></p></div>
+    <div><span class="tag open">Open question</span><h3>Or is gravity different?</h3><p>Modified gravity (MOND) predicts curves like this one remarkably well with no dark matter. It has more trouble with galaxy clusters, which still seem to need unseen mass, and with the microwave background. <a href="#s15">[15]</a></p></div>
+  </div>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>From speed to mass</h3><p>Gravity supplies the inward pull that keeps a star on its circle:</p><div class="eq"><math display="block"><mrow><mfrac><mrow><mi>G</mi><mi>M</mi><mi>m</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac><mspace width=".28em"/><mspace width=".28em"/><mo>⇒</mo><mspace width=".28em"/><mspace width=".28em"/><mi>M</mi><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup><mi>r</mi></mrow><mrow><mi>G</mi></mrow></mfrac></mrow></math></div><p>If the mass were all in the middle, v would fall as 1/√r, the way planets slow down farther from the Sun. A flat curve means M keeps growing with r, out where there’s hardly any light.</p></div>
+    <div><h3>Adding the parts</h3><div class="eq"><math display="block"><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>v</mi><mrow><mtext>gas</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><mi>Υ</mi><msubsup><mi>v</mi><mrow><mtext>stars</mtext></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mrow><mtext>dark</mtext></mrow><mn>2</mn></msubsup></mrow></math></div><p>Υ is how many Suns of mass there are for each Sun of light. The usual value of 0.5 is used here. It’s an estimate, and the split between stars and dark matter near the centre depends on it.</p><div class="eq"><math display="block"><mrow><msubsup><mi>v</mi><mrow><mtext>dark</mtext></mrow><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>r</mi><mi>c</mi></msub></mrow><mrow><mi>r</mi></mrow></mfrac><mtext>arctan</mtext><mfrac><mrow><mi>r</mi></mrow><mrow><msub><mi>r</mi><mi>c</mi></msub></mrow></mfrac><mo stretchy="false">)</mo></mrow></math></div><p>Best fit: v₀ = 141.5 km/s and r<sub>c</sub> = 2.5 kpc.</p></div>
+  </div></details>
+</section>
+
+<section id="schumann">
+  <p class="kick">Closer to home</p>
+  <h2>Schumann resonance: the Earth rings like a bell</h2>
+  <p class="idea">The ground and the ionosphere both reflect very long radio waves. Lightning keeps the gap between them ringing at about 7.8 Hz.</p>
+  <div class="stage">
+    <div class="view" style="height:360px"><canvas id="schC" role="img" aria-label="Cross-section of the Earth with a standing wave in the gap between the ground and the ionosphere, driven by lightning."></canvas></div>
+    <div class="side">
+      <div class="seg" id="schN"><button data-n="1">1st mode</button><button data-n="2">2nd</button><button data-n="3">3rd</button></div>
+      <p style="margin:0">About 50 lightning flashes a second send out radio waves that circle the planet. <a href="#s16">[16]</a> Most wavelengths cancel themselves out. The few that fit the globe add up into standing waves.</p>
+      <label class="f"><span>Wave speed in the gap <output id="schO"></output></span><input type="range" id="schS" min="65" max="100" value="100"></label>
+      <div class="freq" id="schB"></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>Why 7.8 and not 10.6?</h3><p>Perfect mirrors would give 10.6 Hz. The ionosphere is a poor mirror: it’s a thin, weakly conducting gas, so waves soak into it and lose energy. That slows them to about three quarters of light speed and lowers the note. Slide the speed to 74% to match the measured 7.83.</p></div>
+    <div><span class="tag spec">Unproven</span><h3>Health and brainwaves</h3><p>Some brainwaves have similar frequencies, but that alone doesn’t show a link. The natural signal is about 1 picotesla, tens of millions of times weaker than the Earth’s steady magnetic field. <a href="#s17">[17]</a> Health benefits haven’t been shown. It’s also a radio wave, not a sound.</p></div>
+  </div>
+  <details><summary>Show the maths</summary><div><p>For waves in a thin gap around a sphere of radius a:</p><div class="eq"><math display="block"><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mi>c</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>a</mi></mrow></mfrac><msqrt><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msqrt></mrow></math></div><p>c/2πa is how often light could lap the Earth, 7.5 times a second. That’s close to 7.83 by coincidence. On a sphere the first mode is √2 times higher, which gives 10.6 Hz, and the losses then bring it down.</p><p>The slider uses one speed for every mode. That’s a simplification: the real slowdown is a bit different for each.</p></div></details>
+</section>
+
+<section id="sorted">
+  <h2>What’s known and what isn’t</h2>
+  <div class="cols three" style="margin-top:18px">
+    <div><span class="tag ok">Established</span><ul><li>Moving clocks run slow, and so do clocks lower down.</li><li>Mass and energy are the same thing.</li><li>Gravity bends light.</li><li>Galaxies show more gravity than their visible matter explains.</li><li>The Earth rings at about 7.8 Hz.</li></ul></div>
+    <div><span class="tag open">Open question</span><ul><li>What dark matter is, or whether gravity needs changing.</li><li>How to join general relativity with quantum mechanics.</li></ul></div>
+    <div><span class="tag spec">Speculation</span><ul><li>Strings, and extra dimensions of space.</li><li>Effects of the Schumann resonance on people.</li></ul></div>
+  </div>
+  <details class="src"><summary>Sources</summary><ol>
+    <li id="s1">Einstein, <a href="https://www.fourmilab.ch/etexts/einstein/specrel/www/">On the Electrodynamics of Moving Bodies</a>, 1905: the two postulates.</li>
+    <li id="s2">Wikipedia, <a href="https://en.wikipedia.org/wiki/Michelson%E2%80%93Morley_experiment">Michelson–Morley experiment</a>: expected and measured shifts, 2009 resonator tests; <a href="https://en.wikipedia.org/wiki/Dayton_Miller">Dayton Miller</a>: the 1955 re-analysis.</li>
+    <li id="s3">NIST constants: <a href="https://physics.nist.gov/cgi-bin/cuu/Value?c">c</a>, <a href="https://physics.nist.gov/cgi-bin/cuu/Value?ep0">ε₀</a>, <a href="https://physics.nist.gov/cgi-bin/cuu/Value?mu0">μ₀</a>.</li>
+    <li id="s4">Einstein, <a href="https://www.fourmilab.ch/etexts/einstein/E_mc2/www/">Does the Inertia of a Body Depend upon its Energy-Content?</a>, 1905.</li>
+    <li id="s5">Comparisons: <a href="https://en.wikipedia.org/wiki/Little_Boy">Hiroshima bomb</a>, 63 TJ; <a href="https://en.wikipedia.org/wiki/Gasoline">petrol</a>, 32.2 MJ a litre.</li>
+    <li id="s6">CERN, <a href="https://www.home.cern/science/accelerators/large-hadron-collider">Large Hadron Collider</a>: 6.8 TeV protons. The speed is worked out from that.</li>
+    <li id="s7">Wikipedia, <a href="https://en.wikipedia.org/wiki/Eddington_experiment">Eddington experiment</a>; Ohio State, <a href="https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html">Real-World Relativity: GPS</a>; NASA, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">Earth fact sheet</a>.</li>
+    <li id="s8">Wikipedia, <a href="https://en.wikipedia.org/wiki/M-theory">M-theory</a>; CERN, <a href="https://home.cern/science/physics/extra-dimensions-gravitons-and-tiny-black-holes">Extra dimensions</a>.</li>
+    <li id="s9">Lee and others, <a href="https://arxiv.org/abs/2002.11761">New test of the gravitational 1/r² law down to 52 µm</a>, 2020.</li>
+    <li id="s10">Lelli, McGaugh and Schombert, <a href="https://arxiv.org/abs/1606.09251">SPARC</a>, 2016; <a href="https://astroweb.case.edu/SPARC/MassModels_Lelli2016c.mrt">the data table</a>.</li>
+    <li id="s11">Planck Collaboration, <a href="https://arxiv.org/abs/1807.06209">Planck 2018 results VI</a>: dark 0.120, ordinary 0.0224, so 84%; NASA, <a href="https://science.nasa.gov/dark-matter/">Dark matter</a>.</li>
+    <li id="s12">Simon and others, <a href="https://arxiv.org/abs/1007.4198">Segue 1</a>, 2010; Wikipedia, <a href="https://en.wikipedia.org/wiki/Segue_1">Segue 1</a>, on the doubts.</li>
+    <li id="s13">Clowe and others, <a href="https://arxiv.org/abs/astro-ph/0608407">A direct empirical proof of the existence of dark matter</a>, 2006.</li>
+    <li id="s14">LUX-ZEPLIN, <a href="https://arxiv.org/abs/2410.17036">Dark matter search results</a>, 2024.</li>
+    <li id="s15">Famaey and McGaugh, <a href="https://arxiv.org/abs/1112.3960">Modified Newtonian Dynamics</a>, 2012; Wikipedia, <a href="https://en.wikipedia.org/wiki/Modified_Newtonian_dynamics">MOND</a>, on its problems.</li>
+    <li id="s16">NASA, <a href="https://svs.gsfc.nasa.gov/10891">Schumann resonance animation</a>; NIST Journal of Research, <a href="https://nvlpubs.nist.gov/nistpubs/jres/68D/jresv68Dn11p1177_A1b.pdf">1964 paper with the ideal values</a>.</li>
+    <li id="s17">Wikipedia, <a href="https://en.wikipedia.org/wiki/Schumann_resonances">Schumann resonances</a>: measured peaks and field strength.</li>
+    <li>Opening map: planets from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA’s fact sheet</a>; <a href="https://science.nasa.gov/solar-system/kuiper-belt/facts/">Kuiper belt</a>; <a href="https://science.nasa.gov/solar-system/oort-cloud/facts/">Oort cloud</a>; <a href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/">Andromeda</a>; Wikipedia for <a href="https://en.wikipedia.org/wiki/Proxima_Centauri">Proxima</a>, <a href="https://en.wikipedia.org/wiki/Virgo_Cluster">Virgo</a>, <a href="https://en.wikipedia.org/wiki/Coma_Cluster">Coma</a>, <a href="https://en.wikipedia.org/wiki/JADES-GS-z14-0">JADES-GS-z14-0</a> and the <a href="https://en.wikipedia.org/wiki/Observable_universe">observable universe</a>. Light travel times beyond a million light-years use the Planck 2018 expansion rate.</li>
+  </ol></details>
+  <p class="small" style="margin-top:18px">The opening map is drawn in code from the distances above. It’s inspired by Pablo Carlos Budassi’s <a href="https://commons.wikimedia.org/wiki/File:Observable_universe_logarithmic_illustration.png">Observable universe logarithmic illustration</a>.</p>
+</section>
+</div>
+<script>
+{
+// Every number on the page comes from here. Plain functions, no DOM, so node can test them.
+const c = 299792458, G = 6.6743e-11, YR = 365.25 * 86400, LY = c * YR, AU = 1.495978707e11, KPC = 3.0856775814913673e19;
+
+// 1. Special relativity. b = v/c
+const gamma = b => 1 / Math.sqrt(1 - b * b);
+
+// 2. Mass and energy
+const energy = kg => kg * c * c;
+
+// 3. General relativity
+const GM_EARTH = 3.986004418e14, R_EARTH = 6.371e6;
+// microseconds gained per day by a clock in a circular orbit, against one on the ground
+function gps(alt) {
+  const r = R_EARTH + alt, day = 86400e6;
+  const speed = -GM_EARTH / (2 * r * c * c) * day, gravity = GM_EARTH / (c * c) * (1 / R_EARTH - 1 / r) * day;
+  return { speed, gravity, net: speed + gravity, v: Math.sqrt(GM_EARTH / r) };
+}
+// Paths around a non-spinning mass, in units of GM/c^2: u'' = -u + k + 3u^2, with u = 1/r
+// Light has k = 0. An orbiting body has k = 1/h^2.
+function step(u, w, k, d) {
+  const f = x => -x + k + 3 * x * x;
+  const a1 = w, b1 = f(u), a2 = w + d / 2 * b1, b2 = f(u + d / 2 * a1), a3 = w + d / 2 * b2, b3 = f(u + d / 2 * a2), a4 = w + d * b3, b4 = f(u + d * a3);
+  return [u + d / 6 * (a1 + 2 * a2 + 2 * a3 + a4), w + d / 6 * (b1 + 2 * b2 + 2 * b3 + b4)];
+}
+// Light arriving from far away with impact parameter b. Returns the path and how far it bent.
+function ray(b, rmax = 60) {
+  const pts = []; let u = 1e-9, w = 1 / b, p = 0; const d = 0.002;
+  while (p < 40) {
+    if (1 / u < rmax) pts.push([1 / u, p]);
+    if (u > 0.5) return { pts, bend: Infinity };
+    const q = step(u, w, 0, d); if (q[0] <= 0) { p += d * u / (u - q[0]); break; }
+    [u, w] = q; p += d;
+  }
+  return { pts, bend: p - Math.PI };
+}
+
+// 5. A galaxy. NGC 3198 from SPARC (Lelli, McGaugh & Schombert 2016): kpc, then km/s:
+// measured speed, its error, speed due to gas, speed due to stars at 1 Sun of mass per Sun of light.
+const NGC3198 = [[.32,24.4,35.9,0,63.28],[.64,43.3,16.3,0,73.66],[.96,45.5,16.1,0,78.98],[1.28,58.5,15.4,.35,82.7],[1.61,68.8,7.61,.15,84.22],[1.93,76.9,10.3,-.05,83.17],[2.24,82,8.09,-.47,87.04],[2.57,86.9,7.6,-.95,88.91],[2.89,97.6,3.03,-1.43,88.98],[3.21,100,5.31,-1.14,93.81],[3.54,107,7.51,-.39,101.22],[3.85,113,7.32,.36,108.53],[4.17,117,5.21,1.52,115.51],[4.5,119,5.67,3.07,120.51],[4.82,127,5.39,4.63,125.42],[5.15,132,4.34,6.02,129.4],[5.46,134,2.36,7.16,133.15],[5.78,137,.89,8.31,136.45],[6.1,140,2.84,9.46,139.41],[6.43,142,.88,10.61,141.85],[6.74,144,1.23,11.77,142.32],[7.06,146,1.57,12.87,140.94],[8.04,147,3,16.39,135.68],[9.04,148,3,20.03,130.79],[10.04,152,2,23.68,128.1],[11.04,155,2,27.08,126.67],[12.05,156,2,30.11,124.98],[14.05,157,2,34.48,118.12],[16.07,153,2,36.43,108.22],[18.13,153,2,37.76,101.1],[20.05,154,2,39.83,96.4],[22.12,153,2,40.92,91.56],[24.03,150,2,41.77,87.03],[26.1,149,2,43.71,82.67],[28.16,148,2,45.41,79.06],[30.08,146,2,45.29,76.07],[32.14,147,2,44.56,73.27],[34.06,148,2,44.81,70.91],[36.12,148,2,45.9,68.62],[38.19,149,2,46.75,66.59],[40.1,150,2,47.48,64.84],[42.17,150,3,48.93,63.1],[44.08,149,3,47.84,61.63]];
+const ML = 0.5;                       // Suns of mass per Sun of infrared light, the usual SPARC choice
+const HALO = { v: 141.5, rc: 2.5 };    // simple round halo (pseudo-isothermal), best fit checked in test.js
+const vis2 = NGC3198.map(d => d[3] * Math.abs(d[3]) + ML * d[4] * d[4]);
+function lerp(r, col) {
+  const D = NGC3198; if (r <= D[0][0]) return col(0) * r / D[0][0];
+  for (let i = 1; i < D.length; i++) if (r <= D[i][0]) { const t = (r - D[i - 1][0]) / (D[i][0] - D[i - 1][0]); return col(i - 1) * (1 - t) + col(i) * t; }
+  return col(D.length - 1) * (col === VIS ? D[D.length - 1][0] / r : 1);
+}
+const VIS = i => vis2[i];
+const vVisible = r => Math.sqrt(Math.max(0, lerp(r, VIS)));
+const vMeasured = r => lerp(r, i => NGC3198[i][1]);
+const halo2 = (r, h = HALO) => h.v * h.v * (1 - h.rc / r * Math.atan(r / h.rc));
+const vTotal = (r, share) => Math.sqrt(Math.max(0, lerp(r, VIS)) + share * halo2(r));
+
+// 6. Schumann resonance, ideal shell
+const schumann = (n, a = 6.371e6) => c / (2 * Math.PI * a) * Math.sqrt(n * (n + 1));
+
+// Opener. Flat universe, Planck 2018: turns distance today into how long the light has travelled
+const H0 = 67.4e3 / 3.0856775814913673e22, OM = 0.315, OR = 9.2e-5, OL = 1 - OM - OR;
+const COSMOS = (() => {                // rows of [distance today, light travel time] in light-years / years
+  const t = [[0, 0]]; let D = 0, T = 0; const N = 6000, L = Math.log(1e7), h = L / N;
+  for (let i = 0; i < N; i++) { const a = Math.exp(-(i + .5) * h), E = H0 * Math.sqrt(OM / a ** 3 + OR / a ** 4 + OL); D += h / (a * E) / YR; T += h / E / YR; t.push([D, T, 1 / Math.exp(-(i + 1) * h) - 1]); }
+  return t;
+})();
+function lightTime(ly) {
+  if (ly < 1e6) return ly;
+  let a = 0, b = COSMOS.length - 1; if (ly >= COSMOS[b][0]) return COSMOS[b][1];
+  while (b - a > 1) { const m = a + b >> 1; COSMOS[m][0] < ly ? a = m : b = m; }
+  const f = (ly - COSMOS[a][0]) / (COSMOS[b][0] - COSMOS[a][0]); return COSMOS[a][1] * (1 - f) + COSMOS[b][1] * f;
+}
+if (typeof module !== 'undefined') module.exports = { c, G, YR, LY, AU, KPC, gamma, energy, gps, ray, NGC3198, ML, HALO, vis2, vVisible, vMeasured, vTotal, halo2, schumann, COSMOS, lightTime, GM_EARTH, R_EARTH };
+
+// ---------- shared kit ----------
+const $ = id => document.getElementById(id), TAU = 2 * Math.PI, { sin, cos, sqrt, PI, min, max, abs, log10, floor, hypot } = Math;
+const css = getComputedStyle(document.querySelector('.rel')), C = {};
+for (const k of ['ink', 'dim', 'mute', 'blue', 'gold', 'dark', 'red', 'low', 'soft', 'acc']) C[k] = css.getPropertyValue('--' + k).trim();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const num = (x, d = 0) => x.toLocaleString('en', { maximumFractionDigits: d, minimumFractionDigits: d });
+const minus = s => s.replace('-', '−');
+// a number in words: 3.4 million
+function big(x) {
+  for (const [n, w] of [[1e12, ' trillion'], [1e9, ' billion'], [1e6, ' million']]) if (x >= n * .9995) { const y = x / n; return num(y, y < 10 || n === 1e9 && y < 100 ? 1 : 0) + w; }
+  return x >= 1000 ? num(Number(x.toPrecision(3))) : x >= 10 ? num(x) : x >= .1 ? num(x, 1) : x === 0 ? '0' : String(Number(x.toPrecision(2)));
+}
+const ICON = { pause: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>', play: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5v15L16 9z"/></svg>' };
+// A canvas that fits its box, runs only while on screen, and has its own pause button when it moves
+function view(id, draw, moves = true) {
+  const cv = $(id), g = cv.getContext('2d'), v = { cv, W: 0, H: 0, play: moves && !still, seen: false, raf: 0, t: 0 };
+  let last = 0;
+  v.draw = (dt = 0) => { if (!v.W) return; g.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); g.clearRect(0, 0, v.W, v.H); g.lineCap = g.lineJoin = 'round'; draw(g, v.W, v.H, v.t, dt); };
+  const tick = now => { v.raf = 0; const dt = min(.05, (now - last) / 1000 || 0); last = now; v.t += dt; v.draw(dt); go(); };
+  const go = () => { if (v.play && v.seen && !document.hidden && !v.raf) v.raf = requestAnimationFrame(tick); };
+  v.size = () => { const b = cv.getBoundingClientRect(); v.dpr = min(3, devicePixelRatio || 1); v.W = b.width; v.H = b.height; cv.width = b.width * v.dpr; cv.height = b.height * v.dpr; v.draw(); };
+  new ResizeObserver(v.size).observe(cv.parentElement);
+  new IntersectionObserver(e => { v.seen = e.at(-1).isIntersecting; last = performance.now(); go(); }).observe(cv);
+  document.addEventListener('visibilitychange', () => { last = performance.now(); go(); });
+  if (moves) {
+    const b = document.createElement('button'); b.className = 'pp'; b.type = 'button';
+    const show = () => { b.innerHTML = v.play ? ICON.pause : ICON.play; b.setAttribute('aria-label', v.play ? 'Pause' : 'Play'); };
+    b.onclick = () => { v.play = !v.play; last = performance.now(); show(); go(); }; show(); cv.parentElement.append(b);
+  }
+  return v;
+}
+function text(g, s, x, y, col = C.dim, al = 'left', px = 13, w = 500) {
+  g.font = `${w} ${px}px Inter, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle';
+  g.lineWidth = 4; g.strokeStyle = C.low; g.setLineDash([]); g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y);
+}
+const line = (g, p, col, w = 2, dash = []) => { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash); g.stroke(); g.setLineDash([]); };
+const dot = (g, x, y, r, col) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = col; g.fill(); };
+function arrow(g, x, y, X, Y, col, w = 3) { line(g, [[x, y], [X, Y]], col, w); const a = Math.atan2(Y - y, X - x); if (hypot(X - x, Y - y) > 8) line(g, [[X - 11 * cos(a - .45), Y - 11 * sin(a - .45)], [X, Y], [X - 11 * cos(a + .45), Y - 11 * sin(a + .45)]], col, w); }
+// a row of buttons where one is chosen
+function pick(id, key, val, fn) { const bs = [...$(id).children], set = v => { bs.forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === String(v))); fn(v); }; bs.forEach(b => b.onclick = () => set(b.dataset[key])); set(val); return set; }
+function slide(id, fn) { $(id).addEventListener('input', () => fn(+$(id).value)); fn(+$(id).value); }
+function rand(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function drag(cv, fn) {
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); fn(e, 0, 0, true); });
+  cv.addEventListener('pointermove', e => { if (cv.hasPointerCapture(e.pointerId)) fn(e, e.movementX, e.movementY, false); });
+}
+
+// ---------- opener: log map ----------
+{
+  const K = LY / AU, EDGE = log10(46.5e9 * K);              // AU in a light-year; edge of what we can see
+  // name, distance in AU, angle in degrees, views that label it, colour, size, what to say
+  const PL = [['Mercury', .387, 200, '1', '#b9a99a', 2.5], ['Venus', .723, 320, '1', '#e6c88a', 3.5], ['Earth', 1, 75, '01', '#6ea8fe', 4], ['Mars', 1.524, 160, '1', '#e0704f', 3], ['Jupiter', 5.204, 285, '1', '#d9b38c', 6.5], ['Saturn', 9.573, 25, '1', '#e8d6a0', 5.5], ['Uranus', 19.16, 130, '1', '#9adbe0', 4.5], ['Neptune', 30.18, 235, '01', '#5b84e8', 4.5]];
+  const FAR = [['Nearest star', 4.246 * K, 330, '02', '#ff9d7a', 3], ['Sirius', 8.6 * K, 110, '2', '#cfe0ff', 4], ['Pleiades', 444 * K, 215, '2', '#a9c6ff', 4], ['Orion Nebula', 1344 * K, 45, '2', '#f09ac0', 5], ['Centre of the Milky Way', 26000 * K, 270, '03', '#ffe2a8', 5], ['Large Magellanic Cloud', 163000 * K, 325, '3', '#d5c8ff', 6], ['Andromeda', 2.5e6 * K, 152, '03', '#cfdcff', 7], ['Virgo Cluster', 53.8e6 * K, 200, '3', '#ffd9a0', 6], ['Coma Cluster', 336e6 * K, 120, '', '#ffd9a0', 4], ['Farthest galaxy confirmed by 2024', 33.8e9 * K, 300, '', '#ff8a6a', 3]];
+  const STOPS = [['The Sun', .2, 'Our star, 1.4 million km wide.'], ['Mercury', .387, 'The closest planet to the Sun.'], ['Venus', .723, 'The hottest planet.'], ['Earth', 1, 'Home. Sunlight takes 8 minutes to get here.'], ['Mars', 1.524, 'The farthest planet with a robot driving on it.'], ['The asteroid belt', 2.7, 'Rock left over from the planets.'], ['Jupiter', 5.204, 'The biggest planet.'], ['Saturn', 9.573, 'The one with the bright rings.'], ['Uranus', 19.16, 'It spins on its side.'], ['Neptune', 30.18, 'The last planet.'], ['The Kuiper belt', 42, 'A ring of icy bodies, including Pluto.'], ['The scattered disc', 400, 'Icy bodies on long, stretched orbits.'], ['The Oort cloud', 14000, 'A huge shell of comets, thought to stretch from about 2,000 to 100,000 times Earth’s distance.'], ['The nearest star', 4.246 * K, 'Proxima Centauri. Beyond here the Sun is just another star.'], ['Sirius', 8.6 * K, 'The brightest star in the night sky.'], ['Nearby stars', 60 * K, 'Most of the stars you can name are in this zone.'], ['The Pleiades', 444 * K, 'A young star cluster you can see without a telescope.'], ['The Orion Nebula', 1344 * K, 'A cloud where stars are forming now.'], ['The centre of the Milky Way', 26000 * K, 'Home of a black hole 4 million times the Sun’s mass.'], ['The Milky Way’s far side', 70000 * K, 'The last stars of our own galaxy.'], ['The Large Magellanic Cloud', 163000 * K, 'A small galaxy that goes around ours.'], ['The Andromeda galaxy', 2.5e6 * K, 'The nearest big galaxy, and the farthest thing most people can see by eye.'], ['The Virgo Cluster', 53.8e6 * K, 'More than a thousand galaxies held together by gravity.'], ['The Coma Cluster', 336e6 * K, 'Here in 1933, Fritz Zwicky found the first hint of dark matter.'], ['The cosmic web', 2.4e9 * K, 'Clusters and galaxies strung out in threads, with huge empty gaps.'], ['The first galaxies', 33.8e9 * K, 'JADES-GS-z14-0. We see it less than 300 million years after the Big Bang.'], ['The edge of what we can see', 46.5e9 * K, 'The microwave background, light from when the universe first turned clear.']];
+  const VIEWS = [[-.75, EDGE], [-.75, 1.85], [3, 8.2], [9.1, 12.9]];
+  const R = rand(7), pts = [];
+  const add = (l, a, s, c, al) => pts.push([l, a, s, c, al]);
+  for (let i = 0; i < 260; i++) add(log10(2.1 + R() * 1.2), R() * TAU, .8, '#b9a184', .7);
+  for (let i = 0; i < 420; i++) add(log10(30 + R() * 20), R() * TAU, .9, '#9cc3e6', .65);
+  for (let i = 0; i < 90; i++) add(1.7 + R() * 1.2, R() * TAU, .7, '#9cc3e6', .4);
+  for (let i = 0; i < 1300; i++) add(3.3 + (R() + R()) / 2 * 1.7, R() * TAU, .8, '#8fb7e8', .42);
+  for (let i = 0; i < 520; i++) add(log10(K * 5 * 260 ** R()), R() * TAU, .6 + R() * 1.1, ['#fff', '#cfe0ff', '#ffe0b0', '#ffc09a'][R() * 4 | 0], .85);
+  // The Milky Way as a real disc, seen from our seat 26,000 light-years off centre
+  for (let i = 0; i < 3400; i++) {
+    const bulge = i < 900, r = bulge ? 5500 * R() ** .8 : 43700 * sqrt(R()), arm = R() * 4 | 0, a = bulge ? R() * TAU : arm * PI / 2 + Math.log(max(r, 3000) / 3000) * 3.6 + (R() - .5) * .9;
+    const x = r * cos(a), y = -26000 + r * sin(a), d = hypot(x, y); if (d < 900) continue;
+    add(log10(d * K), Math.atan2(y, x), .8, bulge ? '#ffdf9e' : R() < .5 ? '#c4d4ff' : '#8fa8f0', bulge ? .75 : .55);
+  }
+  const gals = []; for (let i = 0; i < 330; i++) gals.push([log10(K) + 5.4 + R() * 3.2, R() * TAU, R() * PI, 1.2 + R() * 2.2, ['#cfdcff', '#ffe2b8', '#d5c8ff', '#ffc9a8'][R() * 4 | 0]]);
+  const web = [], links = []; for (let i = 0; i < 420; i++) web.push([log10(K) + 8.2 + R() * 2.15, R() * TAU]);
+  web.forEach((p, i) => { web.map((q, j) => { const da = abs(((p[1] - q[1]) % TAU + 3 * PI) % TAU - PI); return [(p[0] - q[0]) ** 2 + (da * 5) ** 2, j]; }).sort((a, b) => a[0] - b[0]).slice(1, 4).forEach(q => { if (i < q[1] || R() < .4) links.push([i, q[1]]); }); });
+  const blot = []; for (let i = 0; i < 260; i++) blot.push([R() * TAU, R(), .012 + R() * .03]);
+  let lo = VIEWS[0][0], hi = VIEWS[0][1], vi = 0, L = .1, anim = null, fly = false;
+  const cache = document.createElement('canvas'); let ckey = '', lab = [];
+  const rad = (l, Rm) => { const r0 = Rm * .075; return r0 + (l - lo) / (hi - lo) * (Rm - r0); };
+  function scene(g, W) {
+    const o = W / 2, Rm = o - 5, at = (l, a) => { const r = rad(l, Rm); return [o + r * cos(a), o - r * sin(a)]; }, inn = l => l > lo && l < hi, deg = PI / 180;
+    g.save(); g.beginPath(); g.arc(o, o, Rm, 0, TAU); g.clip();
+    const haze = (a, b, col) => { const r1 = max(0, rad(a, Rm)), r2 = rad(b, Rm); if (r2 <= 0 || r1 > Rm) return; const G = g.createRadialGradient(o, o, r1, o, o, r2); G.addColorStop(0, col + '00'); G.addColorStop(.5, col); G.addColorStop(1, col + '00'); g.fillStyle = G; g.beginPath(); g.arc(o, o, r2, 0, TAU); g.arc(o, o, r1, 0, TAU, true); g.fill(); };
+    g.fillStyle = '#07090f'; g.fillRect(0, 0, W, W);
+    haze(-1, 2, '#3a2a12'); haze(2.6, 5.6, '#14304f'); haze(8.2, 10.4, '#33305e'); haze(12.6, EDGE + .3, '#3b1f47');
+    if (hi > EDGE - .1) { // microwave background
+      const r1 = rad(EDGE - .5, Rm), G = g.createRadialGradient(o, o, r1, o, o, Rm); G.addColorStop(0, '#b8481c00'); G.addColorStop(.6, '#c9582266'); G.addColorStop(1, '#ffb45c'); g.fillStyle = G; g.beginPath(); g.arc(o, o, Rm, 0, TAU); g.fill();
+      for (const [a, q, s] of blot) { const r = Rm * (1 - .022 * q); g.beginPath(); g.arc(o, o, r, a, a + s * 2.4); g.strokeStyle = q < .5 ? '#fff0b8aa' : '#8a2f5faa'; g.lineWidth = Rm * .012; g.stroke(); }
+    }
+    for (let l = Math.ceil(lo); l < hi; l++) { g.beginPath(); g.arc(o, o, rad(l, Rm), 0, TAU); g.strokeStyle = '#b4c5ff'; g.globalAlpha = .13; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1; }
+    g.lineWidth = max(.6, W / 900);
+    for (const [i, j] of links) { const p = at(...web[i]), q = at(...web[j]); if (!inn(web[i][0]) && !inn(web[j][0])) continue; g.globalAlpha = .38; g.strokeStyle = '#d39ae0'; g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); }
+    g.globalAlpha = .9; for (const w of web) if (inn(w[0])) dot(g, ...at(...w), W / 420, '#ffd9b8');
+    const k = max(1, W / 480);
+    for (const [l, a, s, col, al] of pts) if (inn(l)) { const [x, y] = at(l, a); g.globalAlpha = al; dot(g, x, y, s * k * .62, col); }
+    g.globalAlpha = .85; for (const [l, a, t, s, col] of gals) if (inn(l)) { g.beginPath(); g.ellipse(...at(l, a), s * k, s * k * .4, t, 0, TAU); g.fillStyle = col; g.fill(); }
+    g.globalAlpha = 1;
+    for (const p of PL) if (inn(log10(p[1]))) { g.beginPath(); g.arc(o, o, rad(log10(p[1]), Rm), 0, TAU); g.strokeStyle = p[4] + (vi === 1 ? '66' : '33'); g.lineWidth = 1; g.stroke(); }
+    const S = g.createRadialGradient(o, o, 0, o, o, Rm * (lo < 0 ? .13 : .075)); S.addColorStop(0, '#fff7d8'); S.addColorStop(.35, lo < 0 ? '#ffd36b' : '#ffe2a8'); S.addColorStop(1, '#ff9d3a00'); g.fillStyle = S; g.beginPath(); g.arc(o, o, Rm * .13, 0, TAU); g.fill();
+    lab = [];
+    for (const [n, d, a, v, col, s] of [...PL, ...FAR]) { const l = log10(d); if (!inn(l)) continue; const [x, y] = at(l, a * deg), z = vi === 0 ? .7 : 1.25; if (n === 'Saturn' && vi === 1) { g.beginPath(); g.ellipse(x, y, s * 2.1, s * .7, -.4, 0, TAU); g.strokeStyle = col; g.lineWidth = 1.5; g.stroke(); } if (s >= 6 && l > 9) { g.beginPath(); g.ellipse(x, y, s * z * 1.4, s * z * .6, .6, 0, TAU); g.fillStyle = col; g.fill(); } else dot(g, x, y, s * z, col); if (v.includes(vi)) lab.push([n, x, y, s * z]); }
+    g.restore();
+  }
+  function names(g, W) {
+    const o = W / 2, Rm = o - 5, deg = PI / 180, inn = l => l > lo && l < hi, at = (l, a) => { const r = rad(l, Rm); return [o + r * cos(a), o - r * sin(a)]; };
+    for (const [n, x, y, s] of lab) { g.font = '500 13px Inter, sans-serif'; const w = g.measureText(n).width, right = x + s + 6 + w < W - 14; text(g, n, right ? x + s + 6 : x - s - 6, y, C.ink, right ? 'left' : 'right'); }
+    const zone = (n, l, a) => { if (inn(l)) { const [x, y] = at(l, a * deg); text(g, n, x, y, C.gold, 'center'); } };
+    if (vi === 0) { zone('Oort cloud', 4.6, 180); zone('Cosmic web', 13.9, 90); zone('Microwave background', EDGE - .8, 270); }
+    if (vi === 1) { zone('Asteroid belt', log10(2.7), 100); zone('Kuiper belt', log10(42), 90); }
+    if (vi === 2) zone('Oort cloud', 4.3, 265);
+  }
+  const m = view('mapC', (g, W) => {
+    const key = [W, lo, hi].join(); if (key !== ckey) { cache.width = cache.height = W * m.dpr; const q = cache.getContext('2d'); q.setTransform(m.dpr, 0, 0, m.dpr, 0, 0); scene(q, W); ckey = key; }
+    g.drawImage(cache, 0, 0, W, W);
+    const o = W / 2, r = rad(lo + L * (hi - lo), o - 5); g.beginPath(); g.arc(o, o, r, 0, TAU); g.strokeStyle = C.low; g.lineWidth = 5; g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 2.2; g.stroke(); names(g, W);
+  }, false);
+  function say() {
+    const l = lo + L * (hi - lo), au = 10 ** l, ly = au / K, sec = au * AU / c;
+    let best = STOPS[0]; for (const s of STOPS) if (abs(log10(s[1]) - l) < abs(log10(best[1]) - l)) best = s;
+    $('mapW').innerHTML = `<b>${best[0]}</b>${best[2]}`;
+    $('mapD').textContent = ly < .1 ? big(au * AU / 1000) : big(ly); $('mapU').textContent = (ly < .1 ? 'km' : 'light-years') + ' away today';
+    const y = lightTime(ly); $('mapT').textContent = sec < 5400 ? num(sec / 60, sec < 600 ? 1 : 0) + ' minutes' : sec < 172800 ? num(sec / 3600, 1) + ' hours' : y < 1 ? num(sec / 86400) + ' days' : big(y) + ' years';
+  }
+  const set = v => { L = min(1, max(0, v)); $('mapS').value = L * 1000; say(); m.draw(); };
+  const stop = () => { fly = false; $('mapF').textContent = 'Fly to the edge'; };
+  $('mapS').addEventListener('input', () => { stop(); set($('mapS').value / 1000); });
+  drag(m.cv, e => { stop(); const b = m.cv.getBoundingClientRect(), Rm = b.width / 2 - 5, r0 = Rm * .075; set((hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2) - r0) / (Rm - r0)); });
+  let first = true;
+  const setView = pick('mapV', 'v', 0, v => {
+    v = +v; const at = lo + L * (hi - lo), a = [lo, hi], b = VIEWS[v]; vi = v; cancelAnimationFrame(anim); if (!first) stop();
+    const end = () => { [lo, hi] = b; set(at > lo && at < hi ? (at - lo) / (hi - lo) : [.26, .3, .24, .6][v]); };
+    if (first || still) { first = false; return end(); }
+    const t0 = performance.now(), f = n => { const t = min(1, (n - t0) / 600), e = t * t * (3 - 2 * t); lo = a[0] + (b[0] - a[0]) * e; hi = a[1] + (b[1] - a[1]) * e; m.draw(); t < 1 ? anim = requestAnimationFrame(f) : end(); }; anim = requestAnimationFrame(f);
+  });
+  $('mapF').onclick = () => {
+    if (fly) return stop(); if (vi) { setView(0); }
+    cancelAnimationFrame(anim); [lo, hi] = VIEWS[0]; if (L > .97) L = 0; if (still) return set(1);
+    fly = true; $('mapF').textContent = 'Stop'; let last = performance.now();
+    const f = n => { if (!fly) return; if (m.seen) set(L + (n - last) / 16000); last = n; L >= 1 ? stop() : requestAnimationFrame(f); }; requestAnimationFrame(f);
+  };
+  set(.108);
+}
+
+// ---------- 1. the speed limit ----------
+{
+  let b = .8, T = 0;
+  const clk = view('clkC', (g, W, H, t, dt) => {
+    T += dt; const gm = gamma(b), split = W * .25, x0 = split + 26, span = W - x0 - 26, Lm = min(H * .48, b ? span / (gm * b) : 1e9), top = H * .5 - Lm / 2 + 4, bot = top + Lm;
+    const mirror = (x, l = 1) => { g.globalAlpha = l; line(g, [[x - 18, top - 5], [x + 18, top - 5]], C.acc, 5); line(g, [[x - 18, bot + 5], [x + 18, bot + 5]], C.acc, 5); g.globalAlpha = 1; };
+    const tri = u => { const f = u % 2; return f < 1 ? bot - f * Lm : top + (f - 1) * Lm; };
+    text(g, 'Your clock', split / 2 + 4, 20, C.ink, 'center', 14); text(g, 'Clock on the ship', (x0 + W) / 2 - 10, 20, C.ink, 'center', 14);
+    line(g, [[split + 2, 36], [split + 2, H - 14]], '#b4c5ff33', 1);
+    const xa = split / 2 + 4; mirror(xa); line(g, [[xa, top], [xa, bot]], '#f4bf7555', 2); dot(g, xa, tri(T), 6, C.gold);
+    // the ship: one crossing takes gm seconds, in which it moves gm*b*L
+    const u = T / gm, stepX = gm * b * Lm, k = b < .02 ? 1e9 : max(1, floor(span / stepX + .001)), q = u % k, base = floor(u / k) * k;
+    const X = v => b < .02 ? x0 + span / 2 : x0 + v * stepX, path = [];
+    if (b >= .02) { for (let i = 0; i <= q; i++) path.push([X(i), tri(base + i)]); path.push([X(q), tri(u)]); line(g, [[X(0), tri(base)], [X(1), tri(base + 1)]], '#f4bf7544', 2); line(g, path, C.gold, 2.5); if (Lm > 60) { const i = 0, up = tri(base) > top + 1, y1 = up ? bot : top; line(g, [[X(i), y1], [X(1), y1]], C.blue, 2, [5, 5]); line(g, [[X(1), top], [X(1), bot]], C.dim, 2, [5, 5]); if (stepX > 70) { text(g, 'ship moves vt', X(.5), up ? bot + 24 : top - 22, C.blue, 'center'); text(g, 'ct₀', X(1) + 9, H / 2 + 4, C.ink); text(g, 'ct', X(.5) - 16, H / 2 - 8, C.gold, 'center'); } } }
+    else line(g, [[X(0), top], [X(0), bot]], '#f4bf7555', 2);
+    mirror(X(q)); dot(g, X(q), tri(u), 6, C.gold);
+    $('clkN').textContent = `${floor(T)} and ${floor(u)}`;
+  });
+  const dial = view('dialC', (g, W, H) => {
+    const r = min(H - 62, W * .5), x = W / 2 - r / 2, y = H - 34, X = x + r * b, Y = y - r / gamma(b);
+    g.beginPath(); g.arc(x, y, r, -PI / 2, 0); g.strokeStyle = '#b4c5ff44'; g.lineWidth = 1.5; g.stroke();
+    line(g, [[x, y - r - 8], [x, y], [x + r + 8, y]], '#b4c5ff66', 1.5);
+    line(g, [[X, Y], [X, y]], C.blue, 1.5, [4, 4]); line(g, [[X, Y], [x, Y]], C.gold, 1.5, [4, 4]);
+    line(g, [[x, y], [X, y]], C.blue, 6); line(g, [[x, y], [x, Y]], C.gold, 6); arrow(g, x, y, X, Y, '#fff', 3.5);
+    text(g, 'through time', x - 2, y - r - 18, C.gold, 'center'); text(g, 'through space', x + r * .6, y + 18, C.blue, 'center');
+    text(g, num(100 / gamma(b)) + '%', x - 10, max(Y, y - r + 6), C.gold, 'right', 15, 600); text(g, num(b * 100) + '%', x + r + 14, y - 2, C.blue, 'left', 15, 600);
+  }, false);
+  const en = view('enC', (g, W, H) => {
+    const x0 = 18, x1 = W - 26, y0 = H - 34, y1 = 34, mx = 7, X = v => x0 + (x1 - x0) * v, Y = k => y0 - (y0 - y1) * min(1.08, k / mx), p = [];
+    for (let v = 0; v < .995; v += .005) p.push([X(v), Y(gamma(v) - 1)]);
+    line(g, [[x0, y0], [x1, y0]], '#b4c5ff66', 1.5); line(g, [[x1, y0], [x1, y1 - 14]], C.red, 1.5, [5, 5]);
+    line(g, p, C.blue, 3); const k = gamma(b) - 1; line(g, [[X(b), Y(k)], [X(b), y0]], '#ffffff66', 1); dot(g, X(b), Y(k), 6, C.gold);
+    text(g, 'energy needed, per kg', x0, 16, C.dim); text(g, 'c', x1 + 8, y0, C.red, 'left', 16, 600); text(g, 'speed', x0, y0 + 18, C.dim); 
+    const left = b > .45; text(g, `${num(k * c * c / 63e12 , 0)} Hiroshima bombs`, X(b) + (left ? -12 : 0), Y(k) - (left ? 0 : 20), C.gold, left ? 'right' : 'left', 14, 600);
+  }, false);
+  slide('clkS', v => { b = v / 1000; T = 0; $('clkO').textContent = num(b * 100, 1) + '% of c'; const m = gamma(b) * 60; $('clkG').textContent = m < 60.5 ? '1 hour' : `${floor(m / 60 + .001)} h ${num(m % 60)} min`; clk.draw(); dial.draw(); en.draw(); });
+}
+
+// ---------- 2. mass and energy ----------
+{
+  let s = 0, T = 0; const steps = [...$('boxT').children], B = .5, G0 = gamma(B);
+  $('boxP').innerHTML = steps.map(() => '<i></i>').join('');
+  const box = view('boxC', (g, W, H, t, dt) => {
+    T += dt; const per = 4.2, u = still && !dt && !T ? 2 : T % per, mov = s > 0, yb = H * .32, sp = W * .17, v = mov ? B : 0, f = max(0, u - .9);
+    const X = W * (mov ? .3 : .5) + v * sp * (u - .9) , x0 = W * (mov ? .3 : .5);
+    text(g, mov ? 'You drift past; the lamp moves right' : 'Beside the lamp', W / 2, 20, C.ink, 'center', 14);
+    // light always leaves at the same speed; the wave is squeezed ahead and stretched behind
+    for (const d of [1, -1]) { const D = mov ? G0 * (1 + d * B) : 1, col = !mov ? C.gold : d > 0 ? '#8fb6ff' : '#ff8d6a', len = 44; if (f > 0) { const h = x0 + d * f * sp * 1.35, p = []; for (let i = 0; i <= 44; i++) { const x = h - d * i / 44 * len; if (d * (x - x0) < 0) break; p.push([x, yb + sin(i / 44 * TAU * 4 * D) * 13 * sin(i / 44 * PI) * sqrt(D)]); } if (p.length > 1) line(g, p, col, 2.5); } }
+    const glow = f > 0 && f < .25; g.beginPath(); g.roundRect(X - 21, yb - 21, 42, 42, 8); g.fillStyle = glow ? '#fff2c8' : s === 4 && f > 0 ? '#3a4a78' : '#4a64b8'; g.fill(); g.strokeStyle = C.acc; g.lineWidth = 2; g.stroke();
+    if (mov) arrow(g, X - 14, yb + 38, X + 20, yb + 38, C.blue, 2.5);
+    if (s === 4) text(g, f > 0 ? 'm − L/c²' : 'm', X, yb - 36, C.ink, 'center', 14, 600);
+    // energy bars
+    const x1 = 14, w = (W - 28) / 1.28, bar = (y, a, name, tot) => { let x = x1; for (const [e, col] of a) { g.fillStyle = col; g.fillRect(x, y, e * w - 2, 20); x += e * w; } text(g, name, x1, y - 13, C.dim); if (tot) text(g, tot, x - 8, y + 10.5, '#10131a', 'right', 13, 600); };
+    const flat = (s2, x, y) => { g.font = '600 13px Inter, sans-serif'; g.textAlign = 'right'; g.fillStyle = '#10131a'; g.fillText(s2, x, y); };
+    const y1 = H - 150, y2 = H - 88;
+    bar(y1, [[.5, C.gold], [.5, C.gold]], 'Light energy seen beside the lamp'); flat('L', x1 + w - 9, y1 + 10.5);
+    if (mov) { bar(y2, [[G0 * (1 - B) / 2, '#ff8d6a'], [G0 * (1 + B) / 2, '#8fb6ff']], 'Light energy seen by you'); flat(s < 2 ? 'γL' : '', x1 + G0 * w - 9, y2 + 10.5); if (s >= 2) { g.fillStyle = '#fff'; g.fillRect(x1 + w, y2, (G0 - 1) * w - 2, 20); text(g, '(γ − 1)L extra', x1 + G0 * w - 2, y2 + 33, '#fff', 'right', 13, 600); } }
+  });
+  const show = () => { steps.forEach((e, i) => e.hidden = i !== s); [...$('boxP').children].forEach((e, i) => e.className = i <= s ? 'on' : ''); $('boxB').disabled = !s; $('boxN').textContent = s === 4 ? 'Start again' : 'Next step'; T = still ? 2.2 : 0; box.draw(); };
+  $('boxB').onclick = () => { s--; show(); }; $('boxN').onclick = () => { s = (s + 1) % 5; show(); }; show();
+  const conv = gr => {
+    const E = energy(gr / 1000), y = E / 100 / YR;
+    $('gR').innerHTML = [[big(E / 3.6e6) + ' kWh', 'of energy'], [big(E / 63e12), 'Hiroshima bombs'], [big(E / 32.2e6), 'litres of petrol'], [y >= 1 ? big(y) + ' years' : big(y * 365.25) + ' days', 'of a 100-watt bulb']].map(r => `<div><b>${r[0]}</b>${r[1]}</div>`).join('');
+  };
+  $('gS').addEventListener('input', () => { const v = Number((10 ** $('gS').value).toPrecision(2)); $('gN').value = v; conv(v); });
+  $('gN').addEventListener('input', () => { const v = parseFloat($('gN').value); if (v > 0 && isFinite(v)) { $('gS').value = log10(v); conv(v); } });
+  conv(1);
+}
+
+// ---------- 3. gravity ----------
+{
+  let b = 9, R0 = ray(9), tilt = 1, want = 1, ph = 0, O; const RM = 40, trail = [];
+  const p = 18, e = .35, h2 = p * p / (p - 3 - e * e); O = { u: (1 + e) / p, w: 0, a: .4 };
+  const adv = dtau => { for (let i = 0; i < 12; i++) { const d = sqrt(h2) * O.u * O.u * dtau / 12;[O.u, O.w] = step(O.u, O.w, 1 / h2, d); O.a += d; } trail.push([1 / O.u, O.a]); if (trail.length > 900) trail.shift(); };
+  for (let i = 0; i < 620; i++) adv(2.2);
+  const flamm = r => sqrt(8 * max(0, r - 2)) - sqrt(8 * (RM - 2));
+  const gr = view('grC', (g, W, H, t, dt) => {
+    tilt += (want - tilt) * (dt ? min(1, dt * 5) : 1);
+    const sc = min(W / 2 / 33, H / 2 / (19 + 14 * (1 - tilt))), ct = 1 - tilt * .5, st = .62 * tilt, cy = H / 2 - tilt * H * .13;
+    const P = (r, a) => [W / 2 + r * cos(a) * sc, cy - r * sin(a) * sc * ct - flamm(r) * sc * st];
+    for (let r = 2; r <= RM; r += r < 10 ? 2 : 5) { const q = []; for (let i = 0; i <= 72; i++) q.push(P(r, i / 72 * TAU)); line(g, q, '#6ea8fe' + (r < 10 ? '55' : '33'), 1); }
+    for (let i = 0; i < 24; i++) { const q = []; for (let r = 2; r <= RM; r += 2) q.push(P(r, i / 24 * TAU)); line(g, q, '#6ea8fe2e', 1); }
+    const hole = []; for (let i = 0; i <= 40; i++) hole.push(P(2, i / 40 * TAU)); g.beginPath(); hole.forEach(q => g.lineTo(...q)); g.fillStyle = '#000'; g.fill(); g.strokeStyle = C.gold; g.lineWidth = 1.5; g.stroke();
+    if (dt) adv(dt * 95);
+    g.lineCap = 'butt'; for (let i = 0; i < trail.length - 1; i += 30) { g.globalAlpha = .1 + i / trail.length * .8; line(g, trail.slice(i, i + 31).map(q => P(...q)), C.blue, 2); } g.lineCap = 'round'; g.globalAlpha = 1;
+    dot(g, ...P(...trail.at(-1)), 6, C.blue);
+    // light: where it would have gone, and where it goes
+    line(g, [-RM, RM].map(x => [W / 2 + x * sc, cy - b * sc * ct]), '#ffffff66', 1.5, [4, 6]);
+    const pt = R0.pts.filter(q => q[0] <= RM), pl = pt.filter((_, i) => i % 8 === 0).map(q => P(...q)); line(g, pl, C.gold, 2.5);
+    if (pt.length) { ph = (ph + dt * .33) % 1; const X = q => q[0] * cos(q[1]); let len = 0, cum = pt.map((q, i) => i ? len += hypot(X(q) - X(pt[i - 1]), q[0] * sin(q[1]) - pt[i - 1][0] * sin(pt[i - 1][1])) : 0), j = cum.findIndex(v => v >= ph * len); dot(g, ...P(...pt[max(0, j)]), 5, '#fff'); }
+    text(g, 'light', 12, 18, C.gold); text(g, 'orbiting body', 12, 38, C.blue); text(g, 'dashed: no gravity', 12, 58, C.dim);
+  });
+  slide('grS', v => { b = v / 100; R0 = ray(b); $('grO').textContent = num(b / 2, 1) + ' × hole’s radius'; $('grB').textContent = num(R0.bend * 180 / PI) + '°'; $('grW').textContent = num(4 / b * 180 / PI) + '°'; gr.draw(); });
+  pick('grV', 'v', 0, v => { want = v === '1' ? 0 : 1; if (!gr.play) tilt = want; gr.draw(); });
+  slide('gpS', km => {
+    const q = gps(km * 1000); $('gpO').textContent = num(km) + ' km'; const s = v => minus((v > 0 ? '+' : '') + num(v, 1)) + ' µs a day';
+    $('gpB').innerHTML = [['Speed slows it', q.speed, C.blue], ['Height speeds it up', q.gravity, C.gold], ['Net', q.net, '#fff']].map(([n, v, col]) => { const w = abs(v) / 60 * 75; return `<div><div class="lb"><span>${n}</span><output style="color:${col}">${s(v)}</output></div><div class="bar"><i style="left:${v < 0 ? 25 - w : 25}%;width:${w}%;background:${col}"></i></div></div>`; }).join('');
+    const err = abs(q.net) * 1e-6 * c / 1000; $('gpT').innerHTML = `${km === 20200 ? 'GPS satellites fly here, at 14,000 km/h. ' : ''}The clock runs <b>${q.net > 0 ? 'fast' : 'slow'} by ${num(abs(q.net), 1)} microseconds a day</b>. Light covers <b>${num(err, err < 10 ? 1 : 0)} km</b> in that time, so uncorrected distances would drift by that much every day.${km === 20200 ? ' GPS corrects for it. <a href="#s7">[7]</a>' : ''}`;
+  });
+}
+
+// ---------- 4. dimensions ----------
+{
+  const V = [...Array(16)].map((_, i) => [0, 1, 2, 3].map(k => i >> k & 1 ? 1 : -1)), E = [], CELL = [];
+  for (let i = 0; i < 16; i++) for (let k = 0; k < 4; k++) if (!(i >> k & 1)) E.push([i, i | 1 << k, k]);
+  for (let k = 0; k < 4; k++) for (const s of [0, 1]) CELL.push(E.filter(([a, b, d]) => d !== k && (a >> k & 1) === s));
+  let M = [...Array(4)].map((_, i) => [0, 1, 2, 3].map(j => +(i === j))), n = 4, F = [1, 1, 1, 1], mode = 0, dr = 0, cut = 0, idle = 0;
+  const rot = (i, j, a) => { const s = sin(a), q = cos(a); M = M.map((r, k) => k === i ? M[i].map((v, m) => q * v - s * M[j][m]) : k === j ? M[i].map((v, m) => s * v + q * M[j][m]) : r); };
+  const reset = () => { M = M.map((r, i) => r.map((_, j) => +(i === j))); rot(0, 2, n > 2 ? .5 : 0); rot(1, 2, n > 2 ? -.35 : 0); if (n === 4) { rot(0, 3, .35); rot(2, 3, .2); } };
+  const dim = view('dimC', (g, W, H, t, dt) => {
+    F = F.map((f, k) => dt ? f + ((k < n) - f) * min(1, dt * 5) : +(k < n)); idle += dt;
+    if (dt && idle > 1.2) n === 4 ? (dr === 0 ? rot(0, 3, dt * .35) : rot(0, 2, dt * .4)) : n === 3 && rot(0, 2, dt * .4);
+    const P = V.map(v => M.map(r => r.reduce((s, m, k) => s + m * v[k] * F[k], 0))), S = min(W, H) * .235, sl = n === 4 && mode;
+    const p3 = (x, y, z) => { const k = 6 / (6 - z); return [W / 2 + x * k * S, H / 2 - y * k * S, z]; };
+    if (sl) {
+      const eps = 1e-9;
+      CELL.map(es => es.flatMap(([a, b]) => { const A = P[a], B = P[b], d = B[3] - A[3]; if (abs(d) < eps) return []; const u = (cut - A[3]) / d; return u < 0 || u > 1 ? [] : [p3(...[0, 1, 2].map(k => A[k] + u * (B[k] - A[k])))]; })).filter(q => q.length > 2).map(q => {
+        const m = [0, 1, 2].map(k => q.reduce((s, v) => s + v[k], 0) / q.length); q.sort((a, b) => Math.atan2(a[1] - m[1], a[0] - m[0]) - Math.atan2(b[1] - m[1], b[0] - m[0])); return { q, z: m[2] };
+      }).sort((a, b) => a.z - b.z).forEach(({ q }) => { g.beginPath(); q.forEach(v => g.lineTo(v[0], v[1])); g.closePath(); g.fillStyle = '#f4bf7526'; g.fill(); g.strokeStyle = C.gold; g.lineWidth = 2.5; g.stroke(); q.forEach(v => dot(g, v[0], v[1], 4, '#fff')); });
+      if (abs(cut) > max(...P.map(v => v[3]))) text(g, 'The slice misses it', W / 2, H / 2, C.dim, 'center', 15);
+      text(g, 'What our 3D world would see', 14, H - 20, C.dim); return;
+    }
+    const Q = P.map(v => { const k = 3.4 / (3.4 - v[3]) * (n === 4 ? .7 : 1); return [...p3(v[0] * k, v[1] * k, v[2] * k), v[3]]; });
+    E.filter(q => F[q[2]] > .02).map(([a, b, k]) => [a, b, k, Q[a][2] + Q[b][2]]).sort((a, b) => a[3] - b[3]).forEach(([a, b, k, z]) => { g.globalAlpha = .55 + .45 * min(1, max(0, (z + 3) / 6)); line(g, [Q[a], Q[b]].map(q => [q[0], q[1]]), k === 3 ? C.mute : n === 4 && Q[a][3] + Q[b][3] > 0 ? C.gold : C.blue, k === 3 ? 1.8 : 3); });
+    g.globalAlpha = 1; Q.forEach(q => dot(g, q[0], q[1], n ? 4.5 : 7, '#fff'));
+    if (n > 2) text(g, 'Drag to turn it', W / 2, H - 20, C.dim, 'center');
+  });
+  const SAY = ['<b>No directions.</b> A position and nothing else. 1 corner.', '<b>One direction.</b> Drag the point sideways and it sweeps out a line. 2 corners, 1 edge.', '<b>Two directions.</b> Drag the line at a right angle to itself. 4 corners, 4 edges.', '<b>Three directions.</b> Drag the square at a right angle to itself. 8 corners, 12 edges, 6 squares. This is as far as our space goes.', '<b>Four directions.</b> Drag the cube at a right angle to all three of its edges. We can’t point that way, but the maths doesn’t mind. 16 corners, 32 edges, 8 cubes.'];
+  pick('dimN', 'n', 4, v => { n = +v; reset(); idle = 0; $('dimT').innerHTML = SAY[n]; $('dim4').hidden = n < 4; dim.draw(); });
+  pick('dimM', 'm', 0, v => { mode = +v; $('dimL').hidden = !mode; dim.draw(); if (n === 4) $('dimT').innerHTML = mode ? '<b>One 3D slice at a time.</b> A ball passing through a flat world would look like a circle that grows and shrinks. A tesseract passing through ours would look like a solid that keeps changing shape.' : SAY[4]; });
+  pick('dimR', 'r', 0, v => { dr = +v; });
+  slide('dimS', v => { cut = v / 100; $('dimO').textContent = minus(num(cut, 2)); dim.draw(); });
+  drag(dim.cv, (e, dx, dy, start) => { idle = 0; if (start) return; if (n === 4 && dr === 0) { rot(0, 3, dx * .01); rot(1, 3, -dy * .01); } else if (n > 1) { rot(0, 2, dx * .01); rot(1, 2, dy * .01); } if (!dim.play) dim.draw(); });
+}
+
+// ---------- 5. dark matter ----------
+{
+  let mode = 'vis', share = 0; const R = rand(3), stars = [], TR = [6, 14, 23, 33, 43], RM = 44.08, KMS = 1.0227e-3 * 45; // 1 second on screen = 45 million years
+  for (let i = 0; i < 1700; i++) { const r = min(RM, 1.2 - Math.log(1 - R() * .97) * 12); stars.push([r, (R() * 2 | 0) * PI - Math.log(r) * 1.7 + (R() + R() - 1) * .95, .9 + R() * 1.2, r < 6 ? '#ffe2b0' : R() < .7 ? '#c4d4ff' : '#fff', (R() - .5) * (r < 5 ? 2.2 : .8)]); }
+  const OM0 = 150 / 22, speed = r => mode === 'top' ? OM0 * r : vTotal(r, mode === 'dm' ? share : 0);
+  let tr, resetTr = () => tr = TR.map(r => [r, .5, .5]); resetTr();
+  const gal = view('galC', (g, W, H, t, dt) => {
+    const sc = min(W / 2 / 47, H / 2 / 26), P = (r, a, z = 0) => [W / 2 + r * cos(a) * sc, H / 2 - r * sin(a) * sc * .52 - z * sc];
+    if (mode === 'dm' && share) { const G = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W * .55); G.addColorStop(0, `rgba(170,120,240,${.38 * min(1.5, share)})`); G.addColorStop(1, 'rgba(170,120,240,0)'); g.fillStyle = G; g.fillRect(0, 0, W, H); }
+    const G = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 9 * sc); G.addColorStop(0, '#fff0cc'); G.addColorStop(.3, '#ffdf9e66'); G.addColorStop(1, '#ffdf9e00'); g.fillStyle = G; g.beginPath(); g.ellipse(W / 2, H / 2, 9 * sc, 6 * sc, 0, 0, TAU); g.fill();
+    for (const s of stars) { s[1] += dt * speed(s[0]) / s[0] * KMS; const [x, y] = P(s[0], s[1], s[4]); g.globalAlpha = .8; g.fillStyle = s[3]; g.fillRect(x, y, s[2], s[2]); } g.globalAlpha = 1;
+    for (const q of tr) {
+      q[1] += dt * speed(q[0]) / q[0] * KMS; q[2] += dt * vMeasured(q[0]) / q[0] * KMS;
+      const o = []; for (let i = 0; i <= 60; i++) o.push(P(q[0], i / 60 * TAU)); line(g, o, '#b4c5ff1f', 1);
+      const [a, b] = P(q[0], q[2]); g.beginPath(); g.arc(a, b, 8, 0, TAU); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); dot(g, ...P(q[0], q[1]), 5, C.gold);
+    }
+  });
+  const rot = view('rotC', (g, W, H) => {
+    const x0 = 40, x1 = W - 14, y0 = H - 40, y1 = 16, X = r => x0 + r / 46 * (x1 - x0), Y = v => y0 - v / 200 * (y0 - y1);
+    for (const v of [0, 50, 100, 150, 200]) { line(g, [[x0, Y(v)], [x1, Y(v)]], '#b4c5ff1c', 1); text(g, v, x0 - 7, Y(v), C.mute, 'right'); }
+    for (const r of [0, 10, 20, 30, 40]) text(g, r, X(r), y0 + 14, C.mute, 'center'); text(g, 'distance from the centre, kpc (1 kpc = 3,260 light-years)', x1, y0 + 30, C.mute, 'right', 12, 400);
+    const curve = (f, a = .4) => { const p = []; for (let r = a; r <= RM; r += .4) { const v = f(r); if (v > 200) break; p.push([X(r), Y(v)]); } return p; };
+    line(g, curve(vVisible), C.blue, 2.5); if (mode !== 'vis') line(g, curve(speed), mode === 'top' ? C.red : C.dark, 3);
+    for (const [r, v, e] of NGC3198) { line(g, [[X(r), Y(max(0, v - e))], [X(r), Y(v + e)]], '#ffffff66', 1); dot(g, X(r), Y(v), 2.6, '#fff'); }
+    text(g, 'measured', X(43), Y(168), '#fff', 'right', 14, 600); text(g, 'visible matter only', X(43), Y(48), C.blue, 'right', 14, 600);
+    if (mode === 'top') text(g, 'solid top', X(17), Y(188) + 0, C.red, 'right', 14, 600); if (mode === 'dm') text(g, 'visible + dark', X(43), Y(speed(42)) + 20, C.dark, 'right', 14, 600);
+  }, false);
+  const SAY = { top: 'If the galaxy were solid like a top, everything would go around together and the edge would be moving fastest. The measured stars don’t do that. They drift apart from each other.', vis: 'With only the stars and gas we can see, the outer stars should lag well behind. The open rings, moving at the measured speed, pull ahead.' };
+  const show = () => {
+    const v = speed(RM), d = share * halo2(RM), f = mode === 'dm' ? d / (d + vVisible(RM) ** 2) : 0;
+    $('galV').textContent = num(v) + ' km/s'; $('galD').textContent = num(f * 100) + '%'; $('galO').textContent = num(share * 100) + '% of best fit'; $('galL').hidden = mode !== 'dm';
+    $('galT').textContent = SAY[mode] || (share < .85 ? 'Not enough yet. Slide it up until the filled stars stay inside the rings.' : share > 1.15 ? 'Too much. Now the model’s stars run ahead of the real ones.' : 'That’s a match. A wide cloud of unseen matter keeps the outer stars moving at the measured speed.'); resetTr(); gal.draw(); rot.draw();
+  };
+  pick('galM', 'm', 'vis', m => { mode = m; if (m === 'dm' && !share) { share = 1; $('galS').value = 100; } show(); });
+  $('galS').addEventListener('input', () => { share = $('galS').value / 100; show(); });
+}
+
+// ---------- 6. Schumann resonance ----------
+{
+  let n = 1, sp = 1; const MEAS = [7.83, 14.1, 20.3], P = [x => 1, x => x, x => (3 * x * x - 1) / 2, x => (5 * x ** 3 - 3 * x) / 2];
+  const sch = view('schC', (g, W, H, t) => {
+    const x = W / 2, y = H / 2 + 6, R1 = min(W, H) * .29, gap = min(W, H) * .125, R2 = R1 + gap, ph = (still && !t ? 1 : cos(t * TAU * .3 * sqrt(n * (n + 1) / 2)));
+    const G = g.createRadialGradient(x - R1 * .3, y - R1 * .4, 0, x, y, R1); G.addColorStop(0, '#3f7fd8'); G.addColorStop(1, '#12305f');
+    g.beginPath(); g.arc(x, y, R2 + 10, 0, TAU); g.strokeStyle = '#c9a4f544'; g.lineWidth = 18; g.stroke();
+    for (let i = 0; i < 180; i++) { const a = i / 180 * TAU, v = P[n](cos(a)) * ph; g.beginPath(); g.arc(x, y, R1 + gap / 2, a - PI / 2, a - PI / 2 + TAU / 180 + .012); { const k = min(1, abs(v)) * .75, hue = v > 0 ? [244, 191, 117] : [110, 168, 254]; g.strokeStyle = `rgb(${hue.map((h, j) => h * k + [12, 14, 18][j] * (1 - k)).map(Math.round)})`; } g.lineWidth = gap; g.lineCap = 'butt'; g.stroke(); }
+    g.globalAlpha = 1; g.lineCap = 'round'; dot(g, x, y, R1, G); const w = [];
+    for (let i = 0; i <= 240; i++) { const a = i / 240 * TAU - PI / 2, r = R1 + gap / 2 + P[n](cos(a + PI / 2)) * ph * gap * .44; w.push([x + r * cos(a), y + r * sin(a)]); } line(g, w, '#fff', 2.5);
+    g.beginPath(); g.arc(x, y, R2, 0, TAU); g.strokeStyle = C.dark; g.lineWidth = 2; g.stroke();
+    const f = t % 1.7; if (f < .3 || !t) { g.globalAlpha = t ? 1 - f / .3 : 1; line(g, [[x, y - R2 + 4], [x - 7, y - R1 - gap * .55], [x + 6, y - R1 - gap * .5], [x - 2, y - R1]], '#fff9d0', 3.5); g.globalAlpha = 1; }
+    text(g, 'Earth', x, y, '#fff', 'center', 15, 600); text(g, 'ionosphere', x, y - R2 - 14, C.dark, 'center'); text(g, 'gap not to scale', 12, H - 18, C.mute); text(g, 'lightning', x + 14, y - R1 + 14, '#fff9d0');
+  });
+  const bars = () => { $('schO').textContent = num(sp * 100) + '% of c'; $('schB').innerHTML = MEAS.map((m, i) => { const f = schumann(i + 1) * sp; return `<div${i + 1 === n ? '' : ' style="opacity:.6"'}><div class="lb"><span>Mode ${i + 1}: ${num(f, 1)} Hz</span><span class="small">measured ${m}</span></div><i style="width:${f / 27 * 100}%;background:${C.gold}"></i><i style="width:${m / 27 * 100}%;background:#fff"></i></div>`; }).join(''); };
+  pick('schN', 'n', 1, v => { n = +v; bars(); sch.draw(); }); slide('schS', v => { sp = v / 100; bars(); });
+}
+
+// ---------- chapter links ----------
+{
+  const a = [...document.querySelectorAll('.toc a')], nav = document.querySelector('.toc');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) a.forEach(l => { const on = l.hash === '#' + e.target.id; if (on) { l.setAttribute('aria-current', 'true'); nav.scrollTo({ left: l.offsetLeft - 60, behavior: still ? 'auto' : 'smooth' }); } else l.removeAttribute('aria-current'); }); }), { rootMargin: '-30% 0px -65% 0px' });
+  a.forEach(l => io.observe($(l.hash.slice(1))));
+  // a source link opens the list first
+  document.querySelectorAll('a[href^="#s"]').forEach(l => { if (/^#s\d/.test(l.hash)) l.addEventListener('click', () => document.querySelector('.src').open = true); });
+}
+document.fonts?.ready.then(() => dispatchEvent(new Event('resize')));
+
+}
+</script>
+{% endraw %}
+
+{% include lab_related.html %}
