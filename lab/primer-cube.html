@@ -35,7 +35,7 @@ description: "Forty magnets in a spinning bowl: a calculated map of the field, w
   <div class="stage" id="machine">
     <div class="view"><canvas id="c3" role="img" aria-label="3D model of the PrimerCube. Drag to turn it."></canvas></div>
     <div class="side">
-      <div class="f"><label for="ex">Take it apart <output id="exO"></output></label><input type="range" id="ex" min="0" max="100" value="45"></div>
+      <div class="f"><label for="ex">Take it apart <output id="exO"></output></label><input type="range" id="ex" min="0" max="100" value="0"></div>
       <div class="seg"><button id="cut" aria-pressed="false">Cut in half</button><button id="cas" aria-pressed="true">Case</button><button id="spin" aria-pressed="false">Spin</button></div>
       <p class="small" style="margin:0">Drag to turn. Tap a part to name it.</p>
       <p class="say" id="pn" role="status" style="min-height:6em"></p>
@@ -112,6 +112,16 @@ description: "Forty magnets in a spinning bowl: a calculated map of the field, w
   <p>The PrimerCube was designed by <b>David LaPoint</b> of the PrimerField Foundation, which released the build files. The analysis, models and pictures here are independent work.</p>
   <p>A field that drops to zero and flips direction near a bowl of magnets is ordinary physics. The Foundation’s wider ideas, about ion flows, space and health, are its own claims. Nothing here tests or supports them.</p>
   <p class="small" style="margin:0">Sources: <a href="https://patents.google.com/patent/US8638186B1/en">patent US 8,638,186</a>, <a href="https://www.maxongroup.com/maxon/view/product/200142">Maxon motor 200142</a>, <a href="https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/466023">Maxon ESCON 24/2</a>.</p>
+</section>
+
+<section aria-labelledby="vih">
+  <h2 id="vih">The Primer Fields videos</h2>
+  <p>David LaPoint’s own three-part series, on YouTube. The theory in it is his.</p>
+  <div class="films">
+    <a href="https://www.youtube.com/watch?v=9EPlyiW-xGI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/9EPlyiW-xGI/maxresdefault.jpg" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer" alt=""><span>▶ Part 1</span></a>
+    <a href="https://www.youtube.com/watch?v=2NogyJ0k8Kw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/2NogyJ0k8Kw/maxresdefault.jpg" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer" alt=""><span>▶ Part 2</span></a>
+    <a href="https://www.youtube.com/watch?v=lpI6ikj1G-s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/lpI6ikj1G-s/maxresdefault.jpg" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer" alt=""><span>▶ Part 3</span></a>
+  </div>
 </section>
 
 <script src="/public/lab/exercise-anatomy/three.min.js"></script>
@@ -193,7 +203,7 @@ part('Controller board','Goes on the side wall behind the keypad: ESCON module a
 const rb=(w,h,d,r)=>{const s=new T.Shape(),a=w/2-r,b=h/2-r;s.absarc(a,b,r,0,Math.PI/2);s.absarc(-a,b,r,Math.PI/2,Math.PI);s.absarc(-a,-b,r,Math.PI,1.5*Math.PI);s.absarc(a,-b,r,1.5*Math.PI,TAU);const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false});g.translate(0,0,-d/2);return g};
 const cas=part('Printed case','A 5½ in cube. The magnets sit just behind the front wall.',-3,[new T.Mesh(rb(139.7,139.7,139.7,16),M.caseM)]);cas.children[0].position.set(-22.45,-14.6,0);cas.userData={y:95};
 const L=parts.map(p=>p.name);
-let ry=-.62,rx=.34,ex=.45,turn=0,on=false,dirty=true,sel=-1,drag=null;
+let ry=-.62,rx=.34,ex=0,turn=0,on=false,dirty=true,sel=-1,drag=null;
 const say=i=>{sel=i;const p=parts[i];$('pn').innerHTML=p?`<b>${p.name}</b>${p.note}`:'<b>How it fits together</b>The bowl is clamped to a short shaft running in two bearings. The motor sits behind and turns it directly.';mats.forEach(m=>m.emissive&&m.emissive.setHex(0));dirty=true};
 const lay=()=>{parts.forEach(p=>{const u=p.g.userData||{};p.g.position.set(p.off>-4&&p.off<0?0:p.off*ex,(u.y||0)*ex,(u.z||0)*ex)});dirty=true};
 const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true};
