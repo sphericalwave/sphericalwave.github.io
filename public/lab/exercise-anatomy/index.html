@@ -214,7 +214,7 @@ function makePoser(body) {
     // straight arms close to the legs (`legs`), or goes up over the feet (`feet`). The palm is then set square on
     // it, the wrist in line with the forearm or bent back by `ext`, and the arm solved.
     function hold(o) {
-      if (o.landmine) landmine(o.landmine); else if (o.rings) rings(o.rings); else if (o.floor) floor(o); else if (o.walk) walk(o.walk); else if (o.twist) twist(o.twist); else if (o.hands) hands(o.hands, o.clasp); else bar(o);
+      if (o.landmine) landmine(o.landmine); else if (o.rings) rings(o.rings); else if (o.floor) floor(o); else if (o.walk) walk(o.walk); else if (o.twist) twist(o.twist); else if (o.hands) hands(o.hands, o.clasp, o.fist); else bar(o);
       if (o.touch) touch(o.touch);
     }
     function bar({ at, ext = 0, width, under, elbow, path, lock }) {
@@ -270,7 +270,8 @@ function makePoser(body) {
     // freely with a relaxed hand, and between the two it swings about the shoulder. Two more numbers for a free hand: how far its forearm rolls, and how far the wrist tips toward the little finger (degrees). A last number closes a held hand's fingers (0 flat, 78 round a bar, below 0 the same without the thumb). `elbow`: the way it points, in the chest's frame.
     // `clasp`, [how far, how open]: the fingers pass between the other hand's and fold over its back (bend from the palm, joint by joint).
     const LACE = (k, open) => [34 - .9 * open, 70 - 1.2 * open, 112 - 1.6 * open][k - 1];
-    function hands(o, clasp) {
+    // `fist`: a held hand closes right round its handle, each finger joint adding to the one before.
+    function hands(o, clasp, fist) {
       const [laced, open] = clasp ? along(clasp, u) : [0, 0];
       for (const s of ["l", "r"]) {
         const h = along(o[s], u), c = side[s], w = Math.min(1, Math.max(0, h[7])), sh = B["humerus." + s].p.clone(), free = B["hand." + s].p.clone().sub(sh), down = V(h[0], h[1], h[2]).sub(sh);
@@ -287,7 +288,7 @@ function makePoser(body) {
           turn = about(V(0, 1, 0), c.m * a * w).multiply(Q().slerp(about(V(0, 1, 0), -c.m * a).multiply(all), w)); }
         B["short." + s] = reach(s, out, J["hand." + s], el_, dF => w === 1 ? flat.clone() : loose(dF, out).multiply(turn));
         const back = B["hand." + s].q.clone().invert();
-        if (w) for (const f of ["thumb", ...FINGERS]) for (const k of [1, 2, 3]) if (B[f + k + "." + s]) put(f + k + "." + s, B["hand." + s].q.clone().multiply(back.clone().multiply(B[f + k + "." + s].q).slerp(f === "thumb" ? thumb(k, h[13] ?? 0, c.m) : laced ? about(V(1, 0, 0), -LACE(k, open) * laced) : about(V(1, 0, 0), -(GRASP[f][k - 1] ?? 0) * Math.abs(h[13] ?? 0) / 78), w)), (k > 1 ? f + (k - 1) : "hand") + "." + s);
+        if (w) for (const f of ["thumb", ...FINGERS]) for (const k of [1, 2, 3]) if (B[f + k + "." + s]) put(f + k + "." + s, B["hand." + s].q.clone().multiply(back.clone().multiply(B[f + k + "." + s].q).slerp(fist && h[13] ? (f === "thumb" ? [1, 2, 3].slice(0, k).reduce((q, j) => q.multiply(thumb(j, h[13], c.m)), Q()) : about(V(1, 0, 0), -GRASP[f].slice(0, k).reduce((a, b) => a + b) * h[13] / 78)) : f === "thumb" ? thumb(k, h[13] ?? 0, c.m) : laced ? about(V(1, 0, 0), -LACE(k, open) * laced) : about(V(1, 0, 0), -(GRASP[f][k - 1] ?? 0) * Math.abs(h[13] ?? 0) / 78), w)), (k > 1 ? f + (k - 1) : "hand") + "." + s);
       }
     }
     // A ring in each hand, its handle at `at` (left; mirrored). `turn`: 0 palms forward in a hang, 90 palms facing each other in a support.
@@ -778,6 +779,11 @@ function makeLoads(pose) {
   const palm = (B, s) => B.grip(s);
   let follow = [];
   function beam(a, b, w, mat) { const d = b.clone().sub(a), m = box(w, d.length(), w, mat); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(Y, d.normalize()); props.add(m); return m; }
+  // A cable machine's frame, `high` to its top bar, and its weights, which are returned.
+  function tower(put, x, z, high) {
+    put(box(.5, .05, .5, steel), x, .025, z).userData.loose = false; for (const m of [-.2, .2]) put(box(.05, high - .06, .05, steel), x + m, high / 2 + .02, z); put(box(.46, .06, .07, steel), x, high, z);
+    const stack = new THREE.Group(); for (let i = 0; i < 6; i++) { const w = box(.28, .036, .11, dark); w.position.y = .09 + i * .04; stack.add(w); } stack.userData.loose = true; props.add(stack); return stack;
+  }
   const build = {
     barbell(p) {
       const g = new THREE.Group(); g.add(rod(.014, 1.9, steel));
@@ -866,9 +872,8 @@ function makeLoads(pose) {
     pulley({ z, y }, B, end) {
       const wheel = B => palm(B, "l").add(palm(B, "r")).multiplyScalar(.5).z, first = wheel(B), near = Math.min(Math.abs(z - first), Math.abs(z - wheel(end))), d = Math.sign(z - first), back = z + d * .16;
       const put = (m, x, yy, zz) => { m.position.set(x, yy, zz); m.userData.loose = true; m.castShadow = true; props.add(m); return m; };
-      put(box(.5, .05, .5, steel), 0, .025, back).userData.loose = false; for (const x of [-.2, .2]) put(box(.05, 1.7, .05, steel), x, .9, back); put(box(.46, .06, .07, steel), 0, 1.76, back);
       for (const x of [-.03, .03]) put(box(.01, .12, .2, dark), x, y, z + d * .05); const sheave = put(rod(.045, .016, plate), 0, y - .045, z);
-      const stack = new THREE.Group(); for (let i = 0; i < 6; i++) { const w = box(.28, .036, .11, dark); w.position.y = .09 + i * .04; stack.add(w); } stack.userData.loose = true; props.add(stack);
+      const stack = tower(put, 0, back, 1.76);
       const cable = put(rod(.003, 1, steel), 0, y, z), up = put(rod(.003, 1, steel), 0, 1, back); cable.rotation.y = Math.PI / 2; up.rotation.z = Math.PI / 2;
       // The strap, along the cable from the axle: each side goes out to its handle, round it and back, as one flat band.
       const strap = new THREE.Group(), web = (path, w, t) => {
@@ -884,6 +889,19 @@ function makeLoads(pose) {
       }
       web([[0, 0, .235], [0, 0, .30]], .036, .011); const ring = new THREE.Mesh(new THREE.TorusGeometry(.02, .0035, 12, 40).rotateX(Math.PI / 2), steel); ring.position.z = .314; strap.add(ring); strap.scale.z = d; props.add(strap);
       follow.push(B => { const w = wheel(B), from = w + d * .333, L = Math.abs(z - from), rise = (Math.abs(z - w) - near) / 2, top = .31 + rise; strap.position.set(0, y, w); cable.scale.x = L; cable.position.z = (z + from) / 2; stack.position.set(0, rise, back); sheave.rotation.x = (w - first) / .045; up.scale.x = 1.73 - top; up.position.y = (1.73 + top) / 2; });
+    },
+    // A high cable in front of him, its pulley at `at`, and a handle in one hand that always faces up the cable.
+    highcable({ at: [x, y, z], hand }, B) {
+      const put = (m, x, yy, zz) => { m.position.set(x, yy, zz); m.userData.loose = true; m.castShadow = true; props.add(m); return m; }, back = z + .16, top = v3(x, y, z), first = palm(B, hand).distanceTo(top);
+      const stack = tower(put, x, back, y + .16), sheave = put(rod(.045, .016, plate), x, y + .03, z); sheave.userData.loose = false; for (const e of [-.03, .03]) put(box(.01, .12, .2, dark), x + e, y + .03, z + .05);
+      const cable = put(rod(.003, 1, steel), x, y, z), up = put(rod(.003, 1, steel), x, 1, back), grip = rod(.015, .125, foam), ring = new THREE.Mesh(new THREE.TorusGeometry(.016, .0035, 12, 40), steel), webs = [-1, 1].map(() => box(1, .003, .022, dark)); up.rotation.z = Math.PI / 2; props.add(grip, ring, ...webs);
+      follow.push(B => {
+        const g = palm(B, hand), dir = top.clone().sub(g), L = dir.length(); dir.normalize(); const along = X.clone().applyQuaternion(B["hand." + hand].q), tip = g.clone().addScaledVector(dir, .17), rise = (L - first) / 2, high = .31 + rise;
+        grip.position.copy(g); grip.quaternion.setFromUnitVectors(X, along); ring.position.copy(tip).addScaledVector(dir, .014); ring.quaternion.copy(B["hand." + hand].q);
+        webs.forEach((w, i) => { const a = g.clone().addScaledVector(along, (i ? 1 : -1) * .058), d = tip.clone().sub(a), y_ = along.clone().cross(dir), l = d.length(); w.scale.x = l; w.position.copy(a).addScaledVector(d, .5); d.divideScalar(l); w.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d, y_.clone().cross(d).normalize(), y_.normalize())); });
+        const from = tip.clone().addScaledVector(dir, .03); cable.scale.x = L - .2; cable.position.copy(from).lerp(top, .5); cable.quaternion.setFromUnitVectors(X, dir);
+        stack.position.set(x, rise, back); sheave.rotation.x = -(L - first) / .045; up.scale.x = y - high; up.position.y = (y + high) / 2;
+      });
     },
     // A short towel or rod held tight between the hands.
     towel(p) { const m = rod(.012, 1, plate); props.add(m); follow.push(B => { const a = palm(B, "l"), d = palm(B, "r").sub(a), L = d.length(); m.scale.x = L + .1; m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(X, d.divideScalar(L)); }); },
