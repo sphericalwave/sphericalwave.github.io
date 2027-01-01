@@ -1,0 +1,302 @@
+---
+layout: page
+title: The PrimerCube
+permalink: /lab/primer-cube/
+image: /public/lab/primer-cube.jpg
+description: "Forty magnets in a spinning bowl: a calculated map of the field, what the motor, bearings and shaft do to it, a 3D model that comes apart, and what 3,600 rpm does to the rotor."
+---
+
+{% raw %}<div class="sw-home sw-math sw-primer">
+
+<div>
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Magnetism</span>
+    </span>
+    <h1 class="sw-home__title">The PrimerCube</h1>
+    <p class="sw-home__lead">Forty magnets in a bowl, spun by a brushless motor. How much do the motor, bearings and shaft bend the field the magnets make? About 0.17%.</p>
+  </section>
+  <div class="stage" id="field">
+    <div class="view"><canvas id="map" role="img" aria-label="Magnetic field slice through the machine"></canvas><div class="scale"><span id="s0"></span><i id="sbar"></i><span id="s1"></span></div></div>
+    <div class="side">
+      <div class="seg" id="st" role="group" aria-label="What to include"></div>
+      <div class="f" id="rf"><label for="rg">Rings filled <output id="rgO"></output></label><input type="range" id="rg" min="1" max="4" value="1"></div>
+      <div class="seg" id="vw" role="group" aria-label="View"><button data-v="b">Strength</button><button data-v="d">Change from bowl alone</button></div>
+      <p class="say" id="fs" role="status"></p>
+      <div class="read two" id="fr"></div>
+      <p class="small" style="margin:0">Calculated slice through the spin axis. Tap it to move the probe.</p>
+    </div>
+  </div>
+</div>
+
+<section aria-labelledby="mach-h">
+  <h2 id="mach-h">One bowl, one shaft, one motor</h2>
+  <div class="stage" id="machine">
+    <div class="view"><canvas id="c3" role="img" aria-label="3D model of the PrimerCube. Drag to turn it."></canvas></div>
+    <div class="side">
+      <div class="f"><label for="ex">Take it apart <output id="exO"></output></label><input type="range" id="ex" min="0" max="100" value="45"></div>
+      <div class="seg"><button id="cut" aria-pressed="false">Cut in half</button><button id="cas" aria-pressed="true">Case</button><button id="spin" aria-pressed="false">Spin</button></div>
+      <p class="small" style="margin:0">Drag to turn. Tap a part to name it.</p>
+      <p class="say" id="pn" role="status" style="min-height:6em"></p>
+    </div>
+  </div>
+</section>
+
+<section id="rotor" aria-labelledby="rh">
+  <h2 id="rh">The aluminium was never the problem</h2>
+  <p>Swapping the aluminium hub for plastic sounds like the way to a cleaner field. The numbers point at the steel bearings instead.</p>
+  <h3 style="margin:20px 0 10px">Average change to the field in front of the bowl</h3>
+  <div class="rows" id="bars"></div>
+  <div class="cols" style="margin-top:26px">
+    <div><h3>No eddy currents in the hub</h3><p>Moving metal only resists a magnet when the field through it changes. The hub turns with the magnets, so it always sees the same field.</p></div>
+    <div><h3>Plastic would cost more than it saves</h3><p>A plastic shaft slowly sags under the bowl. At 3,600 rpm that sag could use up the whole balance allowance, to remove a 0.002% effect.</p></div>
+  </div>
+</section>
+
+<section id="check" aria-labelledby="ch">
+  <h2 id="ch">Checked against real readings</h2>
+  <p>The design files include AC meter readings around a running cube. An AC meter sees only the part of the field that wobbles as the bowl turns.</p>
+  <div class="stage"><div class="view"><svg id="mv" viewBox="0 0 360 300" role="img" aria-label="Measured and modelled readings against distance"></svg></div>
+  <div class="side">
+    <p><b>One fitted number, 56 readings.</b> If the bowl’s field leans by about 1°, the high-speed readings land within about 17% of the model on average, from 4 inches out to about 3 feet.</p>
+    <p><b>The miss.</b> At 4 inches in front, the meter read 420 mG and the model says about 780. The bowl is only 2.4 inches away there, so sensor size and position matter most.</p>
+    <p class="small">The steady field in the map above is calculated and hasn’t been measured yet.</p>
+  </div></div>
+</section>
+
+<section id="speed" aria-labelledby="sh">
+  <h2 id="sh">What 3,600 rpm does to it</h2>
+  <p>The magnets push each other into their holes, and spinning pushes them in harder. Balance is what limits the speed, not strength.</p>
+  <div class="stage">
+    <div class="side">
+      <div class="f"><label for="rpm">Speed <output id="rpmO"></output></label><input type="range" id="rpm" min="1000" max="4140" step="10" value="3600">
+        <div class="seg" id="rp"><button data-r="1800">1,800</button><button data-r="3350">3,350</button><button data-r="3600">3,600</button><button data-r="4140">4,140</button></div></div>
+      <div class="f"><label for="mb">Bowl</label><select id="mb"></select></div>
+      <div class="f"><label for="mh">Hub and shaft</label><select id="mh"></select></div>
+      <p class="say" id="ss" role="status"></p>
+    </div>
+    <div class="read two" id="sr"></div>
+  </div>
+</section>
+
+<section id="motor" aria-labelledby="mh2">
+  <h2 id="mh2">The motor has room to spare</h2>
+  <p>A Maxon EC 45 flat turns the shaft directly. Its Hall sensors feed a Maxon ESCON controller, which holds the speed and limits the current.</p>
+  <div class="read" id="mr"></div>
+  <div class="view dia" style="margin-top:22px"><svg id="blk" viewBox="0 0 360 196" role="img" aria-label="Supply and speed setting feed the controller, which drives the motor and reads its Hall sensors. The motor turns the bowl."></svg></div>
+</section>
+
+<section id="method" aria-labelledby="meh">
+  <h2 id="meh">How it was calculated</h2>
+  <div class="cols">
+    <div><h3>Magnets</h3><p>Each disc is a stack of exact current loops, placed from the CAD model and summed over all 40.</p></div>
+    <div><h3>Steel</h3><p>Finite elements, with steel that saturates. Halving the grid size barely moved the answer.</p></div>
+    <div><h3>Tests</h3><p>Compared with the formula for a single disc, 40 point dipoles far away, and a magnetised sphere.</p></div>
+    <div><h3>Rotor</h3><p>Forces, stress, bending speed and balance from the drawn dimensions and part volumes.</p></div>
+  </div>
+  <details><summary>Assumptions</summary>
+    <ul class="small">
+      <li>Forty N42 discs, ⅜ × ¼ in, at the supplier’s 13,200 gauss, with north facing into the bowl.</li>
+      <li>Bearing steel is 100 times as permeable as air. Trying 30 to 1,000 moved the result by less than 0.01 of a percentage point.</li>
+      <li>Maxon doesn’t publish the motor’s inside layout, so it’s estimated from its size and 16 poles. The field from its coil current is left out.</li>
+      <li>“In front” means up to 2.4 in from the rim and 1.6 in off the axis.</li>
+      <li>Bowl stress is a spinning ring carrying the magnets, times 3 for the holes. Plastics count at a quarter of their short-term strength, to allow for years of creep.</li>
+      <li>Bending speed assumes rigid bearings. The rubber mount lowers it.</li>
+      <li>Balance allowance is grade G6.3, the usual level for fans. Motor load is estimated from one battery-current reading.</li>
+    </ul></details>
+</section>
+
+<section class="panel" id="credit" aria-labelledby="crh">
+  <h2 id="crh">Credit</h2>
+  <p>The PrimerCube was designed by <b>David LaPoint</b> of the PrimerField Foundation, which released the build files. The analysis, models and pictures here are independent work.</p>
+  <p>A field that drops to zero and flips direction near a bowl of magnets is ordinary physics. The Foundation’s wider ideas, about ion flows, space and health, are its own claims. Nothing here tests or supports them.</p>
+  <p class="small" style="margin:0">Sources: <a href="https://patents.google.com/patent/US8638186B1/en">patent US 8,638,186</a>, <a href="https://www.maxongroup.com/maxon/view/product/200142">Maxon motor 200142</a>, <a href="https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/466023">Maxon ESCON 24/2</a>.</p>
+</section>
+
+<script src="/public/lab/exercise-anatomy/three.min.js"></script>
+<script>// Maths for the page. Also loaded by test.js in node.
+const NX=91,NZ=191,Z0=-80;                       // field maps: x 0..90 mm, z -80..110 mm, 1 mm steps
+function decode(b64){const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+  const q=new Int16Array(u.buffer),o=new Float32Array(q.length);for(let i=0;i<q.length;i++){const a=q[i]/32767*15;o[i]=.01*Math.sinh(a)}return o}
+function addMaps(l){const o=new Float32Array(NX*NZ*2);for(const m of l)for(let i=0;i<o.length;i++)o[i]+=m[i];return o}
+function at(m,x,z){const sg=x<0?-1:1;x=Math.min(Math.abs(x),NX-1.001);z=Math.min(Math.max(z-Z0,0),NZ-1.001);
+  const i=x|0,j=z|0,a=x-i,b=z-j,g=(p,q,c)=>m[(p*NZ+q)*2+c],f=c=>(1-a)*((1-b)*g(i,j,c)+b*g(i,j+1,c))+a*((1-b)*g(i+1,j,c)+b*g(i+1,j+1,c));
+  return [sg*f(0),f(1)]}                          // [across the axis, along the axis] in gauss
+// Rotor numbers from the drawings and STL volumes
+const ROT={mf:.2527,m:.3165,I:1.919e-4,magnet:.003393,rTip:39.67e-3,zcg:20.1,rings:[17.9,24.6,28.6,30.7],seat:[6.0,6.5,5.75,3.95],sin:[.5625,.7714,.8971,.9655],bowlV:63.2e-6,area:338e-6,rm:26e-3};
+// E, creep modulus and strength in MPa; long = share of strength kept for years of steady load
+const MAT={
+ alu:{n:'7075 aluminium',E:71700,Ec:71700,s:500,long:1,rho:2810},
+ pom:{n:'Delrin, machined',E:3100,Ec:1600,s:71,long:.25,rho:1420},
+ pahtcf:{n:'PAHT-CF, printed',E:4200,Ec:2100,s:64,long:.25,rho:1060},
+ pc:{n:'Polycarbonate, printed',E:2300,Ec:1300,s:65.5,long:.25,rho:1200},
+ petgcf:{n:'PETG-CF, printed',E:2500,Ec:1200,s:38,long:.25,rho:1250},
+ pla:{n:'PLA, printed',E:2300,Ec:1000,s:18.4,long:.25,rho:1240}};
+const W=n=>n*Math.PI/30;
+function rotor(rpm,bowl='pom',hub='alu'){const w=W(rpm),b=MAT[bowl],h=MAT[hub],mb=b.rho*ROT.bowlV,mr=mb+40*ROT.magnet;
+  const hoop=mr/(2*Math.PI)*ROT.rm*w*w,avg=hoop/ROT.area/1e6,peak=3*avg;        // x3 for the magnet holes
+  const a=ROT.zcg+10.3,L=17.4,I=Math.PI/64*(12**4-4**4),k=E=>3*E*I/(a*a*(a+L)); // overhung bowl, N/mm
+  const mo=mr+.0271,crit=Math.sqrt(k(h.E)*1e3/mo)*30/Math.PI,sag=mo*9.81/k(h.Ec);
+  const Uok=mo*1e3*6300/w/1e3;                                                   // G6.3, g mm
+  return{w,tip:w*ROT.rTip,fm:ROT.magnet*ROT.rings[3]*1e-3*w*w,g:ROT.rings[3]*1e-3*w*w/9.81,peak,sf:b.s*b.long/peak,crit,sag,sagU:mo*1e3*sag,
+    Uok,clay:Uok/38,shake:Uok*1e-6*w*w,E:.5*ROT.I*w*w,floor:ROT.seat.map((s,i)=>s+ROT.magnet*ROT.rings[i]*1e-3*w*w*ROT.sin[i]),
+    lost:ROT.magnet*28e-3*w*w,dB:[40*Math.log10(rpm/3350),55*Math.log10(rpm/3350)]}}
+const MOT={kn:375,kt:25.4,R:1.16,T0:7};          // T0: total motor torque at 3,350 rpm, mNm, from the battery-current reading
+function motor(rpm){const T=MOT.T0*(.4+.6*rpm/3350),I=T/MOT.kt,V=rpm/MOT.kn+I*MOT.R;return{T,I,V,supply:V/.98,P:T/1e3*W(rpm)}}
+const topSpeed=Vs=>{let n=0;while(motor(n).supply<Vs)n+=5;return n};
+if(typeof module!=='undefined')module.exports={decode,addMaps,at,rotor,motor,topSpeed,MAT,ROT,NX,NZ,Z0};
+</script>
+<script src="/public/lab/primer-cube/maps.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=2*Math.PI;
+const f0=n=>Math.round(n).toLocaleString('en-US'),fx=(n,d)=>n.toFixed(d);
+const press=(box,fn)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',fn(b)));
+
+// ---------- 3D machine (mm, x = spin axis, x=0 at the bowl's mounting pad) ----------
+try{
+const T=THREE,cv=$('c3'),R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,1,3000);
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.localClippingEnabled=true;R.outputEncoding=T.sRGBEncoding;
+S.add(new T.HemisphereLight(0xdfe6ff,0x20242e,.85));const l1=new T.DirectionalLight(0xffffff,.9);l1.position.set(200,300,250);S.add(l1);const l2=new T.DirectionalLight(0x88aaff,.45);l2.position.set(-250,60,-200);S.add(l2);
+const root=new T.Group();S.add(root);const plane=new T.Plane(new T.Vector3(0,0,-1),0),mats=[];
+const mat=(c,o={})=>{const m=new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.1,side:T.DoubleSide},o));mats.push(m);return m};
+const M={delrin:mat(0x2c3242,{roughness:.6}),cover:mat(0x4d6fc4,{transparent:true,opacity:.42,depthWrite:false}),mag:mat(0xdfe3ea,{metalness:.75,roughness:.25}),alu:mat(0xaeb6c6,{metalness:.7,roughness:.35}),steel:mat(0x7f8ba0,{metalness:.85,roughness:.28}),
+ rub:mat(0x1d2028,{roughness:.9}),motor:mat(0xc9ced8,{metalness:.8,roughness:.3}),pcb:mat(0x1f7a55),esc:mat(0x2c9a6c),bat:mat(0x5fd3a6),caseM:mat(0xe9ecf4,{transparent:true,opacity:.16,depthWrite:false}),base:mat(0xd5d9e4,{transparent:true,opacity:.3,depthWrite:false}),flex:mat(0xd28a3a),key:mat(0x8b93a6)};
+const parts=[];
+const part=(name,note,off,meshes,turn)=>{const g=new T.Group();meshes.forEach(m=>{m.userData.p=parts.length;g.add(m)});root.add(g);parts.push({name,note,off,g,turn});return g};
+const lathe=(p,m,n=72)=>{const g=new T.LatheGeometry(p.map(q=>new T.Vector2(q[1],q[0])),n);g.rotateZ(-Math.PI/2);return new T.Mesh(g,m)}; // p: [x, radius]
+const ringM=(x0,x1,r0,r1,m)=>lathe([[x0,r0],[x1,r0],[x1,r1],[x0,r1],[x0,r0]],m);
+const bx=(w,h,d,x,y,z,m)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);return b};
+const arc=(R,xc,a0,a1,n=22)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n;return[xc-R*Math.cos(a),R*Math.sin(a)]});
+// bowl
+{const a=Math.asin(15.8/40),b=Math.asin(11/28.75);
+ const p=[[0,5],[0,15.8],...arc(40,36.815,a,1.52),[36.67,37.3],[36.67,28.75],...arc(28.75,36.67,Math.PI/2,b),[10.11,8],[12.1,8],[12.1,5],[0,5]];
+ part('Bowl','Black Delrin plastic, 3⅛ in across. It already isn’t metal.',30,[lathe(p,M.delrin)],1);
+ const ms=[],g=new T.CylinderGeometry(4.76,4.76,6.35,28);[34.229,50.482,63.785,74.901].forEach((d,k)=>{for(let j=0;j<10;j++){const t=d*Math.PI/180,q=(j*36+(k%2)*18)*Math.PI/180,n=new T.Vector3(-Math.cos(t),Math.sin(t)*Math.cos(q),Math.sin(t)*Math.sin(q)),m=new T.Mesh(g,M.mag);m.position.copy(n).multiplyScalar(31.6).add(new T.Vector3(36.815,0,0));m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),n);ms.push(m)}});
+ part('40 magnets','N42 neodymium discs, ⅜ × ¼ in, in 4 rings of 10. North faces into the bowl.',62,ms,1);
+ const i=Math.asin(11/28.5),c=Math.asin(9/25);part('Magnet cover','Thin Delrin liner that holds the magnets in.',104,[lathe([[10.3,5],[10.3,11],...arc(28.5,36.67,i,Math.PI/2),[36.67,25],...arc(25,36.67,Math.PI/2,c),[13.4,5],[10.3,5]],M.cover)],1);
+ part('Cap and screw','Aluminium cap and M6 stainless screw. They clamp the bowl to the hub.',132,[lathe([[12.2,3],[12.2,5],[13.4,5],[13.4,8],[16.4,6],[16.4,0]],M.alu),ringM(1,16,0,2.9,M.steel)],1)}
+part('Hub and shaft','7075 aluminium. The only aluminium that spins, and the part a plastic one would replace.',0,[lathe([[9.9,2.5],[9.9,5],[0,5],[0,15],[-4.06,15],[-4.06,8.9],[-5.33,8.9],[-5.33,6],[-32.8,6],[-32.8,5.7],[-33.9,5.7],[-33.9,6],[-38.9,6],[-38.9,2],[-18.8,2]],M.alu)],1);
+const brg=(x0,off,n,note)=>{const m=[ringM(x0,x0+10,6,9.1,M.steel),ringM(x0,x0+10,13.4,16,M.steel)];for(let i=0;i<7;i++){const s=new T.Mesh(new T.SphereGeometry(2.95,18,12),M.mag);s.position.set(x0+5,11.2*Math.cos(i*TAU/7),11.2*Math.sin(i*TAU/7));m.push(s)}part(n,note,off,m)};
+const cup=(f,x)=>{const s=f;return lathe([[x,16],[x-s*9.9,16],[x-s*9.9,14],[x-s*13.2,14],[x-s*13.2,18.4],[x-s*1.78,18.4],[x-s*1.78,21.6],[x,21.6],[x,16]],M.alu)};
+brg(-15.33,-26,'Front bearing','SKF 6201, steel. It bends the field more than anything else here.');
+part('Front bearing cup','7075 aluminium. Stands still.',-44,[cup(1,-5.33)]);
+{const s=new T.Shape(),w=35,h=32;s.moveTo(-w,-h);s.lineTo(w,-h);s.lineTo(w,h);s.lineTo(-w,h);s.closePath();const o=new T.Path();o.absarc(0,0,18.5,0,TAU,true);s.holes.push(o);const g=new T.ExtrudeGeometry(s,{depth:35.6,bevelEnabled:false});g.rotateY(Math.PI/2);g.translate(-36.8,0,0);part('Rubber mount','Soft block that holds both bearings and keeps vibration out of the case.',-76,[new T.Mesh(g,M.rub)])}
+part('Rear bearing cup','7075 aluminium, with a wave spring that takes up play.',-112,[cup(-1,-32.77),ringM(-23,-22.4,13.4,17.1,M.steel)]);
+brg(-32.77,-130,'Rear bearing','The same SKF 6201. Too far back to matter much to the field.');
+part('Motor mount','Rubber ring between the motor and the mount.',-152,[ringM(-42.4,-34.2,8,25.4,M.rub)]);
+part('Motor','Maxon EC 45 flat, 30 W. Its shaft is bonded into the hub.',-178,[ringM(-46.1,-42.1,2,21.6,M.motor),ringM(-58.5,-46.7,0,21.45,M.motor),ringM(-42.1,-38.9,2,6,M.motor),ringM(-42,-22,0,2,M.steel),bx(.4,34,12,-46.4,-34,0,M.flex)]);
+const bat=[];for(let i=0;i<4;i++){const c=new T.Mesh(new T.CylinderGeometry(9.2,9.2,65,24),M.bat);c.rotation.x=Math.PI/2;c.position.set(-78+i*19,-70,0);bat.push(c)}
+part('Battery space','The original held four 18650 cells here. A 12 V supply frees it.',-1,bat).userData={y:-46};
+part('Controller board','Goes on the side wall behind the keypad: ESCON module and connectors.',-2,[bx(86,80,1.6,-24,-6,-60,M.pcb),bx(38,26,5,-10,-14,-56,M.esc),bx(8,18,4,-55,8,-57,M.key)]).userData={z:-62};
+const rb=(w,h,d,r)=>{const s=new T.Shape(),a=w/2-r,b=h/2-r;s.absarc(a,b,r,0,Math.PI/2);s.absarc(-a,b,r,Math.PI/2,Math.PI);s.absarc(-a,-b,r,Math.PI,1.5*Math.PI);s.absarc(a,-b,r,1.5*Math.PI,TAU);const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false});g.translate(0,0,-d/2);return g};
+const cas=part('Printed case','A 5½ in cube. The magnets sit just behind the front wall.',-3,[new T.Mesh(rb(139.7,139.7,139.7,16),M.caseM)]);cas.children[0].position.set(-22.45,-14.6,0);cas.userData={y:95};
+const L=parts.map(p=>p.name);
+let ry=-.62,rx=.34,ex=.45,turn=0,on=false,dirty=true,sel=-1,drag=null;
+const say=i=>{sel=i;const p=parts[i];$('pn').innerHTML=p?`<b>${p.name}</b>${p.note}`:'<b>How it fits together</b>The bowl is clamped to a short shaft running in two bearings. The motor sits behind and turns it directly.';mats.forEach(m=>m.emissive&&m.emissive.setHex(0));dirty=true};
+const lay=()=>{parts.forEach(p=>{const u=p.g.userData||{};p.g.position.set(p.off>-4&&p.off<0?0:p.off*ex,(u.y||0)*ex,(u.z||0)*ex)});dirty=true};
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true};
+const draw=()=>{root.rotation.set(rx,ry,0,'XYZ');parts.forEach(p=>{if(p.turn)p.g.rotation.x=turn;const s=p===parts[sel]?1.04:1;p.g.scale.set(s,s,s)});
+ const wide=(262+190*ex)*Math.max(1,1.15/cam.aspect),d=wide/2/Math.tan(cam.fov*Math.PI/360)*.98;cam.position.set(0,0,d);root.position.set(0,6,0);
+ const c=new T.Vector3(-22-22*ex,-14*(1-ex)+8*ex,0).applyEuler(root.rotation);root.position.sub(c);cam.lookAt(0,0,0);
+ plane.setFromNormalAndCoplanarPoint(new T.Vector3(0,0,-1).applyEuler(root.rotation),root.position);R.render(S,cam)};
+const loop=()=>{if(on)turn+=.02,dirty=true;if(dirty&&!document.hidden){dirty=false;draw()}requestAnimationFrame(loop)};
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);ry+=dx*.008;if(e.pointerType==='mouse')rx=Math.max(-1.2,Math.min(1.2,rx+dy*.008));drag.x=e.clientX;drag.y=e.clientY;dirty=true});
+cv.addEventListener('pointercancel',()=>drag=null);
+cv.addEventListener('pointerup',e=>{if(drag&&drag.m<8){const b=cv.getBoundingClientRect(),q=new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),r=new T.Raycaster();r.setFromCamera(q,cam);
+ const cutOn=$('cut').getAttribute('aria-pressed')==='true',h=r.intersectObjects(root.children,true).filter(o=>o.object.parent.visible&&!(cutOn&&plane.distanceToPoint(o.point)<0));const s=h.find(o=>o.object.parent!==cas)||h[0];say(s?s.object.userData.p:-1)}drag=null});
+$('ex').oninput=()=>{ex=+$('ex').value/100;$('exO').textContent=$('ex').value+'%';lay()};
+const tog=(id,fn)=>$(id).onclick=()=>{const v=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',v);fn(v);dirty=true};
+tog('cut',v=>mats.forEach(m=>{m.clippingPlanes=v?[plane]:[];m.needsUpdate=true}));tog('cas',v=>cas.visible=v);tog('spin',v=>on=v);
+const ro3=new ResizeObserver(size);ro3.observe(cv);$('ex').oninput();say(-1);size();loop();
+if(still)$('spin').title='Motion is off until you press this';
+}catch(e){$('c3').parentNode.innerHTML='<p style="padding:20px;margin:0">The 3D view needs WebGL, which this browser has turned off.</p>';console.error(e)}
+
+// ---------- field map ----------
+{const Dm=Object.fromEntries(Object.entries(MAPS).map(([k,v])=>[k,decode(v)])),R4=['ring1','ring2','ring3','ring4'].map(k=>Dm[k]),bowl=addMaps(R4),zero=new Float32Array(bowl.length);
+const built=addMaps([bowl,Dm.d_built,Dm.motor]),cer=addMaps([bowl,Dm.d_ceramic,Dm.motor]);
+const ST=[
+ {k:'mag',n:'Magnets, ring by ring',map:()=>addMaps(R4.slice(0,+$('rg').value)),g:'',t:()=>['Start with one ring','Each ring adds 10 magnets. The field inside the bowl points one way and the field in front of it points the other.']},
+ {k:'bowl',n:'Whole bowl',map:()=>bowl,g:'',t:()=>['All 40 magnets, nothing else','This is the target. The field is strongest at the magnets’ faces, passes through zero just inside the mouth, then fades quickly in front.']},
+ {k:'motor',n:'Motor alone',map:()=>Dm.motor,g:'m',t:()=>['Almost nothing gets out','Its 16 poles alternate and sit inside a steel cup. About 5 G leaks out right beside the cup, and 0.1 G at 0.4 in.']},
+ {k:'alu',n:'Built, aluminium hub',map:()=>built,g:'mbh',t:()=>['The machine as designed','The steel bearings pull some field backward. In front of the bowl the change averages 0.17%. The aluminium adds about 0.002%.']},
+ {k:'pla',n:'Built, plastic hub',map:()=>built,g:'mbp',t:()=>['Plastic hub: no visible difference','The bearings and motor are the same steel as before, so the map is the same. Only the aluminium’s 0.002% goes away.']},
+ {k:'cer',n:'Ceramic bearings',map:()=>cer,g:'mch',t:()=>['Take the bearing steel away','Only the motor’s steel is left. The change in front drops from 0.17% to 0.017%.']}];
+let cur='alu',view='b',pr=[0,62.07];if(!ST.some(s=>s.k===cur))cur='bowl';
+$('st').innerHTML=ST.map(s=>`<button data-k="${s.k}">${s.n}</button>`).join('');
+const cv=$('map'),c=cv.getContext('2d'),stops={b:[[0,10,12,24],[.3,24,48,120],[.55,40,110,210],[.75,95,211,166],[.9,242,193,78],[1,255,244,214]],d:[[0,10,12,18],[.35,50,28,70],[.6,150,50,90],[.82,238,125,98],[1,255,226,160]]},rng={b:[-1,3.5],d:[-3,2]};
+const ramp=(v,s)=>{for(let i=1;i<s.length;i++)if(v<=s[i][0]){const a=s[i-1],b=s[i],t=(v-a[0])/(b[0]-a[0]);return[1,2,3].map(j=>a[j]+(b[j]-a[j])*t)}return s[s.length-1].slice(1)};
+const off=document.createElement('canvas');off.width=NZ;off.height=2*NX-1;
+let base=null,lines=[];
+const trace=m=>{const cell=3,occ=new Set(),key=(x,z)=>((x/cell)|0)*1000+((z+90)/cell|0),out=[];
+ const go=(x,z,s,own)=>{const p=[];for(let i=0;i<420;i++){let b=at(m,x,z),n=Math.hypot(b[0],b[1]);if(n<.02)break;const hx=x+s*b[0]/n*.4,hz=z+s*b[1]/n*.4;b=at(m,Math.max(hx,0),hz);n=Math.hypot(b[0],b[1]);if(n<.02)break;x+=s*b[0]/n*.8;z+=s*b[1]/n*.8;if(x<0||x>89||z<-79||z>109)break;const k=key(x,z);if(occ.has(k)&&!own.has(k))break;own.add(k);p.push([x,z])}return p};
+ const seeds=[];for(let r=0;r<12;r++)for(let z=-76;z<108;z+=7)for(let x=3;x<88;x+=7)if(((x*7+z*3|0)%12+12)%12===r)seeds.push([x,z]);
+ seeds.sort((a,b)=>Math.hypot(a[0]-22,a[1]-20)-Math.hypot(b[0]-22,b[1]-20));
+ for(const[x,z]of seeds){let near=false;for(const d of[-3,0,3])for(const e of[-3,0,3])if(occ.has(key(Math.max(x+d,0),z+e)))near=true;if(near)continue;const own=new Set([key(x,z)]),a=go(x,z,1,own),b=go(x,z,-1,own),l=b.reverse().concat([[x,z]],a);if(l.length>14){out.push(l);own.forEach(k=>occ.add(k))}}
+ return out};
+const calc=()=>{const s=ST.find(s=>s.k===cur);base=s.map();lines=trace(base);const d=cur==='motor'||cur==='mag'?null:cur==='alu'||cur==='pla'?addMaps([Dm.d_built,Dm.motor]):cur==='cer'?addMaps([Dm.d_ceramic,Dm.motor]):zero;
+ if(!d&&view==='d')view='b';const src=view==='d'?d:base,I=c.createImageData(NZ,2*NX-1),[lo,hi]=rng[view];
+ for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){const q=(i*NZ+j)*2,b=Math.hypot(src[q],src[q+1]),v=Math.max(0,Math.min(1,(Math.log10(Math.max(b,1e-9))-lo)/(hi-lo))),k=ramp(v,stops[view]);for(const r of[NX-1-i,NX-1+i]){const p=(r*NZ+j)*4;I.data[p]=k[0];I.data[p+1]=k[1];I.data[p+2]=k[2];I.data[p+3]=255}}
+ off.getContext('2d').putImageData(I,0,0);
+ press($('st'),b=>b.dataset.k===cur);press($('vw'),b=>b.dataset.v===view);$('vw').querySelector('[data-v=d]').disabled=!d;$('rf').hidden=cur!=='mag';$('rgO').textContent=$('rg').value+' of 4';
+ $('sbar').style.background='linear-gradient(90deg,'+stops[view].map(s=>`rgb(${s.slice(1)}) ${s[0]*100}%`).join()+')';$('s0').textContent=view==='b'?'0.1 G':'0.001 G';$('s1').textContent=view==='b'?'3,000 G':'100 G';
+ const t=s.t();$('fs').innerHTML=`<b>${t[0]}</b>${t[1]}`;paint();probe(d)};
+let dNow=null;const G=v=>v<.0005?'under 0.001 G':(v>=100?f0(v):v>=1?fx(v,1):fx(v,3))+' G';
+const probe=d=>{if(d!==undefined)dNow=d;const b=at(base,pr[0],pr[1]),n=Math.hypot(...b),w=pr[1]-36.7;let h=`<div><b>${G(n)}</b>${n>=1?f0(n*6.4516)+' lines per square inch at the probe':'at the probe'}, ${fx(Math.abs(w)/25.4,1)}″ ${w>=0?'in front of':'behind'} the rim${Math.abs(pr[0])>2?', '+fx(Math.abs(pr[0])/25.4,1)+'″ off axis':''}</div>`;
+ if(dNow&&cur!=='bowl'){const e=Math.hypot(...at(dNow,pr[0],pr[1])),bb=Math.hypot(...at(bowl,pr[0],pr[1])),p=e/bb*100;h+=`<div><b>${p<.01?'under 0.01':fx(p,p<1?2:1)}%</b>change from the bowl alone (${G(e)})</div>`}
+ $('fr').innerHTML=h};
+const paint=()=>{const w=cv.clientWidth;if(!w)return;const h=w*(2*NX-1)/NZ,dp=Math.min(devicePixelRatio||1,2);cv.style.height=h+'px';cv.width=w*dp;cv.height=h*dp;const k=w/NZ;c.setTransform(dp,0,0,dp,0,0);c.imageSmoothingEnabled=true;c.drawImage(off,0,0,w,h);
+ const X=z=>(z-Z0+.5)*k,Y=x=>(NX-.5-x)*k;
+ c.lineWidth=1;c.strokeStyle=view==='b'?'rgba(230,236,255,.55)':'rgba(230,236,255,.2)';c.fillStyle=c.strokeStyle;
+ for(const l of lines)for(const s of[1,-1]){c.beginPath();l.forEach((p,i)=>i?c.lineTo(X(p[1]),Y(s*p[0])):c.moveTo(X(p[1]),Y(s*p[0])));c.stroke();const i=l.length>>1,a=l[i-3],b=l[i+3];if(a&&b){const an=Math.atan2(-s*(b[0]-a[0]),b[1]-a[1]),x=X(l[i][1]),y=Y(s*l[i][0]);c.beginPath();c.moveTo(x+5*Math.cos(an),y+5*Math.sin(an));c.lineTo(x+4*Math.cos(an+2.4),y+4*Math.sin(an+2.4));c.lineTo(x+4*Math.cos(an-2.4),y+4*Math.sin(an-2.4));c.fill()}}
+ const g=ST.find(s=>s.k===cur).g,poly=(p,fill,st)=>{for(const s of[1,-1]){c.beginPath();p.forEach((q,i)=>i?c.lineTo(X(q[0]),Y(s*q[1])):c.moveTo(X(q[0]),Y(s*q[1])));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=1.3;c.stroke()}}},rc=(z0,z1,r0,r1,f,s)=>poly([[z0,r0],[z1,r0],[z1,r1],[z0,r1]],f,s);
+ const st='#dfe6ff';
+ if(cur!=='motor'){const A=(R,z,a,b)=>Array.from({length:21},(_,i)=>{const t=a+(b-a)*i/20;return[z-R*Math.cos(t),R*Math.sin(t)]});poly([[0,5],[0,15.8],...A(40,36.8,.406,1.52),[36.7,28.75],...A(28.75,36.7,1.57,.39),[10,5]],null,'rgba(223,230,255,.75)');
+  const n=cur==='mag'?+$('rg').value:4;[34.229,50.482,63.785,74.901].slice(0,n).forEach((d,i)=>{const t=d*Math.PI/180,q=[Math.sin(t),-Math.cos(t)],u=[Math.cos(t),Math.sin(t)],P=(r,s)=>[36.8+r*q[1]+s*u[1],r*q[0]+s*u[0]];poly([P(28.65,-4.76),P(35,-4.76),P(35,4.76),P(28.65,4.76)],i%2?'rgba(223,230,255,.10)':'rgba(223,230,255,.4)',st)})}
+ if(g.includes('m')){rc(-58.5,-46.1,3,21.45,'rgba(150,160,180,.5)',st);rc(-46.1,-42.1,2,21.6,'rgba(150,160,180,.3)',st)}
+ if(g.includes('h')||g.includes('p')){const f=g.includes('p')?'rgba(95,211,166,.45)':'rgba(180,197,255,.35)';poly([[9.9,0],[9.9,5],[0,5],[0,15],[-4,15],[-4,8.9],[-5.3,8.9],[-5.3,6],[-38.9,6],[-38.9,0]],f,g.includes('p')?'#5fd3a6':st)}
+ if(/[bc]/.test(g))for(const z of[-15.33,-32.77]){const f=g.includes('c')?'rgba(255,255,255,.85)':'rgba(110,125,150,.95)';rc(z,z+10,6,9.1,f,st);rc(z,z+10,13.4,16,f,st)}
+ c.font='600 13px Inter,system-ui,sans-serif';c.lineWidth=3;c.strokeStyle='rgba(8,10,16,.85)';c.fillStyle='#fff';const tx=(s,z,x,al='center')=>{c.textAlign=al;c.strokeText(s,X(z),Y(x));c.fillText(s,X(z),Y(x))};
+ if(cur!=='motor')tx('bowl',22,46);if(g.includes('m'))tx('motor',-50,28);if(/[bc]/.test(g))tx('bearings',-19,21);if(cur!=='motor')tx('front',107,-86,'right');
+ const x=X(pr[1]),y=Y(pr[0]);c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(x,y,7,0,TAU);c.moveTo(x-12,y);c.lineTo(x-4,y);c.moveTo(x+4,y);c.lineTo(x+12,y);c.moveTo(x,y-12);c.lineTo(x,y-4);c.moveTo(x,y+4);c.lineTo(x,y+12);c.stroke()};
+$('st').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;calc()}};$('vw').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){view=b.dataset.v;calc()}};$('rg').oninput=calc;
+const mv=e=>{const b=cv.getBoundingClientRect();pr=[NX-.5-(e.clientY-b.top)/b.width*NZ,(e.clientX-b.left)/b.width*NZ+Z0-.5];pr[0]=Math.max(-89,Math.min(89,pr[0]));if(Math.abs(pr[0])<2.5)pr[0]=0;pr[1]=Math.max(-79,Math.min(109,pr[1]));paint();probe()};
+cv.addEventListener('pointerdown',mv);cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.buttons)mv(e)});
+let lw=0;const roM=new ResizeObserver(()=>{if(cv.clientWidth!==lw){lw=cv.clientWidth;paint()}});roM.observe(cv.parentNode);calc()}
+
+// ---------- rotor bars ----------
+$('bars').innerHTML=[['Steel bearings and motor, as designed',.174,'--heat'],['Ceramic bearings instead',.017,'--spike'],['Ceramic bearings, motor 1.6 in further back',.019,'--spike'],['Ceramic bearings, steel shield at the motor',.018,'--spike'],['Aluminium hub, on its own',.002,'--trig'],['Plastic hub, on its own',0,'--trig']]
+ .map(([n,v,k])=>`<div><div class="rl"><span>${n}</span><b>${v?(v===.002?'about 0.002':fx(v,v>.1?2:3))+'%':'0%'}</b></div><div class="bar" style="height:16px"><i style="width:${v/.18*100}%;background:var(${k})"></i></div></div>`).join('');
+
+// ---------- measured ----------
+{const F={"front": [[100, 420.0, 778.7], [200, 35.0, 41.07], [300, 10.0, 9.59], [400, 3.5, 3.65], [500, 1.9, 1.83]], "side": [[100, 185.0, 203.87], [200, 27.0, 30.99], [300, 8.7, 9.56], [400, 3.9, 4.13], [500, 2.2, 2.19], [600, 1.3, 1.36], [700, 1.0, 0.98], [800, 0.85, 0.79], [900, 0.75, 0.7], [1000, 0.65, 0.66]]},x=d=>46+Math.log10(d/100)*290,y=v=>268-(Math.log10(v)+.4)/3.6*250;let s='';
+for(const v of[1,10,100,1000])s+=`<line x1="46" x2="350" y1="${y(v)}" y2="${y(v)}" stroke="#434654"/><text x="40" y="${y(v)+4}" text-anchor="end">${v===1000?'1 G':v}</text>`;
+for(const d of[4,8,12,20,40])s+=`<text x="${x(d*25.4)}" y="288" text-anchor="middle">${d}</text>`;
+const col={front:'#f2c14e',side:'#6ea8fe'};for(const k of['front','side']){s+=`<path d="${F[k].map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[2]).toFixed(1)).join('')}" fill="none" stroke="${col[k]}" stroke-width="2"/>`+F[k].map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="#0b0e14" stroke="${col[k]}" stroke-width="2.5"/>`).join('')}
+s+=`<text x="96" y="${y(620)}" style="fill:${col.front}">In front</text><text x="${x(135)}" y="${y(24)}" text-anchor="end" style="fill:${col.side}">Beside</text><text x="350" y="20" text-anchor="end">Dots: meter, mG. Lines: model</text><text x="54" y="262">inches from the cube’s centre</text>`;$('mv').innerHTML=s}
+
+// ---------- speed ----------
+{const o=k=>Object.keys(MAT).filter(k).map(m=>`<option value="${m}">${MAT[m].n}</option>`).join('');$('mb').innerHTML=o(()=>1);$('mh').innerHTML=o(()=>1);$('mb').value='pom';$('mh').value='alu';
+const go=()=>{const n=+$('rpm').value,b=$('mb').value,h=$('mh').value,r=rotor(n,b,h);$('rpmO').textContent=f0(n)+' rpm';press($('rp'),q=>+q.dataset.r===n);
+ const db=r.dB.map(v=>Math.abs(Math.round(v))).sort((a,b)=>a-b),bad=r.sagU>r.Uok;
+ $('sr').innerHTML=[[f0(r.tip*3.2808)+' ft/s','rim speed'],[fx(r.fm*.22481,1)+' lb','outward force on each outer-ring magnet, '+f0(r.g)+' times its weight'],[fx(r.floor[3]*.22481,1)+' lb','holding that magnet in its hole, glue aside'],[r.sf>50?'over 50×':fx(r.sf,r.sf<10?1:0)+'×','bowl strength in reserve ('+f0(r.peak*145.04)+' psi)'],[f0(Math.round(r.crit/100)*100)+' rpm','first bending speed of the shaft, on rigid bearings'],[(r.sagU/r.Uok*100<5?'under 5':f0(r.sagU/r.Uok*100))+'%','of the balance allowance used if the shaft’s sag sets'],[fx(r.E*.73756,1)+' ft·lb','energy in the rotor, like a 1 lb weight dropped '+fx(r.E*.73756,1)+' ft'],[n===3350?'0 dB':(n<3350?'−':'+')+(db[0]===db[1]?db[0]:db[0]+' to '+db[1])+' dB','rough noise change from 3,350 rpm']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+ const hot=h!=='alu'||b==='pla';$('ss').innerHTML=bad?`<b>${MAT[h].n}: too much sag</b>If the bend sets, it uses up all of the balance allowance at this speed.`:n>3600?'<b>Spin-test speed</b>15% above 3,600 rpm, for proving the rotor behind a guard.':hot?'<b>Strong enough, less stable</b>Heat and creep change plastic over time, so balance drifts.':n<=1800?'<b>Quiet and easy</b>Large margins everywhere.':n<=3350?'<b>Within the original limit</b>The designer capped it at 3,350 rpm.':'<b>Past the original limit</b>Strength is fine. Balance has to be much finer.';
+ };
+for(const i of['rpm','mb','mh'])$(i).oninput=go;$('rp').onclick=e=>{const q=e.target.closest('button');if(q){$('rpm').value=q.dataset.r;go()}};go()}
+
+// ---------- motor ----------
+$('mr').innerHTML=[[fx(motor(3600).supply,1)+' V','lowest supply that reaches 3,600 rpm'],[f0(topSpeed(12))+' rpm','top speed on 12 V, as loaded here'],['about 1 oz·in','torque needed at 3,350 rpm, including the motor’s own drag'],['8 oz·in','torque it can give all day']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+
+// ---------- control ----------
+{const B=(x,y,w,h,t,u='',c='#6ea8fe')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#1c1f26" stroke="${c}"/><text x="${x+w/2}" y="${y+(u?h/2-2:h/2+5)}" text-anchor="middle" style="fill:#e6e6ec;font-weight:600;stroke:none">${t}</text>${u?`<text x="${x+w/2}" y="${y+h/2+15}" text-anchor="middle" style="stroke:none">${u}</text>`:''}`,
+ A=(d,c='#9a9db0',m=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="2" ${m?'marker-end="url(#ar)"':''}/>`;
+$('blk').innerHTML='<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#c3c6d6"/></marker></defs>'
+ +A('M96 44H122')+A('M96 114C112 114 106 78 122 78')+A('M230 46H256','#f2c14e')+A('M256 76H232','#5fd3a6')+A('M302 92V126')
+ +B(10,18,86,52,'Supply','12 V','#f2c14e')+B(10,88,86,52,'Speed','set point')+B(124,18,106,84,'ESCON 24/2','speed control','#6ea8fe')+B(258,24,88,66,'Motor','EC 45 flat','#5fd3a6')+B(258,128,88,52,'Bowl','40 magnets','#c9a4f5')
+ +'<text x="244" y="14" text-anchor="middle" style="fill:#f2c14e">3 phases</text><text x="244" y="118" text-anchor="middle" style="fill:#5fd3a6">Halls</text>'}
+}
+
+</script>
+</div>{% endraw %}
