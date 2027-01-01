@@ -6,6 +6,9 @@ const POSTS = [38, 121, 212], POST_Z = 144;
 const DOOR = { x: 226, w: 44, d: 47 };          // kerbed step at the basement door
 const WALK = { cx: 3, cz: 39, r0: 43, r1: 86 }, CURB = { z: 81, len: 44, w: 8 };
 const PAVER = 2.375, CHIP = 1, STONE = 6;       // layers, top to bottom
+// The site is set out below from the door end. Seen facing the house it runs the other way, so it is drawn through
+// flip(). The paver pattern is not flipped: it turns the way it was laid.
+const flip = x => PW - x, flipAll = pts => pts.map(([x, z]) => [flip(x), z]);
 const FALL = .25 / 12;                          // a quarter inch per foot, away from the house
 const COL = { port: "#8d8f93", terra: "#a99a90", old: "#8a7068" };
 
@@ -93,21 +96,23 @@ function build(scene) {
   // base layers, pulled apart
   const at = (y0, y1, m) => layers.add(slabY(outline(0), y0, y1, m)); at(-PAVER - 9 - CHIP, -PAVER - 9, chip); at(-PAVER - 19 - STONE, -PAVER - 19, base); at(-PAVER - 38, -PAVER - 34, earth);
   lawn.add(box(-160, -8, 0, 330, -5.5, 250, grass), box(x, -8, -d, 330, -5.5, 0, grass), box(-160, -8, -50, -10, -5.5, 0, grass));
+  for (const g of [walk, deck, house, lawn]) { g.scale.x = -1; g.position.x = PW; }
   const show = (...on) => () => [pave, walk, deck, house, layers, lawn].forEach(g => { g.visible = on.includes(g); });
   return { "Patio": show(pave, walk, house, lawn), "With the deck": show(pave, walk, house, lawn, deck), "Layers": show(pave, layers) };
 }
-const at = [110, 0, 70];
+const at = [160, 0, 70];
 viewer(document.getElementById("model"), { size: 240, build, views: {
-  "Corner": { at, from: [.55, .8, 1], zoom: 1.12 }, "Above": { at, from: [0, 1, .02] }, "Walkway": { at: [-10, 0, 75], from: [-1, .9, .9], zoom: .7 }, "Low": { at, from: [-.35, .22, 1] } } });
+  "Corner": { at, from: [-.55, .8, 1], zoom: 1.12 }, "Above": { at, from: [0, 1, .02] }, "Walkway": { at: [280, 0, 75], from: [1, .9, .9], zoom: .7 }, "Low": { at, from: [.35, .22, 1] } } });
 
 /* ---------- drawings ---------- */
 const PALE = "#eceae4", LIGHT = { port: "#cfd4da", terra: "#e6dbd1", old: "#cbb3aa" };
 const $ = id => document.getElementById(id), stone = s => poly(s.p.map(q => q.map(n => +n.toFixed(1))), LIGHT[s.k], 'stroke-width=".5"');
-sheet($("plan"), [-132, -96, 444, 304], ({ text, dim }) => {
-  let o = poly([[-10, 0], [-10, -76], [312, -76], [312, -DOOR.d], [DOOR.x, -DOOR.d], [DOOR.x, 0]], PALE) + text(108, -38, "House");
-  o += stones.map(stone).join("") + rect(-CURB.w, CURB.z, CURB.w, CURB.len, "#dcdad4") + rect(DOOR.x, -DOOR.d, DOOR.w, DOOR.d, "#dcdad4") + rect(DOOR.x + 8, -DOOR.d + 8, DOOR.w - 16, DOOR.d - 16, PALE);
-  for (const x of POSTS) o += `<circle cx="${x}" cy="${POST_Z}" r="5.5" fill="#fff" stroke="#1f2a30"/>`;
-  return o + dim(PW, PD, 0, PD, -26) + dim(PW, 0, PW, PD, -24) + dim(WALK.cx - WALK.r1, 0, WALK.cx - WALK.r0, 0, -18) + dim(DOOR.x + DOOR.w, -DOOR.d, DOOR.x + DOOR.w, 0, -24);
+sheet($("plan"), [-42, -96, 444, 304], ({ text, dim }) => {
+  const box2 = (x, z, w, h, fill) => rect(flip(x + w), z, w, h, fill);
+  let o = poly(flipAll([[-10, 0], [-10, -76], [312, -76], [312, -DOOR.d], [DOOR.x, -DOOR.d], [DOOR.x, 0]]), PALE) + text(flip(108), -38, "House");
+  o += stones.map(s => stone(s.up ? { ...s, p: flipAll(s.p) } : s)).join("") + box2(-CURB.w, CURB.z, CURB.w, CURB.len, "#dcdad4") + box2(DOOR.x, -DOOR.d, DOOR.w, DOOR.d, "#dcdad4") + box2(DOOR.x + 8, -DOOR.d + 8, DOOR.w - 16, DOOR.d - 16, PALE);
+  for (const x of POSTS) o += `<circle cx="${flip(x)}" cy="${POST_Z}" r="5.5" fill="#fff" stroke="#1f2a30"/>`;
+  return o + dim(PW, PD, 0, PD, -26) + dim(0, PD, 0, 0, -24) + dim(flip(WALK.cx - WALK.r0), 0, flip(WALK.cx - WALK.r1), 0, -18) + dim(0, 0, 0, -DOOR.d, -24, DOOR.d + '"');
 });
 sheet($("unit"), [-9, -9, 42, 42], ({ text, dim }) => UNIT.map(([k, x, z, w, h]) => rect(x, z, w, h, LIGHT[k]) + text(x + w / 2, z + h / 2, w * h === 32 ? "4×8" : w * h === 64 ? "8×8" : "12×8", w * h === 32 && h > w ? `transform="rotate(-90 ${x + w / 2} ${z + h / 2})"` : "")).join("") + dim(24, 24, 0, 24, -4.5) + dim(0, 24, 0, 0, -4.5));
 // Section: heights drawn four times as tall as lengths, so the layers and the fall can be seen
