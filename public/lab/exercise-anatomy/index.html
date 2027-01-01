@@ -66,7 +66,9 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
 @media(min-width:760px){.embed aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:40px;padding:22px 24px}.embed aside h2,.embed footer,.embed #loads{grid-column:1/-1}.embed #tab{grid-column:1/-1;justify-self:start}.embed #loads .rows{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.embed #loads .ask{max-width:420px}.embed #movers{grid-column:1;grid-row:3/span 3}.embed aside>h3{margin-top:0}.embed #movers h3:first-child{margin-top:0}.embed #side{justify-self:start}.embed #lines{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:start;margin-top:8px}}
 /* Inside an app (?app): the movement is chosen there, and this page scrolls by itself. */
 .app,.app body{overflow:auto}.app nav{display:none}.app #stage{height:min(105vw,62vh)}
-</style><script>for (const k of ["embed", "app"]) if (new URLSearchParams(location.search).has(k)) document.documentElement.classList.add("embed", k);</script></head><body>
+</style><script>for (const k of ["embed", "app"]) if (new URLSearchParams(location.search).has(k)) document.documentElement.classList.add("embed", k);
+/* As a picture (?figure): always see-through with muscles and lines lit, whatever was last chosen on the full page. */
+if (new URLSearchParams(location.search).has("figure")) document.documentElement.dataset.look = "glass";</script></head><body>
 <main>
  <nav><h1>Exercise anatomy</h1><label><span hidden>Movement</span><select id="pick" aria-label="Movement"></select></label>
   <input type="search" id="find" placeholder="Search movements" aria-label="Search movements"><div id="list"></div></nav>
@@ -289,7 +291,8 @@ function makePoser(body) {
       }
     }
     // A ring in each hand, its handle at `at` (left; mirrored). `turn`: 0 palms forward in a hang, 90 palms facing each other in a support.
-    function rings({ at, turn, elbow }) {
+    function rings({ at, turn, elbow, wheel }) {
+      if (wheel) B.wheel = true;                                                  // the handles of an ab wheel, which stands on the floor
       const p = along(at, u), a = num(turn, u) * Math.PI / 180;
       for (const s of ["l", "r"]) B["short." + s] = reach(s, V(side[s].m * p[0], p[1], p[2]), GRIP(s), along(elbow, u), grasp(V(-Math.cos(a), 0, side[s].m * Math.sin(a)), 0));
     }
@@ -497,7 +500,7 @@ function makeLoads(pose) {
     return out; };
   /** Is he balanced? His centre of mass `c` (bar and all), the outline [[x, z]] round everything that rests on the floor, and how far `p` [x, z] (else the spot under `c`) lies outside it, in metres: below 0 is inside, null in the air. */
   function balance(B, L = {}, body = 80, kg = 0) {
-    const c = middle(weights(B, L, body, kg)), on = TOUCH(B).map(([b, v, r]) => ({ p: v ? B.at(b, ...v) : B[b].p, r })).filter(q => q.p.y - q.r < .03).map(q => [q.p.x, q.p.z]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const c = middle(weights(B, L, body, kg)), on = TOUCH(B).map(([b, v, r]) => ({ p: v ? B.at(b, ...v) : B[b].p, r })).filter(q => q.p.y - q.r < .03).concat(B.wheel ? ["l", "r"].map(s => ({ p: B.grip(s) })) : []).map(q => [q.p.x, q.p.z]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     const turn = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = pts => { const h = []; for (const p of pts) { while (h.length > 1 && turn(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); } h.pop(); return h; };
     const hull = on.length > 2 ? [...half(on), ...half([...on].reverse())] : on;
     const outside = ([x, z]) => { if (!hull.length) return null; let near = Infinity, inside = hull.length > 2;
@@ -583,7 +586,7 @@ function makeLoads(pose) {
   let clips = D.clips;
   if (!clips) try { const got = await fetch("demos.json", { cache: "no-cache" }); if (!got.ok) throw 0; clips = (await got.json()).clips; } catch { wait.textContent = "The movements didn't load. Check your connection and reload."; return; }
   if (!window.THREE || !THREE.OrbitControls) { wait.textContent = "The 3D library didn't load. Check your connection and reload."; return; }
-  const store = { get: k => { try { return localStorage.getItem("anat-" + k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem("anat-" + k, v); } catch {} } };
+  const store = new URLSearchParams(location.search).has("figure") ? { get: k => k === "mode" ? "both" : null, set() {} } : { get: k => { try { return localStorage.getItem("anat-" + k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem("anat-" + k, v); } catch {} } };
 
   // ---------------------------------------------------------------- body
   let buf;
@@ -847,6 +850,41 @@ function makeLoads(pose) {
     bench(p, B, end) { const t = end.at("T6", 0, end.joint.T6.y, -.13), m = box(1.1, .09, .4, dark); m.position.set(0, t.y - .05, t.z - .17); props.add(m); for (const x of [-.45, .45]) { const l = box(.05, t.y - .09, .3, steel); l.position.set(x, (t.y - .09) / 2, m.position.z); props.add(l); } },
     // A stability ball on the floor; `z` is where it has rolled to through the movement.
     ball(p) { const m = new THREE.Mesh(new THREE.SphereGeometry(p.r, 48, 32), steel); props.add(m); follow.push((B, u) => { const k = u * (p.z.length - 1), i = Math.min(p.z.length - 2, Math.floor(k)); m.position.set(0, p.r, p.z[i] + (p.z[i + 1] - p.z[i]) * (k - i)); }); },
+    // An ab wheel: two tyres on one axle, a handle each side. It turns as far as it has rolled.
+    abwheel({ r, grip: out = .105 }) {
+      const g = new THREE.Group(); g.add(rod(.008, .15 + 2 * out, steel)); let z0;
+      for (const m of [-1, 1]) {
+        const tyre = new THREE.Mesh(new THREE.TorusGeometry(r - .012, .012, 16, 64).rotateY(Math.PI / 2), dark), hub = rod(.022, .016, plate), grip = rod(.015, 2 * out - .095, foam); tyre.position.x = hub.position.x = m * .018; grip.position.x = m * (out + .003); g.add(tyre, hub, grip);
+        for (let i = 0; i < 5; i++) { const s = box(.01, r - .03, .014, plate), a = i * Math.PI * .4; s.position.set(m * .018, Math.cos(a) * r * .5, Math.sin(a) * r * .5); s.rotation.x = a; g.add(s); }
+      }
+      props.add(g); follow.push(B => { g.position.copy(palm(B, "l")).add(palm(B, "r")).multiplyScalar(.5); z0 ??= g.position.z; g.rotation.x = (g.position.z - z0) / r; });
+    },
+    // A wooden block on the floor; its near face is at `z`, where the ab wheel stops.
+    block({ z }) { const m = box(.30, .12, .16, plate); m.position.set(0, .06, z + .08); m.castShadow = true; props.add(m); },
+    // A cable machine behind him or in front, its pulley at `z`. A strap 13 inches long joins the cable to the ab wheel: one loop
+    // round each handle, beside the tyre, and a D-ring between them. The weights move half as far as the wheel rolls.
+    pulley({ z, y }, B, end) {
+      const wheel = B => palm(B, "l").add(palm(B, "r")).multiplyScalar(.5).z, first = wheel(B), near = Math.min(Math.abs(z - first), Math.abs(z - wheel(end))), d = Math.sign(z - first), back = z + d * .16;
+      const put = (m, x, yy, zz) => { m.position.set(x, yy, zz); m.userData.loose = true; m.castShadow = true; props.add(m); return m; };
+      put(box(.5, .05, .5, steel), 0, .025, back).userData.loose = false; for (const x of [-.2, .2]) put(box(.05, 1.7, .05, steel), x, .9, back); put(box(.46, .06, .07, steel), 0, 1.76, back);
+      for (const x of [-.03, .03]) put(box(.01, .12, .2, dark), x, y, z + d * .05); const sheave = put(rod(.045, .016, plate), 0, y - .045, z);
+      const stack = new THREE.Group(); for (let i = 0; i < 6; i++) { const w = box(.28, .036, .11, dark); w.position.y = .09 + i * .04; stack.add(w); } stack.userData.loose = true; props.add(stack);
+      const cable = put(rod(.003, 1, steel), 0, y, z), up = put(rod(.003, 1, steel), 0, 1, back); cable.rotation.y = Math.PI / 2; up.rotation.z = Math.PI / 2;
+      // The strap, along the cable from the axle: each side goes out to its handle, round it and back, as one flat band.
+      const strap = new THREE.Group(), web = (path, w, t) => {
+        const P = path.map(p => v3(...p)), pos = [], idx = [];
+        P.forEach((p, i) => { const go = P[Math.min(P.length - 1, i + 1)].clone().sub(P[Math.max(0, i - 1)]), n = v3(0, go.z, -go.y).normalize(); for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) pos.push(p.x + a * w / 2, p.y + n.y * b * t / 2, p.z + n.z * b * t / 2); });
+        for (let i = 0; i < P.length - 1; i++) for (let k = 0; k < 4; k++) { const a = 4 * i + k, b = 4 * i + (k + 1) % 4; idx.push(a, b, a + 4, b, b + 4, a + 4); }
+        const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+        const m = new THREE.Mesh(g, dark); m.castShadow = true; strap.add(m);
+      };
+      for (const m of [-1, 1]) {
+        const leaf = s => Array.from({ length: 13 }, (_, i) => { const k = i / 12, far = Math.max(0, (k - .42) / .58), e = far * far * (3 - 2 * far); return [m * (.057 * (1 - e) + .001 * e), s * (.0185 * (1 - k) + .0025 * k), .255 * k]; });
+        web([...leaf(1).reverse(), ...Array.from({ length: 11 }, (_, i) => { const a = Math.PI * (i + 1) / 12; return [m * .057, .0185 * Math.cos(a), -.0185 * Math.sin(a)]; }), ...leaf(-1)], .032, .003);
+      }
+      web([[0, 0, .235], [0, 0, .30]], .036, .011); const ring = new THREE.Mesh(new THREE.TorusGeometry(.02, .0035, 12, 40).rotateX(Math.PI / 2), steel); ring.position.z = .314; strap.add(ring); strap.scale.z = d; props.add(strap);
+      follow.push(B => { const w = wheel(B), from = w + d * .333, L = Math.abs(z - from), rise = (Math.abs(z - w) - near) / 2, top = .31 + rise; strap.position.set(0, y, w); cable.scale.x = L; cable.position.z = (z + from) / 2; stack.position.set(0, rise, back); sheave.rotation.x = (w - first) / .045; up.scale.x = 1.73 - top; up.position.y = (1.73 + top) / 2; });
+    },
     // A short towel or rod held tight between the hands.
     towel(p) { const m = rod(.012, 1, plate); props.add(m); follow.push(B => { const a = palm(B, "l"), d = palm(B, "r").sub(a), L = d.length(); m.scale.x = L + .1; m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(X, d.divideScalar(L)); }); },
     // A flat bench he sits astride, running out in front of him between the legs.
@@ -1143,6 +1181,7 @@ function makeLoads(pose) {
     for (const u of c.once || c.cycle ? [...Array(17).keys()].map(i => i / 16) : [0, .25, .5, .75, 1]) {
       const P = pose(c.clip, u, opts(c)); for (const f of follow) f(P, u); props.updateMatrixWorld(true);
       for (const b of body.rig) corners(box_.makeEmpty().expandByPoint(P[b].p), b === "head" ? .13 : .06);
+      for (const b of ["T6", "T10", "L3", "pelvis"]) corners(box_.makeEmpty().expandByPoint(v3(0, 0, .11).applyQuaternion(P[b].q).add(P[b].p)), .05);      // the chest and belly, well in front of the spine
       for (const m of props.children) if (!m.userData.loose) m.traverse(x => { if (x.isMesh) corners(box_.setFromObject(x), 0); });
     }
     const s = bb.getBoundingSphere(new THREE.Sphere()); frame = { c: s.center, r: s.radius * .9, points }; U.mid.value.copy(s.center);
