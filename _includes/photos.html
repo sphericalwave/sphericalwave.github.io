@@ -1,0 +1,13 @@
+{% comment %} Photo essay grid. photos: list from the post's front matter; dir: folder holding
+<file>-900.jpg and <file>-2000.jpg. Each item: file, size, alt, optional caption / position / fit.
+Sizes: wide = full row, half / pair = two per row, tall = half width beside two stacked halves,
+port / square = three per row. Caption only what the picture can't say itself. {% endcomment %}
+<div class="sw-photos">
+{% for p in include.photos %}{% assign base = include.dir | append: p.file | relative_url %}
+  <figure class="sw-photos__{{ p.size }}">
+    <a href="{{ base }}-2000.jpg"><img src="{{ base }}-900.jpg" srcset="{{ base }}-900.jpg 900w, {{ base }}-2000.jpg 2000w" sizes="{% if p.size == 'wide' %}(min-width: 1200px) 1000px, 100vw{% else %}(min-width: 1200px) 500px, (min-width: 600px) 50vw, 100vw{% endif %}" alt="{{ p.alt }}" loading="lazy"{% if p.position %} style="object-position: {{ p.position }}"{% elsif p.fit %} style="object-fit: {{ p.fit }}; background: #fff"{% endif %}></a>
+    {% if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}
+  </figure>
+{% endfor %}
+</div>
+{% include lightbox.html %}

@@ -171,6 +171,7 @@
   .sw-photos__wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
   .sw-photos__tall { grid-row: span 2; aspect-ratio: auto; }
   .sw-photos__tall a { position: absolute; inset: 0; }
+  .sw-photos__pair { aspect-ratio: 9 / 8; }
   .sw-photos__port { grid-column: span 2; aspect-ratio: 3 / 4; }
   .sw-photos__square { grid-column: span 2; aspect-ratio: 1; }
 
