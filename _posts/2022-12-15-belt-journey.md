@@ -76,7 +76,7 @@ Purple belt was a good time. Jiu-jitsu gets fun at this point. I changed gyms, c
 
 ## Brown belt
 
-TJ and Alex promoted me to brown in December 2022. It felt great to be bumped up. I was super happy all day, and that night was the gym's Christmas party. I'm not sure where to go with my jiu-jitsu right now. I've watched the Danaher scrolls quite a bit, so I'll keep picking away at it: reviewing and training. Time does its thing. The journey is the reward.
+TJ and Alex promoted me to brown. It felt great to be bumped up. I was super happy all day, and that night was the gym's Christmas party. I'm not sure where to go with my jiu-jitsu right now. I've watched the Danaher scrolls quite a bit, so I'll keep picking away at it: reviewing and training. Time does its thing. The journey is the reward.
 
 <div class="sw-note__gallery">
   <figure><img src="/public/jits/brown/brown2.jpeg" alt="Training photo" loading="lazy"></figure>

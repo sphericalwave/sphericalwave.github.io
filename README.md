@@ -70,7 +70,7 @@ bundle exec jekyll serve --livereload --drafts
 | `_layouts/` | Page templates (`default`, `page`, `post`, `tag_page`) |
 | `_includes/` | Reusable partials (navbar, footer, head, cards, etc.) |
 | `_sass/` | SCSS partials, imported by `styles.scss` |
-| `public/` | Static assets — images, icons, resume PDF |
+| `public/` | Static assets — images and icons |
 | `_config.yml` | Jekyll configuration |
 | `index.md` | Home page |
 

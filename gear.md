@@ -65,9 +65,9 @@ description: "Gear I think is cool — O2Trainer, Reviv, SISU, Kingz, BC Kimonos
       <a class="sw-home__pick-media" href="https://dogvibe.com/" target="_blank" rel="sponsored noopener noreferrer">
         <img src="/public/gear/dogvibe.jpg" alt="DogVibe remote, speaker, collar unit, and clip" width="1400" height="732" loading="lazy">
       </a>
-      <span class="sw-home__label">Dogs · Kickstarter Sept 29</span>
+      <span class="sw-home__label">Dogs · Kickstarter</span>
       <h3>DogVibe</h3>
-      <p class="mb-3">A training language, not a shock collar sold as a personality. Vibration, recall, leash manners — so the dog can actually be off-leash. Launching September 29.</p>
+      <p class="mb-3">A training language, not a shock collar sold as a personality. Vibration, recall, leash manners — so the dog can actually be off-leash.</p>
       <a href="https://dogvibe.com/" class="sw-home__btn sw-home__btn--ghost" target="_blank" rel="sponsored noopener noreferrer">See DogVibe</a>
     </article>
 
