@@ -1,7 +1,8 @@
 {% comment %} Photo essay grid. photos: list from the post's front matter; dir: folder holding
 <file>-900.jpg and <file>-2000.jpg. Each item: file, size, alt, optional caption / position / fit.
 Sizes: wide = full row, half / pair = two per row, tall = half width beside two stacked halves,
-port / square = three per row. Caption only what the picture can't say itself. {% endcomment %}
+port / square = three per row. Caption only what the picture can't say itself.
+more=true: another grid follows on the same page, so leave the photo viewer to the last one. {% endcomment %}
 <div class="sw-photos">
 {% for p in include.photos %}{% assign base = include.dir | append: p.file | relative_url %}
   <figure class="sw-photos__{{ p.size }}">
@@ -10,4 +11,4 @@ port / square = three per row. Caption only what the picture can't say itself. {
   </figure>
 {% endfor %}
 </div>
-{% include lightbox.html %}
+{% unless include.more %}{% include lightbox.html %}{% endunless %}

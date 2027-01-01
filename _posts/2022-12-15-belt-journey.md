@@ -4,92 +4,92 @@ permalink: /notes/belt-journey/
 published: true
 thumb: /public/lab/belt-journey.jpg
 description: "Four belts of jiu-jitsu, from getting dominated at white to wondering where to go next at brown, with the photos from each."
-image: /public/jits/brown/brown_belt.jpeg
+image: /public/jits/web/brown-brown-2000.jpg
 tags:
   - Jiu-jitsu
+# sizes and options: _includes/photos.html
+white:
+  - { file: white-fitplus-group, size: half, alt: "Two rows of training partners in front of a red padded wall and a shelf of trophies" }
+  - { file: white-in-house-tournament, size: half, alt: "Students in gis watching from the edge of a boxing ring", caption: "In-house tournament" }
+  - { file: white-promotion-wagney, size: wide, position: "50% 60%", alt: "About thirty people in gis lined up under the Nova União and Fit Plus banners" }
+  - { file: white-whitebelt, size: pair, alt: "Well-worn white belt with four stripes, held over grass" }
+  - { file: white-promo-to-blue, size: pair, alt: "Instructor tying a blue belt on a student while three others kneel beside them", caption: "Promotion to blue" }
+blue:
+  - { file: blue-bluebelt, size: pair, alt: "Brand new blue belt with Japanese characters, held over grass" }
+  - { file: blue-backstep-rob, size: pair, alt: "Passing an open guard beside the boxing ring", caption: "Backstepping DLR guard" }
+  - { file: blue-igor, size: wide, position: "50% 75%", alt: "Large seminar group on a red mat, hands making a U", caption: "Igor seminar" }
+  - { file: blue-jitsmas, size: square, alt: "Three training partners sitting on a red mat", caption: "Merry Jitsmas!" }
+  - { file: blue-laundry, size: square, alt: "Gis, rash guards and a blue belt hung up to dry", caption: "Laundry, lots of laundry" }
+  - { file: blue-gear, size: square, alt: "Shelves with gis, a blue belt, a notebook and a gym bag" }
+  - { file: blue-promotions, size: half, alt: "Seven people in gis with new belts, arms around each other", caption: "Well-deserved promotions" }
+  - { file: blue-no-gi, size: half, alt: "Line of people in no-gi clothes along the edge of the mat" }
+  - { file: blue-gold-medal, size: wide, position: "50% 60%", alt: "Aaron on the mat with a gold medal, between second and third place", caption: "Gold medal!" }
+  - { file: blue-stoked-gold, size: pair, alt: "Mirror selfie wearing a gold medal" }
+  - { file: blue-trying-to-be-cool, size: pair, alt: "Aaron crouching in the snow in a gi and sunglasses", caption: "Trying to be cool" }
+  - { file: blue-renzo, size: pair, alt: "Renzo showing a move while a circle of people in gis watches", caption: "Renzo" }
+  - { file: blue-tj-renzo, size: pair, alt: "TJ and Renzo talking to a seated seminar crowd", caption: "TJ and Renzo" }
+  - { file: blue-jiujitsu-rogue7-aaron-1, size: half, position: "50% 30%", alt: "Referee raising Aaron's hand after a match" }
+  - { file: blue-jiujitsu-closed-guard-v-alex, size: half, alt: "Two pairs sparring on a wide red mat", caption: "Wolverine unconcerned" }
+  - { file: blue-blue-belt-worn, size: pair, alt: "Faded blue belt with two stripes, held over grass" }
+  - { file: blue-blue-belt-complete, size: pair, alt: "Rolled blue belt with four stripes" }
+purple:
+  - { file: purple-purple2, size: pair, alt: "Aaron in a black gi beside the gym stairs", caption: "Selfie before class the night I was promoted" }
+  - { file: purple-purple-5, size: pair, alt: "Nine people in gis in front of the ring", caption: "Thank you, Master Scott MacLean!" }
+  - { file: purple-purple3, size: square, alt: "Worn blue belt beside a new purple belt and a notebook on the grass", caption: "Blue belt looking haggard" }
+  - { file: purple-purple4, size: square, alt: "Master Chris and Aaron leaning on the ring, purple belt in hand", caption: "Master Chris!" }
+  - { file: purple-fresh-purple, size: square, alt: "New purple belt still in its paper wrap" }
+  - { file: purple-purple-4, size: pair, alt: "Purple belt with one stripe on a red mat" }
+  - { file: purple-purple, size: pair, alt: "Three teammates at a tournament, two with medals", caption: "Last tournament at FitPlus" }
+  - { file: purple-luc-graeme, size: square, alt: "Two training partners in chairs with a German shepherd in front", caption: "Graeme and Luc" }
+  - { file: purple-rob-chris, size: square, alt: "Two training partners resting against a red wall", caption: "Iron Rob and Master Chris" }
+  - { file: purple-mj-darcy, size: square, alt: "Three people posing and laughing on the mat", caption: "MJ, Jett and Darcy" }
+  - { file: purple-richard, size: pair, alt: "Three people in white gis sitting on the mat", caption: "King Richard, Tim and Graeme" }
+  - { file: purple-iron-rob, size: pair, alt: "Iron Rob standing in an open white gi", caption: "Iron Rob" }
+  - { file: purple-no-gi-matt, size: tall, alt: "Aaron and Matt outside, showing off their rash guards", caption: "Matt and I looking cool" }
+  - { file: purple-cam-flip, size: half, alt: "One person flipping another across a blue mat", caption: "Cam flipping a brave white belt" }
+  - { file: purple-purple-2, size: half, alt: "Training partners stretching on a blue mat beside a dog", caption: "TJ, Jake, Brad, Kyle and Barnes" }
+  - { file: purple-purple-2-b, size: pair, position: "50% 0%", alt: "Two purple belts with medals on a podium", caption: "A-aron and Big 'Ron" }
+  - { file: purple-purple-b, size: pair, position: "50% 0%", alt: "Four teammates with medals in a gymnasium", caption: "Grants purples, double silver!" }
+  - { file: purple-stripe, size: half, alt: "Knotted purple belt with its stripes showing" }
+  - { file: purple-purple-4-b, size: half, alt: "Group in gis kneeling in two rows at Grants", caption: "Wes' brown belt" }
+  - { file: purple-purple-3, size: wide, alt: "Three rows of seminar students under the Grants logo", caption: "Leo seminar" }
+brown:
+  - { file: brown-brown2, size: pair, alt: "Aaron wearing a new brown belt, TJ and Alex on either side" }
+  - { file: brown-brown-belt, size: pair, alt: "Brown belt with a black bar, held over a blue mat" }
+  - { file: brown-brown3, size: wide, alt: "Gym group photo, with a small dog at the end of the front row", caption: "Can you spot Alfred?" }
+  - { file: brown-brown-2, size: pair, alt: "Brown gi laid out with an orange belt and a purple belt on top" }
+  - { file: brown-img-9334, size: pair, alt: "Rolled brown belt tied with a white ribbon, dog looking up at it" }
+  - { file: brown-forzac-2, size: square, alt: "Instructor showing a leg lock while students watch" }
+  - { file: brown-forzac-3, size: square, alt: "Long row of students sitting along the mat" }
+  - { file: brown-forzac-4, size: square, alt: "Students leaning in to see a grip on the far side of the mat" }
+  - { file: brown-brown-3, size: pair, alt: "Aaron sitting on the mat, looking at his dog" }
+  - { file: brown-yesgi, size: pair, alt: "Aaron and a training partner on the mat after class" }
+  - { file: brown-brown-promos-1, size: half, alt: "Five training partners in gis, arms around each other" }
+  - { file: brown-brown-promos-3, size: half, position: "50% 15%", alt: "Five training partners in front of the Grants logo" }
 ---
 
-Four belts, one note: what each one felt like at the time, and the people who were there.
+Four belts, and the people who were there.
 
 ## White belt
 
-White belt was tough. There's so much to learn. Rolling live is super intense. My fingers would get sore, I'd usually get dominated by more advanced people, and I'd be beat to pieces the next day. But somehow it was super fun, and I got to know a bunch of people who are friends today.
+Beat to pieces the next day, but somehow it was super fun.
 
-<div class="sw-note__gallery">
-  <figure><img src="/public/jits/white/fitplus_group.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/white/in_house_tournament.jpeg" alt="In-house tournament" loading="lazy"><figcaption>In-house tournament</figcaption></figure>
-  <figure><img src="/public/jits/white/promo_to_blue.JPG" alt="Promotion to blue" loading="lazy"><figcaption>Promotion to blue</figcaption></figure>
-  <figure><img src="/public/jits/white/promotion_wagney.JPG" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/white/whitebelt.JPG" alt="Training photo" loading="lazy"></figure>
-</div>
+{% include photos.html photos=page.white dir="/public/jits/web/" more=true %}
 
 ## Blue belt
 
-Blue belt was when I really started to figure out jiu-jitsu. The main reason was an instructional series, BJJ Formula, that gave an overview of the whole game in a concise, concept-based way. I also won a tournament, and that was a really great feeling.
+When I really started to figure out jiu-jitsu.
 
-<div class="sw-note__gallery">
-  <figure><img src="/public/jits/blue/BlueBelt.jpg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/blue/backstep_rob.JPG" alt="Backstepping DLR guard" loading="lazy"><figcaption>Backstepping DLR guard</figcaption></figure>
-  <figure><img src="/public/jits/blue/igor.JPG" alt="Igor seminar" loading="lazy"><figcaption>Igor seminar</figcaption></figure>
-  <figure><img src="/public/jits/blue/jitsmas.JPG" alt="Merry Jitsmas!" loading="lazy"><figcaption>Merry Jitsmas!</figcaption></figure>
-  <figure><img src="/public/jits/blue/laundry.JPG" alt="Laundry, lots of laundry" loading="lazy"><figcaption>Laundry, lots of laundry</figcaption></figure>
-  <figure><img src="/public/jits/blue/promotions.JPG" alt="Well-deserved promotions" loading="lazy"><figcaption>Well-deserved promotions</figcaption></figure>
-  <figure><img src="/public/jits/blue/gold_medal.JPG" alt="Gold medal!" loading="lazy"><figcaption>Gold medal!</figcaption></figure>
-  <figure><img src="/public/jits/blue/gear.JPG" alt="Gear" loading="lazy"><figcaption>Gear</figcaption></figure>
-  <figure><img src="/public/jits/blue/Renzo.JPG" alt="Renzo" loading="lazy"><figcaption>Renzo</figcaption></figure>
-  <figure><img src="/public/jits/blue/TJ_Renzo.JPG" alt="TJ and Renzo" loading="lazy"><figcaption>TJ and Renzo</figcaption></figure>
-  <figure><img src="/public/jits/blue/no_gi.JPG" alt="No-gi" loading="lazy"><figcaption>No-gi</figcaption></figure>
-  <figure><img src="/public/jits/blue/trying_to_be_cool.JPG" alt="Trying to be cool" loading="lazy"><figcaption>Trying to be cool</figcaption></figure>
-  <figure><img src="/public/jits/blue/stoked_gold.JPG" alt="Happy" loading="lazy"><figcaption>Happy</figcaption></figure>
-  <figure><img src="/public/jits/blue/Jiujitsu_Rogue7_Aaron_1.jpg" alt="Tournaments!" loading="lazy"><figcaption>Tournaments!</figcaption></figure>
-  <figure><img src="/public/jits/blue/Jiujitsu%20-%20Closed%20Guard%20v%20Alex.jpg" alt="Wolverine unconcerned" loading="lazy"><figcaption>Wolverine unconcerned</figcaption></figure>
-  <figure><img src="/public/jits/blue/blue_belt_worn.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/blue/blue_belt_complete.jpeg" alt="Blue belt, completed" loading="lazy"><figcaption>Blue belt, completed</figcaption></figure>
-</div>
+{% include photos.html photos=page.blue dir="/public/jits/web/" more=true %}
 
 ## Purple belt
 
-Purple belt was a good time. Jiu-jitsu gets fun at this point. I changed gyms, competed a few times and watched a lot of instructionals. I finally started getting good at the mount, and by the end I was really good defensively. I completely abandoned gi grips, and I take plenty of flak for it.
+Jiu-jitsu gets fun at this point.
 
-<div class="sw-note__gallery">
-  <figure><img src="/public/jits/purple/purple2.JPG" alt="Selfie before class the night I was promoted" loading="lazy"><figcaption>Selfie before class the night I was promoted</figcaption></figure>
-  <figure><img src="/public/jits/purple/purple_5.jpeg" alt="Thank you, Master Scott MacLean!" loading="lazy"><figcaption>Thank you, Master Scott MacLean!</figcaption></figure>
-  <figure><img src="/public/jits/purple/purple3.jpeg" alt="Blue belt looking haggard" loading="lazy"><figcaption>Blue belt looking haggard</figcaption></figure>
-  <figure><img src="/public/jits/purple/purple4.jpeg" alt="Master Chris!" loading="lazy"><figcaption>Master Chris!</figcaption></figure>
-  <figure><img src="/public/jits/purple/fresh_purple.jpg" alt="Fresh purple" loading="lazy"><figcaption>Fresh purple</figcaption></figure>
-  <figure><img src="/public/jits/purple/purple_4.jpeg" alt="First stripe" loading="lazy"><figcaption>First stripe</figcaption></figure>
-  <figure><img src="/public/jits/purple/purple.jpeg" alt="Last tournament at FitPlus" loading="lazy"><figcaption>Last tournament at FitPlus</figcaption></figure>
-  <figure><img src="/public/jits/purple/luc_graeme.jpeg" alt="Graeme and Luc" loading="lazy"><figcaption>Graeme and Luc</figcaption></figure>
-  <figure><img src="/public/jits/purple/rob_chris.JPG" alt="Iron Rob and Master Chris" loading="lazy"><figcaption>Iron Rob and Master Chris</figcaption></figure>
-  <figure><img src="/public/jits/purple/mj_darcy.JPG" alt="MJ, Jett and Darcy" loading="lazy"><figcaption>MJ, Jett and Darcy</figcaption></figure>
-  <figure><img src="/public/jits/purple/richard.JPG" alt="King Richard, Tim and Graeme" loading="lazy"><figcaption>King Richard, Tim and Graeme</figcaption></figure>
-  <figure><img src="/public/jits/purple/iron_rob.jpeg" alt="Iron Rob" loading="lazy"><figcaption>Iron Rob</figcaption></figure>
-  <figure><img src="/public/jits/purple/no_gi_matt.JPG" alt="Matt and I looking cool" loading="lazy"><figcaption>Matt and I looking cool</figcaption></figure>
-  <figure><img src="/public/jits/purple/cam_flip.jpeg" alt="Cam flipping a brave white belt" loading="lazy"><figcaption>Cam flipping a brave white belt</figcaption></figure>
-  <figure><img src="/public/jits/purple/purple_2.jpg" alt="A-aron and Big 'Ron" loading="lazy"><figcaption>A-aron and Big 'Ron</figcaption></figure>
-  <figure><img src="/public/jits/purple/stripe.jpeg" alt="Third stripe" loading="lazy"><figcaption>Third stripe</figcaption></figure>
-  <figure><img src="/public/jits/purple/purple.jpg" alt="Grants purples, double silver!" loading="lazy"><figcaption>Grants purples, double silver!</figcaption></figure>
-  <figure><img src="/public/jits/purple/purple_2.jpeg" alt="TJ, Jake, Brad, Kyle and Barnes" loading="lazy"><figcaption>TJ, Jake, Brad, Kyle and Barnes</figcaption></figure>
-  <figure><img src="/public/jits/purple/purple_3.jpg" alt="Leo seminar" loading="lazy"><figcaption>Leo seminar</figcaption></figure>
-  <figure><img src="/public/jits/purple/purple_4.jpg" alt="Wes' brown belt" loading="lazy"><figcaption>Wes' brown belt</figcaption></figure>
-</div>
+{% include photos.html photos=page.purple dir="/public/jits/web/" more=true %}
 
 ## Brown belt
 
-TJ and Alex promoted me to brown. It felt great to be bumped up. I was super happy all day, and that night was the gym's Christmas party. I'm not sure where to go with my jiu-jitsu right now. I've watched the Danaher scrolls quite a bit, so I'll keep picking away at it: reviewing and training. Time does its thing. The journey is the reward.
+TJ and Alex promoted me. The journey is the reward.
 
-<div class="sw-note__gallery">
-  <figure><img src="/public/jits/brown/brown2.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/brown_belt.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/brown3.jpeg" alt="Can you spot Alfred?" loading="lazy"><figcaption>Can you spot Alfred?</figcaption></figure>
-  <figure><img src="/public/jits/brown/brown_2.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/brown.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/forzac_2.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/forzac_3.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/forzac_4.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/IMG_9334.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/yesgi.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/brown_3.jpeg" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/brown_promos_1.png" alt="Training photo" loading="lazy"></figure>
-  <figure><img src="/public/jits/brown/brown_promos_3.png" alt="Training photo" loading="lazy"></figure>
-</div>
+{% include photos.html photos=page.brown dir="/public/jits/web/" %}
