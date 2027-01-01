@@ -78,6 +78,15 @@
     if (el) { e.preventDefault(); openShot(el); }
   });
 
+  // Photo essays (.sw-photos): each picture links to its large file
+  document.querySelectorAll(".sw-photos a").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      show({ src: a.href, alt: a.querySelector("img").alt }, null, a.parentNode.querySelector("figcaption"));
+    });
+  });
+
   box.querySelector(".sw-lightbox__close").addEventListener("click", function () { box.close(); });
   // Tap outside the picture (on the backdrop) closes it.
   box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
