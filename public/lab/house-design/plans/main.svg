@@ -101,20 +101,97 @@
 <path d="M964.0 836.0L964.0 720" stroke="#9aa7ad" stroke-width="1.5" fill="none" />
 <path d="M434.0 836.0L964.0 836.0" stroke="#9aa7ad" stroke-width="1.5" fill="none" />
 <text x="699.0" y="798.0" font-size="14" font-weight="400" fill="#5d6b72" text-anchor="middle" >Front porch</text>
+<path d="M567.0 285.0L573.0 279.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M567.0 295.0L573.0 301.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M557.0 285.0L551.0 279.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M557.0 295.0L551.0 301.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="562.0" cy="290.0" r="7.5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M841.0 271.0L847.0 265.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M841.0 281.0L847.0 287.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M831.0 271.0L825.0 265.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M831.0 281.0L825.0 287.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="836.0" cy="276.0" r="7.5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M573.0 561.0L579.0 555.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M573.0 571.0L579.0 577.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M563.0 561.0L557.0 555.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M563.0 571.0L557.0 577.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="568.0" cy="566.0" r="7.5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M235.0 425.0L241.0 419.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M235.0 435.0L241.0 441.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M225.0 425.0L219.0 419.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M225.0 435.0L219.0 441.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="230.0" cy="430.0" r="7.5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M351.0 483.0L357.0 477.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M351.0 493.0L357.0 499.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M341.0 483.0L335.0 477.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M341.0 493.0L335.0 499.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="346.0" cy="488.0" r="7.5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<circle cx="480" cy="179.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M478.0 187.4L478.0 170.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M482.0 187.4L482.0 170.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="490.0" cy="179.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M488.0 187.4L488.0 170.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M492.0 187.4L492.0 170.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="668.0" cy="179.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M666.0 187.4L666.0 170.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M670.0 187.4L670.0 170.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="678.0" cy="179.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M676.0 187.4L676.0 170.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M680.0 187.4L680.0 170.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="420.0" cy="244.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M411.6 246.0L428.4 246.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M411.6 242.0L428.4 242.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="420.0" cy="234.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M411.6 236.0L428.4 236.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M411.6 232.0L428.4 232.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="735.2" cy="196.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M726.8 198.0L743.6 198.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M726.8 194.0L743.6 194.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="941.0" cy="200" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M932.6 202.0L949.4 202.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M932.6 198.0L949.4 198.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="941.0" cy="376.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M932.6 378.0L949.4 378.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M932.6 374.0L949.4 374.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="766.0" cy="388.8" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M764.0 397.2L764.0 380.4" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M768.0 397.2L768.0 380.4" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="132.0" cy="97.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M130.0 105.4L130.0 88.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M134.0 105.4L134.0 88.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="310.0" cy="97.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M308.0 105.4L308.0 88.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M312.0 105.4L312.0 88.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="152.0" cy="340.8" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M150.0 349.2L150.0 332.4" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M154.0 349.2L154.0 332.4" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="332.0" cy="340.8" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M330.0 349.2L330.0 332.4" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M334.0 349.2L334.0 332.4" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M465.0 1016.0L471.0 1010.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M465.0 1026.0L471.0 1032.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M455.0 1016.0L449.0 1010.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M455.0 1026.0L449.0 1032.0" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<circle cx="460" cy="1021.0" r="7.5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<text x="498.0" y="1025.0" font-size="12" font-weight="400" fill="#5d6b72" text-anchor="middle" >Light</text>
+<circle cx="560" cy="1021.0" r="5" fill="#ffffff" stroke="#c62f12" stroke-width="1.5"/>
+<path d="M558.0 1029.4L558.0 1012.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<path d="M562.0 1029.4L562.0 1012.6" stroke="#c62f12" stroke-width="1.5" fill="none" />
+<text x="612.0" y="1025.0" font-size="12" font-weight="400" fill="#5d6b72" text-anchor="middle" >Receptacle</text>
 <text x="800.0" y="551.5" font-size="14" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Living room</text>
 <text x="800.0" y="568.5" font-size="13" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">15 × 15</text>
-<text x="838.0" y="279.5" font-size="14" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Dining room</text>
-<text x="838.0" y="296.5" font-size="13" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">11 × 11½</text>
-<text x="564.5" y="279.5" font-size="14" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Kitchen</text>
-<text x="564.5" y="296.5" font-size="13" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">15½ × 11½</text>
-<text x="577.0" y="551.5" font-size="11" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Front entrance</text>
-<text x="577.0" y="568.5" font-size="10" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">6½ × 15</text>
+<text x="838.0" y="299.5" font-size="14" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Dining room</text>
+<text x="838.0" y="316.5" font-size="13" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">11 × 11½</text>
+<text x="564.5" y="313.5" font-size="14" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Kitchen</text>
+<text x="564.5" y="330.5" font-size="13" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">15½ × 11½</text>
+<text x="577.0" y="589.5" font-size="11" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Front entrance</text>
+<text x="577.0" y="606.5" font-size="10" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">6½ × 15</text>
 <text x="242.5" y="214.5" font-size="14" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Family room</text>
 <text x="242.5" y="231.5" font-size="13" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">16 × 13</text>
-<text x="193.0" y="446.5" font-size="14" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Back porch</text>
-<text x="193.0" y="463.5" font-size="13" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">11 × 9½</text>
-<text x="357.5" y="497.0" font-size="11" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Bathroom 3</text>
-<text x="357.5" y="514.0" font-size="10" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">4½ × 4</text>
+<text x="193.0" y="453.5" font-size="14" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Back porch</text>
+<text x="193.0" y="470.5" font-size="13" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">11 × 9½</text>
+<text x="357.5" y="511.5" font-size="11" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Bathroom 3</text>
+<text x="357.5" y="528.5" font-size="10" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">4½ × 4</text>
 <text x="251.0" y="733.5" font-size="14" font-weight="600" fill="#1f2a30" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Garage</text>
 <text x="251.0" y="750.5" font-size="13" font-weight="400" fill="#5d6b72" text-anchor="middle" stroke="#ffffff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">17 × 18½</text>
 <path d="M68.0 972.0L964.0 972.0" stroke="#5d6b72" stroke-width="1" fill="none" />
