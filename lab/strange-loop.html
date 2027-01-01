@@ -1,0 +1,391 @@
+---
+layout: page
+title: "Does a Self Start With a Simple Rule?"
+permalink: /lab/strange-loop/
+image: /public/lab/strange-loop.jpg
+description: "Point a camera at its own screen, grow patterns from one rule, watch a law appear in a gas and cut up a hologram. An idea about information, computation and consciousness."
+---
+
+<div class="sw-home sw-math">
+  <section class="sw-home__hero sw-enter" style="margin-bottom:18px">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Ideas</span>
+    </span>
+    <h1 class="sw-home__title">Does a self start with a simple rule?</h1>
+    <p class="sw-home__lead" style="margin-bottom:0">This acts like a camera filming its own screen. Each picture holds a smaller, blurrier picture of itself. Maybe “I” is something like that: a model of the world that has to include the modeler.</p>
+  </section>
+</div>
+
+{% raw %}
+<style>
+.loop{--bg:#111318;--low:#0c0e12;--soft:#1e2024;--line:#b4c5ff24;--ink:#e2e2e8;--dim:#c3c6d6;--mute:#9a9db0;--acc:#b4c5ff;--fill:#1e56d0;--blue:#6ea8fe;--gold:#f4bf75;
+--disp:'Sora','Avenir Next',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color:var(--dim);font:16px/1.6 var(--body)}
+.loop *{box-sizing:border-box;min-width:0}
+.loop h2,.loop h3{font-family:var(--disp);color:var(--ink);line-height:1.15;margin:0 0 12px;text-wrap:balance;letter-spacing:0}
+.loop h2{font-size:clamp(25px,4vw,36px);font-weight:600}.loop h3{font-size:18px;font-weight:500;line-height:1.3;margin:0 0 6px}
+.loop p{color:inherit;font:inherit;margin:0 0 12px;max-width:66ch}.loop a{color:var(--acc)}.loop b{color:var(--ink);font-weight:600}
+.loop .small{font-size:14.5px;color:var(--mute)}
+.loop section{margin:72px 0 0}
+.loop canvas{display:block;width:100%;border-radius:10px;background:var(--low)}
+.loop figure{margin:0}.loop figcaption{font-size:15px;line-height:1.45;margin-top:8px;color:var(--dim);text-align:left}
+.loop button{font:500 15px/1.2 var(--body)!important;min-height:46px;padding:8px 14px;margin:0;color:var(--ink)!important;background:var(--soft)!important;border:1px solid #b4c5ff40!important;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.loop button[aria-pressed=true]{background:var(--fill)!important;border-color:var(--blue)!important;color:#fff!important}
+.loop :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.loop .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.loop .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 28px;align-items:end;margin:14px 0}
+.loop label{display:block;font-size:15px;color:var(--ink)}
+.loop input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--blue);cursor:pointer}
+.loop input[type=text]{width:9em;height:46px;padding:0 12px;margin-left:8px;font:500 18px var(--mono);color:var(--ink);background:var(--low);border:1px solid #b4c5ff40;border-radius:8px}
+.loop output{color:var(--gold);font:500 15px var(--mono)}
+.loop .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:20px 0}
+.loop #cam{aspect-ratio:16/9;touch-action:pan-y;cursor:crosshair}
+.loop .bits{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px 16px;align-items:center;margin:20px 0}
+.loop .bits svg{display:block;width:100%;height:42px}
+.loop .dna{display:flex;font:600 clamp(11px,2.6vw,20px) var(--mono)}.loop .dna span{flex:1;text-align:center}
+.loop .rule{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:14px 0}
+.loop .rule button{display:grid;justify-items:center;gap:6px;padding:10px 4px}
+.loop .rule i{display:inline-block;width:13px;height:13px;margin:0 1px;border:1px solid var(--mute);border-radius:2px}.loop .rule i.on{background:var(--gold);border-color:var(--gold)}
+.loop .rule span{white-space:nowrap;line-height:0}
+.loop .ring{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin:32px 0 0;padding:0}
+.loop .ring li{position:relative;margin:0;padding:14px;background:var(--soft);border-radius:10px;font-size:15px;line-height:1.4}
+.loop .ring b{display:block;font:500 16px var(--disp)}
+.loop .ring li+li::before{content:"→";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:18px}
+.loop .back{position:relative;margin:0 9% 24px;padding:20px 14px 12px;border:2px solid var(--gold);border-top:0;border-radius:0 0 14px 14px;text-align:center;color:var(--ink);max-width:none}
+.loop .back::before{content:"";position:absolute;left:-7px;top:-2px;border:6px solid transparent;border-bottom:9px solid var(--gold);border-top:0}
+.loop .steps{display:grid;gap:14px;margin:20px 0}
+.loop .steps div{padding:14px 16px;background:linear-gradient(#1e56d066,#1e56d066) 0/var(--w) 100% no-repeat var(--soft);border-radius:10px}
+.loop .steps b{display:block;font:500 17px var(--disp)}
+.loop .holds{display:grid;gap:22px;margin:20px 0}
+.loop .holds div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 24px}.loop .holds p{margin:0}
+.loop .holds span{display:block;color:var(--gold);font-size:15px}
+.loop .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}.loop .two div{padding:20px;background:var(--soft);border-radius:10px}.loop .two p{margin:0}
+.loop .end{font:500 clamp(22px,3.6vw,32px)/1.3 var(--disp);color:var(--ink);max-width:26em;text-wrap:balance;margin:36px 0 12px}
+.loop summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--ink)}.loop details li{margin:0 0 8px;font-size:15px}
+@media(max-width:700px){.loop section{margin-top:56px}
+.loop .ring{grid-template-columns:1fr}.loop .ring li+li::before{content:"↓";left:50%;top:-25px;transform:translateX(-50%)}
+.loop .back{margin:0 5% 24px}
+.loop .rule{grid-template-columns:repeat(4,minmax(0,1fr))}
+.loop .three{gap:12px}.loop .three.holo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.loop .three figcaption{font-size:14px}
+.loop .bits{grid-template-columns:1fr;gap:4px}.loop .bits>:nth-child(even){margin-bottom:12px}
+.loop .holds div,.loop .two{grid-template-columns:1fr}}
+</style>
+
+<div class="loop">
+  <canvas id="cam" role="img" aria-label="Video feedback: a screen showing itself, over and over, twisting into the distance"></canvas>
+  <div class="ctl">
+    <label for="size">Size of the copy <output id="sizeO"></output><input type="range" id="size" min="50" max="94" value="86"></label>
+    <label for="tilt">Tilt of the camera <output id="tiltO"></output><input type="range" id="tilt" min="-20" max="20" value="7"></label>
+    <div class="row" style="margin:0"><button id="pause" aria-pressed="false">Pause</button></div>
+  </div>
+  <p>Move your finger or mouse over the picture to shine a light, and watch it echo inward. <b id="deep"></b></p>
+  <p class="small">This page is speculation built on real parts. The demos are computed as you watch. How they connect to consciousness is an idea, and the end of the page says where it’s weak.</p>
+
+  <section>
+    <h2>Information isn’t electricity</h2>
+    <p>It’s tempting to stack them: electricity, then information above it, then consciousness above that. But electricity is only one way to carry a message. Type a word and the same bits turn up in four different materials.</p>
+    <div class="row"><label for="word">Your word<input type="text" id="word" value="self" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+    <div class="bits" id="bits"></div>
+    <p>So information is a pattern that can move between materials. It still has to live in something, and it has a physical price: erasing one bit at 20 °C gives off at least 0.0000000000000000000028 joules of heat. That’s Landauer’s limit, and it has been tested in the lab.</p>
+  </section>
+
+  <section>
+    <h2>Simple rules make patterns nobody put there</h2>
+    <p>Stephen Wolfram suggests going lower still, with computation at the bottom and physics growing out of it. This is the flavor of it. Each row of cells is worked out from the row above by one small rule. Tap a rule box to flip its answer.</p>
+    <div class="row" id="presets"><button data-r="30">Rule 30</button><button data-r="90">Rule 90</button><button data-r="110">Rule 110</button><output id="ruleO" aria-live="polite"></output></div>
+    <div class="rule" id="rule"></div>
+    <canvas id="ca" role="img" aria-label="Pattern grown from the chosen rule, starting with one filled cell"></canvas>
+    <p style="margin-top:12px" id="ruleSay"></p>
+
+    <h3 style="margin-top:36px">The same shape from three unrelated recipes</h3>
+    <div class="three">
+      <figure><canvas id="t1" role="img" aria-label="Triangle pattern from Rule 90"></canvas><figcaption><b>Compare neighbors.</b> Fill a cell if exactly one of the two above it, left and right, is filled.</figcaption></figure>
+      <figure><canvas id="t2" role="img" aria-label="Triangle pattern from random jumps"></canvas><figcaption><b>Jump at random.</b> Pick a corner, go halfway there, leave a dot. Repeat.</figcaption></figure>
+      <figure><canvas id="t3" role="img" aria-label="Triangle pattern from cutting"></canvas><figcaption><b>Cut holes.</b> Remove the middle of a triangle, then the middle of each one left.</figcaption></figure>
+    </div>
+    <p>Rupert Sheldrake’s morphic resonance says forms recur because nature remembers them. These three recipes share no memory and know nothing of each other. The shape recurs because the math keeps leading to it.</p>
+  </section>
+
+  <section>
+    <h2>Laws appear when you stop tracking everything</h2>
+    <p>Here are 500 particles released from the left side. Look at them as three different observers would.</p>
+    <div class="row" id="views"><button data-v="0" aria-pressed="true">Every particle</button><button data-v="1" aria-pressed="false">A coarse grid</button><button data-v="2" aria-pressed="false">One number</button><button id="again">Release again</button></div>
+    <canvas id="gas" style="aspect-ratio:2/1" role="img" aria-label="Particles in a box, seen at the chosen level of detail"></canvas>
+    <p style="margin-top:12px" id="gasSay" aria-live="polite"></p>
+    <p>Wolfram argues that observers like us can’t follow every step of the universe’s computation, and that we feel ourselves persist along one thread of time. In his view, those two limits are why we find the laws of physics we do. So a mind isn’t the top of the ladder. It’s a narrow slice of something that computes far more, and the ladder becomes a loop.</p>
+    <ol class="ring">
+      <li><b>Computation</b>Simple rules, applied over and over</li>
+      <li><b>Physics</b>Space, time and particles as large-scale patterns</li>
+      <li><b>Electricity</b>One of those patterns, good at carrying signals</li>
+      <li><b>Information</b>Signals in a brain that stand for something</li>
+      <li><b>Observer</b>A system that keeps a small summary</li>
+    </ol>
+    <p class="back">The observer’s limits shape which physics it sees</p>
+  </section>
+
+  <section>
+    <h2>What a hard drive is missing</h2>
+    <p>A hard drive holds plenty of information, and few people think it feels anything. Douglas Hofstadter’s answer is the strange loop: a mind models the world, and the model has the mind in it.</p>
+    <div class="steps">
+      <div style="--w:25%"><b>A hard drive</b>Stores information</div>
+      <div style="--w:50%"><b>A thermostat</b>Reacts to information</div>
+      <div style="--w:75%"><b>A robot with a map</b>Models the world around it</div>
+      <div style="--w:100%"><b>You</b>Model the world, with yourself in it, doing the modeling</div>
+    </div>
+    <p>A finite system can’t hold a full copy of itself plus everything else. The copy has to lose detail, just as the screens at the top blur and shrink to nothing. On this view, “me” is a summary.</p>
+    <p>The loop may be needed, but it probably isn’t enough. Plenty of software can inspect itself.</p>
+  </section>
+
+  <section>
+    <h2>Cut up a hologram and each piece keeps the whole picture</h2>
+    <p>Cut a photo and you lose what was on the missing part. A hologram spreads every point of the scene across the whole plate, so a small piece still shows all of it, with less detail and more grain.</p>
+    <div class="ctl"><label for="cut">Width of the piece you keep <output id="cutO"></output><input type="range" id="cut" min="12" max="100" value="45"></label></div>
+    <div class="three holo">
+      <figure><canvas id="h1" role="img" aria-label="A piece of a photo of an eye"></canvas><figcaption><b>Piece of the photo</b></figcaption></figure>
+      <figure><canvas id="h3" role="img" aria-label="The whole eye, rebuilt from a piece of the hologram"></canvas><figcaption><b>What the hologram piece shows</b></figcaption></figure>
+      <figure><canvas id="h2" role="img" aria-label="A piece of the hologram plate, which looks like noise"></canvas><figcaption><b>Piece of the hologram</b> as it looks up close</figcaption></figure>
+    </div>
+    <p>Physics has a different holographic idea: the most information a region can hold grows with its surface area, not its volume. That came from studying black holes. It hints that information is basic and space may not be. It doesn’t say your brain is a hologram.</p>
+  </section>
+
+  <section>
+    <h2>How well each part holds up</h2>
+    <div class="holds">
+      <div><h3>Self-reference<span>Strong link</span></h3><p>It’s proven that programs can work with their own description. That a self is such a loop is a serious idea, and nobody has shown it.</p></div>
+      <div><h3>Holograms<span>Partial link</span></h3><p>The surface-area limit is well supported in theory. The best worked-out example is a universe shaped differently from ours.</p></div>
+      <div><h3>Wolfram’s physics<span>Open</span></h3><p>It hasn’t yet made a confirmed prediction that sets it apart from standard physics. “Everything is computation” is empty if nothing could ever count against it.</p></div>
+      <div><h3>Morphic resonance<span>Weak link</span></h3><p>It has no accepted mechanism and no reliably repeated evidence. Genes, growth, learning and shared math explain the usual examples.</p></div>
+      <div><h3>The feeling itself<span>Unsolved</span></h3><p>None of this explains why any computation should feel like something from the inside.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>If your pattern ran on silicon, would it be you?</h2>
+    <div class="two">
+      <div><h3>If yes</h3><p>Consciousness is a pattern, like the word you typed. It can move between materials, and the ladder holds to the top.</p></div>
+      <div><h3>If no</h3><p>The material matters. Integrated information theory leans this way: a perfect simulation of a brain on an ordinary computer might feel nothing.</p></div>
+    </div>
+    <p class="end">Maybe consciousness is what compression feels like when the thing being compressed includes the compressor.</p>
+    <details><summary>Sources</summary><ul>
+      <li>Stephen Wolfram, <a href="https://writings.stephenwolfram.com/2021/03/what-is-consciousness-some-new-perspectives-from-our-physics-project/">What Is Consciousness?</a> and <a href="https://writings.stephenwolfram.com/2023/12/observer-theory/">Observer Theory</a></li>
+      <li>Matthew Cook, <a href="https://www.complex-systems.com/abstracts/v15_i01_a01/">Universality in Elementary Cellular Automata</a> (Rule 110)</li>
+      <li>Bérut and others, <a href="https://www.nature.com/articles/nature10872">Experimental verification of Landauer’s principle</a></li>
+      <li>Douglas Hofstadter, <a href="https://en.wikipedia.org/wiki/I_Am_a_Strange_Loop">I Am a Strange Loop</a></li>
+      <li><a href="https://plato.stanford.edu/entries/recursive-functions/">Recursive functions</a>, Stanford Encyclopedia of Philosophy (programs and their own descriptions)</li>
+      <li>Gerard ’t Hooft, <a href="https://arxiv.org/abs/gr-qc/9310026">Dimensional Reduction in Quantum Gravity</a>, and Juan Maldacena, <a href="https://arxiv.org/abs/hep-th/9711200">The Large N Limit</a> (the holographic principle)</li>
+      <li>Tononi and others, <a href="https://www.nature.com/articles/nrn.2016.44">Integrated information theory</a></li>
+      <li>Rupert Sheldrake, <a href="https://www.sheldrake.org/research/morphic-resonance">Morphic resonance</a>, in his own words</li>
+    </ul></details>
+  </section>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GOLD = [244, 191, 117], BLUE = [110, 168, 254], LOW = [12, 14, 18];
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)), rgb = c => `rgb(${c})`;
+const press = (box, b) => box.querySelectorAll('[aria-pressed]').forEach(x => x.setAttribute('aria-pressed', x === b));
+// run step() each frame, but only while the canvas is on screen
+const loop = (el, step) => {
+  let on = false, id = 0;
+  const tick = () => { id = 0; if (on) { step(); id = requestAnimationFrame(tick); } };
+  new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; if (on && !id) id = requestAnimationFrame(tick); }).observe(el);
+};
+
+/* 1. the camera filming its own screen: every frame draws the last frame inside itself */
+{
+  const c = $('cam'), W = c.width = 1280, H = c.height = 720, g = c.getContext('2d');
+  const last = document.createElement('canvas'); last.width = W; last.height = H; const lg = last.getContext('2d');
+  let t = 0, paused = still, light = null;
+  const frame = () => {
+    const s = $('size').value / 100, a = $('tilt').value * Math.PI / 180;
+    t++;
+    const col = rgb(mix(BLUE, GOLD, .5 + .5 * Math.sin(t / 14)));
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = '#0c0e12'; g.fillRect(0, 0, W, H);
+    g.translate(W / 2, H / 2); g.rotate(a); g.scale(s, s);
+    g.drawImage(last, -W / 2, -H / 2);
+    g.strokeStyle = col; g.lineWidth = 9; g.strokeRect(-W / 2, -H / 2, W, H);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    if (light) {
+      const r = g.createRadialGradient(light[0], light[1], 0, light[0], light[1], 46);
+      r.addColorStop(0, '#fff'); r.addColorStop(.35, col); r.addColorStop(1, 'transparent');
+      g.fillStyle = r; g.fillRect(light[0] - 46, light[1] - 46, 92, 92);
+    }
+    lg.drawImage(c, 0, 0);
+  };
+  const settle = () => { for (let i = 0; i < 120; i++) frame(); };
+  const say = () => {
+    const s = $('size').value / 100, n = Math.ceil(Math.log(1 / W) / Math.log(s));
+    $('sizeO').textContent = $('size').value + '%'; $('tiltO').textContent = $('tilt').value + '°';
+    $('deep').textContent = `After ${n} copies, the next one is smaller than a pixel.`;
+    if (paused) settle();
+  };
+  const label = () => { $('pause').textContent = paused ? 'Play' : 'Pause'; };
+  $('size').oninput = $('tilt').oninput = say;
+  $('pause').removeAttribute('aria-pressed');
+  $('pause').onclick = () => { paused = !paused; label(); };
+  c.onpointermove = c.onpointerdown = e => { const r = c.getBoundingClientRect(); light = [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; if (paused) settle(); };
+  c.onpointerleave = c.onpointercancel = () => { light = null; if (paused) settle(); };
+  label(); settle(); say();
+  loop(c, () => { if (!paused) frame(); });
+}
+
+/* 2. one word, four materials */
+{
+  const draw = () => {
+    const word = $('word').value.replace(/[^ -~]/g, '') || ' ';
+    const b = [...word].map(x => x.charCodeAt(0).toString(2).padStart(8, '0')).join(''), n = b.length;
+    const svg = inner => `<svg viewBox="0 0 ${n * 10} 42" preserveAspectRatio="none" aria-hidden="true">${inner}</svg>`;
+    const cells = f => [...b].map((v, i) => f(+v, i * 10)).join('');
+    let d = '';
+    [...b].forEach((v, i) => { const y = +v ? 6 : 36; d += `${i ? 'L' : 'M'}${i * 10} ${y}L${i * 10 + 10} ${y}`; });
+    const rows = [
+      ['Voltage in a wire', svg(`<path d="${d}" fill="none" stroke="#6ea8fe" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`)],
+      ['Light in a fiber', svg(cells((v, x) => `<rect x="${x + 1.5}" y="11" width="7" height="20" rx="3" fill="${v ? '#f4bf75' : '#2b2e36'}"/>`))],
+      ['Ink on paper', svg(`<rect width="${n * 10}" height="42" fill="#efece4"/>` + cells((v, x) => v ? `<rect x="${x}" y="5" width="10.2" height="32" fill="#15171c"/>` : ''))],
+      ['Letters of DNA', `<div class="dna">${b.match(/../g).map(p => { const k = parseInt(p, 2); return `<span style="color:${['#6ea8fe', '#f4bf75', '#e2e2e8', '#ee7d62'][k]}">${'ACGT'[k]}</span>`; }).join('')}</div>`]];
+    $('bits').innerHTML = rows.map(r => `<span>${r[0]}</span>${r[1]}`).join('');
+  };
+  $('word').oninput = draw; draw();
+}
+
+/* 3. one-line rules */
+const grow = (rule, w, h, each) => {
+  let row = new Uint8Array(w); row[w >> 1] = 1;
+  for (let y = 0; y < h; y++) {
+    const next = new Uint8Array(w);
+    for (let x = 0; x < w; x++) { if (row[x]) each(x, y); next[x] = rule >> ((row[x - 1] || 0) * 4 + row[x] * 2 + (row[x + 1] || 0)) & 1; }
+    row = next;
+  }
+};
+{
+  const c = $('ca'), g = c.getContext('2d'), W = 401, H = 160, K = 3; c.width = W * K; c.height = H * K;
+  const SAY = { 30: 'Rule 30 looks random down the middle, though nothing random went in. Nobody knows a shortcut: to find row one million, you work through the rows.', 90: 'Rule 90 makes triangles inside triangles, each one a smaller copy of the whole.', 110: 'Rule 110 can run any program a computer can, given the right starting row. That’s proven.' };
+  let rule = 30;
+  const box = $('rule'), dots = n => [4, 2, 1].map(b => `<i class="${n & b ? 'on' : ''}"></i>`).join('');
+  box.innerHTML = [7, 6, 5, 4, 3, 2, 1, 0].map(n => `<button data-n="${n}"><span>${dots(n)}</span><span><i></i></span></button>`).join('');
+  const draw = () => {
+    g.fillStyle = '#0c0e12'; g.fillRect(0, 0, c.width, c.height);
+    const shade = Array.from({ length: H }, (_, y) => rgb(mix(GOLD, BLUE, y / H)));
+    grow(rule, W, H, (x, y) => { g.fillStyle = shade[y]; g.fillRect(x * K, y * K, K, K); });
+    box.querySelectorAll('button').forEach(b => {
+      const n = +b.dataset.n, on = rule >> n & 1;
+      b.lastChild.firstChild.className = on ? 'on' : '';
+      b.setAttribute('aria-label', `Cells above ${n.toString(2).padStart(3, '0')} give ${on ? 'filled' : 'empty'}`);
+    });
+    $('presets').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === rule));
+    $('ruleO').textContent = SAY[rule] ? '' : 'Your rule: ' + rule;
+    $('ruleSay').textContent = SAY[rule] || `There are 256 rules like this. Yours is number ${rule}.`;
+  };
+  box.onclick = e => { const b = e.target.closest('button'); if (b) { rule ^= 1 << b.dataset.n; draw(); } };
+  $('presets').onclick = e => { const b = e.target.closest('button'); if (b) { rule = +b.dataset.r; draw(); } };
+  draw();
+}
+{
+  const S = 512, ctx = id => { const c = $(id); c.width = S; c.height = S * .87; return c.getContext('2d'); }, h = S * .87;
+  const a = ctx('t1'); a.fillStyle = rgb(GOLD);
+  grow(90, 257, 128, (x, y) => a.fillRect((x - .5) * S / 256, y * h / 128, S / 256 + .3, h / 128 + .3));
+  const b = ctx('t2'); b.fillStyle = rgb(GOLD);
+  const P = [[S / 2, 0], [0, h], [S, h]]; let p = [S / 2, 0];
+  for (let i = 0; i < 45000; i++) { const q = P[Math.random() * 3 | 0]; p = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; b.fillRect(p[0], p[1], 1.4, 1.4); }
+  const d = ctx('t3'); d.fillStyle = rgb(GOLD);
+  const mid = (u, v) => [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2];
+  const cut = (u, v, w, n) => {
+    if (!n) { d.beginPath(); d.moveTo(...u); d.lineTo(...v); d.lineTo(...w); d.fill(); return; }
+    const x = mid(u, v), y = mid(v, w), z = mid(u, w); cut(u, x, z, n - 1); cut(x, v, y, n - 1); cut(z, y, w, n - 1);
+  };
+  cut(...P, 7);
+}
+
+/* 4. a gas seen by three observers */
+{
+  const c = $('gas'), W = c.width = 1200, H = c.height = 600, g = c.getContext('2d'), N = 500, GX = 16, GY = 8;
+  let ps, view = 0;
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  const energy = () => ps.reduce((s, p) => s + p[2] * p[2] + p[3] * p[3], 0) / N;
+  const start = () => {
+    ps = Array.from({ length: N }, () => [Math.random() * W * .22, Math.random() * H, gauss(), gauss()]);
+    const k = 2.2 / Math.sqrt(energy()); ps.forEach(p => { p[2] *= k; p[3] *= k; });   // same average energy every time
+  };
+  const E0 = 2.2 * 2.2;
+  const step = () => ps.forEach(p => { for (const i of [0, 1]) { const m = i ? H : W; p[i] += p[i + 2]; if (p[i] < 0 || p[i] > m) { p[i + 2] *= -1; p[i] = Math.max(0, Math.min(m, p[i])); } } });
+  const draw = () => {
+    g.fillStyle = '#0c0e12'; g.fillRect(0, 0, W, H);
+    if (view === 0) ps.forEach(p => { g.fillStyle = rgb(mix(BLUE, GOLD, Math.min(1, Math.hypot(p[2], p[3]) / 4.5))); g.beginPath(); g.arc(p[0], p[1], 5, 0, 7); g.fill(); });
+    if (view === 1) {
+      const n = new Uint16Array(GX * GY); ps.forEach(p => n[Math.min(GY - 1, p[1] / H * GY | 0) * GX + Math.min(GX - 1, p[0] / W * GX | 0)]++);
+      n.forEach((v, i) => { g.fillStyle = rgb(mix(LOW, BLUE, Math.min(1, v / 14))); g.fillRect(i % GX * W / GX + 2, (i / GX | 0) * H / GY + 2, W / GX - 4, H / GY - 4); });
+    }
+    if (view === 2) { g.fillStyle = rgb(GOLD); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = "600 190px Sora, 'Avenir Next', sans-serif"; g.fillText((293.15 * energy() / E0 - 273.15).toFixed(1) + ' °C', W / 2, H / 2); }
+  };
+  const SAY = ['You keep 2,000 numbers: where each particle is and how it’s moving. It’s all there, and there’s no law in sight.', 'You keep 128 numbers: how many particles are in each square. A law appears. Crowds spread out until they’re even.', 'You keep one number. Every particle is still moving, but the temperature holds still, so you can use it.'];
+  const say = () => { $('gasSay').textContent = SAY[view]; draw(); };
+  $('views').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { view = +b.dataset.v; press($('views'), b); say(); } };
+  $('again').onclick = () => { start(); if (still) for (let i = 0; i < 60; i++) step(); draw(); };
+  start(); for (let i = 0; i < 60; i++) step();
+  say();
+  if (!still) loop(c, () => { step(); draw(); });
+}
+
+/* 5. a hologram, worked out with a Fourier transform */
+{
+  const N = 128, M = 6;
+  const fft = (re, im, inv) => {
+    for (let i = 1, j = 0; i < N; i++) { let b = N >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+    for (let len = 2; len <= N; len <<= 1) {
+      const a = (inv ? 2 : -2) * Math.PI / len;
+      for (let k = 0; k < len / 2; k++) {
+        const wr = Math.cos(a * k), wi = Math.sin(a * k);
+        for (let i = k; i < N; i += len) { const j = i + len / 2, xr = re[j] * wr - im[j] * wi, xi = re[j] * wi + im[j] * wr; re[j] = re[i] - xr; im[j] = im[i] - xi; re[i] += xr; im[i] += xi; }
+      }
+    }
+  };
+  const fft2 = (re, im, inv) => {
+    for (let y = 0; y < N; y++) fft(re.subarray(y * N, y * N + N), im.subarray(y * N, y * N + N), inv);
+    const a = new Float64Array(N), b = new Float64Array(N);
+    for (let x = 0; x < N; x++) { for (let y = 0; y < N; y++) { a[y] = re[y * N + x]; b[y] = im[y * N + x]; } fft(a, b, inv); for (let y = 0; y < N; y++) { re[y * N + x] = a[y]; im[y * N + x] = b[y]; } }
+  };
+  // the scene: an eye
+  const s = document.createElement('canvas'); s.width = s.height = N; const g = s.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.lineCap = 'round';
+  g.strokeStyle = '#ccc'; g.lineWidth = 4;
+  for (let i = -3; i <= 3; i++) { const a = -Math.PI / 2 + i * .33; g.beginPath(); g.moveTo(64 + Math.cos(a) * 46, 70 + Math.sin(a) * 40); g.lineTo(64 + Math.cos(a) * 58, 70 + Math.sin(a) * 54); g.stroke(); }
+  const lid = () => { g.beginPath(); g.moveTo(8, 68); g.quadraticCurveTo(64, 8, 120, 68); g.quadraticCurveTo(64, 128, 8, 68); };
+  lid(); g.fillStyle = '#eee'; g.fill();
+  const disc = (x, y, r, f) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  disc(64, 68, 25, '#555'); disc(64, 68, 12, '#000'); disc(72, 60, 5, '#fff');
+  const px = g.getImageData(0, 0, N, N).data, img = Float64Array.from({ length: N * N }, (_, i) => px[i * 4] / 255);
+  // light scattered off the scene has a random phase at each point, which spreads it over the whole plate
+  const plates = Array.from({ length: M }, () => {
+    const re = new Float64Array(N * N), im = new Float64Array(N * N);
+    img.forEach((v, i) => { const a = Math.random() * 2 * Math.PI, m = Math.sqrt(v); re[i] = m * Math.cos(a); im[i] = m * Math.sin(a); });
+    fft2(re, im); return [re, im];
+  });
+  const put = (id, f) => {
+    const c = $(id); if (c.width !== N) { c.width = c.height = N; }
+    const x = c.getContext('2d'), d = x.createImageData(N, N);
+    for (let i = 0; i < N * N; i++) { const v = f(i), q = v < 0 ? [30, 32, 36] : mix(LOW, [255, 236, 205], Math.min(1, v)); d.data.set([...q, 255], i * 4); }
+    x.putImageData(d, 0, 0);
+  };
+  const draw = () => {
+    const pc = +$('cut').value, w = Math.round(N * pc / 100), x0 = Math.round((N - w) * .3), y0 = Math.round((N - w) * .35);
+    const keep = i => { const x = i % N, y = i / N | 0; return x >= x0 && x < x0 + w && y >= y0 && y < y0 + w; };
+    $('cutO').textContent = pc + '%';
+    const sum = new Float64Array(N * N);
+    for (const [a, b] of plates) { const re = a.map((v, i) => keep(i) ? v : 0), im = b.map((v, i) => keep(i) ? v : 0); fft2(re, im, true); for (let i = 0; i < N * N; i++) sum[i] += re[i] * re[i] + im[i] * im[i]; }
+    const k = .9 / (M * N * N * w * w);   // a smaller piece is dimmer, so brighten it to match
+    const mean = img.reduce((p, v) => p + v, 0), [pr, pi] = plates[0];
+    put('h1', i => keep(i) ? img[i] : -1);
+    put('h2', i => keep(i) ? (pr[i] * pr[i] + pi[i] * pi[i]) / mean * .4 : -1);
+    put('h3', i => sum[i] * k);
+  };
+  let due = 0; $('cut').oninput = () => { if (!due) due = requestAnimationFrame(() => { due = 0; draw(); }); };
+  draw();
+}
+}
+</script>
+{% endraw %}
+
+{% include lab_related.html %}
