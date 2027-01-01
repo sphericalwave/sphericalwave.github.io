@@ -1,8 +1,8 @@
 ---
 layout: page
-title: Front porch & steps — 38 Guy
-permalink: /design-build/38-guy/
-description: "Cedar front porch and steps at 38 Guy — modeled in CAD and built by a freelance electrical engineer."
+title: Front porch & steps
+permalink: /design-build/front-porch/
+description: "Cedar front porch and steps — modeled in CAD and built by a freelance electrical engineer."
 ---
 
 <div class="sw-home">
@@ -10,7 +10,7 @@ description: "Cedar front porch and steps at 38 Guy — modeled in CAD and built
   <section class="sw-home__hero sw-enter">
     <span class="sw-home__chip">
       <span class="sw-home__dot"></span>
-      <span class="sw-home__label">38 Guy</span>
+      <span class="sw-home__label">Cedar porch</span>
     </span>
     <h1 class="sw-home__title">Front porch &amp; steps</h1>
     <p class="sw-home__lead">A cedar front porch and steps, replacing a cracked concrete stoop. The landing sits level with the door, the steps run the full width, and every part was drawn before it was cut. Cedar holds up outside, and it smells great.</p>
@@ -26,7 +26,7 @@ description: "Cedar front porch and steps at 38 Guy — modeled in CAD and built
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
       <div class="sw-home__pick-media sw-home__pick-media--photo">
-        <img src="/public/contracting/38-guy-before.jpg" alt="38 Guy before the build, with the old concrete front steps" width="1600" height="1600" loading="lazy">
+        <img src="/public/contracting/front-porch-before.jpg" alt="The house before the build, with the old concrete front steps" width="1600" height="1600" loading="lazy">
       </div>
       <span class="sw-home__label">Before</span>
       <h3>Where it started</h3>
@@ -35,7 +35,7 @@ description: "Cedar front porch and steps at 38 Guy — modeled in CAD and built
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
       <div class="sw-home__pick-media sw-home__pick-media--photo">
-        <img src="/public/contracting/38-guy-step1.jpg" alt="Close-up of the old cracked concrete front steps at 38 Guy" width="1400" height="1400" loading="lazy">
+        <img src="/public/contracting/front-porch-step1.jpg" alt="Close-up of the old cracked concrete front steps" width="1400" height="1400" loading="lazy">
       </div>
       <span class="sw-home__label">Before</span>
       <h3>The old stoop</h3>
@@ -44,7 +44,7 @@ description: "Cedar front porch and steps at 38 Guy — modeled in CAD and built
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
       <div class="sw-home__pick-media">
-        <img src="/public/contracting/38-guy-sketch.jpg" alt="Hand sketch of the site with tape-measured dimensions" width="1400" height="1400" loading="lazy">
+        <img src="/public/contracting/front-porch-sketch.jpg" alt="Hand sketch of the site with tape-measured dimensions" width="1400" height="1400" loading="lazy">
       </div>
       <span class="sw-home__label">Design</span>
       <h3>Site measurements</h3>
@@ -53,7 +53,7 @@ description: "Cedar front porch and steps at 38 Guy — modeled in CAD and built
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
       <div class="sw-home__pick-media sw-home__pick-media--photo">
-        <img src="/public/contracting/38-guy.jpg" alt="Finished front porch and steps at 38 Guy" loading="lazy">
+        <img src="/public/contracting/front-porch.jpg" alt="Finished front porch and steps" loading="lazy">
       </div>
       <span class="sw-home__label">Finished</span>
       <h3>The result</h3>

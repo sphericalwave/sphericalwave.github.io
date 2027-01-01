@@ -45,13 +45,13 @@ description: "Design and build under one contract — CAD drawings, engineered p
   <div class="sw-home__grid sw-home__grid--2 sw-enter-2">
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
-      <a class="sw-home__pick-media sw-home__pick-media--photo" href="/design-build/38-guy/">
-        <img src="/public/contracting/38-guy.jpg" alt="Front porch and steps at 38 Guy" loading="lazy">
+      <a class="sw-home__pick-media sw-home__pick-media--photo" href="/design-build/front-porch/">
+        <img src="/public/contracting/front-porch.jpg" alt="Front porch and steps" loading="lazy">
       </a>
-      <span class="sw-home__label">38 Guy</span>
+      <span class="sw-home__label">Cedar porch</span>
       <h3>Front porch &amp; steps</h3>
       <p class="mb-3">A cedar front porch and steps, replacing the old concrete stoop.</p>
-      <a href="/design-build/38-guy/" class="sw-home__btn sw-home__btn--ghost">See the job</a>
+      <a href="/design-build/front-porch/" class="sw-home__btn sw-home__btn--ghost">See the job</a>
     </article>
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
