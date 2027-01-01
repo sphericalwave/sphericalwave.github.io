@@ -137,6 +137,53 @@
 }
 .sw-note__body .sw-note__wide img { display: block; width: 100%; }
 
+// the image viewer sits inside the note body, so undo the note's image rules
+.sw-note__body .sw-lightbox {
+  figure, figcaption { margin: 0; }
+  img { max-width: min(92vw, 1100px); border-radius: 0; }
+}
+
+// photo essay: the pictures take the full page width, text keeps its measure
+.sw-note:has(.sw-photos) {
+  .sw-note__cover { max-height: min(80vh, 720px); }
+  .sw-note__body { max-width: none; }
+  .sw-note__body > p { max-width: 70ch; }
+  .video-container { height: auto; padding: 0; margin-bottom: 1rem; }
+  .video-container iframe { position: static; display: block; height: auto; }
+}
+
+.sw-note__body .sw-photos {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 2.5rem 0 3rem;
+
+  figure { position: relative; grid-column: span 3; aspect-ratio: 3 / 2; margin: 0; border-radius: 8px; overflow: hidden; }
+  a { display: block; height: 100%; cursor: zoom-in; }
+  a:focus-visible { outline: 3px solid var(--sw-primary); outline-offset: -3px; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  figcaption {
+    position: absolute; inset: auto 0 0; margin: 0; padding: 36px 14px 10px;
+    font-size: 15px; line-height: 1.35; color: #fff; pointer-events: none;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  }
+
+  .sw-photos__wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .sw-photos__tall { grid-row: span 2; aspect-ratio: auto; }
+  .sw-photos__tall a { position: absolute; inset: 0; }
+  .sw-photos__port { grid-column: span 2; aspect-ratio: 3 / 4; }
+  .sw-photos__square { grid-column: span 2; aspect-ratio: 1; }
+
+  @media (max-width: 600px) {
+    figure { grid-column: 1 / -1; }
+    .sw-photos__tall { grid-row: auto; aspect-ratio: 3 / 4; }
+    // threes: two side by side, the third full width
+    .sw-photos__port, .sw-photos__square { grid-column: span 3; }
+    .sw-photos__port + .sw-photos__port + .sw-photos__port,
+    .sw-photos__square + .sw-photos__square + .sw-photos__square { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  }
+}
+
 // the feed page
 .sw-lab {
   &__find { display: grid; gap: 14px; margin-top: 1.75rem; }
