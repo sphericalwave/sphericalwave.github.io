@@ -69,3 +69,8 @@
   .sw-primer button { padding:0 10px }
 }
 .sw-primer .sw-home__lead { font-size: clamp(16px, 2.2vw, 18px); line-height: 1.7; margin: 0; }
+.sw-primer .films { display: grid; gap: 18px; }
+.sw-primer .films a { display: grid; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 500; }
+.sw-primer .films img { display: block; width: 100%; height: auto; margin: 0; border: 1px solid #b4c5ff26; border-radius: 10px; }
+.sw-primer .films a:hover img, .sw-primer .films a:focus-visible img { border-color: var(--run); }
+@media (min-width:600px) { .sw-primer .films { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
