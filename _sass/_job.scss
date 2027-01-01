@@ -1,0 +1,57 @@
+// Design + Build job pages: the 3D model and the dimensioned drawings.
+.sw-job {
+  &__view {
+    position: relative;
+    height: clamp(340px, 62vh, 620px);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #dfe8eb;
+    color: #1f2a30;
+    cursor: grab;
+
+    &:active { cursor: grabbing; }
+    canvas { position: absolute; inset: 0; display: block; }
+    > p { margin: 0; padding: 24px; color: inherit; }
+  }
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    margin-top: 14px;
+  }
+
+  &__note { margin: 12px 0 0; font-size: 15px; }
+
+  &__sheets {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (min-width: 860px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  &__sheet {
+    margin: 0;
+
+    &--wide { grid-column: 1 / -1; }
+
+    > div { background: #fbfbf9; border-radius: 8px; padding: 10px; }
+    svg { display: block; width: 100%; height: auto; max-height: 78vh; }
+    figcaption { margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--sw-on-surface-variant); }
+    figcaption strong { display: block; font-family: var(--sw-font-display); font-size: 19px; font-weight: 600; color: var(--sw-on-surface); }
+  }
+
+  &__facts {
+    display: grid;
+    gap: 18px 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+
+    @media (min-width: 860px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    dt { font-size: 15px; font-weight: 400; color: var(--sw-on-surface-variant); }
+    dd { margin: 0; font-family: var(--sw-font-display); font-size: clamp(21px, 3vw, 27px); font-weight: 600; line-height: 1.25; color: var(--sw-on-surface); }
+  }
+}
