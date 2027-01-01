@@ -1,0 +1,722 @@
+---
+layout: page
+title: "The 13-Month Calendar"
+permalink: /lab/13-month-calendar/
+image: /public/lab/13-month-calendar.jpg
+description: "A working calendar of 13 months of 28 days. Compare any date with the Hindu and Mayan calendars, the real Moon, Easter and the 13 zodiac constellations."
+---
+{% comment %}
+  Built by ~/dev/artifacts/thirteen-month-calendar/build.js, which also holds the date and sky tests. Edit the parts there, then run: node build.js <this file>
+{% endcomment %}
+
+<div class="sw-home sw-math">
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Astronomy</span>
+    </span>
+    <h1 class="sw-home__title" style="margin-bottom:0">A calendar with 13 months</h1>
+  </section>
+</div>
+
+{% raw %}
+<style>
+html{scroll-padding-top:64px}
+.cal{--bg:#111318;--low:#0c0e12;--soft:#1e2024;--line:#b4c5ff24;--ink:#e2e2e8;--dim:#c3c6d6;--mute:#9a9db0;--acc:#b4c5ff;--fill:#1e56d0;--blue:#6ea8fe;--gold:#f4bf75;--dark:#c9a4f5;--red:#ee7d62;--teal:#8fd0c3;
+--disp:'Sora','Avenir Next',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color:var(--dim);font:16px/1.6 var(--body)}
+.cal *{box-sizing:border-box;min-width:0}
+.cal h1,.cal h2,.cal h3{font-family:var(--disp);color:var(--ink);font-weight:600;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:0}
+.cal h1{font-size:clamp(30px,4.5vw,44px)}.cal h2{font-size:clamp(25px,4vw,36px)}.cal h3{font-size:19px;font-weight:500;line-height:1.3;margin:0 0 6px}
+.cal p{color:inherit;font:inherit;margin:0 0 12px;max-width:66ch}.cal a{color:var(--acc)}.cal b{color:var(--ink);font-weight:600}
+.cal .idea{font-size:18px;line-height:1.5;color:var(--ink);margin:10px 0 18px}.cal .small{font-size:14.5px;color:var(--mute)}
+.cal section{margin:64px 0 0}.cal section.first{margin-top:10px}
+.cal .toc{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;background:var(--bg);margin:34px -12px 0;padding:8px 12px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.cal .toc::-webkit-scrollbar{display:none}.cal .toc a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 13px;border-radius:7px;text-decoration:none;color:var(--dim);font-size:15px}
+.cal button,.cal select,.cal input{font:500 16px/1.2 var(--body)!important;min-height:46px;padding:8px 14px;color:var(--ink)!important;background:var(--soft)!important;border:1px solid #b4c5ff40!important;border-radius:8px}
+.cal button{font-size:15px!important;cursor:pointer;touch-action:manipulation}.cal button:hover{background:#2a2d34!important}
+.cal button[aria-pressed=true],.cal button.go{background:var(--fill)!important;border-color:var(--fill)!important;color:#fff!important}
+.cal select,.cal input{width:100%;padding:0 12px}.cal input[type=date]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;text-align:left}.cal input::-webkit-date-and-time-value{text-align:left}
+.cal input[type=range]{height:44px;padding:0;border:0;background:none;accent-color:var(--blue);touch-action:pan-y}
+.cal input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--fill)}
+.cal :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cal .seg{display:flex;flex-wrap:wrap;gap:8px}.cal .lab{display:block;font-size:14.5px;color:var(--mute);margin:0 0 6px}
+.cal .stage{display:grid;gap:26px 44px;align-items:start}.cal .side{display:grid;gap:20px;align-content:start}
+.cal .cols{display:grid;gap:26px 44px;margin-top:30px}
+/* today */
+.cal .now{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:14px 0 20px}
+.cal .now strong{font:600 clamp(38px,9vw,64px)/1.05 var(--disp);color:var(--gold)}
+/* month */
+.cal .bar{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;text-align:center;margin-bottom:10px}
+.cal .bar h3{margin:0;font-size:22px;font-weight:600;color:var(--gold)}.cal .bar span{font-size:14.5px;color:var(--mute)}.cal .bar button{padding:0;font-size:22px!important}
+.cal .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .grid i{font-style:normal;text-align:center;font-size:14px;color:var(--mute);padding:4px 0}
+.cal .grid button,.cal .out button{position:relative;padding:5px 2px;min-height:62px;display:grid;justify-items:center;align-content:center;gap:1px;border-color:transparent!important;background:var(--soft)!important}
+.cal .grid button b{font:600 19px/1.2 var(--disp)!important}.cal .grid button small{font-size:13px!important;line-height:1.2;color:var(--mute)!important;white-space:nowrap}
+.cal .grid button svg,.cal .grid em{position:absolute;top:5px;right:5px}.cal .grid em,.cal .out em{width:8px;height:8px;border-radius:50%;background:var(--red)}.cal .grid em{right:auto;left:6px;top:6px}
+.cal .today{box-shadow:inset 0 0 0 2px var(--gold)}
+.cal .grid button[aria-pressed=true],.cal .out button[aria-pressed=true]{background:var(--fill)!important}.cal button[aria-pressed=true] small{color:#fff!important}
+.cal .out{display:grid;gap:6px;margin-top:10px}.cal .out button{width:100%;min-height:54px;color:var(--red)!important;border:1px dashed var(--red)!important}.cal .out button[aria-pressed=true]{color:#fff!important}.cal .out button small{font-size:14px!important;color:inherit!important}
+.cal .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;margin:12px 0 0}.cal .key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.cal .yr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cal .yr button{display:block;text-align:left;padding:10px;border-color:transparent!important}.cal .yr button.cur{border-color:var(--gold)!important}
+.cal .yr span{display:flex;justify-content:space-between;gap:6px;font-weight:600}.cal .yr span small{color:var(--mute);font-weight:400;font-size:13px}.cal .yr svg{display:block;width:100%;margin-top:7px}
+/* same day */
+.cal .sys{display:grid;gap:0 44px}.cal .sys>div{padding:20px 0;border-top:1px solid var(--line)}
+.cal .sys h3{font-size:15px;font-family:var(--body);color:var(--c)}.cal .sys strong{display:block;font:600 clamp(23px,5.6vw,30px)/1.25 var(--disp);color:var(--ink);margin-bottom:4px}
+.cal .sys [lang=sa]{font:500 21px/1.5 'Kohinoor Devanagari','Devanagari Sangam MN','Noto Sans Devanagari','Nirmala UI',sans-serif;color:var(--c)}
+.cal .sys p{margin:0 0 4px;font-size:15.5px}
+.cal .moon{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center}
+.cal .step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px auto;gap:8px;max-width:460px;margin-bottom:16px}.cal .step button{padding:0 12px}
+/* easter, zodiac */
+.cal .lanes div>span b{font-weight:500}.cal .lanes u::after{display:none}.cal .rows.lanes u i{width:12px;margin-left:-6px;border-radius:50%}.cal .lanes small{color:var(--mute);font-size:14.5px;text-align:right}
+.cal .zl{display:grid}.cal .zl>div{display:grid;grid-template-columns:44px 1fr;gap:2px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}.cal .zl svg{width:40px;height:40px;grid-row:span 2}.cal .zl b{font:600 22px/1.2 var(--disp)}.cal .zl span{font-size:14.5px;color:var(--mute)}
+.cal .gl{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cal .zd{display:grid;gap:2px}.cal .zd div{display:grid;grid-template-columns:26px minmax(0,1fr) 62px 62px;gap:10px;align-items:center;min-height:34px;font-size:15px}.cal .zd svg{width:24px;height:24px;color:var(--teal)}.cal .zd span{text-align:right;color:var(--mute)}.cal .zd .cur{color:var(--ink)!important}.cal .zd .cur b{color:var(--teal)!important}
+/* wheels */
+.cal .whl{display:grid;gap:26px}.cal .whl figure{margin:0}.cal .whl figure:not(.on){display:none}
+.cal .whl svg{display:block;width:100%;max-width:440px;margin:0 auto}.cal svg text{font-family:var(--body);fill:var(--dim)}
+.cal figcaption{margin-top:10px}.cal figcaption h3{color:var(--c)}.cal figcaption p{margin-bottom:6px}
+.cal .play{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin:14px 0 24px}.cal .play output{grid-column:1/-1;color:var(--ink);font-weight:500}
+/* drift */
+.cal .chart svg{display:block;width:100%;height:260px;overflow:visible}.cal .chart text{font-size:13px;fill:var(--mute)}
+.cal .rows{display:grid;gap:14px}.cal .rows div>span{display:flex;justify-content:space-between;gap:12px}.cal .rows u{display:block;position:relative;height:12px;margin-top:4px;background:var(--soft);border-radius:3px}
+.cal .rows u::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mute)}.cal .rows u i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--c)}
+.cal table{border-collapse:collapse;width:100%;margin-top:26px;font-size:15px}.cal th,.cal td{text-align:left;padding:12px 10px 12px 0;border-top:1px solid var(--line);vertical-align:top}.cal thead th{border:0;color:var(--mute);font-weight:500}.cal tbody th{color:var(--c);font-weight:600}
+/* claims */
+.cal .claims h3{margin:0}.cal .claims .lab{margin:2px 0 0}.cal .claims>div{display:grid;gap:4px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.cal .tag{justify-self:start;font:500 14px/1.3 var(--body);padding:4px 10px;border-radius:99px;border:1px solid;height:max-content}
+.cal .yes{color:var(--teal)}.cal .part{color:var(--gold)}.cal .no{color:var(--red)}.cal .claims p:last-child{margin:0}
+.cal details{border-top:1px solid var(--line)}.cal summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:500;list-style:none}
+.cal summary::-webkit-details-marker{display:none}.cal summary::before{content:"+";font:500 22px/1 var(--mono);width:16px}.cal details[open]>summary::before{content:"−"}
+.cal .src li{font-size:14.5px;margin-bottom:8px;overflow-wrap:anywhere}.cal .src{padding-left:28px}
+.cal form{display:grid;gap:12px}.cal .chk{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--ink)}
+.cal .saved{list-style:none;margin:16px 0 0;padding:0}.cal .saved li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.cal .saved b{display:block;overflow-wrap:anywhere}.cal .saved button.view{background:none!important;border:0!important;padding:0;color:inherit!important;font:inherit!important;text-align:left;min-height:44px}.cal .saved .view:focus-visible{outline:2px solid var(--blue)}
+.cal [hidden]{display:none!important}
+@media(max-width:480px){.cal table{font-size:14px}}
+@media(min-width:560px){.cal .yr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:700px){.cal .cols,.cal .sys{grid-template-columns:1fr 1fr}.cal .claims>div{grid-template-columns:130px minmax(0,1fr)}.cal .claims p{grid-column:2}}
+@media(min-width:900px){.cal .stage{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.cal .whl{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.cal .whl figure:not(.on){display:block}.cal #wT{display:none}}
+</style>
+<div class="cal">
+
+<section class="first" id="calendar">
+  <div class="now"><strong id="nowB"></strong><span id="nowS"></span></div>
+  <div class="stage">
+    <div>
+      <div class="seg" id="vw" style="margin-bottom:14px"><button data-v="m">Month</button><button data-v="y">Year</button><button id="goT" style="margin-left:auto">Today</button></div>
+      <div class="bar"><button id="pv" aria-label="Previous">‹</button><div><h3 id="gT"></h3><span id="gS"></span></div><button id="nx" aria-label="Next">›</button></div>
+      <div id="gr"></div>
+      <div class="key"><span><svg width="13" height="13" style="vertical-align:-1px;margin-right:6px" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="#0c0e12" stroke="#c3c6d6" stroke-width="1.6"/></svg>Real new moon</span><span><i style="--c:#e2e2e8"></i>Real full moon</span><span><i style="--c:var(--red)"></i>Saved date</span></div>
+    </div>
+    <div class="side">
+      <div><h3>Convert a date</h3>
+        <label class="lab" for="cG" style="margin-top:8px">Ordinary (Gregorian) date</label><input type="date" id="cG" min="1900-01-01" max="2100-12-31">
+        <p style="margin:10px 0 6px" class="small">is the same day as</p>
+        <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr);gap:8px">
+          <div><label class="lab" for="cM">Month</label><select id="cM"></select></div><div><label class="lab" for="cD">Day</label><select id="cD"></select></div><div><label class="lab" for="cY">Year</label><input id="cY" type="number" inputmode="numeric" min="1900" max="2099"></div></div>
+        <p id="cO" role="status" style="margin:12px 0 0"></p></div>
+      <div><span class="lab">The year starts on</span><div class="seg" id="sm"><button data-v="apr">April 1</button><button data-v="mar">March 1</button><button data-v="eq">Spring equinox</button><button data-v="ea">After Easter</button></div><p class="small" id="smT" style="margin:8px 0 0"></p></div>
+      <div id="wkB"><span class="lab">The leftover days</span><div class="seg" id="wk"><button data-v="in">Keep the real week</button><button data-v="out">Sit outside the week</button></div><p class="small" id="wkT" style="margin:8px 0 0"></p></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>The missing day</h3>
+      <p>This started with a picture going around social media. It says 13 months of 28 days is humanity’s real calendar.</p>
+      <p>13 × 28 is 364, and a year is about 365¼ days. The post doesn’t say where the rest goes. <b>My fix:</b> the last day of every year belongs to no month. It’s called the Day of Resurrection, and with the April 1 start it’s always March 31. In leap years a <b>leap day</b> comes just before it.</p>
+      <p>28 days is exactly 4 weeks, so within one year every month starts on the same weekday. The leftover days decide whether that carries on into the next year.</p>
+      <p class="small">The year number is the ordinary year it starts in. The month names always keep the post’s order, so “April” is month 1 whichever start you pick.</p></div>
+    <div><h3>Your dates</h3>
+      <form id="sf"><div><label class="lab" for="sN">Name</label><input id="sN" maxlength="80" autocomplete="off"></div><div><label class="lab" for="sD">Ordinary date</label><input type="date" id="sD" min="1900-01-01" max="2100-12-31"></div>
+      <label class="chk"><input type="checkbox" id="sY" checked>Repeat every year, like a birthday</label><button class="go">Save date</button></form>
+      <p class="small" id="sM" role="status" style="margin:10px 0 0">Saved in this browser only. Nobody else can see them, and clearing the browser’s data removes them.</p>
+      <ul class="saved" id="sL"></ul>
+      <button id="ics" style="margin-top:16px"></button><p class="small" id="icsT" role="status" style="margin:8px 0 0">A calendar file (.ics) with the start of each month, the leftover days and your saved dates.</p></div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Sections"><a href="#calendar">Calendar</a><a href="#same-day">Same day</a><a href="#easter">Easter</a><a href="#zodiac">Zodiac</a><a href="#wheels">Wheels</a><a href="#drift">Drift</a><a href="#claims">The post</a><a href="#sources">Sources</a></nav>
+
+<section id="same-day">
+  <h2>One day in every calendar</h2>
+  <p class="idea">“Sanskrit calendar” most likely means the Hindu panchanga, whose month and day names are Sanskrit. That’s the one used here.</p>
+  <div class="step"><button id="dP" aria-label="Day before">‹</button><input type="date" id="dG" aria-label="Date to compare" min="1900-01-01" max="2100-12-31"><button id="dN" aria-label="Day after">›</button><button id="dT">Today</button></div>
+  <div class="sys" id="sys"></div>
+  <details><summary>How the Hindu date is worked out</summary><div>
+    <p>A <b>tithi</b> is the time the Moon takes to gain 12° on the Sun, so there are 30 in a lunar month. <a href="#s1">[1]</a> The day takes the tithi that is running at sunrise. I compute both positions and use sunrise in New Delhi, when the Sun’s upper edge appears. Elsewhere, the tithi at your own sunrise can be one different.</p>
+    <p>A tithi can be shorter or longer than a day. So a number is sometimes skipped, and sometimes used twice.</p>
+    <p><b>Two ways to name a month.</b> Amanta months end at new moon and are used in the south and west of India. Purnimanta months end at full moon and are used in much of the north. <a href="#s2">[2]</a> The bright half has the same name in both. In the dark half, purnimanta is one name ahead.</p>
+    <p><b>The extra month.</b> A lunar month is named after the zodiac sign the Sun enters during it, using the Lahiri star-based zodiac. If the Sun enters no sign, the month is an extra one, <b>adhika masa</b>, and shares its name with the next. Very rarely the Sun enters two, and a name is dropped (last in 1982–83).</p>
+    <p>The years shown change at Chaitra. In Gujarat, Vikram Samvat changes at Kartika instead.</p>
+  </div></details>
+  <details><summary>How the Mayan date is worked out</summary><div>
+    <p>The <b>Long Count</b> is a plain count of days. Its zero is 11 August 3114 BC, using the GMT correlation of 584283. <a href="#s3">[3]</a> Carbon dating of a carved beam from Tikal supports that family of correlations. Some scholars prefer a constant two days later.</p>
+    <p>The <b>Tzolk’in</b> pairs 13 numbers with 20 day names, which repeats every 260 days. The <b>Haab’</b> has 18 months of 20 days and a short one of 5, making 365. It has no leap day. <a href="#s4">[4]</a></p>
+  </div></details>
+</section>
+
+<section id="easter">
+  <h2>The Day of Resurrection and Easter</h2>
+  <p class="idea">Easter does follow the sky, through the Moon. That’s why it moves, and why a fixed day can only sit near it.</p>
+  <div class="stage">
+    <div>
+      <div class="bar"><button id="eP" aria-label="Year before">‹</button><div><h3 id="eT" style="color:var(--ink)"></h3><span id="eS"></span></div><button id="eN" aria-label="Year after">›</button></div>
+      <div class="rows lanes" id="eR"></div>
+    </div>
+    <div class="side" style="gap:0">
+      <h3>The rule</h3>
+      <p>Easter is the first Sunday after the first full moon on or after March 21. The church doesn’t look at the sky for this. It uses a table of moons and keeps the equinox fixed on March 21. <a href="#s5">[5]</a></p>
+      <p>“Easter by the real sky” uses the true equinox and true full moon, seen from Jerusalem. Churches proposed that in 1997 as a common date. <a href="#s6">[6]</a> <span id="eD"></span></p>
+      <p>Orthodox Easter uses the older Julian calendar and its own table, so it falls on the same day or up to five weeks later.</p>
+      <p id="eX"></p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>What if the year started after Easter?</h3>
+      <p>You can switch it on. The year then ends on Easter Day itself. The catch is that Easter to Easter is never 365 days. It’s always whole weeks: 50, 51, 54 or 55 of them.</p>
+      <div class="rows" id="eL"></div>
+      <p style="margin-top:14px">In a short year month 13 is cut to 13 or 20 days. In a long one there are 13 or 20 extra days before Easter. One nice result: every month starts on a Monday, forever, with no change to the real week.</p>
+      <button id="eB" style="margin-top:4px"></button></div>
+    <div><h3>Other days set by the full moon</h3>
+      <p><b>Passover</b> starts on 15 Nisan, near a full moon in spring, and the Easter rule grew out of it. In some years, 2027 for one, it comes a month after the first one. The Hebrew calendar adds a 13th month 7 times in 19 years.</p>
+      <p><b>Hindu festivals</b> do the same. Holi, for one, comes at the full moon of Phalguna. The extra month keeps them in season.</p>
+      <p>All of these need real lunar months. A 28-day month can’t hold the full moon on one date.</p></div>
+  </div>
+  <h3 style="margin-top:30px">Where does “13 months and a day of resurrection” come from?</h3>
+  <p>I found no old source for it. The earliest use I could open is a post from April 2025 that calls Easter a “neutral day” to reach 365. It cites nothing. <a href="#s7">[7]</a> These are its nearest relatives:</p>
+  <div class="claims">
+    <div><span class="lab">Ancient Jewish</span><h3>Book of Enoch</h3><p>A real ancient year of 364 days, 52 whole weeks. But it has 12 months, and four named days at the ends of the seasons. <a href="#s8">[8]</a> <a href="#s9">[9]</a></p></div>
+    <div><span class="lab">Ancient Maya</span><h3>Paris Codex</h3><p>One table has 13 columns, 28 days apart, making 364 days. This is the one truly old 13 × 28 I found. It’s a table for counting, not a set of months, and it has no extra day. <a href="#s10">[10]</a></p></div>
+    <div><span class="lab">1849</span><h3>Auguste Comte’s calendar</h3><p>13 months of 28 days, plus a last day of the year outside the week, kept to remember the dead. This is the closest match, but it falls on December 31. <a href="#s11">[11]</a></p></div>
+    <div><span class="lab">1902</span><h3>Moses Cotsworth’s calendar</h3><p>13 × 28 with Sol, plus a “year day”. The post’s month names come from here. <a href="#s12">[12]</a></p></div>
+    <div><span class="lab">20th century</span><h3>Robert Graves’s “tree calendar”</h3><p>13 tree months of 28 days and one extra day, December 23. It’s often called Celtic, but he made it up. <a href="#s13">[13]</a></p></div>
+    <div><span class="lab">1990</span><h3>Dreamspell, or 13 Moon calendar</h3><p>13 × 28 plus a “day out of time” on July 25. It’s inspired by the Mayan calendar and isn’t a traditional one. <a href="#s14">[14]</a></p></div>
+  </div>
+</section>
+
+<section id="zodiac">
+  <h2>The Sun and the 13 constellations</h2>
+  <p class="idea" id="zI"></p>
+  <div class="stage">
+    <div><svg viewBox="0 0 340 340" id="zW" role="img" aria-label="A ring of the 13 constellations at their true widths, around the 13 equal months." style="display:block;width:100%;max-width:520px;margin:0 auto"></svg>
+      <div class="seg" id="zV" style="margin-top:14px"><button data-v="sun">Where the Sun is</button><button data-v="pair">One sign per month</button></div></div>
+    <div class="side" style="gap:14px"><div class="zl" id="zL"></div><p id="zT" role="status" style="margin:0"></p></div>
+  </div>
+  <div class="cols">
+    <div><h3>Three zodiacs, one Sun</h3>
+      <p><b>Constellations</b> are real patches of sky with official borders, so they’re uneven. <b>Western signs</b> are 12 equal slices measured from the spring equinox. <b>Hindu rashis</b> are 12 equal slices fixed to the stars, using the Lahiri ayanamsa.</p>
+      <p>They differ because the Earth’s slow wobble has shifted the equinox against the stars, by about 24° since the two sets of slices lined up some 1,700 years ago.</p></div>
+    <div><h3>When the Sun enters each one</h3><div class="zd" id="zD"></div></div>
+  </div>
+</section>
+
+<section id="wheels">
+  <h2>How the wheels turn</h2>
+  <p class="idea">Press play and watch the days go by. Each calendar follows something different.</p>
+  <div class="seg" id="wT"><button data-v="0">13 × 28</button><button data-v="1">Hindu</button><button data-v="2">Mayan</button></div>
+  <div class="play"><button class="go" id="pl">Play</button><input type="range" id="wS" min="0" step="1" aria-label="Day of the 13-month year"><output id="wO"></output></div>
+  <div class="whl">
+    <figure style="--c:var(--gold)"><svg viewBox="0 0 340 340" id="w0" role="img" aria-label="Thirteen equal months around the year. A ring outside them shows the real lunar months, whose edges do not line up."></svg><figcaption><h3>13 × 28 follows the week</h3><p>The outer ring is the real Moon, new moon to new moon. Its edges slide past the edges of the months.</p><p class="small" id="w0T"></p></figcaption></figure>
+    <figure style="--c:var(--blue)"><svg viewBox="0 0 340 340" id="w1" role="img" aria-label="The Hindu lunar months of the year, each with a bright and a dark half. Marks outside show when the Sun changes sign."></svg><figcaption><h3>Hindu months follow the Moon</h3><p>Each month runs new moon to new moon, with a bright half and a dark half. Marks on the rim show the Sun entering a new sign. A month with no mark is the extra one.</p><p class="small" id="w1T"></p></figcaption></figure>
+    <figure style="--c:var(--dark)"><svg viewBox="0 0 340 340" id="w2" role="img" aria-label="A gear of 13 numbers meshing with a gear of 20 day names, which turns above the edge of a 365-day gear."></svg><figcaption><h3>Mayan wheels follow the count</h3><p>13 numbers mesh with 20 day names. Below them is the edge of the 365-day Haab’. All three only line up again after 18,980 days, about 52 years.</p><p class="small" id="w2T"></p></figcaption></figure>
+  </div>
+</section>
+
+<section id="drift">
+  <h2>How far each one drifts</h2>
+  <p class="idea">You can keep a year of whole weeks, or months that match the Moon. No calendar gets both.</p>
+  <div class="seg" id="dr"><button data-v="1">One year</button><button data-v="20">20 years</button></div>
+  <div class="cols" style="margin-top:22px">
+    <div class="chart"><h3 id="mH"></h3><svg id="mC" role="img" aria-labelledby="mH mX"></svg><p class="small" id="mX" style="margin-top:8px"></p></div>
+    <div class="chart"><h3 id="sH"></h3><div id="sR" class="rows" style="margin-top:14px"></div><svg id="sC" role="img" aria-labelledby="sH sX"></svg><p class="small" id="sX" style="margin-top:8px"></p></div>
+  </div>
+  <div class="key"><span><i style="--c:var(--gold)"></i>13 × 28 with the leftover days</span><span><i style="--c:var(--red)"></i>13 × 28 as posted, 364 days</span><span><i style="--c:var(--blue)"></i>Hindu</span><span><i style="--c:var(--dark)"></i>Mayan Haab’</span></div>
+  <table><thead><tr><th>Calendar</th><th>Against the Moon</th><th>Against the seasons</th></tr></thead><tbody>
+    <tr><th scope="row" style="--c:var(--gold)">13 × 28</th><td>Slips 1.5 days a month</td><td>Holds with the leftover days. Without them, slips 1.24 days a year</td></tr>
+    <tr><th scope="row" style="--c:var(--blue)">Hindu</th><td>Holds, always</td><td>Moves within about a month, and the extra month pulls it back. Also creeps 1 day in about 71 years</td></tr>
+    <tr><th scope="row" style="--c:var(--dark)">Mayan Haab’</th><td>No link</td><td>Slips 1 day in about 4 years</td></tr>
+    <tr><th scope="row" style="--c:var(--ink)">Gregorian</th><td>No link</td><td>Holds. Slips 1 day in over 3,000 years</td></tr></tbody></table>
+</section>
+
+<section id="claims">
+  <h2>How the post holds up</h2>
+  <p class="idea">The Roman history is right. The Moon part isn’t, and the layout is about 120 years old, not ancient.</p>
+  <div class="claims">
+    <div><span class="tag yes">True</span><h3>September to December mean 7 to 10</h3><p>They were the seventh to tenth months when the Roman year began in March. The post starts in April, which would make September sixth. Adding Sol pushes it back to seventh, so the names fit again. <a href="#s15">[15]</a></p></div>
+    <div><span class="tag yes">True</span><h3>The old Roman year began in March</h3><p>The early calendar ran from March to December. January and February were added later, by tradition under King Numa. From 153 BC consuls took office on January 1. That’s March, though, not the April 1 start in the picture. <a href="#s15">[15]</a></p></div>
+    <div><span class="tag part">Partly</span><h3>“Approximately 13 lunar cycles per year”</h3><p>New moon to new moon takes 29.5 days, which gives 12.37 a year. The Moon’s orbit against the stars takes 27.3 days, which gives 13.37. <a href="#s16">[16]</a> So 13 fits the orbit, but the phases you can see come to 12 most years.</p></div>
+    <div><span class="tag no">No evidence</span><h3>28-day months follow the Moon</h3><p>28 is neither 27.3 nor 29.5. A 28-day month is 1.5 days short of the phases, so it goes from new moon to full moon in about 10 months.</p></div>
+    <div><span class="tag yes">True</span><h3>13 zodiac constellations</h3><p>The Sun does pass through 13, including Ophiuchus, by borders agreed in 1928 and published in 1930. <a href="#s17">[17]</a> The Babylonians knew the Sun crossed more than 12. <a href="#s18">[18]</a> An early list had 18 along the path of the Sun and Moon, and a text from 419 BC has the 12 signs. <a href="#s19">[19]</a> The 13 don’t make 13 equal months: Virgo takes about 45 days and Scorpius about 7.</p></div>
+    <div><span class="tag part">Partly</span><h3>A turtle shell shows 13 and 28</h3><p>This is a real teaching of the Anishinaabe, the Haudenosaunee and other First Nations, and the post doesn’t credit them. <a href="#s20">[20]</a> <a href="#s21">[21]</a> The 13 large plates hold for most hard-shelled turtles. The rim usually has 25 plates: 12 on each side and one at the neck. <a href="#s22">[22]</a></p></div>
+    <div><span class="tag part">Partly</span><h3>28 days is “the natural cycle of the womb”</h3><p>It’s close to the average and varies a lot. A study of over 600,000 cycles found a mean of 29.3 days. Only about 13% lasted 28. <a href="#s23">[23]</a></p></div>
+    <div><span class="tag no">No evidence</span><h3>April Fools’ Day mocks the old New Year</h3><p>It’s a popular story. The Library of Congress looked for records from the time and found none to support it, and calls it a “migratory legend”. <a href="#s24">[24]</a></p></div>
+    <div><span class="tag no">No evidence</span><h3>This is humanity’s original calendar</h3><p>13 months of 28 days, with “Sol” between June and July, is the International Fixed Calendar. Moses Cotsworth, a British accountant, designed it in 1902. <a href="#s12">[12]</a> <a href="#s25">[25]</a> Kodak ran its business on 13 periods from the 1920s until 1989. <a href="#s26">[26]</a> He started it in January and added a “year day”. The post moves the start and leaves the extra day out. 13 × 28 does appear in one old Mayan table, but not as months. <a href="#s10">[10]</a></p></div>
+    <div><span class="tag yes">True</span><h3>The Gregorian calendar is made by people</h3><p>So is every calendar here. January 1 is a convention, and so is April 1.</p></div>
+  </div>
+  <div class="cols"><div><h3>Where 13 months really turn up</h3><p>In the Hindu calendar. <span id="adT"></span> That extra month is what keeps its real lunar months in step with the seasons.</p></div><div><h3>And the Mayan 13</h3><p>It counts days, not months. The Tzolk’in runs through 13 numbers, over and over, against 20 day names. The Haab’ has 19 months. The Paris Codex also shows at least 12 animals, usually read as 13 constellations. Whether that’s a zodiac is disputed, since some of them seem to lie away from the Sun’s path. <a href="#s10">[10]</a> <a href="#s27">[27]</a></p></div></div>
+</section>
+
+<section id="sources">
+  <h2>Sources and checks</h2>
+  <details style="margin-top:18px"><summary>What was tested</summary><div><ul>
+    <li>13-month dates: every day from 1900 to 2100, both ways, for all four starts.</li>
+    <li>Mayan: the Smithsonian’s own examples, <a href="#s28">[28]</a> including 21 December 2012 as 13.0.0.0.0 4 Ajaw 3 K’ank’in.</li>
+    <li>Hindu: 31 dates between 2023 and 2031 against a published panchang for New Delhi, <a href="#s29">[29]</a> 8 of them in extra months. Month, tithi and both years all matched. Tithi end times agreed within 2 minutes.</li>
+    <li>Moon: 198 phases in 1950, 2025, 2026 and 2045 against the US Naval Observatory. <a href="#s30">[30]</a> All agreed within 1 minute.</li>
+    <li>Easter: 500 Western dates against the US Census Bureau’s list, <a href="#s31">[31]</a> and 25 years of Western, Orthodox and real-sky Easter against the 1997 proposal’s table. <a href="#s6">[6]</a> I read one Orthodox date in it, 20 May 2025, as a misprint for 20 April.</li>
+    <li>Passover: 25 dates against that table and 14 against Hebcal. <a href="#s32">[32]</a></li>
+    <li>Zodiac: 11 dates when the Sun changes constellation in 2018. All matched to the day. <a href="#s33">[33]</a></li></ul>
+    <p class="small">Dates run from 1900 to 2100. Hindu dates far from the present are computed, not checked against a printed panchang. Festival rules vary by region, so use a local panchang for observances.</p></div></details>
+  <ol class="src"><li id="s1">Positional Astronomy Centre, India Meteorological Department, <a href="https://packolkata.imd.gov.in/panchang/en/explanation">Rashtriya Panchang: explanation</a>: it uses a central station at 82°30′ E, 23°11′ N. I use New Delhi, to match the panchang I checked against.</li>
+<li id="s2">Drik Panchang, <a href="https://www.drikpanchang.com/faq/faq-ans8.html">Purnimanta and amanta</a>.</li>
+<li id="s3">Kennett and others, 2013, <a href="https://www.nature.com/articles/srep01597">Correlating the ancient Maya and modern European calendars</a>: Scientific Reports.</li>
+<li id="s4">Smithsonian National Museum of the American Indian, <a href="https://web.archive.org/web/2024/https://maya.nmai.si.edu/calendar/calendar-system">The calendar system</a>: archived copy.</li>
+<li id="s5">US Naval Observatory, <a href="https://aa.usno.navy.mil/faq/easter">The date of Easter</a>.</li>
+<li id="s6">Diocese in Europe, <a href="https://www.europe.anglican.org/sites/default/files/2025-04/WEB_Common%20Easter.pdf">Towards a Common Date for Easter (PDF)</a>: the 1997 Aleppo proposal and its table for 2001 to 2025.</li>
+<li id="s7">A personal blog, 1 April 2025, <a href="https://www.therealjohnrfyfe.com/blogs/news/another-new-year">The real new year</a>: cited only to show where the claim appears.</li>
+<li id="s8">Wikipedia, <a href="https://en.wikipedia.org/wiki/Enoch_calendar">Enoch calendar</a>.</li>
+<li id="s9">Tel Aviv University, <a href="https://english.tau.ac.il/research/qumrans-364-day-calendar">Qumran’s 364-day calendar</a>.</li>
+<li id="s10">Pre-Columbian Art Research Institute, <a href="https://www.mesoweb.com/pari/publications/RT10/Astronomy.pdf">Astronomy and the iconography of creation (PDF)</a>: Paris Codex, pages 23 and 24.</li>
+<li id="s11">Wikipedia, <a href="https://en.wikipedia.org/wiki/Positivist_calendar">Positivist calendar</a>.</li>
+<li id="s12">TIME, 27 June 1927, <a href="https://time.com/archive/6766604/business-calendar-2">Business: Calendar</a>.</li>
+<li id="s13">Brian Walsh, Spiral Nature, <a href="https://spiralnature.com/spirituality/graves-frabrication-of-the-celtic-tree-calendar/">Robert Graves’ fabrication of the Celtic tree calendar</a>.</li>
+<li id="s14">Wikipedia, <a href="https://en.wikipedia.org/wiki/Dreamspell">Dreamspell</a>.</li>
+<li id="s15">James Grout, University of Chicago, <a href="https://penelope.uchicago.edu/~grout/encyclopaedia_Romana/calendar/romancalendar.html">The Roman calendar</a>.</li>
+<li id="s16">NASA, <a href="https://science.nasa.gov/moon/moon-phases/">Moon phases</a>: 29.5 and 27.322 days.</li>
+<li id="s17">Wikipedia, <a href="https://en.wikipedia.org/wiki/IAU_designated_constellations">IAU designated constellations</a>: borders adopted 1928, published 1930. The border table itself is N. G. Roman’s, 1987, catalogue VI/42.</li>
+<li id="s18">NASA, <a href="https://nasa.tumblr.com/post/150688852794/zodiac">Constellations and the calendar</a>.</li>
+<li id="s19">University of Hamburg, <a href="https://www.csmc.uni-hamburg.de/publications/mesopotamia/2026-01-17.html">The zodiac: an inheritance of Mesopotamian astrology</a>.</li>
+<li id="s20">Canadian Space Agency, <a href="https://www.asc-csa.gc.ca/eng/youth-educators/indigenous-moon.asp">Indigenous peoples and the Moon</a>.</li>
+<li id="s21">Ontario Parks, <a href="https://blog.ontarioparks.ca/?p=21658">The lunar calendar on a turtle’s back</a>.</li>
+<li id="s22">Naturalis, <a href="https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/introduction/topic.php?id=179">Turtles of the world: scutes</a>.</li>
+<li id="s23">University College London, on Bull and others, 2019, <a href="https://www.sciencedaily.com/releases/2019/08/190826191924.htm">Menstrual cycle study</a>.</li>
+<li id="s24">Library of Congress, <a href="https://blogs.loc.gov/folklife/2016/03/april-fools/">April Fools: the roots of an international tradition</a>.</li>
+<li id="s25">Wikipedia, <a href="https://en.wikipedia.org/wiki/International_Fixed_Calendar">International Fixed Calendar</a>: gives 1928 for Kodak’s start.</li>
+<li id="s26">99% Invisible, <a href="https://99percentinvisible.org/episode/the-calendar/">The calendar</a>: gives 1924 for Kodak’s start.</li>
+<li id="s27">Bruce Love, 2015, <a href="https://www.mesoweb.com/pari/publications/journal/1503/Love2015.pdf">A skyband with constellations (PDF)</a>: the case against a Maya zodiac.</li>
+<li id="s28">Smithsonian National Museum of the American Indian, <a href="https://web.archive.org/web/2024/https://maya.nmai.si.edu/calendar/maya-calendar-converter">Maya calendar converter</a>: archived copy.</li>
+<li id="s29">Drik Panchang, <a href="https://www.drikpanchang.com/panchang/day-panchang.html">Day panchang for New Delhi</a>.</li>
+<li id="s30">US Naval Observatory, <a href="https://aa.usno.navy.mil/data/api">Phases of the Moon and seasons</a>.</li>
+<li id="s31">US Census Bureau, <a href="https://www.census.gov/data/software/x13as/genhol/easter-dates.html">Easter dates from 1600 to 2099</a>.</li>
+<li id="s32">Hebcal, <a href="https://www.hebcal.com/">Jewish holiday dates</a>.</li>
+<li id="s33">EarthSky, <a href="https://earthsky.org/astronomy-essentials/dates-of-suns-entry-into-each-constellation-of-the-zodiac/">Sun in zodiac constellations, 2018</a>: dates from Guy Ottewell.</li></ol>
+  <p class="small">Sun and Moon positions follow Jean Meeus, Astronomical Algorithms.</p>
+</section>
+</div>
+<script>
+{
+// Calendar engine. Days are Julian Day Numbers (whole numbers, one per civil date). Moments are Julian Dates in UT.
+const mod = (a, n) => ((a % n) + n) % n, RAD = Math.PI / 180, sin = d => Math.sin(d * RAD), cos = d => Math.cos(d * RAD);
+
+/* ---------- Gregorian ---------- */
+function toJdn(y, m, d) { const a = Math.floor((14 - m) / 12), Y = y + 4800 - a, M = m + 12 * a - 3; return d + Math.floor((153 * M + 2) / 5) + 365 * Y + Math.floor(Y / 4) - Math.floor(Y / 100) + Math.floor(Y / 400) - 32045; }
+function fromJdn(j) { const a = j + 32044, b = Math.floor((4 * a + 3) / 146097), c = a - Math.floor(146097 * b / 4), d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor(1461 * d / 4), m = Math.floor((5 * e + 2) / 153); return { y: 100 * b + d - 4800 + Math.floor(m / 10), m: m + 3 - 12 * Math.floor(m / 10), d: e - Math.floor((153 * m + 2) / 5) + 1 }; }
+const weekday = j => mod(j + 1, 7); // 0 = Sunday
+const isLeap = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+
+/* ---------- Sun and Moon (Meeus, Astronomical Algorithms, ch. 25 and 47) ---------- */
+function deltaT(jd) { // seconds, Espenak and Meeus polynomials
+  const y = 2000 + (jd - 2451545) / 365.25, t = y - 2000; let u;
+  if (y < 1920) { u = y - 1900; return -2.79 + 1.494119 * u - 0.0598939 * u * u + 0.0061966 * u ** 3 - 0.000197 * u ** 4; }
+  if (y < 1941) { u = y - 1920; return 21.20 + 0.84493 * u - 0.0761 * u * u + 0.0020936 * u ** 3; }
+  if (y < 1961) { u = y - 1950; return 29.07 + 0.407 * u - u * u / 233 + u ** 3 / 2547; }
+  if (y < 1986) { u = y - 1975; return 45.45 + 1.067 * u - u * u / 260 - u ** 3 / 718; }
+  if (y < 2005) return 63.86 + 0.3345 * t - 0.060374 * t * t + 0.0017275 * t ** 3 + 0.000651814 * t ** 4 + 0.00002373599 * t ** 5;
+  if (y < 2050) return 62.92 + 0.32217 * t + 0.005589 * t * t;
+  return -20 + 32 * ((y - 1820) / 100) ** 2 - 0.5628 * (2150 - y);
+}
+const century = jd => (jd + deltaT(jd) / 86400 - 2451545) / 36525;
+function sunLon(jd) { // apparent longitude without nutation, mean equinox of date
+  const T = century(jd), M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+  const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * sin(M) + (0.019993 - 0.000101 * T) * sin(2 * M) + 0.000289 * sin(3 * M);
+  const p = 0.00134 * cos(351.52 + 22518.4428 * T) + 0.00154 * cos(253.14 + 45036.8857 * T) + 0.002 * cos(157.23 + 32964.4673 * T) + 0.00179 * sin(297.85 + 445267.1117 * T) + 0.00178 * sin(252.08 + 20.186 * T);
+  return mod(280.46646 + 36000.76983 * T + 0.0003032 * T * T + C + p - 0.00569, 360);
+}
+const MOON = [[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487],[2,1,0,-2,-399],[0,0,2,-2,-381],[1,1,1,0,351],[3,0,-2,0,-340],[4,0,-3,0,330],[2,-1,2,0,327],[0,2,1,0,-323],[1,1,-1,0,299],[2,0,3,0,294]];
+function moonLon(jd) { // mean equinox of date
+  const T = century(jd), L = 218.3164477 + 481267.88123421 * T - 0.0015786 * T * T + T ** 3 / 538841;
+  const D = 297.8501921 + 445267.1114034 * T - 0.0018819 * T * T + T ** 3 / 545868, M = 357.5291092 + 35999.0502909 * T - 0.0001536 * T * T;
+  const N = 134.9633964 + 477198.8675055 * T + 0.0087414 * T * T + T ** 3 / 69699, F = 93.272095 + 483202.0175233 * T - 0.0036539 * T * T, E = 1 - 0.002516 * T - 0.0000074 * T * T;
+  let s = 3958 * sin(119.75 + 131.849 * T) + 1962 * sin(L - F) + 318 * sin(53.09 + 479264.29 * T);
+  for (const [d, m, n, f, c] of MOON) s += c * (m ? E ** Math.abs(m) : 1) * sin(d * D + m * M + n * N + f * F);
+  return mod(L + s / 1e6, 360);
+}
+const elong = jd => mod(moonLon(jd) - sunLon(jd), 360);
+const SYN = 29.530588861, TROP = 365.24219;
+const NMC = new Map();
+function phaseTime(k, q = 0) { // k-th lunation from January 2000; q = 0 new, .25 first quarter, .5 full, .75 last quarter
+  const key = k + q; if (NMC.has(key)) return NMC.get(key);
+  let t = 2451550.09766 + SYN * key;
+  for (let i = 0; i < 8; i++) { const e = mod(elong(t) - q * 360 + 180, 360) - 180; t -= e / 12.19; if (Math.abs(e) < 1e-6) break; }
+  NMC.set(key, t); return t;
+}
+function lunation(jd) { let k = Math.floor((jd - 2451550.09766) / SYN) + 1; while (phaseTime(k) > jd) k--; return k; } // last new moon at or before jd
+function sunAt(deg, guess, lon = sunLon) { let t = guess; for (let i = 0; i < 12; i++) { const e = mod(lon(t) - deg + 180, 360) - 180; t -= e * 1.01456; if (Math.abs(e) < 1e-7) break; } return t; }
+const EQC = {}, equinox = y => EQC[y] ??= sunAt(0, toJdn(y, 3, 20)); // March equinox, UT
+function moonInfo(jd) {
+  const k = lunation(jd), a = phaseTime(k), b = phaseTime(k + 1), e = elong(jd), age = jd - a;
+  const near = q => Math.abs(jd - phaseTime(q ? k : (age > 15 ? k + 1 : k), q)) < 0.5;
+  const name = near(0) ? 'New moon' : near(.25) ? 'First quarter' : near(.5) ? 'Full moon' : near(.75) ? 'Last quarter' : e < 90 ? 'Waxing crescent' : e < 180 ? 'Waxing gibbous' : e < 270 ? 'Waning gibbous' : 'Waning crescent';
+  return { age, len: b - a, lit: (1 - cos(e)) / 2, e, name, prev: a, next: b };
+}
+
+/* ---------- Hindu lunisolar calendar ---------- */
+const PLACE = { name: 'New Delhi', lat: 28.652, lon: 77.231, tz: 5.5 };
+const ayanamsa = jd => { const T = century(jd); return 23.857092 + (5028.796195 * T + 1.1054348 * T * T) / 3600; }; // Lahiri
+const siderealSun = jd => mod(sunLon(jd) - ayanamsa(jd), 360), sign = jd => Math.floor(siderealSun(jd) / 30);
+function sunrise(j, P = PLACE) { // first sight of the Sun's upper edge, with standard refraction (centre at -0.833 degrees)
+  let t = j - P.lon / 360 - 0.25;
+  for (let i = 0; i < 4; i++) {
+    const T = century(t), l = sunLon(t), ob = 23.43929 - 0.0130042 * T, dec = Math.asin(sin(ob) * sin(l)) / RAD, ra = Math.atan2(cos(ob) * sin(l), cos(l)) / RAD;
+    const gst = mod(280.46061837 + 360.98564736629 * (t - 2451545), 360), H = mod(gst + P.lon - ra + 180, 360) - 180, H0 = -Math.acos((sin(-0.833) - sin(P.lat) * sin(dec)) / (cos(P.lat) * cos(dec))) / RAD;
+    t += (H0 - H) / 360.98;
+  }
+  return t;
+}
+const tithiAt = jd => Math.floor(elong(jd) / 12) + 1; // 1 to 30
+const HM = ['Chaitra', 'Vaishakha', 'Jyeshtha', 'Ashadha', 'Shravana', 'Bhadrapada', 'Ashvina', 'Kartika', 'Margashirsha', 'Pausha', 'Magha', 'Phalguna'];
+const HMD = ['चैत्र', 'वैशाख', 'ज्येष्ठ', 'आषाढ', 'श्रावण', 'भाद्रपद', 'आश्विन', 'कार्तिक', 'मार्गशीर्ष', 'पौष', 'माघ', 'फाल्गुन'];
+const HT = ['Pratipada', 'Dvitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dvadashi', 'Trayodashi', 'Chaturdashi', 'Purnima', 'Amavasya'];
+const HTD = ['प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पञ्चमी', 'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पूर्णिमा', 'अमावस्या'];
+function lunarMonth(k) { // the month that starts at new moon k, named by the sidereal sign the Sun is in
+  const s0 = sign(phaseTime(k)), s1 = sign(phaseTime(k + 1)), step = mod(s1 - s0, 12);
+  return { k, idx: (s0 + 1) % 12, adhika: step === 0, kshaya: step === 2 };
+}
+const HYC = {};
+function hinduYearLunation(y) { return HYC[y] ??= lunation(sunAt(330, toJdn(y, 3, 15), siderealSun)) + 1; } // first new moon after the Sun enters sidereal Pisces
+const firstDay = nm => { let j = Math.floor(nm + 0.5); while (sunrise(j) < nm) j++; return j; }; // first date whose sunrise falls after the new moon
+const HNY = {};
+function hinduNewYear(y) { if (HNY[y]) return HNY[y]; let j = firstDay(phaseTime(hinduYearLunation(y))); if (tithiAt(sunrise(j)) === 2) j--; return HNY[y] = j; } // first tithi may be skipped at sunrise
+function hindu(j) {
+  const rise = sunrise(j), t = tithiAt(rise), k = lunation(rise), m = lunarMonth(k), dark = t > 15, g = fromJdn(j).y, y = j >= hinduNewYear(g) ? g : g - 1;
+  let end = rise + (t * 12 - elong(rise)) / 12.19; for (let i = 0; i < 6; i++) end -= (mod(elong(end) - t * 12 + 180, 360) - 180) / 12.19;
+  const n = t === 30 ? 15 : dark ? t - 16 : t - 1, t2 = tithiAt(sunrise(j + 1)), gap = mod(t2 - t, 30);
+  return { tithi: t, name: HT[n], deva: HTD[n], num: dark ? t - 15 : t, dark, ...m, amanta: m.idx, purnimanta: dark && !m.adhika ? (m.idx + 1) % 12 : m.idx, shaka: y - 78, vikram: y + 57, rise, end, skipped: gap === 2, repeated: gap === 0 };
+}
+
+/* ---------- Mayan (GMT correlation 584283) ---------- */
+const GMT = 584283;
+const TZ = ["Imix'", "Ik'", "Ak'bal", "K'an", 'Chikchan', 'Kimi', "Manik'", 'Lamat', 'Muluk', 'Ok', 'Chuwen', "Eb'", "B'en", 'Ix', 'Men', "Kib'", "Kab'an", "Etz'nab'", 'Kawak', 'Ajaw'];
+const HB = ['Pop', "Wo'", 'Sip', "Sotz'", 'Sek', 'Xul', "Yaxk'in", 'Mol', "Ch'en", 'Yax', "Sak'", 'Keh', 'Mak', "K'ank'in", 'Muwan', 'Pax', "K'ayab", "Kumk'u", "Wayeb'"];
+function maya(j) {
+  const n = j - GMT, lc = [Math.floor(n / 144000), Math.floor(mod(n, 144000) / 7200), Math.floor(mod(n, 7200) / 360), Math.floor(mod(n, 360) / 20), mod(n, 20)], h = mod(n + 348, 365);
+  return { n, lc, long: lc.join('.'), tzNum: mod(n + 3, 13) + 1, tzIdx: mod(n + 19, 20), haabDay: h, haabNum: h % 20, haabIdx: Math.floor(h / 20) };
+}
+const mayaToJdn = lc => GMT + lc[0] * 144000 + lc[1] * 7200 + lc[2] * 360 + lc[3] * 20 + lc[4];
+
+/* ---------- Easter and Passover ---------- */
+function easterWest(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = b >> 2, e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = c >> 2, k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return toJdn(y, Math.floor(n / 31), n % 31 + 1); }
+function easterOrthodox(y) { const d = (19 * (y % 19) + 15) % 30, e = (2 * (y % 4) + 4 * (y % 7) - d + 34) % 7, n = d + e + 114, m = Math.floor(n / 31), M = m - 3, Y = y + 4800; return n % 31 + 1 + Math.floor((153 * M + 2) / 5) + 365 * Y + Math.floor(Y / 4) - 32083; } // counted in the Julian calendar
+const JER = 35.2354 / 360; // Jerusalem local time, as in the 1997 Aleppo proposal
+function springMoon(y) { const q = equinox(y); let k = lunation(q) - 1; while (phaseTime(k, .5) < q) k++; return phaseTime(k, .5); } // first real full moon after the real equinox
+function easterSky(y) { let j = Math.floor(springMoon(y) + JER + .5) + 1; while (weekday(j) !== 0) j++; return j; }
+function passover(y) { // 15 Nisan: 163 days before the next Hebrew new year
+  const H = y + 3761, el = h => { const mo = Math.floor((235 * h - 234) / 19), p = 12084 + 13753 * mo; let d = 29 * mo + Math.floor(p / 25920); if (mod(3 * (d + 1), 7) < 3) d++; return d; };
+  const ny = h => { const a = el(h - 1), b = el(h), c = el(h + 1); return 347998 + b + (c - b === 356 ? 2 : b - a === 382 ? 1 : 0); };
+  return ny(H) - 163;
+}
+
+/* ---------- Zodiacs ---------- */
+// Where the Sun's path crosses the official constellation borders, J2000 longitude. Worked out by data/zodiac.js from the border table (Roman 1987).
+const CON = [['Aries', 28.688], ['Taurus', 53.418], ['Gemini', 90.140], ['Cancer', 117.988], ['Leo', 138.040], ['Virgo', 173.852], ['Libra', 217.812], ['Scorpius', 241.048], ['Ophiuchus', 247.640], ['Sagittarius', 266.238], ['Capricornus', 299.658], ['Aquarius', 327.490], ['Pisces', 351.652]];
+const SG = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+const RS = ['Mesha', 'Vrishabha', 'Mithuna', 'Karka', 'Simha', 'Kanya', 'Tula', 'Vrishchika', 'Dhanu', 'Makara', 'Kumbha', 'Mina'];
+const RSD = ['मेष', 'वृषभ', 'मिथुन', 'कर्क', 'सिंह', 'कन्या', 'तुला', 'वृश्चिक', 'धनु', 'मकर', 'कुम्भ', 'मीन'];
+const lon2000 = jd => mod(sunLon(jd) - (ayanamsa(jd) - 23.857092), 360);
+const conAt = jd => { const l = lon2000(jd); let i = 12; CON.forEach((c, n) => { if (l >= c[1]) i = n; }); return i; };
+const zodiac = j => ({ con: conAt(j), sign: Math.floor(sunLon(j) / 30), rashi: sign(j) }); // at noon UT
+const conEntry = (i, y) => sunAt(CON[i][1], toJdn(y, 3, 20) + mod(CON[i][1], 360) * 1.0146, lon2000); // the entry after the March equinox of year y
+
+/* ---------- 13 months of 28 days ---------- */
+const MN = ['April', 'May', 'June', 'Sol', 'July', 'August', 'September', 'October', 'November', 'December', 'January', 'February', 'March'];
+const YS = {};
+const yearStart = (y, mode = 'apr') => YS[mode + y] ??= mode === 'mar' ? toJdn(y, 3, 1) : mode === 'eq' ? Math.floor(equinox(y) + 0.5) : mode === 'ea' ? easterWest(y) + 1 : toJdn(y, 4, 1);
+const yearLen = (y, mode) => yearStart(y + 1, mode) - yearStart(y, mode);
+const monthDays = (y, mode) => Math.min(364, yearLen(y, mode) - 1); // the last day of every year is the Day of Resurrection
+function toThirteen(j, mode = 'apr') { let y = fromJdn(j).y; if (j < yearStart(y, mode)) y--; const n = j - yearStart(y, mode), q = monthDays(y, mode); return n < q ? { y, n, m: Math.floor(n / 28), d: n % 28 + 1 } : { y, n, m: 13, d: n - q + 1 }; }
+function fromThirteen(y, m, d, mode = 'apr') { const q = monthDays(y, mode), n = m < 13 ? m * 28 + d - 1 : q + d - 1; return m < 0 || m > 13 || d < 1 || (m < 13 && (d > 28 || n >= q)) || n >= yearLen(y, mode) ? null : yearStart(y, mode) + n; } // m = 13 holds the days outside the months
+const outName = (y, d, mode) => d === yearLen(y, mode) - monthDays(y, mode) ? 'Day of Resurrection' : mode === 'ea' ? 'Extra day ' + d : 'Leap day';
+/* ---------- .ics ---------- */
+function makeIcs(events, stamp) { // events: [{j, name, uid}], all-day
+  const p = (n, w = 2) => String(n).padStart(w, '0'), dt = j => { const g = fromJdn(j); return p(g.y, 4) + p(g.m) + p(g.d); }, esc = s => s.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
+  const fold = s => { const enc = new TextEncoder(); let o = '', n = 0; for (const c of s) { const b = enc.encode(c).length; if (n + b > 74) { o += '\r\n '; n = 1; } o += c; n += b; } return o; };
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//sphericalWave Lab//13-month calendar//EN', 'CALSCALE:GREGORIAN'];
+  for (const e of events) L.push('BEGIN:VEVENT', 'UID:' + e.uid + '@thirteen-month', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + dt(e.j), 'DTEND;VALUE=DATE:' + dt(e.j + 1), 'SUMMARY:' + esc(e.name), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+  return L.concat('END:VCALENDAR').map(fold).join('\r\n') + '\r\n';
+}
+
+
+const $ = i => document.getElementById(i), NS = '’', nice = s => s.replace(/'/g, NS), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const GM = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('thirteen.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('thirteen.' + k, JSON.stringify(v)); return true; } catch { return false; } } };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const LO = toJdn(1900, 1, 1), HI = toJdn(2100, 12, 31), clamp = j => Math.max(LO, Math.min(HI, j));
+const todayJ = () => { const d = new Date(); return clamp(toJdn(d.getFullYear(), d.getMonth() + 1, d.getDate())); };
+let today = todayJ(), sel = today, mode = store.get('mode', 'apr'), week = store.get('week', 'in'), view = 'm', saved = store.get('dates', []), wheel = 0, span = 1, pair = false, easterY = null, undo = null;
+if (!['apr', 'mar', 'eq', 'ea'].includes(mode)) mode = 'apr'; if (!Array.isArray(saved)) saved = [];
+let cur = { y: 0, m: 0 }; // month on show
+
+const iso = j => { const g = fromJdn(j); return `${g.y}-${String(g.m).padStart(2, '0')}-${String(g.d).padStart(2, '0')}`; }, fromIso = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s); if (!m) return null; const j = toJdn(+m[1], +m[2], +m[3]); return j >= LO && j <= HI ? j : null; };
+const gd = (j, y = 1) => { const g = fromJdn(j); return `${g.d} ${GM[g.m - 1]}${y ? ' ' + g.y : ''}`; }, gs = j => { const g = fromJdn(j); return `${g.d} ${GM[g.m - 1].slice(0, 3)}`; };
+const T = j => toThirteen(j, mode), name13 = (t, y = 1) => (t.m === 13 ? outName(t.y, t.d, mode) : `${t.d} ${MN[t.m]}`) + (y ? ', ' + t.y : ''), the = t => (t.m === 13 && outName(t.y, t.d, mode)[0] !== 'E' ? 'the ' : '');
+const days = n => `${n} day${n === 1 ? '' : 's'}`, press = (id, v) => $(id).querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(v)));
+const pick = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) f(b.dataset.v); });
+// day of the week as this calendar counts it
+const wday = j => { const t = T(j); return week === 'out' && mode !== 'ea' ? (t.m === 13 ? null : (t.d - 1) % 7) : weekday(j); };
+
+/* ---------- symbols, drawn on a 24 x 24 grid ---------- */
+const GL = {
+  Aries: 'M12 21V9C12 4 4 2 4 7C4 9 5 10 6.5 10M12 9C12 4 20 2 20 7C20 9 19 10 17.5 10', Taurus: 'M6.5 15.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0M5 3C6 9 9 10 12 10C15 10 18 9 19 3', Gemini: 'M5 3.5C9 6 15 6 19 3.5M5 20.5C9 18 15 18 19 20.5M9 5.2V18.8M15 5.2V18.8',
+  Cancer: 'M4.2 9.5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0M14.2 14.5a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0M4.2 9.5C5 4.5 14 3.5 20 7M19.8 14.5C19 19.5 10 20.5 4 17', Leo: 'M4.7 14a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0M9.8 12.4C7 7 9 3 13 3C17 3 18.5 7 16.5 11C14.5 15 14 21 19.5 19.5',
+  Virgo: 'M4 5C6 5 6.5 6 6.5 8V18M6.5 8C7 4 11 4 11 8V18M11 8C11.5 4 15.5 4 15.5 8V17C15.5 20 18 21 20 21M15.5 10C18 7 21 9 20 12C19 16 16 18 13 20.5', Libra: 'M4 20H20M4 15.5H9.5C6 12 7.5 5.5 12 5.5C16.5 5.5 18 12 14.5 15.5H20',
+  Scorpius: 'M3.5 5C5.5 5 6 6 6 8V18M6 8C6.5 4 10.5 4 10.5 8V18M10.5 8C11 4 15 4 15 8V17C15 20 18 20 20.5 17.5M20.5 17.5L17.6 17.4M20.5 17.5L20.4 20.4', Ophiuchus: 'M7 3V12C7 19 17 19 17 12V3M3 12.5C6 8.5 9 9 12 11.5C15 14 18 14.5 21 10.5', Sagittarius: 'M4 20L20 4M12 4H20V12M7 11L13 17',
+  Capricornus: 'M4 5C7 5 7.5 8 7.5 12V16M7.5 10C8 5 13 4 13 9V17C13 20 11 21.5 9 21M13 16C13 12 20 12 20 16C20 20 14 20 13 16', Aquarius: 'M3 10L7 6.5L10 10L14 6.5L17 10L21 6.5M3 17L7 13.5L10 17L14 13.5L17 17L21 13.5', Pisces: 'M6 3C10 8 10 16 6 21M18 3C14 8 14 16 18 21M5 12H19' };
+GL.Scorpio = GL.Scorpius; GL.Capricorn = GL.Capricornus;
+const glyph = n => `<svg viewBox="0 0 24 24" class="gl" aria-hidden="true"><path d="${GL[n]}"/></svg>`;
+
+/* ---------- drawing helpers ---------- */
+const pt = (cx, cy, r, a) => [cx + r * cos(a), cy + r * sin(a)].map(v => v.toFixed(2)).join(' ');
+function wedge(cx, cy, r0, r1, a, b) { const L = b - a > 180 ? 1 : 0; return `M${pt(cx, cy, r1, a)}A${r1} ${r1} 0 ${L} 1 ${pt(cx, cy, r1, b)}L${pt(cx, cy, r0, b)}A${r0} ${r0} 0 ${L} 0 ${pt(cx, cy, r0, a)}Z`; }
+function moonSvg(e, size) { // e: 0 new, 90 first quarter, 180 full; seen from the north
+  const r = 46, k = cos(e), wax = e < 180, x = Math.abs(k) * r; // half disc plus or minus a half ellipse
+  const lit = `M50 4A${r} ${r} 0 0 ${wax ? 1 : 0} 50 96A${x.toFixed(2)} ${r} 0 0 ${(k > 0) === wax ? 0 : 1} 50 4Z`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0c0e12" stroke="#9a9db0" stroke-width="2"/><path d="${lit}" fill="#e2e2e8"/></svg>`;
+}
+
+/* ---------- calendar ---------- */
+const PH = {}; // real new and full moons by local date
+const localJ = t => { const d = new Date((t - 2440587.5) * 864e5); return toJdn(d.getFullYear(), d.getMonth() + 1, d.getDate()); };
+function phasesOf(a, b) { const o = {}; for (let k = lunation(a) - 1; phaseTime(k) < b + 1; k++) { o[PH[k] ??= localJ(phaseTime(k))] = 'n'; o[PH[k + .5] ??= localJ(phaseTime(k, .5))] = 'f'; } return o; }
+function savedOn(j) { const g = fromJdn(j); return saved.filter(s => { const q = fromJdn(s.j); if (!s.yearly) return s.j === j; return j >= s.j && (q.m === g.m && q.d === g.d || q.m === 2 && q.d === 29 && !isLeap(g.y) && g.m === 2 && g.d === 28); }); }
+const mark = p => p === 'n' ? '<svg width="11" height="11" aria-hidden="true"><circle cx="5.5" cy="5.5" r="4.2" fill="#0c0e12" stroke="#c3c6d6" stroke-width="1.5"/></svg>' : p === 'f' ? '<svg width="11" height="11" aria-hidden="true"><circle cx="5.5" cy="5.5" r="5" fill="#e2e2e8"/></svg>' : '';
+function cell(j, big, ph, out) {
+  const s = savedOn(j), p = ph[j], lab = `${name13(T(j))}. ${WD[weekday(j)]} ${gd(j)}${p ? p === 'n' ? '. New moon' : '. Full moon' : ''}${s.length ? '. ' + s.map(x => x.name).join(', ') : ''}`;
+  return `<button data-j="${j}" aria-pressed="${j === sel}" aria-label="${esc(lab)}"${j === today ? ' class="today"' : ''}><b>${big}</b><small>${out ? WD[weekday(j)] + ' ' : ''}${gs(j)}</small>${mark(p)}${s.length ? '<em></em>' : ''}</button>`;
+}
+function drawGrid() {
+  const { y, m } = cur, a = yearStart(y, mode), len = yearLen(y, mode), q = monthDays(y, mode), ph = phasesOf(a, a + len);
+  press('vw', view);
+  if (view === 'y') {
+    $('gT').textContent = y; $('gS').textContent = `${gd(a)} to ${gd(a + len - 1)}`; const t = T(today);
+    let h = '';
+    for (let i = 0; i * 28 < q; i++) { let c = ''; const n = Math.min(28, q - i * 28);
+      for (let d = 0; d < n; d++) { const j = a + i * 28 + d, X = 7 + (d % 7) * 14, Y = 7 + (d >> 2 >= 0 ? Math.floor(d / 7) : 0) * 14, p = ph[j], sv = savedOn(j).length;
+        c += j === today ? `<circle cx="${X}" cy="${Y}" r="6" fill="#f4bf75"/>` : p === 'n' ? `<circle cx="${X}" cy="${Y}" r="4.4" fill="#0c0e12" stroke="#c3c6d6" stroke-width="1.4"/>` : p === 'f' ? `<circle cx="${X}" cy="${Y}" r="5" fill="#e2e2e8"/>` : `<circle cx="${X}" cy="${Y}" r="2.6" fill="#5a5f70"/>`; if (sv) c += `<circle cx="${X}" cy="${Y}" r="${j === today ? 2.6 : 3.2}" fill="#ee7d62"/>`; }
+      h += `<button data-m="${i}" class="${t.y === y && t.m === i ? 'cur' : ''}" aria-label="${MN[i]}, month ${i + 1}, starts ${gd(a + i * 28)}"><span>${MN[i]}<small>${gs(a + i * 28)}</small></span><svg viewBox="0 0 98 56" aria-hidden="true">${c}</svg></button>`; }
+    $('gr').innerHTML = `<div class="yr">${h}</div>` + outRow(y, a, q, len, ph);
+  } else {
+    const s = a + m * 28, n = Math.min(28, q - m * 28), first = wday(s); let h = '';
+    $('gT').textContent = `${MN[m]} ${y}`; $('gS').textContent = `Month ${m + 1} of 13, ${gs(s)} to ${gs(s + n - 1)}`;
+    for (let i = 0; i < 7; i++) h += `<i>${WD[(first + i) % 7].slice(0, 3)}</i>`;
+    for (let d = 0; d < n; d++) h += cell(s + d, d + 1, ph);
+    $('gr').innerHTML = `<div class="grid">${h}</div>` + (m === 12 ? outRow(y, a, q, len, ph) : '');
+  }
+  $('pv').setAttribute('aria-label', view === 'y' ? 'Year before' : 'Month before'); $('nx').setAttribute('aria-label', view === 'y' ? 'Year after' : 'Month after');
+}
+function outRow(y, a, q, len, ph) {
+  let h = '', x = ''; for (let d = q; d < len; d++) { if (len - q > 2 && d < len - 1) x += cell(a + d, '+' + (d - q + 1), ph); else h += cell(a + d, outName(y, d - q + 1, mode), ph, 1); }
+  return (x ? `<p class="small" style="margin:14px 0 6px">${len - q - 1} extra days before Easter</p><div class="grid">${x}</div>` : '') + `<div class="out">${h}</div>`;
+}
+function step(n) { if (view === 'y') cur.y += n; else { cur.m += n; if (cur.m < 0) { cur.m = 12; cur.y--; } if (cur.m > 12) { cur.m = 0; cur.y++; } } const y = Math.max(1900, Math.min(2099, cur.y)); if (y !== cur.y) cur = { y, m: y === 1900 ? 0 : 12 }; drawGrid(); }
+
+function drawConvert() {
+  const t = T(sel); if (document.activeElement !== $('cG')) $('cG').value = iso(sel); if (document.activeElement !== $('dG')) $('dG').value = iso(sel);
+  const out = yearLen(t.y, mode) - monthDays(t.y, mode);
+  $('cM').innerHTML = MN.map((n, i) => `<option value="${i}">${n}</option>`).join('') + '<option value="13">Outside the months</option>'; $('cM').value = t.m;
+  const n = t.m === 13 ? out : Math.min(28, monthDays(t.y, mode) - t.m * 28);
+  $('cD').innerHTML = Array.from({ length: n }, (_, i) => `<option value="${i + 1}">${t.m === 13 ? outName(t.y, i + 1, mode) : i + 1}</option>`).join(''); $('cD').value = t.d;
+  if (document.activeElement !== $('cY')) $('cY').value = t.y;
+  const w = wday(sel);
+  $('cO').innerHTML = `<b>${WD[weekday(sel)]} ${gd(sel)}</b> is ${the(t)}<b style="color:var(--gold)">${name13(t)}</b>.` + (week === 'out' && mode !== 'ea' ? ` This calendar calls it ${w === null ? 'no day of the week' : 'a ' + WD[w]}.` : '');
+}
+function drawSettings() {
+  press('sm', mode); press('wk', week); $('wkB').hidden = mode === 'ea';
+  $('smT').textContent = { apr: 'April 1 is the post’s own start.', mar: 'March 1 is where the old Roman year began.', eq: 'The real March equinox, by Universal Time. It falls on March 19, 20 or 21.', ea: 'The year ends on Western Easter, so its length changes. See the Easter section.' }[mode];
+  $('wkT').textContent = week === 'in' ? 'The leftover days have ordinary weekdays, so the week matches everyone else’s. Next year’s months start one or two weekdays later.' : 'The leftover days have no weekday, so every month in every year starts on a Sunday. This week won’t match the one everyone else uses.';
+}
+function drawNow() { const t = T(today); $('nowB').textContent = t.m === 13 ? name13(t, 0) : `${t.d} ${MN[t.m]}`; $('nowS').innerHTML = `is today, <b>${WD[weekday(today)]} ${gd(today)}</b>.<br>${t.m === 13 ? 'It belongs to no month' : `Month ${t.m + 1} of 13`}, day ${t.n + 1} of ${yearLen(t.y, mode)} in the year ${t.y}.`; }
+
+/* ---------- saved dates ---------- */
+function nextOf(s) { if (!s.yearly) return s.j; const g = fromJdn(s.j); for (let y = Math.max(g.y, fromJdn(today).y); ; y++) { const j = g.m === 2 && g.d === 29 && !isLeap(y) ? toJdn(y, 2, 28) : toJdn(y, g.m, g.d); if (j >= today && j >= s.j) return j; } }
+function drawSaved() {
+  $('sL').innerHTML = saved.map((s, i) => { const n = Math.min(HI, nextOf(s)), z = CON[zodiac(s.j).con][0]; return `<li><button class="view" data-s="${n}"><b>${esc(s.name)}</b>${gd(s.j)} is ${the(T(s.j))}<span style="color:var(--gold)">${name13(T(s.j))}</span>.<br><span class="small">Sun in ${z} that day.${s.yearly ? ` Next: ${gd(n)}, ${name13(T(n))}.` : ''}</span></button><button data-del="${i}" aria-label="Delete ${esc(s.name)}">Delete</button></li>`; }).join('');
+  $('ics').textContent = `Export ${cur.y || T(today).y} as a calendar file`;
+}
+$('sf').addEventListener('submit', e => {
+  e.preventDefault(); const n = $('sN').value.trim(), j = fromIso($('sD').value);
+  if (!n || j === null) { $('sM').textContent = !n ? 'Add a name first.' : 'Pick a date between 1900 and 2100.'; (n ? $('sD') : $('sN')).focus(); return; }
+  saved.push({ id: Date.now().toString(36), name: n, j, yearly: $('sY').checked }); const kept = store.set('dates', saved);
+  $('sM').textContent = `Saved ${n}: ${name13(T(j))}.` + (kept ? '' : ' This browser blocks storage, so it lasts only until you close the page.'); $('sN').value = $('sD').value = ''; drawSaved(); drawGrid();
+});
+$('sL').addEventListener('click', e => { const d = e.target.closest('[data-del]'), v = e.target.closest('[data-s]'); if (d) { const i = +d.dataset.del; undo = { i, s: saved.splice(i, 1)[0] }; store.set('dates', saved); $('sM').innerHTML = `Deleted ${esc(undo.s.name)}. <button id="un">Undo</button>`; drawSaved(); drawGrid(); } else if (v) { go(+v.dataset.s); $('gr').scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); } });
+$('sM').addEventListener('click', e => { if (e.target.id === 'un' && undo) { saved.splice(undo.i, 0, undo.s); store.set('dates', saved); $('sM').textContent = 'Restored ' + undo.s.name + '.'; undo = null; drawSaved(); drawGrid(); } });
+$('ics').addEventListener('click', async () => {
+  const y = cur.y, a = yearStart(y, mode), q = monthDays(y, mode), len = yearLen(y, mode), ev = [];
+  for (let i = 0; i * 28 < q; i++) ev.push({ j: a + i * 28, name: `1 ${MN[i]} (13-month)`, uid: `${mode}-${y}-m${i + 1}` });
+  for (let d = 1; d <= len - q; d++) ev.push({ j: a + q + d - 1, name: outName(y, d, mode), uid: `${mode}-${y}-x${d}` });
+  for (let j = a; j < a + len; j++) for (const s of savedOn(j)) ev.push({ j, name: `${s.name} (${name13(T(j), 0)})`, uid: `${s.id}-${iso(j)}` });
+  const data = makeIcs(ev, new Date().toISOString().replace(/[-:]|\.\d+/g, '')), filename = `13-month-calendar-${y}.ics`;
+  try {
+    if (window.claude?.use) { const dl = await claude.use('downloads'); if (!dl) throw 0; await dl.save({ filename, data }); }
+    else { const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([data], { type: 'text/calendar' })); l.download = filename; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1e4); }
+    $('icsT').textContent = `${filename} is ready, with ${ev.length} all-day events. Open it to add them to your calendar app.`;
+  } catch { $('icsT').textContent = 'The file wasn’t saved. Downloads may be blocked here, or the save was cancelled. You can try again.'; }
+});
+
+/* ---------- same day in every system ---------- */
+const clock = t => { const h = mod(t + .5 + PLACE.tz / 24, 1) * 1440, m = Math.floor(h) % 1440; return `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+function drawSys() {
+  const j = sel, t = T(j), h = hindu(j), m = maya(j), M = moonInfo(j), z = zodiac(j), ad = h.adhika ? ' (extra month)' : '', hn = i => h.kshaya ? `${HM[i]}–${HM[(i + 1) % 12]}` : HM[i], hd = i => (h.adhika ? 'अधिक ' : '') + HMD[i];
+  const nextDay = Math.floor(h.end + .5 + PLACE.tz / 24) > j, same = h.amanta === h.purnimanta;
+  $('sys').innerHTML = `
+  <div style="--c:var(--gold)"><h3>13-month</h3><strong>${name13(t)}</strong><p>${t.m === 13 ? 'Outside the months' : `Month ${t.m + 1}, day ${t.d}`}. Day ${t.n + 1} of ${yearLen(t.y, mode)}.</p></div>
+  <div style="--c:var(--ink)"><h3>Gregorian</h3><strong>${gd(j)}</strong><p>${WD[weekday(j)]}. Day ${j - toJdn(fromJdn(j).y, 1, 1) + 1} of the year.</p></div>
+  <div style="--c:var(--blue)"><h3>Hindu lunisolar (panchanga)</h3><strong>${hn(h.purnimanta)}${ad}, ${h.dark ? 'dark' : 'bright'} ${h.num}</strong><p lang="sa">${hd(h.purnimanta)} ${h.dark ? 'कृष्ण' : 'शुक्ल'} पक्ष ${h.deva}</p>
+    <p>${h.dark ? 'Krishna' : 'Shukla'} paksha, ${h.name}. The ${h.dark ? 'waning' : 'waxing'} half, tithi ${h.num} of 15.</p>
+    <p>${same ? 'Both naming systems agree on this month.' : `That’s the purnimanta name. In the amanta system the month is still <b>${hn(h.amanta)}</b> <span lang="sa" style="font-size:18px">${hd(h.amanta)}</span>.`}</p>
+    <p>Vikram Samvat <b>${h.vikram}</b>, Shaka <b>${h.shaka}</b>.</p>
+    <p class="small">Sunrise in ${PLACE.name} is ${clock(h.rise)}. This tithi ends at ${clock(h.end)}${nextDay ? ' the next day' : ''}, Indian time.${h.skipped ? ' The next tithi starts and ends between two sunrises, so its number is skipped.' : h.repeated ? ' It’s still running at the next sunrise, so tomorrow has the same number.' : ''}</p></div>
+  <div style="--c:var(--dark)"><h3>Mayan</h3><strong>${m.long}</strong><p><b>${m.tzNum} ${nice(TZ[m.tzIdx])}</b> in the Tzolk’in, <b>${m.haabNum} ${nice(HB[m.haabIdx])}</b> in the Haab’.</p><p>${m.n.toLocaleString('en')} days since the count began. GMT correlation 584283.</p></div>
+  <div style="--c:var(--ink)"><h3>The real Moon</h3><div class="moon" style="margin-top:8px">${moonSvg(M.e, 84)}<div><strong>${M.name}</strong><p>${M.age.toFixed(1)} days old, ${Math.round(M.lit * 100)}% lit, at noon Universal Time.</p><p>Next new moon: ${gd(Math.floor(M.next + .5))}.</p></div></div></div>
+  <div style="--c:var(--teal)"><h3>The Sun</h3><div class="moon" style="margin-top:8px;color:var(--teal)">${glyph(CON[z.con][0])}<div><strong>In ${CON[z.con][0]}</strong><p style="color:var(--dim)">The real constellation. By Western sign it’s ${SG[z.sign]}, and by Hindu rashi ${RS[z.rashi]}.</p></div></div></div>`;
+}
+
+/* ---------- Easter ---------- */
+function drawEaster() {
+  const y = easterY ?? T(sel).y + 1, r = yearStart(y, mode) - 1, w = easterWest(y), o = easterOrthodox(y), s = easterSky(y), f = springMoon(y), fj = Math.floor(f + JER + .5), p = passover(y);
+  let k = hinduYearLunation(y); if (lunarMonth(k).adhika) k++; let c = Math.floor(phaseTime(k, .5) + .5 + PLACE.tz / 24); if (sunrise(c) > phaseTime(k, .5)) c--;
+  const a = toJdn(y, 2, 25), W = toJdn(y, 5, 12) - a, L = [['Day of Resurrection', r, 'gold', 1], ['Western Easter', w, 'ink'], ['Easter by the real sky', s, 'teal'], ['Orthodox Easter', o, 'ink'], ['First full moon of spring', fj, 'mute'], ['Passover, first day', p, 'mute'], ['Chaitra full moon day, Hindu', c, 'blue']];
+  $('eT').textContent = 'Spring ' + y; $('eS').textContent = `End of 13-month year ${y - 1}`;
+  $('eR').innerHTML = L.map(([n, j, col, me]) => { const d = j - r; return `<div style="--c:var(--${col})"><span><b>${n}</b><small>${gd(j, 0)}${me ? '' : d ? `, ${days(Math.abs(d))} ${d > 0 ? 'after' : 'before'}` : ', same day'}</small></span><u><i style="left:${((j - a) / W * 100).toFixed(2)}%"></i></u></div>`; }).join('');
+  const st = easterStats(); $('eD').textContent = `It differs from the church date in ${st.sky} of the 200 years from 1900 to 2099, and next in ${st.next}.`;
+  $('eX').innerHTML = `<b>March 31</b> is inside Easter’s range of March 22 to April 25, but it’s near the early end. From 1900 to 2099 Western Easter lands on it ${st.hit} times. Easter is up to ${st.lo} days before it and up to ${st.hi} days after.`;
+  let b = ''; const y0 = T(sel).y; for (let i = 0; i < 6; i++) { const n = yearLen(y0 + i, 'ea'); b += `<div style="--c:var(--${n < 365 ? 'blue' : 'red'})"><span><b style="font-weight:500">After Easter ${y0 + i}</b><small style="font-size:14.5px;color:var(--mute)">${n} days, ${n < 365 ? days(365 - n) + ' short' : days(n - 365) + ' long'}</small></span><u><i style="${n < 365 ? `right:50%` : 'left:50%'};width:${Math.abs(n - 365) / 22 * 48}%"></i></u></div>`; }
+  $('eL').innerHTML = b; $('eB').textContent = mode === 'ea' ? 'Go back to April 1' : 'Start the year after Easter'; $('eB').className = mode === 'ea' ? '' : 'go';
+}
+let ES; function easterStats() { if (ES) return ES; ES = { sky: 0, hit: 0, lo: 0, hi: 0 }; const g = fromJdn(today).y; for (let y = 1900; y < 2100; y++) { const w = easterWest(y), d = w - toJdn(y, 3, 31); if (!d) ES.hit++; ES.lo = Math.max(ES.lo, -d); ES.hi = Math.max(ES.hi, d); if (easterSky(y) !== w) { ES.sky++; if (y > g && !ES.next) ES.next = y; } } return ES; }
+
+/* ---------- zodiac ---------- */
+function drawZodiac() {
+  const t = T(sel), y = t.y, a = yearStart(y, mode), len = yearLen(y, mode), q = monthDays(y, mode), A = n => n / len * 360 - 90, C = 170, z = zodiac(sel), k = z.con;
+  press('zV', pair ? 'pair' : 'sun');
+  let h = '', nm = Math.ceil(q / 28);
+  for (let m = 0; m < nm; m++) { const s = m * 28, e = Math.min(q, s + 28), mid = A((s + e) / 2); h += `<path d="${wedge(C, C, 66, 100, A(s), A(e))}" fill="${m === t.m ? '#f4bf75' : m % 2 ? '#4a3f2e' : '#3a3225'}" stroke="#0c0e12"/><text x="${C + 83 * cos(mid)}" y="${C + 83 * sin(mid) + 4.5}" text-anchor="middle" font-size="13" style="fill:${m === t.m ? '#111318' : '#e2e2e8'}">${MN[m].slice(0, 3)}</text>`; }
+  h += `<path d="${wedge(C, C, 66, 100, A(q), A(len))}" fill="#ee7d62"/>`;
+  const seg = [];
+  if (pair) for (let m = 0; m < nm; m++) seg.push([m, m * 28, Math.min(q, m * 28 + 28)]);
+  else { let i = zodiac(a).con, s = 0; for (let n = 1; n <= len; n++) { const c = n < len ? zodiac(a + n).con : -1; if (c !== i) { seg.push([i, s, n]); i = c; s = n; } } }
+  const big = {}; seg.forEach(g => { if (!big[g[0]] || g[2] - g[1] > big[g[0]][2] - big[g[0]][1]) big[g[0]] = g; });
+  for (const g of seg) { const [i, s, e] = g, on = t.n >= s && t.n < e, mid = A((s + e) / 2), S = Math.min(24, (e - s) * 2.3); h += `<path d="${wedge(C, C, 108, 150, A(s), A(e))}" fill="${on ? '#8fd0c3' : i % 2 ? '#25413d' : '#1c2f2d'}" stroke="#0c0e12"/>`; if (big[i] === g) h += `<svg x="${C + 129 * cos(mid) - S / 2}" y="${C + 129 * sin(mid) - S / 2}" width="${S}" height="${S}" viewBox="0 0 24 24" class="gl" style="color:${on ? '#111318' : '#e2e2e8'}"><path d="${GL[CON[i][0]]}"/></svg>`; }
+  const p = A(t.n + .5); h += `<path d="M${pt(C, C, 50, p)}L${pt(C, C, 158, p)}" stroke="#fff" stroke-width="2"/><circle cx="${C + 160 * cos(p)}" cy="${C + 160 * sin(p)}" r="7" fill="#f4bf75"/><text x="170" y="166" text-anchor="middle" font-size="16" font-weight="600" style="fill:#e2e2e8">${gs(sel)}</text><text x="170" y="186" text-anchor="middle" font-size="14">${fromJdn(sel).y}</text>`;
+  $('zW').innerHTML = h;
+  let ok = 0, ok2 = 0; for (let n = 0; n < q; n++) { const c = zodiac(a + n).con, m = Math.floor(n / 28); if (c === m) ok++; if (c === (m + 12) % 13) ok2++; }
+  const dur = i => Math.round(conEntry((i + 1) % 13, i === 12 ? 2027 : 2026) - conEntry(i, 2026) + (0));
+  $('zI').innerHTML = `On ${gd(sel)} the Sun is in front of <b style="color:var(--teal)">${CON[k][0]}</b>.`;
+  $('zL').innerHTML = [[CON[k][0], 'Constellation, where the Sun really is', 'teal'], [SG[z.sign], 'Western sign, measured from the spring equinox', 'ink'], [RS[z.rashi], `Hindu rashi, fixed to the stars (${SG[z.rashi]}). <span lang="sa">${RSD[z.rashi]}</span>`, 'blue', SG[z.rashi]]].map(([n, d, c, g]) => `<div style="color:var(--${c})">${glyph(g || n)}<b>${n}</b><span>${d}</span></div>`).join('');
+  $('zT').innerHTML = pair ? `<b>A neat pairing, not where the Sun is.</b> It gives month 1 to Aries, month 2 to Taurus and so on, with Ophiuchus as month 9. In this year it matches the real Sun on only <b>${ok} of ${q} days</b>. Starting from Pisces instead would match ${ok2}. ${t.m < 13 ? `On this date it says ${CON[t.m][0]}. The Sun is ${t.m === k ? 'there too' : 'in ' + CON[k][0]}.` : ''}` : `The outer ring shows true widths, so you can see how uneven they are. Virgo takes ${dur(5)} days and Scorpius ${dur(7)}. The inner ring is the 13 equal months.`;
+  const s0 = zodiac(sel).con; $('zD').innerHTML = CON.map((c, i) => { const e = conEntry(i, y), n = Math.round(conEntry((i + 1) % 13, i === 12 ? y + 1 : y) - e); return `<div class="${i === s0 ? 'cur' : ''}">${glyph(c[0])}<b>${c[0]}</b><span>${gs(Math.floor(e + .5))}</span><span>${days(n)}</span></div>`; }).join('');
+}
+
+/* ---------- wheels ---------- */
+function drawWheels(x = sel) { // x may be a fraction of a day while playing
+  const j = Math.floor(x), t = T(j), a = yearStart(t.y, mode), len = yearLen(t.y, mode), q = monthDays(t.y, mode), C = 170;
+  $('wS').max = len - 1; $('wS').value = t.n; $('wO').textContent = `${WD[weekday(j)]} ${gd(j)}`; $('wS').setAttribute('aria-valuetext', gd(j));
+  const hand = p => `<path d="M${pt(C, C, 40, p)}L${pt(C, C, 160, p)}" stroke="#fff" stroke-width="2"/><circle cx="${C + 160 * cos(p)}" cy="${C + 160 * sin(p)}" r="5" fill="#fff"/>`;
+  { const A = n => n / len * 360 - 90; let h = '';
+    for (let m = 0; m * 28 < q; m++) { const s = m * 28, e = Math.min(q, s + 28), mid = A((s + e) / 2), on = m === t.m; h += `<path d="${wedge(C, C, 72, 116, A(s), A(e))}" fill="${on ? '#f4bf75' : m % 2 ? '#4a3f2e' : '#3a3225'}" stroke="#0c0e12"/><text x="${C + 95 * cos(mid)}" y="${C + 95 * sin(mid) + 5}" text-anchor="middle" font-size="14" style="fill:${on ? '#111318' : '#e2e2e8'}">${MN[m].slice(0, 3)}</text>`; }
+    h += `<path d="${wedge(C, C, 72, 116, A(q), A(len))}" fill="#ee7d62"/>`; let i = 0, cnt = 0;
+    for (let k = lunation(a); phaseTime(k) < a + len; k++, i++) { const s = Math.max(0, phaseTime(k) + .5 - a), e = Math.min(len, phaseTime(k + 1) + .5 - a); if (phaseTime(k) + .5 >= a) cnt++; h += `<path d="${wedge(C, C, 122, 146, A(s), A(e))}" fill="${i % 2 ? '#c3c6d6' : '#6f7488'}" stroke="#0c0e12"/>`; if (s > 0) h += `<circle cx="${C + 134 * cos(A(s))}" cy="${C + 134 * sin(A(s))}" r="5" fill="#0c0e12" stroke="#fff" stroke-width="1.5"/>`; }
+    $('w0').innerHTML = h + hand(A(t.n + (x - j) + .5)); $('w0T').textContent = `This year has ${cnt} real new moons, marked by the dark dots. The Moon is ${days(Math.round(moonInfo(a + Math.min(12, t.m) * 28).age))} old on the first of the month shown.`; }
+  { const g = fromJdn(j).y, hy = j >= hinduNewYear(g) ? g : g - 1, k0 = hinduYearLunation(hy), k1 = hinduYearLunation(hy + 1), s = phaseTime(k0), L = phaseTime(k1) - s, A = v => (v - s) / L * 360 - 90; let h = '', ex = null; const H = hindu(j);
+    for (let k = k0; k < k1; k++) { const m = lunarMonth(k), b = phaseTime(k), f = phaseTime(k, .5), e = phaseTime(k + 1), mid = A((b + e) / 2), on = k === H.k; if (m.adhika) ex = m;
+      h += `<path d="${wedge(C, C, 72, 116, A(b), A(e))}" fill="${m.adhika ? '#f4bf75' : on ? '#6ea8fe' : m.idx % 2 ? '#26374f' : '#1d2a3d'}" stroke="#0c0e12"/><text x="${C + 95 * cos(mid)}" y="${C + 95 * sin(mid) + 5}" text-anchor="middle" font-size="14" style="fill:${m.adhika || on ? '#111318' : '#e2e2e8'}">${HM[m.idx].slice(0, m.idx === 3 || m.idx === 6 ? 4 : 3)}</text><path d="${wedge(C, C, 120, 138, A(b), A(f))}" fill="#e2e2e8"/><path d="${wedge(C, C, 120, 138, A(f), A(e))}" fill="#3a3e4b"/>`; }
+    for (let i = 0; i < 13; i++) { const v = sunAt(330 + i * 30, toJdn(hy, 3, 15) + i * 30.44, siderealSun); if (v >= s && v < s + L) h += `<path d="M${pt(C, C, 142, A(v))}L${pt(C, C, 153, A(v))}" stroke="#f4bf75" stroke-width="4"/>`; }
+    $('w1').innerHTML = h + hand(A(Math.max(s, Math.min(s + L, x)))); $('w1T').textContent = `Vikram Samvat ${hy + 57} has ${k1 - k0} months.` + (ex ? ` The extra one is ${HM[ex.idx]}, in gold: no mark falls inside it.` : ' No extra month this year.'); }
+  { const m = maya(j), n = x - GMT, K = 4.2, r1 = 13 * K, r2 = 20 * K, cx2 = 232, cx1 = cx2 - r1 - r2, cy = 118, H = 365 * K, hy = cy + r2 + H; let h = '';
+    const gear = (cx, cy, r, N, off, i0 = 0, i1 = N) => { let d = ''; const p = 360 / N; for (let i = i0; i < i1; i++) { const a = off + i * p; d += `${d ? 'L' : 'M'}${pt(cx, cy, r - 6, a - p * .5)}L${pt(cx, cy, r - 6, a - p * .27)}L${pt(cx, cy, r + 5, a - p * .17)}L${pt(cx, cy, r + 5, a + p * .17)}L${pt(cx, cy, r - 6, a + p * .27)}`; } return d; };
+    const rot = n - j + GMT, n1 = n + 3 - .0, c13 = m.tzNum - 1 + rot, c20 = m.tzIdx + rot, c365 = m.haabDay + rot, p1 = 360 / 13, p2 = 18, p3 = 360 / 365;
+    // Haab' rim: only the part in view
+    let rim = '', w0 = -11, w1 = 12, base = Math.floor(c365);
+    for (let i = w0; i <= w1; i++) { const a = -90 + (c365 - base - i) * p3; rim = `L${pt(cx2, hy, H - 6, a - p3 * .5)}L${pt(cx2, hy, H - 6, a - p3 * .27)}L${pt(cx2, hy, H + 5, a - p3 * .17)}L${pt(cx2, hy, H + 5, a + p3 * .17)}L${pt(cx2, hy, H - 6, a + p3 * .27)}` + rim; }
+    h += `<path d="M${rim.slice(1)}L700 340L-300 340Z" fill="#33264a" stroke="#0c0e12"/>`;
+    for (let i = w0; i <= w1; i++) { const d = mod(base + i, 365), a = -90 + (c365 - base - i) * p3, X = cx2 + (H - 21) * cos(a), Y = hy + (H - 21) * sin(a), on = d === m.haabDay; if (X < 6 || X > 334) continue; h += `<text x="${X}" y="${Y + 5}" text-anchor="middle" font-size="${on ? 17 : 13}" font-weight="${on ? 700 : 400}" style="fill:${on ? '#fff' : '#c9a4f5'}">${d % 20}</text>`; if (d % 20 === 0 || (i === w0 + 4 && d % 20 < 13)) h += ''; }
+    h += `<text x="${cx2}" y="258" text-anchor="middle" font-size="19" font-weight="600" style="fill:#fff">${nice(HB[m.haabIdx])}</text><text x="20" y="300" font-size="14">Haab’, 365 days</text>`;
+    h += `<path d="${gear(cx1, cy, r1, 13, c13 * p1)}Z" fill="#4a3f2e" stroke="#0c0e12"/><path d="${gear(cx2, cy, r2, 20, 180 - c20 * p2 + 9)}Z" fill="#2a2140" stroke="#0c0e12"/>`;
+    for (let i = 0; i < 13; i++) { const a = (c13 - i) * p1, on = i === m.tzNum - 1; h += `<text x="${cx1 + 38 * cos(a)}" y="${cy + 38 * sin(a) + 5}" text-anchor="middle" font-size="${on ? 17 : 13}" font-weight="${on ? 700 : 400}" style="fill:${on ? '#fff' : '#f4bf75'}">${i + 1}</text>`; }
+    for (let i = 0; i < 20; i++) { const a = mod(180 - (c20 - i) * p2, 360), on = i === m.tzIdx, L = a > 90 && a < 270, X = cx2 + 73 * cos(a), Y = cy + 73 * sin(a); h += `<text transform="translate(${X.toFixed(2)} ${Y.toFixed(2)}) rotate(${(L ? a - 180 : a).toFixed(2)})" y="4.5" text-anchor="${L ? 'start' : 'end'}" font-size="13" font-weight="${on ? 700 : 400}" style="fill:${on ? '#fff' : '#c9a4f5'}">${nice(TZ[i])}</text>`; }
+    h += `<text x="${cx1}" y="30" text-anchor="middle" font-size="14">13 numbers</text><text x="${cx2}" y="18" text-anchor="middle" font-size="14">20 day names</text>`;
+    $('w2').innerHTML = h; $('w2T').textContent = `This day: ${m.tzNum} ${nice(TZ[m.tzIdx])}, ${m.haabNum} ${nice(HB[m.haabIdx])}. Long Count ${m.long}.`; }
+}
+let playing = 0, px = 0, last = 0;
+function setPlay(on) { cancelAnimationFrame(playing); clearInterval(playing); $('pl').textContent = on ? 'Pause' : 'Play'; if (!on) { if (playing) { playing = 0; go(Math.floor(px)); } return; } px = sel; last = 0;
+  if (still.matches) { playing = setInterval(() => { px++; if (px > HI) return setPlay(false); sel = px; drawWheels(sel); }, 900); return; }
+  const f = ts => { if (last) px += Math.min(.1, (ts - last) / 1000) * 3; last = ts; if (px >= HI) return setPlay(false); sel = Math.floor(px); drawWheels(px); playing = requestAnimationFrame(f); }; playing = requestAnimationFrame(f); }
+
+/* ---------- drift ---------- */
+const COL = { t: '#f4bf75', p: '#ee7d62', h: '#6ea8fe', m: '#c9a4f5' };
+function chart(svg, { x, y0, y1, yt, series, brk }) {
+  const w = svg.clientWidth || 340, H = 260, L = 44, R = 10, Tp = 12, B = 30, X = v => L + (v - x.a) / (x.b - x.a) * (w - L - R), Y = v => Tp + (y1 - v) / (y1 - y0) * (H - Tp - B); let h = '';
+  for (const [v, l] of yt) h += `<path d="M${L} ${Y(v)}H${w - R}" stroke="#b4c5ff24"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${l}</text>`;
+  for (const [v, l] of x.t) h += `<text x="${X(v)}" y="${H - 8}" text-anchor="middle">${l}</text>`;
+  for (const s of series) { let d = '', p = null; for (const [a, b] of s.d) { d += (p === null || brk && Math.abs(b - p) > 14 ? 'M' : 'L') + X(a).toFixed(1) + ' ' + Y(b).toFixed(1); p = b; } h += `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" opacity="${brk ? .45 : 1}"/>`; for (const [a, b] of s.d) h += `<circle cx="${X(a).toFixed(1)}" cy="${Y(b).toFixed(1)}" r="${brk ? 4 : 3}" fill="${s.c}"/>`; }
+  svg.setAttribute('viewBox', `0 0 ${w} ${H}`); svg.innerHTML = h;
+}
+let driftKey = '';
+function drawDrift(force) {
+  const y = Math.min(T(sel).y, 2079), key = y + mode + span; if (!force && key === driftKey) return; driftKey = key; press('dr', span);
+  const a = yearStart(y, mode), age = j => { const v = moonInfo(j).age; return v > 29 ? 0 : v; }, h0 = (() => { let j = a; while (maya(j).haabDay !== 0) j++; return j - 365 >= a - 365 && j - a > 182 ? j - 365 : j; })();
+  const eq = i => equinox(y + i) - equinox(y), S = { t: i => yearStart(y + i, mode) - a, p: i => 364 * i, h: i => hinduNewYear(y + i) - hinduNewYear(y), m: i => 365 * i }, off = (k, i) => S[k](i) - eq(i), sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+  $('sR').hidden = span !== 1; $('sC').style.display = span === 1 ? 'none' : 'block';
+  if (span === 1) {
+    const t = [], h = [], m = [], len = yearLen(y, mode); for (let i = 0; i * 28 < monthDays(y, mode); i++) t.push([i * 28, age(a + i * 28)]);
+    for (let k = lunation(a) + 1; ; k++) { const j = firstDay(phaseTime(k)); if (j >= a + len) break; h.push([j - a, age(j)]); } for (let j = a; j < a + len; j++) { const q = maya(j).haabDay; if (q % 20 === 0) m.push([j - a, age(j)]); }
+    $('mH').textContent = 'The Moon’s age when each month starts';
+    chart($('mC'), { x: { a: 0, b: len, t: [[14, gs(a).split(' ')[1]], [len / 2, gs(a + (len >> 1)).split(' ')[1]], [len - 14, gs(a + len - 14).split(' ')[1]]] }, y0: 0, y1: 29.53, yt: [[0, 'New'], [14.77, 'Full'], [29.53, 'New']], series: [{ c: COL.m, d: m }, { c: COL.t, d: t }, { c: COL.h, d: h }], brk: 1 });
+    $('mX').textContent = 'Each dot is the first day of a month. Hindu months always start at new moon. A 28-day month starts about 1.5 days earlier in the Moon’s cycle each time.';
+    $('sH').textContent = `How far New Year slips against the Sun by ${y + 1}`;
+    $('sR').innerHTML = [['t', '13 × 28 with leftover days'], ['p', '13 × 28 as posted'], ['h', 'Hindu'], ['m', 'Mayan Haab’']].map(([k, n]) => { const v = off(k, 1), r = Math.round(v * 10) / 10; return `<div style="--c:${COL[k]}"><span>${n}<b>${sg(r)} days</b></span><u><i style="${v < 0 ? 'right' : 'left'}:50%;width:${Math.max(.8, Math.abs(v) / 22 * 48)}%"></i></u></div>`; }).join('');
+    $('sX').textContent = 'Minus means New Year comes earlier in the season than it did the year before.';
+  } else {
+    const N = 20, r = k => Array.from({ length: N + 1 }, (_, i) => i), xt = [0, 5, 10, 15, 20].map(i => [i, i === 0 || i === 20 || innerWidth > 420 || i === 10 ? y + i : '']);
+    $('mH').textContent = 'The Moon’s age on each New Year’s Day';
+    chart($('mC'), { x: { a: 0, b: N, t: xt.map(([v, l]) => [v === 20 ? 19.4 : v === 0 ? .4 : v, l]) }, y0: 0, y1: 29.53, yt: [[0, 'New'], [14.77, 'Full'], [29.53, 'New']], series: [{ c: COL.m, d: r().map(i => [i, age(h0 + 365 * i)]) }, { c: COL.t, d: r().map(i => [i, age(yearStart(y + i, mode))]) }, { c: COL.h, d: r().map(i => [i, age(hinduNewYear(y + i))]) }], brk: 1 });
+    const moons = (yearStart(y + N, mode) - a) / SYN, hm = hinduYearLunation(y + N) - hinduYearLunation(y);
+    $('mX').textContent = `In these 20 years the real Moon goes round about ${Math.round(moons)} times. The Hindu calendar counts ${hm} months, and 13 × 28 counts 260.`;
+    const D = ['h', 'm', 't', 'p'].map(k => ({ c: COL[k], d: r().map(i => [i, off(k, i)]) })), all = D.flatMap(s => s.d.map(q => q[1])), lo = Math.floor(Math.min(...all, -26) / 10) * 10, hi = Math.ceil(Math.max(...all, 5) / 10) * 10;
+    $('sH').textContent = 'Days New Year has moved against the Sun'; const yt = []; for (let v = lo; v <= hi; v += 10) yt.push([v, sg(v)]);
+    chart($('sC'), { x: { a: 0, b: N, t: xt.map(([v, l]) => [v === 20 ? 19.4 : v === 0 ? .4 : v, l]) }, y0: lo, y1: hi, yt, series: D });
+    $('sX').textContent = `By ${y + 20}: 13 × 28 as posted has slipped ${Math.abs(Math.round(off('p', 20)))} days, the Haab’ ${Math.abs(Math.round(off('m', 20)))}, and 13 × 28 with leftover days ${Math.abs(Math.round(off('t', 20)))}. The Hindu year swings but keeps coming back.`;
+  }
+}
+
+/* ---------- wiring ---------- */
+function draw() { drawConvert(); drawGrid(); drawSys(); drawEaster(); drawZodiac(); drawWheels(); drawDrift(); }
+function go(j, follow = true) { sel = clamp(j); easterY = null; if (follow) { const t = T(sel); cur = { y: Math.max(1900, Math.min(2099, t.y)), m: Math.min(12, t.m) }; if (t.m === 13 && monthDays(t.y, mode) < 364) cur.m = 12; } draw(); $('ics').textContent = `Export ${cur.y} as a calendar file`; }
+function setMode(m) { mode = m; store.set('mode', m); drawNow(); drawSettings(); drawSaved(); go(sel); }
+pick('vw', v => { view = v; drawGrid(); }); $('goT').onclick = () => { today = todayJ(); view = 'm'; drawNow(); go(today); };
+$('pv').onclick = () => { step(-1); drawSaved(); }; $('nx').onclick = () => { step(1); drawSaved(); };
+$('gr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) { cur.m = +b.dataset.m; view = 'm'; drawGrid(); return; } go(+b.dataset.j, false); $('gr').querySelector(`[data-j="${sel}"]`)?.focus({ preventScroll: true }); });
+$('gr').addEventListener('keydown', e => { const n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!n || !e.target.dataset.j) return; e.preventDefault(); view = 'm'; go(+e.target.dataset.j + n); $('gr').querySelector(`[data-j="${sel}"]`)?.focus(); });
+for (const i of ['cG', 'dG']) $(i).addEventListener('change', e => { const j = fromIso(e.target.value); if (j !== null) { e.target.blur(); go(j); } });
+const conv = () => { let y = Math.max(1900, Math.min(2099, Math.round(+$('cY').value) || T(sel).y)), m = +$('cM').value, d = +$('cD').value || 1, j = null; $('cY').blur(); while (d > 0 && (j = fromThirteen(y, m, d, mode)) === null) d--; if (j === null) j = fromThirteen(y, m, 1, mode); if (j !== null) go(j); };
+for (const i of ['cM', 'cD', 'cY']) $(i).addEventListener('change', conv);
+pick('sm', setMode); pick('wk', v => { week = v; store.set('week', v); drawSettings(); draw(); });
+$('dP').onclick = () => go(sel - 1); $('dN').onclick = () => go(sel + 1); $('dT').onclick = () => go(today = todayJ());
+$('eP').onclick = $('eN').onclick = e => { const y = (easterY ?? T(sel).y + 1) + (e.currentTarget.id === 'eP' ? -1 : 1); easterY = Math.max(1901, Math.min(2100, y)); drawEaster(); };
+$('eB').onclick = () => setMode(mode === 'ea' ? 'apr' : 'ea');
+pick('zV', v => { pair = v === 'pair'; drawZodiac(); });
+function showWheel() { press('wT', wheel); document.querySelectorAll('.cal .whl figure').forEach((f, i) => f.classList.toggle('on', i === wheel)); } pick('wT', v => { wheel = +v; showWheel(); });
+$('pl').onclick = () => setPlay(!playing); $('wS').addEventListener('input', e => { if (playing) setPlay(false); sel = yearStart(T(sel).y, mode) + +e.target.value; drawWheels(); }); $('wS').addEventListener('change', () => go(sel));
+pick('dr', v => { span = +v; drawDrift(); });
+{ let w = 0; const ro = new ResizeObserver(() => { const n = $('mC').clientWidth; if (n !== w) { w = n; drawDrift(true); } }); ro.observe($('mC').parentNode); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) setPlay(false); } else if (todayJ() !== today) { const was = sel === today; today = todayJ(); drawNow(); drawSaved(); if (was) go(today); else drawGrid(); } });
+{ const L = []; for (let y = T(today).y - 6, n = 0; n < 30; n++, y++) for (let k = hinduYearLunation(y); k < hinduYearLunation(y + 1); k++) { const m = lunarMonth(k); if (m.adhika) L.push([y, HM[m.idx], phaseTime(k)]); }
+  const past = L.filter(m => m[2] < today).pop(), nxt = L.find(m => m[2] >= today); $('adT').innerHTML = `An extra month comes about every 32 to 33 months, or 7 times in 19 years. The last one was <b>${past[1]}</b>, from ${gd(firstDay(past[2]))}. The next is <b>${nxt[1]}</b> in ${fromJdn(Math.floor(nxt[2])).y}.`; }
+const boot = d => { if (d?.sel) sel = clamp(d.sel); if (d?.n) $('sN').value = d.n; if (d?.d) $('sD').value = d.d; drawNow(); drawSettings(); showWheel(); go(sel); drawSaved(); };
+window.claude?.hot?.snapshot?.(() => ({ sel: sel === today ? 0 : sel, n: $('sN').value, d: $('sD').value }));
+if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data);
+
+}
+</script>
+{% endraw %}
+
+{% include lab_related.html %}

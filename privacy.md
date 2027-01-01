@@ -11,7 +11,7 @@ description: "What sphericalwave.com records about visitors, what the email list
 <article class="sw-note">
 <header class="sw-home__hero sw-enter sw-note__head">
   <h1 class="sw-home__title">Privacy</h1>
-  <p class="sw-note__meta">Last updated December 30, 2026</p>
+  <p class="sw-note__meta">Last updated January 1, 2027</p>
 </header>
 
 <div class="sw-note__body" markdown="1">
@@ -74,7 +74,7 @@ Links to other sites, such as my booking page on Cal.com or my social accounts, 
 
 ## Saved in your browser
 
-Some pages remember things on your own device: the shopping cart, your settings in a few Lab tools, the names and matches you enter in [Mat Ratings](/lab/mat-ratings/), and your best game score. That stays in your browser and isn't sent to me. Clearing your site data removes it.
+Some pages remember things on your own device: the shopping cart, your settings in a few Lab tools, the names and matches you enter in [Mat Ratings](/lab/mat-ratings/), the dates you save in the [13-Month Calendar](/lab/13-month-calendar/), and your best game score. That stays in your browser and isn't sent to me. Clearing your site data removes it.
 
 ## If you email me
 
