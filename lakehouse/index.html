@@ -1,32 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow, noimageindex">
-<title>Lakehouse renders</title>
-<meta name="claude:search" content="Gallery of rendered pictures of a lakehouse design, with the full 3D model to orbit. Browse outside, main floor, basement and gym, open any picture full screen, swipe or play them as a slideshow, or load the model and look inside each level, switch on Christmas snow and lights or a green digital rain look. Royal blue on white with one large picture at the top. Also: architectural walkthrough, house viewer.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;600&display=swap">
+---
+layout: page
+title: Lakehouse
+permalink: /lakehouse/
+description: "A lakehouse design in pictures and 3D."
+image: /lakehouse/renders/lake.jpg
+# Unlisted: no search engines, sitemap, analytics or links to it
+noindex: true
+sitemap: false
+analytics: false
+viewport_fit: cover
+---
+{% raw %}
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1022);--ink:light-dark(#121a33,#eef1fb);--soft:light-dark(#525c78,#aab4d4);--blue:#2445b8;--wood:#f0b98a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px);font-weight:700}h2{font-size:clamp(26px,3vw,36px);font-weight:600}
-p{margin:0}
-.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw,env(safe-area-inset-left),env(safe-area-inset-right))}
-header{background:var(--blue);color:#fff}
-#hero{display:block;width:100%;height:min(56vh,56vw);padding:0;border:0;cursor:pointer;background:none}
+.lakehouse{--soft:#c3c6d6;--blue:#1c57c9;position:relative;z-index:1}
+.lakehouse h2{font-family:var(--sw-font-display);font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:0;line-height:1.15}
+.lakehouse section.wrap{padding-top:clamp(32px,4.5vw,56px)}
+#hero{display:block;width:100%;height:min(56vh,46vw);margin-top:20px;padding:0;border:0;border-radius:12px;overflow:hidden}
 #hero img{width:100%;height:100%;object-fit:cover;display:block}
-header .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-block:26px}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-.btn{font:600 16px "Red Hat Text",system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid #fff;background:none;color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-.btn.main{background:var(--wood);border-color:var(--wood);color:#1d1204}
-:focus-visible{outline:3px solid var(--wood);outline-offset:3px}
-section{padding-block:clamp(32px,4.5vw,60px) 0}
-section:last-of-type{padding-bottom:60px}
+.lakehouse .shot,#hero{background:none!important}
+.lakehouse .shot:hover b{color:#b4c5ff}
+.lakehouse #play{background:transparent!important;color:#b4c5ff!important;font-size:14px!important}
+.lakehouse #play:hover{background:#b4c5ff1a!important}
+#bar button{background:#ffffff26!important}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px;margin-top:20px}
 .shot{align-self:start;grid-column:span 2;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .shot:nth-child(-n+2){grid-column:span 3}
@@ -48,14 +43,19 @@ dialog::backdrop{background:#000}
 .playing #bar{opacity:0;transition:opacity .4s}.playing:hover #bar,.playing #bar:focus-within{opacity:1}
 @media(max-width:760px){.grid{gap:18px 12px}.shot,.shot:nth-child(-n+2){grid-column:span 3}.shot:first-child{grid-column:span 6}#stage{height:80vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.playing #bar{transition:none}}
+
+.lakehouse #model{margin-top:clamp(40px,5vw,64px);padding:clamp(20px,3vw,32px);border-radius:12px;background:#1e2024;border:1px solid #b4c5ff14}
+.lakehouse .shot img{border-radius:8px}
 </style>
-</head>
-<body>
-<header>
+<div class="sw-home lakehouse">
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip"><span class="sw-home__dot"></span><span class="sw-home__label">Design study</span></span>
+    <h1 class="sw-home__title">Lakehouse</h1>
+    <p class="sw-home__lead">Walk through it in pictures, or open the 3D model and look inside each level.</p>
+    <div class="sw-home__cta"><a class="sw-home__btn sw-home__btn--primary" href="#model">See the 3D model</a><button class="sw-home__btn sw-home__btn--ghost" id="play">Play slideshow</button></div>
+  </section>
   <button id="hero" aria-label="Open the first picture full screen"></button>
-  <div class="wrap"><h1>Lakehouse</h1><div class="acts"><a class="btn main" href="#model">See the 3D model</a><button class="btn" id="play">Play slideshow</button></div></div>
-</header>
-<main id="shots"></main>
+<div id="shots"></div>
 <div id="model"><div class="wrap">
   <h2>3D model</h2>
   <p>Drag to orbit, scroll or pinch to zoom. Pick a level to look inside, switch layers off, or click any piece to hide it.</p>
@@ -65,9 +65,9 @@ dialog::backdrop{background:#000}
   <div id="bar"><span id="cap" aria-live="polite"></span><button id="auto">Play</button><button id="prev" aria-label="Previous picture">‹</button><button id="next" aria-label="Next picture">›</button><button id="close">Close</button></div></dialog>
 <script>
 {
-const sections = [{"title": "Outside", "shots": [{"view": "arrival", "caption": "Fountain, cars and front door", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "estate", "caption": "House, gym and wharf", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "lake", "caption": "From the lake", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "aerial", "caption": "From above the pool", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "road", "caption": "From the road", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "boat", "caption": "Wakeboard boat at the wharf", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "launch", "caption": "Launch road to the water", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "dome", "caption": "Under the big dome", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}]}, {"title": "Main floor", "shots": [{"view": "crystal", "caption": "Crystal chandelier", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "merkaba", "caption": "Foyer and stairs", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "entry", "caption": "Living room to front door", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "living", "caption": "Living room", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "kitchen", "caption": "Kitchen and dining", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "desk", "caption": "Desk with ultrawide", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "dog", "caption": "Cocker spaniels", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "primary", "caption": "Primary bedroom", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "bath", "caption": "Primary bath", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "main", "caption": "Whole main floor", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}]}, {"title": "Basement", "shots": [{"view": "guitarwall", "caption": "Guitar wall", "day": "Dec 30", "draft": false, "w": 1920, "h": 1080}, {"view": "studio", "caption": "Music studio", "day": "Dec 30", "draft": false, "w": 1920, "h": 1080}, {"view": "guitars", "caption": "Studio, guitar side", "day": "Dec 30", "draft": false, "w": 1920, "h": 1080}, {"view": "theater", "caption": "Home theater", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "games", "caption": "Pool and foosball", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "pool", "caption": "Along the pool table", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "bar", "caption": "Bar", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "stairs", "caption": "Stairs from below", "day": "Dec 30", "draft": false, "w": 1920, "h": 1080}, {"view": "basement", "caption": "Whole basement", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}]}, {"title": "Gym", "shots": [{"view": "rings", "caption": "Rings and trampoline", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "gym", "caption": "Gym from the lawn", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "mats", "caption": "Tatami mats", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}, {"view": "gymroom", "caption": "Gym floor", "day": "Dec 31", "draft": false, "w": 1920, "h": 1080}]}];
+const sections = [{"title": "Outside", "shots": [{"view": "arrival", "caption": "Fountain, cars and front door", "draft": false, "w": 1920, "h": 1080}, {"view": "estate", "caption": "House, gym and wharf", "draft": false, "w": 1920, "h": 1080}, {"view": "lake", "caption": "From the lake", "draft": false, "w": 1920, "h": 1080}, {"view": "aerial", "caption": "From above the pool", "draft": false, "w": 1920, "h": 1080}, {"view": "road", "caption": "From the road", "draft": false, "w": 1920, "h": 1080}, {"view": "boat", "caption": "Wakeboard boat at the wharf", "draft": false, "w": 1920, "h": 1080}, {"view": "launch", "caption": "Launch road to the water", "draft": false, "w": 1920, "h": 1080}, {"view": "dome", "caption": "Under the big dome", "draft": false, "w": 1920, "h": 1080}]}, {"title": "Main floor", "shots": [{"view": "crystal", "caption": "Crystal chandelier", "draft": false, "w": 1920, "h": 1080}, {"view": "merkaba", "caption": "Foyer and stairs", "draft": false, "w": 1920, "h": 1080}, {"view": "entry", "caption": "Living room to front door", "draft": false, "w": 1920, "h": 1080}, {"view": "living", "caption": "Living room", "draft": false, "w": 1920, "h": 1080}, {"view": "kitchen", "caption": "Kitchen and dining", "draft": false, "w": 1920, "h": 1080}, {"view": "desk", "caption": "Desk with ultrawide", "draft": false, "w": 1920, "h": 1080}, {"view": "dog", "caption": "Cocker spaniels", "draft": false, "w": 1920, "h": 1080}, {"view": "tvwall", "caption": "TV wall", "draft": false, "w": 1920, "h": 1080}, {"view": "primary", "caption": "Primary bedroom", "draft": false, "w": 1920, "h": 1080}, {"view": "bath", "caption": "Primary bath", "draft": false, "w": 1920, "h": 1080}, {"view": "main", "caption": "Whole main floor", "draft": false, "w": 1920, "h": 1080}]}, {"title": "Basement", "shots": [{"view": "guitarwall", "caption": "Guitar wall", "draft": false, "w": 1920, "h": 1080}, {"view": "studio", "caption": "Music studio", "draft": false, "w": 1920, "h": 1080}, {"view": "guitars", "caption": "Studio, guitar side", "draft": false, "w": 1920, "h": 1080}, {"view": "theater", "caption": "Home theater", "draft": false, "w": 1920, "h": 1080}, {"view": "games", "caption": "Pool and foosball", "draft": false, "w": 1920, "h": 1080}, {"view": "pool", "caption": "Along the pool table", "draft": false, "w": 1920, "h": 1080}, {"view": "bar", "caption": "Bar", "draft": false, "w": 1920, "h": 1080}, {"view": "stairs", "caption": "Stairs from below", "draft": false, "w": 1920, "h": 1080}, {"view": "basement", "caption": "Whole basement", "draft": false, "w": 1920, "h": 1080}]}, {"title": "Gym", "shots": [{"view": "rings", "caption": "Rings and trampoline", "draft": false, "w": 1920, "h": 1080}, {"view": "gym", "caption": "Gym from the lawn", "draft": false, "w": 1920, "h": 1080}, {"view": "mats", "caption": "Tatami mats", "draft": false, "w": 1920, "h": 1080}, {"view": "gymroom", "caption": "Gym floor", "draft": false, "w": 1920, "h": 1080}]}];
 const $ = id => document.getElementById(id), all = sections.flatMap(s => s.shots);
-const src = s => `renders/${s.view}.jpg`, when = s => s.day + (s.draft ? ' · quick draft' : '');
+const src = s => `renders/${s.view}.jpg`, when = s => s.draft ? 'Quick draft' : '';
 const hero = all.find(s => s.view === 'lake') || all[0];
 $('hero').innerHTML = `<img src="${src(hero)}" alt="${hero.caption}">`;
 $('stage').style.backgroundImage = `linear-gradient(#0d1b57b0,#0d1b57b0),url(${src(all.find(s => s.view === 'aerial') || hero)})`;
@@ -79,7 +79,7 @@ const reel = $('reel'), box = $('full');
 const name = () => $('cap').textContent = `${all[now].caption}, ${now + 1} of ${all.length}`;
 function go(n, smooth) { now = (n + all.length) % all.length; reel.scrollTo({ left: now * reel.clientWidth, behavior: smooth && !matchMedia('(prefers-reduced-motion:reduce)').matches ? 'smooth' : 'instant' }); name(); }
 function play(on) { clearInterval(timer); timer = on ? setInterval(() => go(now + 1), 8000) : 0; box.classList.toggle('playing', on); $('auto').textContent = on ? 'Pause' : 'Play'; }
-function show(n, on) { box.showModal(); go(n); play(on); if (on) box.requestFullscreen?.().catch(() => {}); reel.focus({ preventScroll: true }); }
+function show(n, on) { box.showModal(); go(n); play(!!on); if (on) box.requestFullscreen?.().catch(() => {}); reel.focus({ preventScroll: true }); }
 reel.addEventListener('scroll', () => { const n = Math.round(reel.scrollLeft / reel.clientWidth); if (n !== now && all[n] && !timer) { now = n; name(); } });
 addEventListener('resize', () => box.open && go(now));
 reel.addEventListener('click', () => timer && play(false));
@@ -96,5 +96,5 @@ box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDe
 $('open').onclick = () => { const f = document.createElement('iframe'); f.src = 'viewer.html'; f.title = '3D model of the lakehouse'; $('stage').replaceChildren(f); };
 }
 </script>
-</body>
-</html>
+</div>
+{% endraw %}

@@ -108,6 +108,15 @@ svg text{font-size:13px;fill:var(--soft)}
 .hm .opp{font-weight:600;overflow-wrap:anywhere}.hm small{display:block;font-weight:400}
 .hm .chg{text-align:end;font-weight:700}
 .del{min-height:48px;text-align:center;color:var(--bad);font-size:15px;font-weight:600}
+#round{width:100%;max-width:1000px;height:100%;max-height:100%;margin:0 auto}
+#round>div{height:100%;display:flex;flex-direction:column}
+#say{margin:0;padding:0 16px;min-height:46px;font-variant-numeric:tabular-nums}
+#say b{display:block}
+#stage{flex:1;min-height:160px;position:relative;margin:4px 12px;touch-action:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#turn{display:block;width:calc(100% - 32px);height:44px;margin:0 16px;accent-color:var(--series)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 16px 16px}.keys .pill{padding:0 8px}
+.keys .go{grid-column:1/-1}
 #ask,#edit{width:min(calc(100% - 32px),400px);border-radius:18px;padding:20px;margin:auto}
 #ask p{margin:10px 0 20px}#edit .num{margin:14px 0 20px;height:52px}
 #ask div,#edit div{display:grid;gap:10px}
@@ -129,7 +138,7 @@ svg text{font-size:13px;fill:var(--soft)}
 @media(min-width:900px){.embed #match{margin-top:-61px}.embed main>section:not(#match){min-height:330px}}
 .embed main .rows,.embed .pad{overflow:visible}
 .embed .results{grid-template-rows:170px 80px}
-.embed #person{top:var(--vt);bottom:auto;height:var(--vh);max-height:var(--vh)}
+.embed #person,.embed #round{top:var(--vt);bottom:auto;height:var(--vh);max-height:var(--vh)}
 .embed #ask,.embed #edit{top:calc(var(--vt) + var(--vh) * .15);bottom:auto;margin:0 auto}
 .embed #toast{top:calc(var(--vt) + var(--vh) - 96px);bottom:auto}
 .full{display:none}.embed .full{display:inline}
@@ -182,6 +191,13 @@ svg text{font-size:13px;fill:var(--soft)}
 </main>
 <nav id="nav"><button data-tab="match">Match</button><button data-tab="rank">Leaderboard</button><button data-tab="people">People</button><button data-tab="more">More</button></nav>
 <dialog id="person" aria-labelledby="pname"><div id="pbody"></div></dialog>
+<dialog id="round" aria-labelledby="roundh"><div>
+  <div class="ph"><h2 id="roundh">Watch the rounds</h2><button class="pill" id="roundclose">Close</button></div>
+  <p id="say"></p>
+  <div id="stage"><canvas id="mat" role="img" aria-label="Everyone lined up by rank, with height showing their rating"></canvas></div>
+  <input type="range" id="turn" min="0" step="1" aria-label="Turn">
+  <div class="keys"><button class="pill go" id="play">Pause</button><button class="pill" id="restart">From the start</button><button class="pill" id="another">Another round</button></div>
+</div></dialog>
 <dialog id="edit" aria-labelledby="edith"><form method="dialog" id="editf"><h2 id="edith">Edit name</h2><input class="num" id="newname" aria-label="Name" maxlength="60" autocapitalize="words" autocomplete="off" spellcheck="false"><div><button class="pill go">Save name</button><button type="button" class="pill" id="remove">Remove from team</button><button type="button" class="pill" id="editno">Cancel</button></div></form></dialog>
 <dialog id="ask" aria-labelledby="askh"><h2 id="askh"></h2><p id="askp"></p><div><button class="pill yes" id="askyes"></button><button class="pill" id="askno">Cancel</button></div></dialog>
 <div id="toast" role="status"></div>
@@ -290,6 +306,25 @@ function simulateRound(people, rnd, firstTime, gap, newId) {
     seats.splice(1, 0, seats.pop());
   }
   return matches;
+}
+
+// The log split into turns, where nobody meets twice in one turn, and everyone's rating after each.
+// values[0] is the start; values[i + 1] follows turns[i].
+function replayTurns(people, matches, {start, k}) {
+  const now = new Map(people.map(p => [p.id, start]));
+  const snap = () => people.map(p => now.get(p.id));
+  const values = [snap()], turns = [];
+  let busy = new Set(), turn = [];
+  const close = () => { if (turn.length) { turns.push(turn); values.push(snap()); } turn = []; busy = new Set(); };
+  for (const m of [...matches].sort((x, y) => x.t - y.t)) {
+    if (busy.has(m.a) || busy.has(m.b)) close();
+    busy.add(m.a).add(m.b);
+    const [a, b] = rate(now.get(m.a) ?? start, now.get(m.b) ?? start, m.s, k);
+    now.set(m.a, a); now.set(m.b, b);
+    turn.push(m);
+  }
+  close();
+  return {values, turns};
 }
 
 const validStart = x => Number.isFinite(x) && x >= 0 && x <= 10000;
@@ -440,7 +475,7 @@ function renderNote() {
   const late = unsaved(), now = Date.now();
   const nudge = now - state.snooze > 864e5 && (late.length >= 10 || late.some(m => now - m.t > 7 * 864e5));
   $('note').innerHTML = trouble ? `<span>${esc(trouble)}</span><button id="noteexport">Back up</button>`
-    : state.people.some(p => p.sample) ? `<span>Sample team</span>${simulated().length > 1 ? '<button id="simulate">Run another round</button>' : ''}<button id="wipe">Clear</button>`
+    : state.people.some(p => p.sample) ? `<span>Sample team</span>${simulated().length > 1 ? '<button id="watch">Watch the rounds</button>' : ''}<button id="wipe">Clear</button>`
     : nudge ? `<span>${plural(late.length, 'match', 'matches')} not backed up</span><button id="later">Later</button><button id="noteexport">Back up</button>` : '';
 }
 
@@ -583,6 +618,105 @@ async function importBackup(file) {
   else ask('Replace everything here?', `This page has ${size(state)}. The backup has ${size(next)}. Restoring replaces what is here and can't be undone.`, 'Replace with backup', run);
 }
 
+// Watching rounds: one dot per person, in rank order from left to right, height = rating.
+let film = null;
+function watch(from) {
+  const people = simulated().sort((x, y) => rankOf(x) - rankOf(y) || x.name.localeCompare(y.name));
+  const {values, turns} = replayTurns(people, state.matches, state.settings);
+  const all = values.slice(from).flat();
+  film = {people, values, turns, from, at: from, playing: false, follow: film?.follow ?? null,
+    lo: Math.min(...all), hi: Math.max(...all), slot: new Map(people.map((p, i) => [p.id, i]))};
+  $('turn').min = from;
+  $('turn').max = turns.length;
+  if (!$('round').open) { onScreen(); $('round').showModal(); $('play').focus(); }
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) film.at = turns.length;
+  else run();
+  drawFilm();
+}
+function run() {
+  const f = film;
+  let then = performance.now();
+  f.playing = true;
+  const tick = now => {
+    if (film !== f || !f.playing) return;
+    // The first turns are slow enough to follow, then it speeds up.
+    const n = Math.floor(f.at) - f.from, ms = n < 3 ? 1200 : n < 8 ? 500 : 170;
+    f.at = Math.min(f.turns.length, f.at + Math.max(0, Math.min(100, now - then)) / ms);
+    then = now;
+    if (f.at >= f.turns.length) f.playing = false;
+    drawFilm();
+    if (f.playing) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function drawFilm() {
+  const f = film, canvas = $('mat'), W = canvas.clientWidth, H = canvas.clientHeight, dpr = devicePixelRatio || 1;
+  if (!f || !W) return;
+  const i = Math.min(f.turns.length, Math.floor(f.at)), part = f.at - i, turn = f.turns[i];
+  const move = Math.max(0, (part - .35) / .65), ease = move * move * (3 - 2 * move);
+  const now = f.values[i].map((v, n) => turn ? v + (f.values[i + 1][n] - v) * ease : v);
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const c = canvas.getContext('2d'), css = getComputedStyle(document.body);
+  c.scale(dpr, dpr);
+  const ink = css.color, L = 40, R = 6, T = 10, B = 26, step = (W - L - R) / f.people.length, dot = Math.max(3, Math.min(8, step * .42));
+  const x = n => L + (n + .5) * step, y = v => T + dot + (f.hi - v) * (H - T - B - 2 * dot) / (f.hi - f.lo || 1);
+  c.font = '13px ' + css.fontFamily;
+  // Ratings on the left, and a shaded band with a name for each belt.
+  BELTS.forEach((belt, n) => {
+    const who = f.people.flatMap((p, k) => p.belt === belt ? [k] : []);
+    if (!who.length) return;
+    const left = x(who[0]) - step / 2, wide = who.length * step;
+    c.fillStyle = ink;
+    if (n % 2 === 0) { c.globalAlpha = .06; c.fillRect(left, 0, wide, H - B + 4); }
+    c.globalAlpha = 1; c.textAlign = 'center';
+    c.fillText(belt[0].toUpperCase() + belt.slice(1), left + wide / 2, H - 6);
+  });
+  c.textAlign = 'left'; c.strokeStyle = c.fillStyle = ink;
+  const gap = f.hi - f.lo > 900 ? 500 : f.hi - f.lo > 350 ? 200 : 100;
+  for (let v = Math.ceil(f.lo / gap) * gap; v <= f.hi; v += gap) {
+    c.globalAlpha = .15; c.beginPath(); c.moveTo(L, y(v)); c.lineTo(W - R, y(v)); c.stroke();
+    c.globalAlpha = .75; c.fillText(v, 0, y(v) + 4);
+  }
+  // Who is meeting whom this turn.
+  if (turn && part > 0) for (const m of turn) {
+    const a = f.slot.get(m.a), b = f.slot.get(m.b);
+    if (a === undefined || b === undefined) continue;
+    const mine = m.a === f.follow || m.b === f.follow;
+    c.globalAlpha = (mine ? 1 : f.follow ? .12 : .4) * Math.min(1, part * 6, (1 - part) * 4 + .15);
+    c.lineWidth = mine ? 3 : 1;
+    c.beginPath(); c.moveTo(x(a), y(now[a]));
+    // An arc over the dots, higher for people further apart in rank.
+    const top = Math.min(y(now[a]), y(now[b]));
+    c.quadraticCurveTo((x(a) + x(b)) / 2, Math.max(2 * T - top, top - Math.abs(x(a) - x(b)) * .5), x(b), y(now[b])); c.stroke();
+  }
+  f.people.forEach((p, n) => {
+    const mine = p.id === f.follow;
+    c.globalAlpha = f.follow && !mine ? .65 : 1;
+    c.lineWidth = mine ? 3 : 1;
+    c.fillStyle = COLOR[p.belt];
+    c.beginPath(); c.arc(x(n), y(now[n]), mine ? dot + 3 : dot, 0, 7); c.fill(); c.stroke();
+  });
+  c.globalAlpha = 1;
+
+  const n = f.slot.get(f.follow), p = f.people[n], done = Math.ceil(f.at), total = f.turns.length - f.from;
+  const count = f.turns.slice(f.from, done).reduce((sum, t) => sum + t.length, 0);
+  let line = 'Slide across the dots to follow someone.';
+  if (p) {
+    const m = f.turns[done - 1]?.find(m => m.a === p.id || m.b === p.id), s = m && (m.a === p.id ? m.s : 1 - m.s);
+    line = `${p.name}: ${Math.round(now[n])}` + (m ? `, ${s === 1 ? 'beat' : s ? 'drew with' : 'lost to'} ${name(m.a === p.id ? m.b : m.a)}` : '');
+  }
+  $('say').innerHTML = `<b>Turn ${done - f.from} of ${total}, ${plural(count, 'match', 'matches')}</b>${esc(line)}`;
+  $('turn').value = Math.round(f.at);
+  $('play').textContent = f.playing ? 'Pause' : f.at >= f.turns.length ? 'Play again' : 'Play';
+}
+function follow(ev) {
+  if (ev.type === 'pointermove' && ev.pointerType === 'mouse' && !ev.buttons) return;
+  const box = $('mat').getBoundingClientRect(), count = film.people.length;
+  const n = Math.floor((ev.clientX - box.left - 40) / ((box.width - 46) / count));
+  film.follow = film.people[Math.max(0, Math.min(count - 1, n))].id;
+  drawFilm();
+}
+
 function setTab(tab) {
   try { localStorage.setItem(TAB, tab); } catch {}
   document.body.dataset.tab = tab;
@@ -649,15 +783,21 @@ document.addEventListener('click', ev => {
       () => commit({people: removePerson(state.people, state.matches, id)}));
   }
   else if (d.back) commit({people: state.people.map(({gone, ...p}) => p.id === d.back || !gone ? p : {...p, gone})});
-  else if (b.id === 'sample') { commit(sampleState()); toast(`Sample team loaded with ${state.matches.length} simulated matches.`); }
-  else if (b.id === 'simulate') {
+  else if (b.id === 'sample') { commit(sampleState()); setTab('rank'); watch(0); }
+  else if (b.id === 'watch' || b.id === 'restart') watch(0);
+  else if (b.id === 'another') {
+    const from = film.turns.length;
     const last = state.matches.reduce((max, m) => Math.max(max, m.t + 1), Date.now() - 100);
-    const round = simulateRound(simulated(), Math.random, last, 1, () => newId('m'));
-    commit({matches: [...state.matches, ...round]});
-    setTab('rank');
-    toTop();
-    toast(`Everyone met once more: ${round.length} matches.`);
+    commit({matches: [...state.matches, ...simulateRound(simulated(), Math.random, last, 1, () => newId('m'))]});
+    watch(from);
   }
+  else if (b.id === 'play') {
+    if (film.playing) film.playing = false;
+    else if (film.at >= film.turns.length) film.at = film.from, run();
+    else run();
+    drawFilm();
+  }
+  else if (b.id === 'roundclose') $('round').close();
   else if (b.id === 'wipe') {
     const left = clearSample(state), n = state.matches.length - left.matches.length;
     ask('Clear the sample people?', `This deletes them and the ${plural(n, 'match', 'matches')} they are in. ${left.people.length ? 'People you added stay.' : ''}`, 'Clear sample', () => { done = null; commit(left); setTab('match'); });
@@ -706,6 +846,11 @@ addEventListener('pageshow', ev => { if (ev.persisted) reload(); });
 // Safari can leave the page pushed up after the keyboard closes.
 addEventListener('focusout', () => scrollTo(0, 0));
 $('person').addEventListener('close', () => open = null);
+$('round').addEventListener('close', () => { film.playing = false; });
+$('stage').addEventListener('pointerdown', follow);
+$('stage').addEventListener('pointermove', follow);
+$('turn').addEventListener('input', () => { film.playing = false; film.at = +$('turn').value; drawFilm(); });
+new ResizeObserver(() => drawFilm()).observe($('stage'));
 $('q').addEventListener('input', renderPicks);
 $('q').addEventListener('keydown', ev => {
   if (ev.key !== 'Enter') return;

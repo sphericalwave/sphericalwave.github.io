@@ -1,0 +1,294 @@
+---
+layout: page
+title: Can You Take the Pressure Off a Knee?
+permalink: /lab/knee-tensegrity/
+image: /public/lab/knee-tensegrity.jpg
+description: "Tighten a model knee, let it go and load it, and watch the force on the joint respond. What tensegrity gets right about knees, what it doesn't, and what the evidence says about a worn meniscus."
+---
+
+<div class="sw-home sw-math sw-gold sw-tri sw-knee">
+
+<section class="sw-home__hero sw-enter"><span class="sw-home__chip"><span class="sw-home__dot"></span><span class="sw-home__label"><a href="/lab/">Lab</a> · Structure</span></span>
+<h1 class="sw-home__title">Can You Take the Pressure Off a Knee?</h1>
+<p class="sw-home__lead" style="margin-bottom:0">My hunch: release the extra tension anywhere in the suit and the joint opens up, like a balloon filling. The mechanics back half of that.</p></section>
+
+<nav class="sw-gold__nav" aria-label="Parts of this page"><a href="#model">Model</a><a href="#balloon">Balloon</a><a href="#float">Do bones float?</a><a href="#paper">The paper</a><a href="#suit">The suit</a><a href="#meniscus">Worn meniscus</a><a href="#sources">Sources</a></nav>
+
+<section class="sw-math__band" id="model"><h2>Tighten it, let it go, load it</h2>
+<div class="sw-math__stage k-stage">
+ <div class="k-pin"><div class="sw-math__view k-view"><canvas id="kV" role="img" aria-label="Front view of a simplified left knee: two gold bones, blue cables pulling across the joint, and bars showing pressure on each side"></canvas></div>
+  <div class="k-nums"><div><b id="nF"></b><small>force, in body weights</small></div><div><b id="nI"></b><small>inner peak pressure*</small></div><div><b id="nO"></b><small>outer peak pressure*</small></div><div><b id="nW"></b><small>tilt when shoved</small></div></div>
+</div>
+ <div class="sw-math__ctl">
+  <div class="sw-math__seg" id="kW" role="group" aria-label="How the cables are attached"><button data-v="real">Like a knee</button><button data-v="float">Floating</button></div>
+  <div><label class="sw-tri__lab" for="kT"><span>Tension</span><output id="oT"></output></label><input type="range" id="kT" min="0" max="100" value="70"></div>
+  <div><label class="sw-tri__lab" for="kS"><span>Tighter side</span><output id="oS"></output></label><input type="range" id="kS" min="-100" max="100" value="0" step="5"></div>
+  <div><label class="sw-tri__lab" for="kL"><span>Load from above</span><output id="oL"></output></label><input type="range" id="kL" min="0" max="200" value="100" step="5"></div>
+  <div class="sw-math__seg"><button id="kN" class="sw-tri__go">Shove it</button><button id="kM" aria-pressed="false">Wear the inner meniscus</button><button id="kR">Reset</button></div>
+  <p id="kSay" class="sw-tri__say" aria-live="polite" style="margin:0"></p>
+ </div></div>
+ <div class="sw-math__cols" style="margin-top:20px"><div>
+  <p class="sw-math__muted" style="margin:0">*100% is one body weight, no tension, both sides whole. Drawn movement is 3 times bigger than computed.</p></div>
+  <div class="k-ch"><figure><figcaption>Bone-on-bone force</figcaption><svg id="cF" role="img" aria-label="Bone-on-bone force against tension"></svg></figure><figure><figcaption>Tilt when shoved</figcaption><svg id="cW" role="img" aria-label="Tilt when shoved against tension"></svg></figure></div></div>
+ <div class="sw-gold__three">
+  <div><h3>Every pull is also a push</h3><p>Muscles and ligaments cross the knee from one bone to the other, so they pull the bones together. The joint carries the weight above it plus every one of those pulls.</p></div>
+  <div><h3>Less is lighter, then loose</h3><p>Ease the tension and the force drops. It stops at the load. By then the knee tips further when it's shoved.</p></div>
+  <div><h3>Uneven costs more</h3><p>Slide it all the way to one side. Total force barely moves, but one side takes nearly all of it.</p></div></div>
+ <p class="sw-math__muted" style="margin-top:20px"><strong>This is a simplified teaching model, not a real knee.</strong> One flat front view, two rigid bones, springy pads and a few cables with made-up stiffnesses. The balance of forces is solved live. The pressures and angles are not predictions for anyone's knee.</p>
+</section>
+
+<section class="sw-math__band" id="balloon"><h2>Does it inflate like a balloon?</h2>
+<p class="k-big">Letting go of extra tension can lower the pressure. It can't push the bones apart. A knee with no tension doesn't get taller, it goes slack.</p>
+<p>Try <strong>Floating</strong> in the model above. It's a true tensegrity, with the thigh bone hung in slings from a tall rim. That one does fill like a balloon, but only when you <em>add</em> tension. Real knees don't have that rim or those slings.</p>
+<div style="margin-top:20px" id="claims"></div></section>
+
+<section class="sw-math__band" id="float"><h2>Do the bones float?</h2>
+<div class="sw-math__cols"><div>
+ <h3>The case for floating</h3>
+ <p>Stephen Levin, the surgeon behind biotensegrity, had his own knee scoped while awake. He pushed his foot against his surgeon, who leaned in with full body weight. They reported a 1 to 3 mm gap the whole time: “At no time did any of the articular surfaces ever touch.”</p>
+ <p>He says the Journal of Biomechanics rejected the paper. It says other patients showed the same, but gives no data on them. It has no force readings, and a scoped knee is filled with fluid, which may hold a gap open. That last part is my reading, not a finding.</p>
+ <h3 style="margin-top:1.25rem">The case against</h3>
+ <p>X-ray video and MRI of eight healthy knees showed the cartilage squashing by 7 to 23% at its peak with each walking step. Surfaces that never touch don't squash.</p></div>
+ <div><h3>Force measured inside the knee</h3><p class="sw-math__muted">Average peak, % of body weight. Five people with load-sensing knee implants.</p>
+ <div class="sw-gold__bars k-bars" id="bars"></div>
+ <p style="margin-top:16px">Standing on two legs, each knee holds up about half of you. The sensors read 107%. Much of the rest has to come from things pulling across the joint, which is the good half of the tension idea.</p></div></div>
+<p class="sw-math__muted">Implants aren't natural knees. But standard computer models get checked against them blind, in a contest called the Grand Challenge. The winning models still missed the inner-side force by about 230 to 310 newtons on average. I found no tensegrity knee model tested that way.</p>
+</section>
+
+<section class="sw-math__band" id="paper"><h2>The paper that started this</h2>
+<p>Wangdo Kim and Michael Turvey, <em>The Knee Tensegrity System Manages the Balance Between Tension and Compression</em>, 2018.</p>
+<div class="sw-gold__three">
+ <div><h3>The hinge moves</h3><p>A knee has no fixed pin. At each instant it turns about its own line, the instantaneous axis, and that line shifts as you walk.</p></div>
+ <div><h3>The ground lines up with it</h3><p>They say the ground's push passes very close to that axis. A force through a hinge can't twist it, so the whole structure shares the load.</p></div>
+ <div><h3>Pre-tension takes out the slack</h3><p>Ligaments and muscle are the cables. The two contact points, inner and outer, are the struts. So even here, the bones press.</p></div>
+ <div><h3>You feel the support</h3><p>Foot pressure and knee motion change together. They argue the body reads the pair as one signal: solid ground.</p></div>
+ <div><h3>What they measured</h3><p>The axis and the ground force, from public benchmark data. A related 2016 paper by Kim used one person with an implant.</p></div>
+ <div><h3>What they only argue</h3><p>The tensegrity itself, the sensing, and the use for braces. They give no error figures and test no treatment.</p></div></div>
+<p style="margin-top:20px">One catch: no twist isn't the same as no squeeze. A force straight through the joint still presses the bones together.</p>
+<p class="sw-math__muted">Weigh it lightly. It's a four-page mini review, and its publisher, Juniper, was on Beall's list of possible predatory publishers.</p>
+</section>
+
+<section class="sw-math__band" id="suit"><h2>From the knee to the whole suit</h2>
+<div class="sw-gold__three">
+ <div><span class="sw-gold__tag sw-gold__tag--i">Idea</span><h3>Levin and Scarr</h3><p>Living things as tensegrity at every scale, from cells to skeletons. Their 2025 paper calls it a hypothesis and a conceptual framework.</p></div>
+ <div><span class="sw-gold__tag sw-gold__tag--m">Physical model</span><h3>Tom Flemons</h3><p>Built a standing skeleton and a leg whose struts never touch. His site says the models show forces and motion, not actual anatomy.</p></div>
+ <div><span class="sw-gold__tag sw-gold__tag--i">Idea</span><h3>Turvey and Fonseca</h3><p>The net as a sense organ. Shifts in its tension tell you where your body is and what it's touching.</p></div>
+ <div><span class="sw-gold__tag">Measured, in cells</span><h3>Donald Ingber</h3><p>The strongest evidence for tensegrity is inside single cells, not whole joints.</p></div>
+ <div><span class="sw-gold__tag">Measured, in part</span><h3>Tom Myers' lines</h3><p>Dissections back several of his lines of connected tissue. What those links do in a moving body is still an open question.</p></div>
+ <div><span class="sw-gold__tag sw-gold__tag--m">Modelled</span><h3>Computers and robots</h3><p>A 2019 leg simulation built on tensegrity matched walking data well. A 2025 robot leg got a knee-like moving hinge from cables.</p></div></div>
+<p style="margin-top:20px">Critics say no mathematical study, in the lab or in a body, has shown the whole-body version to be valid, and that it leaves out fluids, nerves and organs. For the solids and the standing figure, see <a href="/lab/triangle-lever/">A Triangle Is Leverage Arrested</a>.</p></section>
+
+<section class="sw-math__band" id="meniscus"><h2>If the meniscus is worn</h2>
+<p>The meniscus is a wedge that spreads the load. Press <strong>Wear the inner meniscus</strong> and the same force lands on a smaller patch. In six cadaver knees, trimming out a torn part doubled the peak pressure in the hardest test, from 0.8 to 1.6 megapascals.</p>
+<div class="sw-gold__three">
+ <div><h3>Exercise matched surgery</h3><p>In 321 people aged 45 to 70 with a wear-type tear, 16 sessions of exercise therapy did about as well as trimming surgery five years on.</p></div>
+ <div><h3>Trimming did no better than sham</h3><p>In 146 people, pretend surgery matched the real thing at five years. Arthritis on X-ray was slightly more likely after the real one.</p></div>
+ <div><h3>Exercise helps, modestly</h3><p>Across 139 trials of knee arthritis, exercise probably eased pain and improved function in the short term. The gain may be too small for some people to notice.</p></div>
+ <div><h3>Load is a dial</h3><p>In overweight adults with knee arthritis, each kilogram lost went with about four kilograms less force on the knee per step.</p></div>
+ <div><h3>What doesn't fit</h3><p>Those surgery trials don't cover a knee that's truly stuck or a fresh injury from a hard twist. Those need their own assessment.</p></div>
+ <div><h3>No regrowth promised</h3><p>I found nothing showing that releasing tension rebuilds a worn meniscus. Its inner part has little blood supply, so tears there are harder to repair.</p></div></div>
+<div class="k-see"><h3>When to get a knee seen</h3><ul><li>It locks, or gives way</li><li>It's badly swollen or has changed shape</li><li>You can't move it or put weight on it</li><li>It's very painful, or hot and red, or you have a fever</li></ul>
+<p style="margin:0">Don't wait on those. For pain without them, see someone if it hasn't eased in a few weeks. This page explains ideas. It isn't treatment advice.</p></div></section>
+
+<section class="sw-math__band" id="sources"><h2>Sources</h2><details><summary><span>Show all <span id="nS"></span></span></summary><ul class="sw-gold__src" id="src"></ul></details>
+<p class="sw-math__muted">“Abstract” means I only saw the summary, not the full paper. The three labels: <span style="color:#8fd0a5">measured</span> in people or tissue, <span style="color:#f4bf75">modelled</span> with equations or a physical build, or an <span style="color:#c7b1f0">idea</span> not yet tested.</p></section>
+
+</div>
+
+{% raw %}
+<script>
+{
+// ---------- the knee: one rigid thigh bone on a fixed shin bone, seen from the front ----------
+// Units: millimetres and newtons. Three ways to move: sideways, up/down, tilt.
+// Every force comes from a stretched cable, a squashed pad, the load, or a sideways nudge.
+const BW=750;                       // one body weight
+const TOP=200;                      // height where the load and the nudge act
+const R=34, MID=23, HALF=12;        // each rounded end of the thigh bone: radius, distance from centre, half width
+const PAD=36;                       // cushion stiffness, N per mm of squash per mm of width
+const STIFF=8;                      // a tense cable resists stretch in proportion to its tension
+const LIG=260;                      // ligament stiffness, N per mm, once its slack is taken up
+const profile=u=>R-Math.sqrt(R*R-u*u);
+
+// Pads: sample points across the bottom of both rounded ends. side -1 = inner, 1 = outer.
+const PADS=[];
+for(const side of[-1,1])for(let i=0;i<24;i++){const u=-HALF+(i+.5)*HALF/12;PADS.push({side,u,x:side*MID+u,y:profile(u),w:HALF/12})}
+// Shin surface: flat cartilage plus two meniscus wedges that fill the gap under the round bone.
+function ground(x,worn){const side=x<0?-1:1,u=x-side*MID,a=Math.abs(u),v=Math.min(a,HALF+3),f=.92*(side<0?1-worn:1);
+  return[f*profile(v),a>v?0:f*Math.sign(u)*v/Math.sqrt(R*R-v*v)]}
+
+// Cables: a = point on the thigh bone, b = point on the shin.
+const WIRES={
+  real:[ // everything that crosses a knee pulls the two bones together
+    {k:'muscle',side:-1,a:[-45,95],b:[-45,-85]},{k:'muscle',side:1,a:[45,95],b:[45,-85]},
+    {k:'lig',side:-1,a:[-38,30],b:[-37,-32]},{k:'lig',side:1,a:[38,30],b:[37,-32]},
+    {k:'lig',side:0,a:[9,20],b:[-7,-1]},{k:'lig',side:0,a:[-9,20],b:[7,-1]}],
+  float:[ // a true tensegrity: slings that hang the thigh bone from a tall rim, and stays that hold it down
+    {k:'muscle',side:-1,a:[-9,6],b:[-58,52]},{k:'muscle',side:1,a:[9,6],b:[58,52]},
+    {k:'stay',side:-1,a:[-10,130],b:[-58,52]},{k:'stay',side:1,a:[10,130],b:[58,52]}]};
+const LIFT=6;                       // designed gap in the floating version
+
+function make(o){ // o: wiring, tension 0..1, tilt -1..1 (which side is tighter), load in body weights, worn 0..1
+  const y0=o.wiring==='float'?LIFT:0;
+  const cab=WIRES[o.wiring].map(c=>{const dx=c.a[0]-c.b[0],dy=c.a[1]+y0-c.b[1],L0=Math.hypot(dx,dy);
+    const share=Math.max(0,1+c.side*o.tilt*.8);
+    let T0=0;if(c.k==='muscle')T0=(o.wiring==='float'?1.5:.75)*BW*o.tension*share;
+    if(c.k==='stay'){const s=WIRES.float[c.side<0?0:1],m=Math.hypot(s.a[0]-s.b[0],s.a[1]+y0-s.b[1]);
+      T0=1.5*BW*o.tension*share*((s.b[1]-s.a[1]-y0)/m)/(dy/L0)}   // stays balance the slings exactly when nothing is loaded
+    return{...c,L0,T0}});
+  return{o,cab,q:[0,y0,0],pull:[],pads:[]};
+}
+// Net force on the thigh bone (sideways, up, turning) in position q.
+function forces(K,q,nudge,keep){
+  const[x,y,t]=q,c=Math.cos(t),s=Math.sin(t),F=[0,0,0];
+  const at=(px,py)=>[x+px*c-py*s,y+px*s+py*c];
+  const add=(p,fx,fy)=>{F[0]+=fx;F[1]+=fy;F[2]+=(p[0]-x)*fy-(p[1]-y)*fx};
+  add(at(0,TOP),nudge*BW,-K.o.load*BW);
+  K.cab.forEach((k,i)=>{const p=at(...k.a),dx=k.b[0]-p[0],dy=k.b[1]-p[1],L=Math.hypot(dx,dy);
+    const T=Math.max(0,k.k==='lig'?LIG*(L-k.L0*1.02):k.T0*(1+STIFF*(L-k.L0)/k.L0));      // cables only pull
+    add(p,T*dx/L,T*dy/L);if(keep)K.pull[i]=T});
+  PADS.forEach((d,i)=>{const p=at(d.x,d.y),[g,m]=ground(p[0],K.o.worn),sq=g-p[1];const f=sq>0?PAD*sq*d.w:0;                // pads only push
+    if(f)add(p,-f*m,f);if(keep)K.pads[i]=f/d.w});
+  return F;
+}
+// One damped step towards balance (implicit, so it stays steady however stiff the parts are).
+function step(K,dt,nudge=0){
+  const q=K.q,F=forces(K,q,nudge),J=[],h=[1e-4,1e-4,1e-6],D=[4,4,4e4].map(v=>v/dt);
+  for(let j=0;j<3;j++){const a=q.slice(),b=q.slice();a[j]+=h[j];b[j]-=h[j];const A=forces(K,a,nudge),B=forces(K,b,nudge);for(let i=0;i<3;i++)(J[i]=J[i]||[])[j]=-(A[i]-B[i])/(2*h[j])+(i===j?D[i]:0)}
+  const M=J.map((r,i)=>[...r,F[i]]);
+  for(let i=0;i<3;i++){let p=i;for(let r=i+1;r<3;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;[M[i],M[p]]=[M[p],M[i]];if(Math.abs(M[i][i])<1e-12)continue;
+    for(let r=0;r<3;r++)if(r!==i){const f=M[r][i]/M[i][i];for(let c=i;c<4;c++)M[r][c]-=f*M[i][c]}}
+  const d=[0,1,2].map(i=>(M[i][3]/M[i][i])||0),big=Math.max(1,Math.abs(d[0])/3,Math.abs(d[1])/3,Math.abs(d[2])/.04);
+  for(let i=0;i<3;i++)q[i]+=d[i]/big;
+  q[2]=Math.max(-.35,Math.min(.35,q[2]));           // the model stops counting at 20 degrees: it has fallen over
+  return Math.max(Math.abs(d[0]),Math.abs(d[1]),Math.abs(d[2])*100);
+}
+function settle(K,nudge=0,n=500){let i=0;for(;i<n;i++)if(step(K,.002+i*.002,nudge)<1e-6)break;return K}
+function read(K,nudge=0){const F=forces(K,K.q,nudge,true);let inn=0,out=0,pi=0,po=0;
+  PADS.forEach((d,i)=>{const f=K.pads[i]*d.w;if(d.side<0){inn+=f;pi=Math.max(pi,K.pads[i])}else{out+=f;po=Math.max(po,K.pads[i])}});
+  return{inner:inn/BW,outer:out/BW,total:(inn+out)/BW,peakIn:pi,peakOut:po,lift:K.q[1],lean:K.q[2]*180/Math.PI,err:Math.hypot(F[0],F[1]),pull:K.pull.map(v=>v/BW)}}
+const NUDGE=.15;                    // standard sideways shove, in body weights
+// How far it tips when shoved, worst direction. Past 10 degrees, or if it never finds a balance, it has fallen.
+function sway(o){const K=settle(make(o)),q0=K.q.slice();let m=0;for(const d of[NUDGE,-NUDGE]){K.q=q0.slice();settle(K,d,700);const F=forces(K,K.q,d);m=Math.max(m,Math.hypot(F[0],F[1])>1?99:Math.abs(K.q[2]-q0[2])*180/Math.PI)}return m}
+
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PULL='#6ea8fe',PUSH='#f4bf75',INK='#e2e2e8',MUTE='#9a9db0';
+
+// ---------- lists ----------
+const TAG={M:['','Measured'],L:[' sw-gold__tag--m','Modelled'],B:[' sw-gold__tag--m','Measured, then modelled'],I:[' sw-gold__tag--i','Idea']};
+$('claims').innerHTML=[
+['B','Muscle tension loads the knee','In nine people with sensor implants, muscles working against each other added up to one body weight to the peak force in walking. The force was measured. The muscles\' share was worked out with a model.'],
+['B','Easing the right muscle lowers it','Eight healthy people learned to walk with less calf (gastrocnemius) and more soleus. Estimated knee force late in the step fell by 12% on average. Muscle activity was measured, the force was modelled.'],
+['M','Uneven bracing goes with wear','In 50 people with inner-knee arthritis, longer bracing on the inner side went with faster cartilage loss over a year. Longer bracing on the outer side went with less. A larger study found a similar link in men only. These are links, not proof of cause.'],
+['L','Tension also steadies the joint','Take it all away in the model and the knee tips further under the same shove. The aim is enough, and even. Zero is not the goal.'],
+['M','Opening a knee takes hardware','Surgeons can hold a badly arthritic knee 5 mm apart with a bolted frame for six to seven weeks. Cartilage got thicker on scans, but about half the patients had infections at the pins. That suggests unloading matters. It doesn\'t show that release work does the same.'],
+['I','Release the whole suit, open the knee','I found no study that measured knee force or joint space before and after whole-body release work. It may still ease pain or free up movement. That\'s a different claim.'],
+['L','One thing in there does inflate','Cartilage draws in water and swells until its own collagen net stops it. That\'s a real balloon under tension, at the scale of the tissue. A whole knee that balloons is swollen, and that\'s a reason to get it seen.']
+].map(([t,h,p])=>`<div class="k-row"><div><span class="sw-gold__tag${TAG[t][0]}">${TAG[t][1]}</span></div><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('bars').innerHTML=[['Two legs',107],['Knee bend',253],['One leg',259],['Walking',261],['Stairs up',316],['Stairs down',346]].map(([n,v])=>`<div><span>${n}</span><i style="width:${v/3.46}%;background:${PUSH}"></i><b>${v}%</b></div>`).join('');
+const E='https://pubmed.ncbi.nlm.nih.gov/';
+$('src').innerHTML=[
+['Kim and Turvey, The Knee Tensegrity System, 2018','https://doi.org/10.19080/JYP.2018.06.555690','full'],
+['Kim, Choi and Lee, The Duality of Knee Functional Axes and Foot Contact, 2016','https://www.mdpi.com/2411-5142/1/4/387','part'],
+['Juniper Publishers, on Wikipedia','https://en.wikipedia.org/wiki/Juniper_Publishers','part'],
+['Levin and Madden, In Vivo Observation of Articular Surface Contact in Knee Joints, unpublished','http://www.biotensegrity.com/resources/in-vivo-obs-knee.pdf','full'],
+['Kutzner and others, Loading of the knee joint during activities of daily living, 2010',E+'20537336','abstract'],
+['Liu and others, In vivo tibiofemoral cartilage deformation during the stance phase of gait, 2010',E+'19896131','abstract'],
+['Fregly and others, Grand challenge competition to predict in vivo knee loads, 2012',E+'22161745','abstract'],
+['Kinney and others, Update on the grand challenge, 2013',E+'23445057','abstract'],
+['Trepczynski and others, Impact of antagonistic muscle co-contraction on in vivo knee contact forces, 2018',E+'30409163','part'],
+['Uhlrich and others, Muscle coordination retraining reduces knee contact force, 2022',E+'35798755','part'],
+['Hodges and others, Co-contraction of medial knee muscles and progression of knee osteoarthritis, 2016',E+'26254263','abstract'],
+['Murphy and others, Hamstring coactivation and knee cartilage worsening, 2022',E+'35307535','abstract'],
+['Jansen and others, Knee joint distraction: two-year outcomes of two randomized trials, 2021',E+'30758214','part'],
+['Jansen and others, Knee joint distraction and MRI cartilage thickness up to 10 years, 2022',E+'34022055','abstract'],
+['Batool, Roth and Xia, Depth-Dependent Strain Model for Articular Cartilage, 2024','https://www.mdpi.com/1996-1944/17/1/238','part'],
+['Scarr, Blyum, Levin and Lowell de Solórzano, Biotensegrity is the super-stability hypothesis for biology, 2025',E+'40854365','abstract'],
+['Tom Flemons, Biotensegrity models','http://intensiondesigns.ca/models/','full'],
+['Turvey and Fonseca, The medium of haptic perception: a tensegrity hypothesis, 2014',E+'24628057','abstract'],
+['Ingber, Tensegrity I, 2003',E+'12615960','abstract'],
+['Wilke and others, What Is Evidence-Based About Myofascial Chains, 2016',E+'26281953','abstract'],
+['Wang and others, Musculoskeletal system of human lower limb based on tensegrity structure, 2019',E+'31553276','abstract'],
+['Wen and others, Legged Robot with Tensegrity Feature Bionic Knee Joint, 2025',E+'39899684','abstract'],
+['Bordoni and others, Biotensegrity or Fascintegrity?, 2019',E+'31404386','abstract'],
+['Zhang and others, Tibiofemoral contact pressures in radial tears of the meniscus, 2015',E+'26081591','abstract'],
+['Noorduyn and others, ESCAPE trial at five years, 2022',E+'35802374','abstract'],
+['Sihvonen and others, FIDELITY trial at five years, 2020',E+'32855201','abstract'],
+['Siemieniuk and others, Arthroscopic surgery for degenerative knee arthritis and meniscal tears: a guideline, 2017',E+'28490431','part'],
+['Lawford and others, Exercise for osteoarthritis of the knee, Cochrane review, 2024',E+'39625083','abstract'],
+['Messier and others, Weight loss reduces knee-joint loads, 2005',E+'15986358','abstract'],
+['Avila and others, Current Controversies in Arthroscopic Partial Meniscectomy, 2022',E+'35727503','abstract'],
+['NHS, Knee pain','https://www.nhs.uk/symptoms/knee-pain/','full']
+].map(([t,u,r])=>`<li><a href="${u}">${t}</a> <small>${{full:'read',part:'read in part',abstract:'abstract'}[r]}</small></li>`).join('');$('nS').textContent=$('src').children.length;
+
+// ---------- the model on screen ----------
+const START={wiring:'real',tension:.7,tilt:0,load:1,worn:0};let o={...START},K=settle(make(o)),push=0,now=null,curve=null;
+const REF=read(settle(make({wiring:'real',tension:0,tilt:0,load:1,worn:0}))).peakIn;
+const cv=$('kV'),x=cv.getContext('2d'),ZOOM=3;
+function paint(){
+  const w=cv.clientWidth,h=cv.clientHeight,r=Math.min(devicePixelRatio||1,2);if(!w)return;
+  if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+  x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);x.lineCap='round';x.lineJoin='round';
+  const sc=Math.min(w/190,h/262),X=v=>w/2+v*sc,Y=v=>h*.6-v*sc,flo=o.wiring==='float';
+  const t=Math.max(-.6,Math.min(.6,K.q[2]*ZOOM)),c=Math.cos(t),s=Math.sin(t),at=(a,b)=>[X(K.q[0]*ZOOM+a*c-b*s),Y(K.q[1]*ZOOM+a*s+b*c)];
+  const path=(ps,f)=>{x.beginPath();ps.forEach((p,i)=>{const q=f(p[0],p[1]);i?x.lineTo(...q):x.moveTo(...q)});x.closePath()},still=(a,b)=>[X(a),Y(b)];
+  const bone=(ps,f)=>{path(ps,f);x.fillStyle='#3a3020';x.fill();x.strokeStyle=PUSH;x.lineWidth=2;x.stroke()};
+  const wedge=[];for(let v=-40;v<=40;v+=1)wedge.push([v,ground(v,o.worn)[0]*(Math.abs(v)<8?Math.max(0,(Math.abs(v)-4)/4):1)]);
+  // shin
+  if(!flo)bone([[45,-16],[52,-20],[52,-34],[46,-44],[44,-110],[37,-110],[38,-44],[40,-22]],still);
+  bone(flo?[[-63,52],[-58,54],[-53,50],[-46,2],[-40,-8],[40,-8],[46,2],[53,50],[58,54],[63,52],[56,-14],[40,-30],[17,-60],[15,-110],[-15,-110],[-17,-60],[-40,-30],[-56,-14]]
+    :[[-40,-7],[40,-7],[42,-16],[36,-34],[18,-60],[15,-110],[-15,-110],[-18,-60],[-36,-34],[-42,-16]],still);
+  // cartilage and menisci
+  path([[-40,-7],...wedge,[40,-7]],still);x.fillStyle='#8fa4cf';x.globalAlpha=.55;x.fill();x.globalAlpha=1;
+  // pressure, drawn down into the shin
+  PADS.forEach((d,i)=>{const p=(K.pads[i]||0);if(p<=0)return;const L=Math.min(46,p*.55)*sc;x.fillStyle=PUSH;x.fillRect(X(d.x-.42*d.w),Y(-8),Math.max(1,d.w*.7*sc),L)});
+  // thigh
+  const end=[];for(let i=0;i<=16;i++){const u=-HALF-1+i*(2*HALF+2)/16;end.push([-MID+u,profile(u)])}
+  const e2=end.map(([a,b])=>[-a,b]).reverse();
+  x.globalAlpha=.93;bone([[-16,190],[-16,78],[-34,46],[-41,28],[-39,12],...end,[-8,9],[-5,17],[5,17],[8,9],...e2,[39,12],[41,28],[34,46],[16,78],[16,190]],at);x.globalAlpha=1;
+  // cables
+  K.cab.forEach((k,i)=>{const a=at(...k.a),b=still(...k.b),T=(K.pull[i]||0)/BW,on=T>.004;x.strokeStyle=on?PULL:MUTE;x.globalAlpha=on?1:.6;x.lineWidth=on?2+Math.min(9,T*8):1.5;x.setLineDash(on?[]:[4,5]);x.beginPath();x.moveTo(...a);
+    if(on)x.lineTo(...b);else x.quadraticCurveTo((a[0]+b[0])/2+(k.side||.3)*9*sc,(a[1]+b[1])/2,...b);x.stroke();x.setLineDash([]);x.globalAlpha=1;for(const p of[a,b]){x.fillStyle=PULL;x.beginPath();x.arc(...p,3,0,7);x.fill()}});
+  // load, shove, names
+  const arrow=(a,b,col,wd)=>{const g=Math.atan2(b[1]-a[1],b[0]-a[0]),z=wd*2.4;x.strokeStyle=x.fillStyle=col;x.lineWidth=wd;x.beginPath();x.moveTo(...a);x.lineTo(b[0]-z*Math.cos(g),b[1]-z*Math.sin(g));x.stroke();x.beginPath();x.moveTo(...b);for(const d of[2.6,-2.6])x.lineTo(b[0]+z*1.5*Math.cos(g+d),b[1]+z*1.5*Math.sin(g+d));x.closePath();x.fill()};
+  const top=at(0,140);if(o.load>0)arrow([top[0],12],[top[0],16+o.load*26],INK,4);
+  if(push)arrow([top[0]-Math.sign(push)*70,96],[top[0]-Math.sign(push)*24,96],'#fff',4);
+  x.font='500 14px Inter,sans-serif';x.fillStyle=MUTE;x.textAlign='left';x.fillText('Inner side',12,h-14);x.textAlign='right';x.fillText('Outer side',w-12,h-14);
+  x.textAlign='left';x.fillText('Left knee,',12,24);x.fillText('from the front',12,42);
+}
+const pct=v=>Math.round(v/REF*100)+'%';
+function chart(id,key,max,unit){const g=$(id),w=g.clientWidth||160,h=96,l=4,b=18,X=v=>l+v*(w-2*l),Y=v=>h-b-(h-b-16)*Math.min(1,v/max);
+  const col=key==='f'?PUSH:PULL,cur=key==='f'?now.f:now.w,P=curve.map(p=>`${X(p.t).toFixed(1)},${Y(p[key]).toFixed(1)}`).join('L'),tx=Math.max(20,Math.min(w-22,X(o.tension)));
+  g.innerHTML=`<line x1="${l}" x2="${w-l}" y1="${h-b}" y2="${h-b}" stroke="#434654"/><path d="M${P}" fill="none" stroke="${col}" stroke-width="2"/><line x1="${X(o.tension)}" x2="${X(o.tension)}" y1="${Y(cur)}" y2="${h-b}" stroke="#9a9db0"/><circle cx="${X(o.tension)}" cy="${Y(cur)}" r="5" fill="${col}" stroke="#111" stroke-width="2"/><text x="${tx}" y="${Y(cur)-10}" text-anchor="middle" font-size="13" fill="${INK}">${cur>10&&key==='w'?'falls':cur.toFixed(1)+unit}</text><text x="${l}" y="${h-3}" font-size="13" fill="${MUTE}">slack</text><text x="${w-l}" y="${h-3}" text-anchor="end" font-size="13" fill="${MUTE}">tight</text>`}
+function words(r){
+  const many=Math.max(r.peakIn,r.peakOut)/Math.max(1e-6,Math.min(r.peakIn,r.peakOut)),side=r.peakIn>r.peakOut?'inner':'outer';
+  if(o.wiring==='float'){
+    if(now.w>10)return'Not enough tension to hold it. One shove and it falls over.';
+    if(r.total<.005)return`Floating. The slings hold the thigh bone ${r.lift<.1?'just':r.lift.toFixed(1)+' mm'} clear. Let the tension go and it sinks.`;
+    return'The bones touch. Add tension and it rises. In this wiring, tight is what fills the balloon.'}
+  if(o.tension===0)return o.load?'All let go. The bones still carry the load above, and only the ligaments stop it tipping.':'No load, no tension. The bones rest together with nothing holding them there.';
+  if(!o.load)return'Nothing on top, and the joint is still squeezed. That\'s all tension.';
+  if(many>1.35)return`The ${side} side is taking ${many>=10?'nearly all of the':many.toFixed(1)+' times the peak'} pressure${many>=10?'':' of the other'}.${o.worn&&side==='inner'?' With the wedge worn, the load sits on a smaller patch.':' Even it up and that side eases, with the same total tension.'}`;
+  return`${o.load.toFixed(1)} from the load plus ${(+r.total.toFixed(1)-+o.load.toFixed(1)).toFixed(1)} from the pull makes ${r.total.toFixed(1)} body weights pressing the bones together.`}
+function refresh(full=true){
+  const q=K.q;K=make(o);K.q=q;if(calm)settle(K);
+  const r=read(settle(make(o)));now={f:r.total,w:sway(o)};
+  if(full){curve=[];for(let i=0;i<=20;i++){const p={...o,tension:i/20};curve.push({t:i/20,f:read(settle(make(p))).total,w:sway(p)})}}
+  $('nF').textContent=r.total.toFixed(1)+'×';$('nI').textContent=pct(r.peakIn);$('nO').textContent=pct(r.peakOut);$('nW').textContent=now.w>10?'falls':now.w.toFixed(1)+'°';
+  $('oT').textContent=Math.round(o.tension*100)+'%';$('oS').textContent=Math.abs(o.tilt)<.03?'even':o.tilt<0?'inner':'outer';$('oL').textContent=o.load.toFixed(2).replace(/0$/,'')+' × body weight';
+  $('kSay').textContent=words(r);$('kM').setAttribute('aria-pressed',!!o.worn);$('kW').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o.wiring));
+  chart('cF','f',3.6,'×');chart('cW','w',o.wiring==='float'?10:4,'°');read(K);paint()}
+$('kT').oninput=e=>{o.tension=e.target.value/100;refresh(false)};
+$('kS').oninput=e=>{const v=e.target.value/100;o.tilt=Math.abs(v)<.08?0:v;refresh()};
+$('kL').oninput=e=>{o.load=e.target.value/100;refresh()};
+$('kM').onclick=()=>{o.worn=o.worn?0:1;refresh()};
+$('kW').onclick=e=>{const b=e.target.closest('button');if(b){o.wiring=b.dataset.v;K.q=[0,o.wiring==='float'?LIFT:0,0];refresh()}};
+$('kR').onclick=()=>{o={...START};K.q=[0,0,0];$('kT').value=70;$('kS').value=0;$('kL').value=100;push=0;refresh()};
+let left=0,dir=1;$('kN').onclick=()=>{push=NUDGE*dir;dir=-dir;left=60;if(calm){settle(K,push);read(K,push);paint();setTimeout(()=>{push=0;refresh(false)},1200)}};
+let seen=true;const io=new IntersectionObserver(es=>{seen=es[0].isIntersecting});io.observe(cv);
+let last=0;function loop(t){requestAnimationFrame(loop);if(calm||!seen||document.hidden||t-last<15)return;last=t;if(left>0&&--left===0)push=0;for(let i=0;i<3;i++)step(K,.0012,push);read(K,push);paint()}
+refresh();const ro=new ResizeObserver(()=>refresh(false));ro.observe(cv);if(document.fonts)document.fonts.ready.then(paint);requestAnimationFrame(loop);
+}
+</script>
+{% endraw %}
+
+{% include lab_related.html %}

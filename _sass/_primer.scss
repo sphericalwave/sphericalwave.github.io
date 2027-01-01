@@ -1,0 +1,76 @@
+// The PrimerCube, /lab/primer-cube/. Made by to-lab.py from the page's
+// own stylesheet, so change it there. The next rules undo site-wide type styles.
+.sw-primer { color: var(--dim); font: 16px/1.6 var(--body); }
+.sw-primer p { color: inherit; font-family: inherit; font-size: inherit; line-height: inherit; }
+.sw-primer .sw-home__hero { margin: 0 0 18px; }
+.sw-primer { --bg:#0f1116;--low:#0a0c10;--soft:#1c1f26;--line:#434654;--ink:#e6e6ec;--dim:#c3c6d6;--mute:#9a9db0;--acc:#b4c5ff;--fill:#1e56d0;--run:#6ea8fe;--spike:#f2c14e;--trig:#5fd3a6;--heat:#ee7d62;--shaft:#c9a4f5;
+--disp:'Sora','Avenir Next','Segoe UI',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--num:'JetBrains Mono',ui-monospace,Menlo,monospace }
+.sw-primer * { box-sizing:border-box;min-width:0 }
+.sw-primer h1, .sw-primer h2, .sw-primer h3 { font-family:var(--disp);color:var(--ink);font-weight:600;line-height:1.15;margin:0;text-wrap:balance }
+.sw-primer h2 { font-size:clamp(23px,3.6vw,32px);margin-bottom:10px }
+.sw-primer h3 { font-size:18px;font-weight:500;margin-bottom:4px }
+.sw-primer p { margin:0 0 12px;max-width:68ch }
+.sw-primer a { color:var(--run) }
+.sw-primer b, .sw-primer strong { color:var(--ink);font-weight:600 }
+.sw-primer [hidden] { display:none!important }
+.sw-primer section { margin:44px 0 }
+.sw-primer .small { font-size:14.5px;color:var(--mute) }
+.sw-primer button, .sw-primer select, .sw-primer input[type=number] { font:500 16px/1 var(--body);min-height:46px;color:var(--ink);background:var(--soft);border:1px solid #b4c5ff40;border-radius:8px;padding:0 14px }
+.sw-primer button { cursor:pointer;touch-action:manipulation }
+.sw-primer button:hover { background:#272b35 }
+.sw-primer button[aria-pressed=true] { background:var(--fill);border-color:var(--fill);color:#fff }
+.sw-primer button:disabled { opacity:.4 }
+.sw-primer .seg { display:flex;flex-wrap:wrap;gap:8px }
+.sw-primer .view { background:radial-gradient(circle at 50% 22%,#1e56d02e,transparent 62%),var(--low);border:1px solid #b4c5ff1a;border-radius:12px;overflow:hidden }
+.sw-primer .view svg { display:block;width:100%;height:auto }
+.sw-primer .stage { display:grid;gap:14px 32px;align-items:start;margin-top:18px }
+.sw-primer .side { display:grid;gap:14px }
+.sw-primer .say { min-height:7.2em;margin:0 }
+.sw-primer .say b { display:block;font-family:var(--disp);font-size:18px }
+.sw-primer canvas { display:block;width:100% }
+.sw-primer svg text { font-family:var(--body);font-size:13px;fill:var(--dim);paint-order:stroke;stroke:#0b0e14;stroke-width:4px;stroke-linejoin:round }
+.sw-primer .bar { display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft) }
+.sw-primer .bar i { display:block;height:100%;flex:none }
+.sw-primer .read { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px }
+.sw-primer .read div { font-size:14.5px;line-height:1.35;color:var(--mute) }
+.sw-primer .read b { display:block;font:600 clamp(23px,4vw,30px)/1.2 var(--disp) }
+.sw-primer .cols { display:grid;gap:22px 44px }
+.sw-primer .panel { background:#0a0c10a6;border:1px solid #b4c5ff1f;border-radius:10px;padding:clamp(18px,4vw,34px) }
+.sw-primer .rows { display:grid;gap:14px }
+.sw-primer .rows .bar { height:26px }
+.sw-primer .rows label, .sw-primer .rl { display:flex;justify-content:space-between;gap:10px;font-size:15px }
+.sw-primer ol, .sw-primer ul { margin:0 0 12px;padding-left:22px }
+.sw-primer li { margin-bottom:8px;max-width:66ch }
+.sw-primer summary { cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--run);font-weight:500 }
+.sw-primer .f { display:grid;gap:6px }
+.sw-primer .f>label, .sw-primer .f>.lb { display:flex;justify-content:space-between;gap:12px;color:var(--ink) }
+.sw-primer output { font:500 16px var(--num);color:var(--spike);white-space:nowrap }
+.sw-primer input[type=range] { width:100%;height:44px;margin:0;accent-color:var(--run) }
+.sw-primer select, .sw-primer input[type=number] { width:100% }
+.sw-primer canvas { touch-action:pan-y }
+.sw-primer .figs b { color:var(--ink) }
+.sw-primer #c3 { height:74vw;max-height:460px;cursor:grab }
+.sw-primer .scale { display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);padding:8px 12px }
+.sw-primer .scale i { flex:1;height:10px;border-radius:5px }
+.sw-primer .dia { max-width:560px }
+.sw-primer .two { grid-template-columns:repeat(2,minmax(0,1fr))!important }
+@media (min-width:700px) {
+  .sw-primer .read { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .sw-primer .cols, .sw-primer .form { grid-template-columns:1fr 1fr }
+}
+@media (min-width:900px) {
+  .sw-primer .stage { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) }
+  .sw-primer .side .keys { grid-template-columns:1fr 1fr }
+}
+@media (max-width:899px) {
+  .sw-primer .stage>.view { max-width:520px;width:100%;margin-inline:auto }
+}
+@media (max-width:380px) {
+  .sw-primer button { padding:0 10px }
+}
+.sw-primer .sw-home__lead { font-size: clamp(16px, 2.2vw, 18px); line-height: 1.7; margin: 0; }
+.sw-primer .films { display: grid; gap: 18px; }
+.sw-primer .films a { display: grid; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 500; }
+.sw-primer .films img { display: block; width: 100%; height: auto; margin: 0; border: 1px solid #b4c5ff26; border-radius: 10px; }
+.sw-primer .films a:hover img, .sw-primer .films a:focus-visible img { border-color: var(--run); }
+@media (min-width:600px) { .sw-primer .films { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

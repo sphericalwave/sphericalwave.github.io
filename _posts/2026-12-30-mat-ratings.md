@@ -24,7 +24,7 @@ Names and matches stay in your own browser, and the page has no analytics. Back 
 
 ## The sample team
 
-To see it work first, load the sample: 48 made-up people from white belt to three-stripe black, each with a weight and height. Everyone meets everyone else twice, 2,256 simulated matches, and the ratings come out of who won. Tap "Run another round" to keep going.
+To see it work first, load the sample: 48 made-up people from white belt to three-stripe black, each with a weight and height. Everyone meets everyone else twice, 2,256 simulated matches, and the ratings come out of who won. Tap "Watch the rounds" to see it turn by turn: everyone starts level, lined up by rank, and the line tilts into a staircase.
 
 In the simulation the higher rank always wins: belt first, then stripes. Weight, height and a personal edge only matter between equal ranks. Real rolls are less tidy. The ratings never see a belt, only who won, and they still put everyone in rank order.
 

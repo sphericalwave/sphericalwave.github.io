@@ -1,0 +1,946 @@
+---
+layout: page
+title: "The Story of Quantum Physics"
+permalink: /lab/quantum/
+image: /public/lab/quantum.jpg
+description: "Eight interactive chapters, from Planck’s packets to entanglement. Fire electrons at two slits, squeeze a wave, turn a hydrogen atom and run a Bell test."
+---
+{% comment %}
+  Built by ~/dev/artifacts/quantum/build.js, which also holds the maths tests. Edit the parts there, then run: node build.js <this file>
+{% endcomment %}
+
+<div class="sw-home sw-math">
+  <section class="sw-home__hero sw-enter">
+    <span class="sw-home__chip">
+      <span class="sw-home__dot"></span>
+      <span class="sw-home__label"><a href="/lab/">Lab</a> · Physics</span>
+    </span>
+    <h1 class="sw-home__title">The Story of Quantum Physics</h1>
+    <p class="sw-home__lead" style="margin-bottom:0">This is a hydrogen atom, holding one electron. Every dot is a place you might find it. It took 26 years of puzzles to get to this picture.</p>
+  </section>
+</div>
+
+{% raw %}
+<style>
+html{scroll-padding-top:64px}
+.rel{--bg:#111318;--low:#0c0e12;--soft:#1e2024;--line:#b4c5ff24;--ink:#e2e2e8;--dim:#c3c6d6;--mute:#9a9db0;--acc:#b4c5ff;--fill:#1e56d0;--blue:#6ea8fe;--gold:#f4bf75;--dark:#c9a4f5;--red:#ee7d62;
+--disp:'Sora','Avenir Next',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color:var(--dim);font:16px/1.6 var(--body)}
+.rel *{box-sizing:border-box;min-width:0}
+.rel h1,.rel h2,.rel h3{font-family:var(--disp);color:var(--ink);font-weight:600;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:0}
+.rel h1{font-size:clamp(30px,4.5vw,44px)}.rel h2{font-size:clamp(25px,4vw,36px)}.rel h3{font-size:19px;font-weight:500;line-height:1.3;margin:0 0 6px}
+.rel p{color:inherit;font:inherit;margin:0 0 12px;max-width:66ch}.rel a{color:var(--acc)}.rel b,.rel strong{color:var(--ink);font-weight:600}
+.rel .lead{font-size:17px;margin:10px 0 16px}.rel .idea{font-size:18px;line-height:1.5;color:var(--ink);margin:10px 0 18px}
+.rel .small{font-size:14.5px;color:var(--mute)}
+.rel .kick{font:500 14px var(--mono);color:var(--acc);margin:0 0 8px}
+.rel .toc{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;background:var(--bg);margin:0 -12px;padding:8px 12px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.rel .toc::-webkit-scrollbar{display:none}
+.rel .toc a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 13px;border-radius:7px;text-decoration:none;color:var(--dim);font-size:15px}
+.rel .toc a[aria-current]{background:var(--soft);color:var(--ink)}
+.rel section{margin:60px 0 0}.rel section.first{margin-top:14px}
+.rel button{font:500 15px/1.2 var(--body)!important;min-height:46px;padding:8px 14px;color:var(--ink)!important;background:var(--soft)!important;border:1px solid #b4c5ff40!important;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.rel button:hover{background:#2a2d34!important}.rel button[aria-pressed=true]{background:var(--fill)!important;border-color:var(--fill)!important;color:#fff!important}.rel button:disabled{opacity:.4;cursor:default}
+.rel button.go{background:var(--fill)!important;border-color:var(--fill)!important;color:#fff!important}
+.rel :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rel .seg{display:flex;flex-wrap:wrap;gap:8px}
+.rel .view{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1e56d02e,transparent 65%),var(--low)}
+.rel .view canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.rel .view .pp{position:absolute;right:8px;bottom:8px;width:46px;padding:0;background:#1e2024cc!important;display:grid;place-items:center}
+.rel .pp svg{width:18px;height:18px;fill:currentColor}
+.rel .up .pp{bottom:auto;top:38px}
+.rel .drag canvas{cursor:grab}.rel .drag canvas:active{cursor:grabbing}
+.rel .stage{display:grid;gap:18px 40px;align-items:start}.rel .side{display:grid;gap:16px;align-content:start}
+.rel .cols{display:grid;gap:26px 44px;margin-top:26px}
+.rel label.f{display:grid;gap:0}.rel .f>span,.rel .lb{display:flex;justify-content:space-between;gap:12px;color:var(--ink);align-items:baseline}
+.rel output{font:500 16px var(--mono);color:var(--gold);text-align:right}
+.rel input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue);touch-action:pan-y}
+.rel .read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.rel .read div{font-size:14.5px;line-height:1.35;color:var(--mute)}.rel .read b{display:block;font:600 clamp(20px,3vw,27px)/1.25 var(--disp);font-variant-numeric:tabular-nums}
+.rel .where{min-height:5.2em}.rel .where b{display:block;font:600 clamp(23px,4vw,30px)/1.2 var(--disp);margin-bottom:4px}
+.rel details{border-top:1px solid var(--line);margin-top:22px}.rel details+details{margin-top:0}
+.rel summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:500;list-style:none}
+.rel summary::-webkit-details-marker{display:none}.rel summary::before{content:"+";font:500 22px/1 var(--mono);width:16px}.rel details[open]>summary::before{content:"−"}
+.rel details>div{padding:4px 0 18px}
+.rel .eq{overflow-x:auto;overflow-y:hidden;margin:2px 0 14px;padding:6px 0;color:var(--ink);font-size:19px}.rel .eq math{text-align:left;width:max-content;display:block math;margin:0}
+.rel math{font-size:1.06em}
+.rel .tag{display:inline-block;font:500 14px/1.3 var(--body);padding:4px 10px;border-radius:99px;border:1px solid;margin:0 0 6px}
+.rel .ok{color:#8fd0c3}.rel .open{color:var(--gold)}.rel .spec{color:var(--dark)}
+.rel .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;margin:8px 0 0}.rel .key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.rel ul,.rel ol{margin:0 0 12px;padding-left:21px}.rel li{margin-bottom:8px;max-width:66ch}
+.rel .src li{font-size:14.5px;overflow-wrap:anywhere}
+.rel [hidden]{display:none!important}
+.rel .next{display:block;margin:34px 0 0;padding:18px 0 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font:500 19px/1.4 var(--disp)}
+.rel .next span{display:block;font:500 15px/1.4 var(--body);color:var(--acc);margin-top:8px}
+.rel .story{list-style:none;padding:0;margin:0;display:grid}.rel .story li{margin:0;max-width:none}
+.rel .story a{display:grid;grid-template-columns:62px 1fr;align-items:center;min-height:44px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}.rel .story a:hover{background:var(--soft)}
+.rel .story b{font:500 15px var(--mono);color:var(--gold)}
+.rel .mat{display:grid;gap:3px;touch-action:manipulation}.rel .mat button{min-height:0;aspect-ratio:1;padding:0;border-radius:5px;font:500 clamp(12px,3.4vw,15px)/1 var(--mono);border:1px solid #b4c5ff1f}
+.rel .mat button[aria-pressed=true]{outline:2px solid #fff;outline-offset:-2px;border-color:transparent!important}
+.rel tr{background:none!important}.rel th,.rel td{border:0}.rel table{font-family:inherit;border-collapse:collapse;width:100%;font-size:15px}.rel th,.rel td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.rel th{font-weight:500;color:var(--mute)}.rel th:first-child,.rel td:first-child{text-align:left}.rel td{font-family:var(--mono);font-size:14px}
+.rel .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+@media(min-width:700px){.rel .cols{grid-template-columns:1fr 1fr}.rel .three{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.rel .stage{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+</style>
+<div class="rel">
+<section class="first" id="open">
+  <div class="stage">
+    <div class="view drag" style="aspect-ratio:1;max-height:520px;width:100%"><canvas id="heroC" role="img" aria-label="A slowly turning cloud of dots in the shape of a hydrogen orbital, worked out from its wavefunction. Drag to turn it."></canvas></div>
+    <div class="side">
+      <ol class="story">
+        <li><a href="#packets"><b>1900</b>Energy comes in packets</a></li>
+        <li><a href="#atom"><b>1913</b>Atoms have fixed levels</a></li>
+        <li><a href="#slits"><b>1924</b>Matter is also a wave</a></li>
+        <li><a href="#observer"><b>1927</b>Looking changes the result</a></li>
+        <li><a href="#uncertainty"><b>1927</b>Some pairs can’t both be sharp</a></li>
+        <li><a href="#waves"><b>1926</b>The wave gets an equation</a></li>
+        <li><a href="#matrices"><b>1925</b>The same physics in tables</a></li>
+        <li><a href="#entangled"><b>1935</b>Two particles, one state</a></li>
+      </ol>
+      <p class="small" style="margin:0">The ideas are in the order they build on each other. The years 1925 to 1927 came in a rush, so a few dates step back.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-label="Chapters" style="margin-top:34px"><a href="#packets">Packets</a><a href="#atom">The atom</a><a href="#slits">Two slits</a><a href="#observer">Observer</a><a href="#uncertainty">Uncertainty</a><a href="#waves">Waves</a><a href="#matrices">Matrices</a><a href="#entangled">Entangled</a><a href="#settled">Settled or not</a></nav>
+
+<section id="packets">
+  <p class="kick">1900, Max Planck</p>
+  <h2>The ultraviolet catastrophe</h2>
+  <p class="idea">Hot things glow. Classical physics said they should glow without limit in the ultraviolet. They don’t, because energy is traded in packets.</p>
+  <div class="stage">
+    <div>
+      <div class="view" style="height:360px"><canvas id="bbC" role="img" aria-label="Brightness against wavelength. The classical curve shoots up at short wavelengths. Planck’s curve peaks and falls back to zero, close to measured sunlight."></canvas></div>
+      <p class="key"><span><i style="--c:var(--gold)"></i>Planck</span><span><i style="--c:var(--red)"></i>classical</span><span><i style="--c:#fff"></i>measured sunlight</span></p>
+    </div>
+    <div class="side">
+      <label class="f"><span>Temperature <output id="bbO"></output></span><input type="range" id="bbS" min="3000" max="9000" step="1" value="4300"></label>
+      <div class="seg"><button class="go" id="bbSun">Match the Sun</button></div>
+      <label class="f"><span>Look at wavelength <output id="bbL"></output></span><input type="range" id="bbW" min="100" max="2000" step="5" value="300"></label>
+      <div class="read"><div><b id="bbP"></b>where the glow peaks</div><div><b id="bbX"></b>classical answer, compared with Planck’s, at the marked wavelength</div></div>
+      <p class="small" style="margin:0">Curves are scaled to the Planck peak and sunlight to its own fit at 5,772 K, so you’re matching shapes. The notches in sunlight are colours soaked up by the Sun’s outer gas. <a href="#s1">[1]</a></p>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Why packets tame it</h3>
+      <div class="view" style="height:270px"><canvas id="ruC" role="img" aria-label="Two energy scales side by side. On the classical one any energy is allowed. On Planck’s, only evenly spaced rungs are, and when the rungs are far apart almost everything sits at zero."></canvas></div>
+      <p id="ruT" style="margin-top:12px;min-height:6.4em" role="status"></p>
+    </div>
+    <div>
+      <h3>The rule Planck added</h3>
+      <p>Heat gives each way of vibrating about the same energy to play with, kT. Classically, any amount can be taken, so the endless supply of fast vibrations each gets a share and the total is infinite.</p>
+      <p>Planck let energy change hands only in packets:</p>
+      <div class="eq"><math display="block"><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>f</mi></mrow></math></div>
+      <p>High frequency means a big packet. If one packet costs much more than the heat has to spend, that vibration mostly stays switched off. No fast vibrations, no catastrophe.</p>
+      <h3>What textbooks get wrong</h3>
+      <p>Planck wasn’t trying to fix a catastrophe. He was after a formula that fit new measurements, and he didn’t treat the classical sharing rule as basic. The full classical formula came in 1905, and Paul Ehrenfest coined the dramatic name in 1911. <a href="#s2">[2]</a></p>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">Einstein takes it literally: the photoelectric effect</h3>
+  <p>Planck’s packets were a rule for matter trading energy. In 1905 Einstein said light itself comes in packets, now called photons. That explained why light can knock electrons out of metal only above a certain frequency. Dim ultraviolet works. Bright red often doesn’t, because no single red packet carries enough. It’s what his Nobel Prize was for, not relativity. <a href="#s3">[3]</a></p>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>Classical, the Rayleigh–Jeans law</h3><div class="eq"><math display="block"><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>c</mi><mi>k</mi><mi>T</mi></mrow><mrow><msup><mi>λ</mi><mn>4</mn></msup></mrow></mfrac></mrow></math></div><p>As the wavelength shrinks this grows without limit.</p><h3>Planck’s law</h3><div class="eq"><math display="block"><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>h</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><mrow><msup><mi>λ</mi><mn>5</mn></msup></mrow></mfrac><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>e</mi><mrow><mi>h</mi><mi>c</mi><mo>/</mo><mi>λ</mi><mi>k</mi><mi>T</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math></div><p>At long wavelengths the two agree. At short ones the exponential wins.</p></div>
+    <div><h3>Average energy per vibration</h3><div class="eq"><math display="block"><mrow><mo>⟨</mo><mi>E</mi><mo>⟩</mo><mo>=</mo><mfrac><mrow><mi>h</mi><mi>f</mi></mrow><mrow><msup><mi>e</mi><mrow><mi>h</mi><mi>f</mi><mo>/</mo><mi>k</mi><mi>T</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math></div><p>For tiny packets this is just kT, the classical answer. For hf = 5kT it’s 3.4% of that.</p><h3>Peak</h3><div class="eq"><math display="block"><mrow><msub><mi>λ</mi><mrow><mtext>peak</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>2.898</mn><mspace width=".28em"/><mtext>mm K</mtext></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math></div><h3>Photoelectric</h3><div class="eq"><math display="block"><mrow><msub><mi>E</mi><mrow><mtext>electron</mtext></mrow></msub><mo>=</mo><mi>h</mi><mi>f</mi><mo>−</mo><mi>W</mi></mrow></math></div><p>W is the energy it takes to leave the metal.</p></div>
+  </div></details>
+  <a class="next" href="#atom">Energy between light and matter comes in packets. So what is going on inside an atom that makes it pay in exact amounts?<span>Next: the atom</span></a>
+</section>
+
+<section id="atom">
+  <p class="kick">1808 to 1926</p>
+  <h2>What an atom looks like</h2>
+  <p class="idea">Each picture of the atom lasted until an experiment broke it.</p>
+  <div class="stage">
+    <div class="view" style="height:360px"><canvas id="atC" role="img" aria-label="The chosen model of the atom. Alpha particles can be fired at the Thomson and Rutherford models to see how they scatter."></canvas></div>
+    <div class="side">
+      <div class="seg" id="atM"><button data-m="dalton">Dalton</button><button data-m="thomson">Thomson</button><button data-m="nucleus">Rutherford</button><button data-m="bohr">Bohr</button><button data-m="cloud">Cloud</button></div>
+      <div id="atT" role="status" style="min-height:11em"></div>
+      <div id="atF" class="side"><div class="seg"><button class="go" id="atB">Fire 20 alpha particles</button></div>
+      <div class="read"><div><b id="atN"></b>fired</div><div><b id="atK"></b>bounced back</div></div></div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:14px">Both atoms hold the same positive charge. Only how it’s packed differs, and the paths follow from the electric force. The nucleus and the bending are drawn far too big: a real gold atom is about 20,000 times wider than its nucleus, and Geiger and Marsden saw about 1 particle in 8,000 come back off platinum. <a href="#s4">[4]</a></p>
+
+  <h3 style="margin-top:34px">Bohr’s hydrogen: pick a jump</h3>
+  <div class="stage" style="margin-top:8px">
+    <div class="view up" style="height:400px"><canvas id="boC" role="img" aria-label="An electron dropping between Bohr’s circular orbits and giving off a photon, with a spectrum below that shows hydrogen’s measured lines."></canvas></div>
+    <div class="side">
+      <div class="seg" id="boJ"><button data-j="3-2">3 → 2</button><button data-j="4-2">4 → 2</button><button data-j="5-2">5 → 2</button><button data-j="6-2">6 → 2</button><button data-j="2-1">2 → 1</button><button data-j="4-3">4 → 3</button></div>
+      <p id="boT" role="status" style="margin:0;min-height:4.8em"></p>
+      <div class="read"><div><b id="boP"></b>Bohr’s prediction</div><div><b id="boM"></b>measured <a href="#s5">[5]</a></div></div>
+      <p style="margin:0">Bohr’s rule, from 1913: the electron may only sit in certain orbits. When it drops from one to another, the difference leaves as one packet of light, hf. Orbits are drawn to scale with each other.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>What Bohr got right</h3><ul><li>Atoms have fixed energy levels, and light comes from jumps between them.</li><li>The energies of hydrogen, and of any ion with one electron.</li><li>The size of the atom, from constants alone: 0.053 nm.</li></ul></div>
+    <div><h3>Where it fails</h3><ul><li>It can’t handle helium, with just one more electron. <a href="#s6">[6]</a></li><li>It doesn’t say how bright each line is, or explain the fine splitting inside them.</li><li>It gives no reason why these orbits are allowed. An orbiting charge should radiate and spiral in within about 16 trillionths of a second.</li><li>There are no orbits. In its lowest state the electron has zero orbital angular momentum, where Bohr needed one unit.</li></ul></div>
+  </div>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>Bohr’s condition</h3><p>Angular momentum comes in whole steps of ħ = h/2π:</p><div class="eq"><math display="block"><mrow><msub><mi>m</mi><mi>e</mi></msub><mi>v</mi><mi>r</mi><mo>=</mo><mi>n</mi><mi>ħ</mi></mrow></math></div><p>Add the electric pull that holds the orbit, and both size and energy are fixed:</p><div class="eq"><math display="block"><mrow><msub><mi>r</mi><mi>n</mi></msub><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup><msub><mi>a</mi><mn>0</mn></msub><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mn>13.6</mn><mspace width=".28em"/><mtext>eV</mtext></mrow><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div></div>
+    <div><h3>The colour of a jump</h3><div class="eq"><math display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>λ</mi></mrow></mfrac><mo>=</mo><msub><mi>R</mi><mi>H</mi></msub><mo stretchy="false">(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msubsup><mi>n</mi><mn>1</mn><mn>2</mn></msubsup></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msubsup><mi>n</mi><mn>2</mn><mn>2</mn></msubsup></mrow></mfrac><mo stretchy="false">)</mo></mrow></math></div><p>R<sub>H</sub> is 10,967,758 per metre, which includes the proton’s own small wobble. Lines above 200 nm are given as measured in air, so the prediction is converted from vacuum to air too.</p><h3>Head-on alpha</h3><div class="eq"><math display="block"><mrow><mtext>tan</mtext><mfrac><mrow><mi>θ</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>D</mi></mrow><mrow><mn>2</mn><mi>b</mi></mrow></mfrac></mrow></math></div><p>θ is the turn, b how far off-centre it aims, D the closest a head-on particle gets.</p></div>
+  </div></details>
+  <a class="next" href="#slits">Bohr’s levels work, but nothing explains them. What sort of thing only fits in certain sizes?<span>Next: a wave does. The double slit</span></a>
+</section>
+
+<section id="slits">
+  <p class="kick">1924 to 1927, de Broglie, Davisson and Germer</p>
+  <h2>The double slit</h2>
+  <p class="idea">Electrons arrive one at a time, each in one spot. Together they draw the stripes of a wave that went through both slits.</p>
+  <div class="stage">
+    <div>
+      <div class="view up" style="height:470px"><canvas id="slC" role="img" aria-label="Electrons land one by one on a screen below two slits. Over time the dots build into bright and dark stripes that follow the wave formula."></canvas></div>
+      <p class="small" style="margin:8px 0 0">Top: strength of the wave on its way. Middle: the screen, with one dot per electron. Bottom: the count, with the formula in gold. The scale is angle, in thousandths of a radian.</p>
+    </div>
+    <div class="side">
+      <div class="seg" id="slN"><button data-n="2">Two slits</button><button data-n="1">One slit</button></div>
+      <div class="seg" id="slR"><button data-r="4">One by one</button><button data-r="60">Fast</button><button data-r="900">Very fast</button></div>
+      <div class="seg"><button id="slX">Clear the screen</button><button id="slE">Real experiment</button></div>
+      <label class="f"><span>Electron wavelength <output id="slLo"></output></span><input type="range" id="slL" min="25" max="120" value="50"></label>
+      <label class="f"><span>Distance between slits <output id="slDo"></output></span><input type="range" id="slD" min="120" max="500" step="5" value="280"></label>
+      <label class="f"><span>Width of each slit <output id="slAo"></output></span><input type="range" id="slA" min="15" max="110" value="50"></label>
+      <div class="read"><div><b id="slC1"></b>electrons landed</div><div><b id="slF"></b>between stripes, 1 m away</div></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>What’s strange about it</h3><p>Open one slit and you get a smooth blur. Open the second and some places get <b>fewer</b> electrons than before. Balls can’t do that. Waves can, by cancelling.</p><p>And it isn’t electrons bumping into each other. Send them so slowly that only one is ever in the machine and the stripes still build up.</p></div>
+    <div><h3>The real experiment</h3><p>The starting values are from a 2013 experiment at the University of Nebraska: 600 eV electrons, slits 50 nm wide and 280 nm apart. About one electron a second was detected, with some 2,300 km between one and the next. <a href="#s7">[7]</a></p><p>Akira Tonomura’s team filmed the same build-up in 1989, using a charged wire in place of slits. The first electron slit patterns were made by Claus Jönsson in 1961. <a href="#s8">[8]</a></p></div>
+  </div>
+  <h3 style="margin-top:28px">De Broglie’s guess explains Bohr</h3>
+  <p>In 1924 Louis de Broglie proposed that if light waves act like particles, particles should act like waves. Davisson and Germer saw electrons diffract off a nickel crystal in 1927. <a href="#s8">[8]</a> Bend such a wave round an atom and it has to meet itself. Only whole numbers of wavelengths fit, and those are Bohr’s orbits. The circular picture is too simple, but the idea of a wave that must fit is the one that lasted.</p>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>Wavelength of matter</h3><div class="eq"><math display="block"><mrow><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>p</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>h</mi></mrow><mrow><msqrt><mrow><mn>2</mn><msub><mi>m</mi><mi>e</mi></msub><mi>E</mi></mrow></msqrt></mrow></mfrac></mrow></math></div><p>At 600 eV that’s 50 pm, half the width of a hydrogen atom. For you, walking, it’s about 7 × 10⁻³⁶ m, which is why you don’t diffract through doorways.</p><h3>Fitting round an atom</h3><div class="eq"><math display="block"><mrow><mn>2</mn><mi>π</mi><mi>r</mi><mo>=</mo><mi>n</mi><mi>λ</mi><mspace width=".28em"/><mspace width=".28em"/><mo>⇒</mo><mspace width=".28em"/><mspace width=".28em"/><msub><mi>m</mi><mi>e</mi></msub><mi>v</mi><mi>r</mi><mo>=</mo><mi>n</mi><mi>ħ</mi></mrow></math></div></div>
+    <div><h3>The pattern</h3><div class="eq"><math display="block"><mrow><mi>I</mi><mo>=</mo><mo stretchy="false">(</mo><mfrac><mrow><mtext>sin</mtext><mi>β</mi></mrow><mrow><mi>β</mi></mrow></mfrac><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mspace width=".28em"/><msup><mtext>cos</mtext><mn>2</mn></msup><mo stretchy="false">(</mo><mfrac><mrow><mi>π</mi><mi>d</mi><mi>θ</mi></mrow><mrow><mi>λ</mi></mrow></mfrac><mo stretchy="false">)</mo><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><mi>β</mi><mo>=</mo><mfrac><mrow><mi>π</mi><mi>a</mi><mi>θ</mi></mrow><mrow><mi>λ</mi></mrow></mfrac></mrow></math></div><p>a is the slit width, d the spacing. The first part is one slit’s blur, the second is the stripes. With one slit open, only the first part is left.</p><div class="eq"><math display="block"><mrow><mi>Δ</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mi>λ</mi></mrow><mrow><mi>d</mi></mrow></mfrac></mrow></math></div><p>Each dot is drawn at random with these odds. Nothing in the pattern is painted in.</p></div>
+  </div></details>
+  <a class="next" href="#observer">One electron, two slits. Surely it went through one of them. What happens if you check?<span>Next: the observer effect</span></a>
+</section>
+
+<section id="observer">
+  <p class="kick">Bohr and Einstein argued this from 1927. Measured in 1998</p>
+  <h2>The observer effect</h2>
+  <p class="idea">Record which slit the electron used and the stripes fade. The better the record, the weaker the stripes.</p>
+  <div class="stage">
+    <div class="view up" style="height:470px"><canvas id="obC" role="img" aria-label="The double slit with a detector beside it. As the detector gets stronger the stripes on the screen fade into a smooth blur."></canvas></div>
+    <div class="side">
+      <label class="f"><span>Strength of the which-slit detector <output id="obO"></output></span><input type="range" id="obS" min="0" max="100" value="80"></label>
+      <div class="read"><div><b id="obV"></b>stripe contrast, V</div><div><b id="obG"></b>of the time the record names the right slit</div></div>
+      <div class="view" style="height:190px"><canvas id="obA" role="img" aria-label="Quarter circle showing the trade. As path knowledge D goes up, stripe contrast V goes down, so that V squared plus D squared is at most one."></canvas></div>
+      <div class="seg" id="obE"><button data-e="0">All the hits</button><button data-e="1">Erase the record, then sort</button></div>
+      <p id="obT" role="status" style="margin:0;min-height:6.4em"></p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><span class="tag ok">Established</span><h3>“Observing” means leaving a record</h3><p>Something has to interact with the electron so that a trace of its path exists somewhere: a photon, an atom, a detector. Nobody needs to read it. Heat up large carbon molecules and the heat light they give off is record enough. Their stripes fade with no one looking at the light. <a href="#s9">[9]</a></p><p>It isn’t a clumsy knock, either. In a 1998 experiment with atoms, the push from the detector was far too small to blur the stripes. The link between atom and record did it. <a href="#s10">[10]</a></p></div>
+    <div><span class="tag spec">Speculation</span><h3>Does consciousness do it?</h3><p>Serious people have thought so. Eugene Wigner, a Nobel laureate, argued in 1961 that the chain of records only ends in a mind. He gave the idea up in later life. <a href="#s11">[11]</a> It’s hard to rule out, because every result does get looked at in the end.</p><p>But the experiment doesn’t show it. The stripes fade the same with an empty room. And if a mind did trigger the result, it wouldn’t get to pick it: the odds stay fixed at |ψ|².</p><p>Some have tested it directly. Dean Radin’s team reported tiny shifts when people focused on the slits. A blind repeat of 10,000 trials didn’t confirm them, and found false positives with nobody there. <a href="#s12">[12]</a></p></div>
+  </div>
+  <h3 style="margin-top:28px">The quantum eraser, in two lines</h3>
+  <p>Erase the record so the path can’t be known, sort the hits by how the erasing came out, and each half shows stripes again, one set filling the other’s gaps. The hits never move and the total never changes, so nothing reaches back to alter the past: you’ve only learned a new way to sort. <a href="#s13">[13]</a></p>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>The trade</h3><div class="eq"><math display="block"><mrow><msup><mi>V</mi><mn>2</mn></msup><mo>+</mo><msup><mi>D</mi><mn>2</mn></msup><mo>≤</mo><mn>1</mn></mrow></math></div><p>V is the contrast of the stripes, D how well the record tells the paths apart. A clean experiment sits on the circle. Extra blur puts it inside. <a href="#s10">[10]</a></p><p>The best guess of the slit is right (1 + D)/2 of the time, so a useless detector still scores 50%.</p></div>
+    <div><h3>Where the stripes go</h3><p>With a detector, each path carries its own record, <math><mrow><msub><mi>m</mi><mn>1</mn></msub></mrow></math> or <math><mrow><msub><mi>m</mi><mn>2</mn></msub></mrow></math>:</p><div class="eq"><math display="block"><mrow><mi>ψ</mi><mo>=</mo><msub><mi>ψ</mi><mn>1</mn></msub><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>ψ</mi><mn>2</mn></msub><msub><mi>m</mi><mn>2</mn></msub></mrow></math></div><div class="eq"><math display="block"><mrow><mo>|</mo><mi>ψ</mi><msup><mo>|</mo><mn>2</mn></msup><mo>=</mo><mo>|</mo><msub><mi>ψ</mi><mn>1</mn></msub><msup><mo>|</mo><mn>2</mn></msup><mo>+</mo><mo>|</mo><msub><mi>ψ</mi><mn>2</mn></msub><msup><mo>|</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>V</mi><mo>|</mo><msub><mi>ψ</mi><mn>1</mn></msub><mo>|</mo><mo>|</mo><msub><mi>ψ</mi><mn>2</mn></msub><mo>|</mo><mtext>cos</mtext><mi>φ</mi></mrow></math></div><p>V is how much the two records overlap. If they’re completely different, the last term is gone, and that term was the stripes.</p></div>
+  </div></details>
+  <a class="next" href="#uncertainty">So was the trouble just that looking disturbs things? Or is something blurry even when nobody looks?<span>Next: the uncertainty principle</span></a>
+</section>
+
+<section id="uncertainty">
+  <p class="kick">1927, Werner Heisenberg</p>
+  <h2>The uncertainty principle</h2>
+  <p class="idea">Squeeze a wave into a small space and it has to hold a wide mix of wavelengths. For matter, wavelength is momentum.</p>
+  <div class="stage">
+    <div class="view" style="height:400px"><canvas id="unC" role="img" aria-label="Two graphs. The top shows a wave packet in space, the bottom its spread of momentum. As one gets narrower the other gets wider."></canvas></div>
+    <div class="side">
+      <label class="f"><span>Spread in position, Δx <output id="unO"></output></span><input type="range" id="unS" min="30" max="400" value="120"></label>
+      <div class="seg" id="unK"><button data-k="gauss">Smooth packet</button><button data-k="hump">Single hump</button></div>
+      <div class="read"><div><b id="unV"></b>spread in the electron’s speed</div><div><b id="unP"></b>Δx·Δp, where 1 is the limit ħ/2</div></div>
+      <p style="margin:0">The smooth bell shape is the best nature allows. It sits exactly on the limit however you squeeze it. Every other shape does worse.</p>
+      <p style="margin:0">You’ve met this in sound. A long note has a clear pitch. A short click doesn’t, because it’s made of many pitches at once.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>It’s not clumsy measuring</h3><p>The limit is there before anyone measures. A state with a sharp position and a sharp momentum doesn’t exist, just as no sound is both a click and a pure note.</p><p>That makes it different from the observer effect. One is about what a <b>state</b> can be. The other is about what an <b>interaction</b> does to it. Heisenberg’s first argument, a microscope that kicks the electron, mixed the two. The exact version, for spreads, came from Earle Kennard the same year. <a href="#s14">[14]</a></p></div>
+    <div><h3>Electron and baseball</h3>
+      <table><thead><tr><th></th><th>Electron in an atom</th><th>Baseball</th></tr></thead><tbody>
+      <tr><td>Mass</td><td>9.1 × 10⁻³¹ kg</td><td>0.145 kg</td></tr><tr><td>Δx</td><td>0.053 nm</td><td>0.1 nm</td></tr><tr><td>Least Δv</td><td>1,090 km/s</td><td>3.6 × 10⁻²⁴ m/s</td></tr></tbody></table>
+      <p style="margin-top:12px">For the electron that’s half its typical speed in the atom, so “where it is on its orbit” means nothing. The ball, pinned to within one atom’s width, would drift 1.6 thousandths of a millimetre in the age of the universe.</p></div>
+  </div>
+  <h3 style="margin-top:28px">Why nothing can sit perfectly still</h3>
+  <p>A ball at rest at the bottom of a bowl would have an exact place and an exact momentum, zero. That isn’t allowed, so everything keeps a little motion even at absolute zero. This is zero-point energy. Planck first found the term in 1911, ahead of the reason for it. <a href="#s15">[15]</a> It’s real, but it’s the lowest level there is, so ordinary quantum mechanics gives no way to drain it.</p>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>The limit</h3><div class="eq"><math display="block"><mrow><mi>Δ</mi><mi>x</mi><mspace width=".28em"/><mi>Δ</mi><mi>p</mi><mo>≥</mo><mfrac><mrow><mi>ħ</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div><p>Δ means standard deviation over many identical set-ups, each measured once. ħ is 1.05 × 10⁻³⁴ J s.</p><h3>Worked: the electron</h3><div class="eq"><math display="block"><mrow><mi>Δ</mi><mi>v</mi><mo>≥</mo><mfrac><mrow><mi>ħ</mi></mrow><mrow><mn>2</mn><mi>m</mi><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1.05</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>34</mn></mrow></msup></mrow><mrow><mn>2</mn><mo>×</mo><mn>9.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>31</mn></mrow></msup><mo>×</mo><mn>5.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></mrow></mfrac></mrow></math></div><p>That’s 1.09 × 10⁶ m/s.</p></div>
+    <div><h3>Where it comes from</h3><p>The momentum picture is the Fourier transform of the position picture:</p><div class="eq"><math display="block"><mrow><mi>φ</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn><mi>π</mi><mi>ħ</mi></mrow></msqrt></mrow></mfrac><mo>∫</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>p</mi><mi>x</mi><mo>/</mo><mi>ħ</mi></mrow></msup><mi>d</mi><mi>x</mi></mrow></math></div><p>The width rule for Fourier pairs was known to signal engineers too: a short pulse needs a wide band. Put in p = h/λ and it becomes Heisenberg’s.</p></div>
+  </div></details>
+  <a class="next" href="#waves">Everything so far says “wave”. A wave needs a rule for how it moves. What’s the rule?<span>Next: Schrödinger’s equation</span></a>
+</section>
+
+<section id="waves">
+  <p class="kick">1926, Erwin Schrödinger</p>
+  <h2>Schrödinger’s wave equation</h2>
+  <p class="idea">One equation says how the wave moves. Trap the wave and only certain energies fit, the way only certain notes fit a string.</p>
+  <div class="stage">
+    <div class="view" style="height:380px"><canvas id="waC" role="img" aria-label="An electron’s wave, solved step by step on screen, moving in a box, hitting a barrier or swinging in a bowl."></canvas></div>
+    <div class="side">
+      <div class="seg" id="waM"><button data-m="box">Box</button><button data-m="wall">Barrier</button><button data-m="well">Bowl</button></div>
+      <div class="seg" id="waN"><button data-n="0">Moving packet</button><button data-n="1">Level 1</button><button data-n="2">Level 2</button><button data-n="3">Level 3</button></div>
+      <label class="f" id="waA"><span><span id="waAn"></span> <output id="waAo"></output></span><input type="range" id="waAs" min="0" max="100" value="50"></label>
+      <label class="f" id="waB"><span>Barrier thickness <output id="waBo"></output></span><input type="range" id="waBs" min="1" max="24" value="6"></label>
+      <div class="read"><div><b id="waP"></b><span id="waPn"></span></div><div><b id="waQ"></b>total probability</div></div>
+      <p id="waT" role="status" style="margin:0;min-height:8em"></p>
+    </div>
+  </div>
+  <p class="key"><span><i style="--c:var(--blue)"></i>|ψ|², the chance of finding it there</span><span><i style="--c:#fff"></i>real part of ψ, the wave itself</span></p>
+  <div class="cols">
+    <div><h3>What |ψ|² means</h3><p>Schrödinger hoped ψ was the electron itself, smeared out. Max Born read it differently, also in 1926: square its size and you get the <b>odds</b> of finding the electron there. One electron always turns up whole, in one place. The wave tells you how often each place comes up. Born got the Nobel Prize for it in 1954. <a href="#s16">[16]</a></p></div>
+    <div><h3>Tunnelling is real engineering</h3><p>A ball without enough energy never gets past a hill. A wave fades inside the barrier but doesn’t stop dead, so if the barrier is thin some of it comes out the far side. Flash memory stores data this way. So do scanning tunnelling microscopes, which feel single atoms. The 2025 Nobel Prize was for tunnelling in a circuit big enough to hold. <a href="#s17">[17]</a></p></div>
+  </div>
+  <h3 style="margin-top:34px">The same equation in 3D: hydrogen</h3>
+  <div class="stage" style="margin-top:8px">
+    <div class="view drag" style="aspect-ratio:1;max-height:480px;width:100%"><canvas id="orC" role="img" aria-label="A hydrogen orbital drawn as thousands of dots placed at random with the odds the wavefunction gives. Drag to turn it."></canvas></div>
+    <div class="side">
+      <div class="seg" id="orN"><button data-o="1s">1s</button><button data-o="2s">2s</button><button data-o="2p">2p</button><button data-o="3p">3p</button><button data-o="3dz">3d z²</button><button data-o="3dxy">3d xy</button><button data-o="4dz">4d z²</button><button data-o="4f">4f xyz</button></div>
+      <div class="seg" id="orS"><button data-s="0">Whole cloud</button><button data-s="1">Thin slice</button></div>
+      <div class="read"><div><b id="orE"></b>energy, same as Bohr’s</div><div><b id="orR"></b>average distance from the nucleus</div></div>
+      <p id="orT" role="status" style="margin:0;min-height:6.4em"></p>
+      <p class="small" style="margin:0">Drag to turn it. Gold is where ψ is positive, blue where it’s negative. The sign doesn’t change the odds, but it decides how atoms bond.</p>
+    </div>
+  </div>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>The equation</h3><div class="eq"><math display="block"><mrow><mi>i</mi><mi>ħ</mi><mfrac><mrow><mi>∂</mi><mi>ψ</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><msup><mi>ħ</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mfrac><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>ψ</mi></mrow><mrow><mi>∂</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>V</mi><mi>ψ</mi></mrow></math></div><p>Left: how fast ψ changes. Right: energy of motion, from how sharply the wave curves, plus the energy of the place it’s in.</p><h3>Levels</h3><div class="eq"><math display="block"><mrow><msubsup><mi>E</mi><mi>n</mi><mrow><mtext>box</mtext></mrow></msubsup><mo>=</mo><mfrac><mrow><msup><mi>n</mi><mn>2</mn></msup><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><msubsup><mi>E</mi><mi>n</mi><mrow><mtext>bowl</mtext></mrow></msubsup><mo>=</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">)</mo><mi>ħ</mi><mi>ω</mi></mrow></math></div><h3>Born’s rule</h3><div class="eq"><math display="block"><mrow><mtext>odds</mtext><mo>=</mo><mo>|</mo><mi>ψ</mi><msup><mo>|</mo><mn>2</mn></msup><mi>d</mi><mi>x</mi><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><mo>∫</mo><mo>|</mo><mi>ψ</mi><msup><mo>|</mo><mn>2</mn></msup><mi>d</mi><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math></div></div>
+    <div><h3>Hydrogen</h3><div class="eq"><math display="block"><mrow><mi>V</mi><mo>=</mo><mo>−</mo><mfrac><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub><mi>r</mi></mrow></mfrac><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><mi>ψ</mi><mo>=</mo><msub><mi>R</mi><mrow><mi>n</mi><mi>ℓ</mi></mrow></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mspace width=".28em"/><msub><mi>Y</mi><mrow><mi>ℓ</mi><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>θ</mi><mo>,</mo><mi>φ</mi><mo stretchy="false">)</mo></mrow></math></div><p>R sets the shells and Y the shape. The dots are drawn at random from |ψ|².</p><h3>Getting through</h3><div class="eq"><math display="block"><mrow><mi>T</mi><mo>≈</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>κ</mi><mi>w</mi></mrow></msup><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><mi>κ</mi><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>2</mn><mi>m</mi><mo stretchy="false">(</mo><msub><mi>V</mi><mn>0</mn></msub><mo>−</mo><mi>E</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow><mrow><mi>ħ</mi></mrow></mfrac></mrow></math></div><p>That’s for a thick barrier of width w. Every extra bit of thickness cuts the odds by the same factor.</p><h3>How it’s solved here</h3><p>Space is cut into 400 to 600 steps and time moves by the Crank–Nicolson method, which can’t gain or lose probability. It’s for one electron, without relativity.</p></div>
+  </div></details>
+  <a class="next" href="#matrices">There’s a twist. Someone had already solved it six months earlier, with no waves at all. How can both be right?<span>Next: Heisenberg’s matrices</span></a>
+</section>
+
+<section id="matrices">
+  <p class="kick">1925, Heisenberg, Born and Jordan</p>
+  <h2>Heisenberg’s matrix mechanics</h2>
+  <p class="idea">Nobody has seen an electron’s orbit, only the light from its jumps. So Heisenberg threw out the orbits and built a theory from tables of jumps.</p>
+  <div class="stage">
+    <div>
+      <div class="seg" id="maK" style="margin-bottom:12px"><button data-k="X">X</button><button data-k="P">P</button><button data-k="XP">XP</button><button data-k="PX">PX</button><button data-k="C">XP − PX</button><button data-k="H">Energy</button></div>
+      <div class="mat" id="maG" role="group" aria-label="The chosen matrix. Tap a number to read what it means."></div>
+    </div>
+    <div class="side">
+      <div id="maT" role="status" style="min-height:12em"></div>
+      <label class="f"><span>Size of the table <output id="maO"></output></span><input type="range" id="maS" min="3" max="6" value="6"></label>
+      <p class="small" style="margin:0">This is a weight on a spring, the simplest system with levels. Numbers are in natural units, where ħ, the mass and the frequency are all 1. The letter i is the square root of −1.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>Order matters</h3><p>Position and momentum become tables, and with tables X times P isn’t the same as P times X. The gap is always the same small amount:</p><div class="eq"><math display="block"><mrow><mi>X</mi><mi>P</mi><mo>−</mo><mi>P</mi><mi>X</mi><mo>=</mo><mi>i</mi><mi>ħ</mi></mrow></math></div><p>That one line replaces Bohr’s rule, and the uncertainty principle follows from it. If ħ were zero, order wouldn’t matter and we’d be back to Newton.</p></div>
+    <div><h3>The corner that breaks</h3><p>Look at the last corner of XP − PX. It should be i, and it’s a large negative number instead. In any finite table the diagonal of XP − PX has to add up to zero, so the corner cancels all the rest.</p><p>The true tables go on forever and have no last corner. Quantum mechanics really does need infinite ones. The last energy is wrong for the same reason.</p></div>
+  </div>
+  <h3 style="margin-top:34px">Two theories, one answer</h3>
+  <p>Here are both methods running live on the same bowl. Bend the bowl away from a perfect spring and neither has a neat formula any more. They still agree.</p>
+  <div class="stage" style="margin-top:8px">
+    <div class="view" style="height:300px"><canvas id="lvC" role="img" aria-label="Energy levels found from Schrödinger’s wave equation on the left and from Heisenberg’s matrices on the right. They line up at every setting."></canvas></div>
+    <div class="side">
+      <label class="f"><span>Steepness added to the bowl <output id="lvO"></output></span><input type="range" id="lvS" min="0" max="100" value="0"></label>
+      <table><thead><tr><th>Level</th><th>Waves</th><th>Matrices</th></tr></thead><tbody id="lvT"></tbody></table>
+      <p class="small" style="margin:0">Schrödinger published a proof in 1926 that the two match, though making it fully rigorous took years longer. <a href="#s18">[18]</a> They’re one theory in two languages.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">How it happened</h3>
+  <p>In June 1925 Heisenberg went to the island of Heligoland to escape his hay fever, and worked it out there. He didn’t know his odd multiplication rule was matrix algebra. Max Born recognised it, and with Pascual Jordan turned it into a full theory by the autumn, months before Schrödinger’s waves. Wolfgang Pauli then used it to get hydrogen’s levels. <a href="#s19">[19]</a></p>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>The two tables</h3><div class="eq"><math display="block"><mrow><msub><mi>X</mi><mrow><mi>n</mi><mo>,</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>X</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>n</mi></mrow></msub><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>ħ</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>m</mi><mi>ω</mi></mrow></mfrac></mrow></msqrt></mrow></math></div><div class="eq"><math display="block"><mrow><msub><mi>P</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>n</mi></mrow></msub><mo>=</mo><mo>−</mo><msub><mi>P</mi><mrow><mi>n</mi><mo>,</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>i</mi><msqrt><mrow><mfrac><mrow><mi>m</mi><mi>ħ</mi><mi>ω</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msqrt></mrow></math></div><p>Counting from n = 0. Only neighbours are linked, so this system jumps one level at a time.</p></div>
+    <div><h3>Energy</h3><div class="eq"><math display="block"><mrow><mi>H</mi><mo>=</mo><mfrac><mrow><msup><mi>P</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>ω</mi><mn>2</mn></msup><msup><mi>X</mi><mn>2</mn></msup><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">)</mo><mi>ħ</mi><mi>ω</mi></mrow></math></div><h3>Why the corner must break</h3><p>The sum down the diagonal of XP equals that of PX for any finite tables, so their difference sums to 0. But N copies of iħ sum to Niħ. No finite table can do both.</p><h3>The bent bowl</h3><div class="eq"><math display="block"><mrow><mi>V</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>g</mi><msup><mi>x</mi><mn>4</mn></msup></mrow></math></div></div>
+  </div></details>
+  <a class="next" href="#entangled">The theory was complete, and it worked. Einstein still thought something was missing. What happens when two particles share one state?<span>Next: entanglement</span></a>
+</section>
+
+<section id="entangled">
+  <p class="kick">1935 to 2022, Einstein, Bell, Clauser, Aspect, Zeilinger</p>
+  <h2>Entanglement</h2>
+  <p class="idea">Two particles can share one state. Measure both, however far apart, and the results match better than any plan made in advance could manage.</p>
+  <div class="stage">
+    <div>
+      <div class="view" style="height:220px"><canvas id="enC" role="img" aria-label="A source sends pairs of photons to two detectors. Each detector picks one of its two angles at random and records plus or minus."></canvas></div>
+      <div class="view" style="height:270px;margin-top:12px"><canvas id="coC" role="img" aria-label="Match between the two sides against the angle between detectors. The quantum curve bends away from the straight line that hidden instructions give. Measured points follow the chosen model."></canvas></div>
+    </div>
+    <div class="side">
+      <div class="seg" id="enM"><button data-m="1">Quantum pairs</button><button data-m="0">Hidden instructions</button></div>
+      <div class="seg"><button class="go" id="enR">Collect 5,000 pairs</button><button id="enB">Best angles</button></div>
+      <div><div class="lb"><span>Score S</span><output id="enS"></output></div><div class="view" style="height:78px;margin-top:6px"><canvas id="gaC" role="img" aria-label="Scale from 0 to 4 for the score S, with marks at the hidden-variable limit 2 and the quantum limit 2.83."></canvas></div></div>
+      <div class="pair">
+        <label class="f"><span>Left 1 <output id="a1o"></output></span><input type="range" id="a1" min="0" max="180" step="0.5" value="0"></label><label class="f"><span>Right 1 <output id="b1o"></output></span><input type="range" id="b1" min="0" max="180" step="0.5" value="22.5"></label>
+        <label class="f"><span>Left 2 <output id="a2o"></output></span><input type="range" id="a2" min="0" max="180" step="0.5" value="45"></label><label class="f"><span>Right 2 <output id="b2o"></output></span><input type="range" id="b2" min="0" max="180" step="0.5" value="67.5"></label>
+      </div>
+      <p id="enT" role="status" style="margin:0;min-height:6.4em"></p>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">The left side on its own</h3>
+  <div class="stage" style="margin-top:4px">
+    <div class="read"><div><b id="l1"></b>pluses on the left, when the right used angle 1</div><div><b id="l2"></b>pluses on the left, when the right used angle 2</div></div>
+    <p style="margin:0"><b>This is why it can’t send a message.</b> Whatever the right side chooses, the left sees a coin toss. The pattern only shows up when the two lists are brought together, and carrying a list is limited to the speed of light. So the speed limit from relativity stands. <a href="#s20">[20]</a></p>
+  </div>
+  <div class="cols">
+    <div><h3>Einstein’s objection</h3><p>In 1935 Einstein, Podolsky and Rosen argued that quantum theory must be incomplete. If you can predict a far-off particle’s result without touching it, the result must have been set all along. He’s remembered for the jibe “spooky action at a distance”. <a href="#s21">[21]</a></p></div>
+    <div><h3>Bell’s answer: test it</h3><p>In 1964 John Bell showed the two views give different numbers. If each particle carries its answers with it, and nothing travels faster than light, S can’t pass 2. Quantum theory allows 2.83. Try the hidden instructions on this page: at no angles do they beat 2, apart from chance wobble.</p></div>
+    <div><h3>The verdict</h3><p>John Clauser’s experiment in the 1970s sided with quantum theory, and Alain Aspect closed a big loophole in the 1980s. In 2015 three teams closed the main loopholes together. In Delft, with electrons 1.3 km apart, 245 trials gave S = 2.42 ± 0.20. <a href="#s22">[22]</a> Clauser, Aspect and Anton Zeilinger shared the 2022 Nobel Prize. <a href="#s23">[23]</a></p></div>
+    <div><h3>What it does and doesn’t say</h3><p>It rules out local hidden instructions. Something in Einstein’s common-sense picture has to go: either influences stay local, or results exist before they’re measured, or both. The experiment doesn’t say which. It isn’t evidence that minds are linked, but it’s already in use for secure keys and quantum computing.</p></div>
+  </div>
+  <details><summary>Show the maths</summary><div class="cols" style="margin-top:0">
+    <div><h3>The state</h3><div class="eq"><math display="block"><mrow><mi>ψ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></mfrac><mo stretchy="false">(</mo><mi>H</mi><mi>H</mi><mo>+</mo><mi>V</mi><mi>V</mi><mo stretchy="false">)</mo></mrow></math></div><p>H and V are the two polarisations. Neither photon has its own. Only the pair has a state.</p><h3>The match</h3><p>E is +1 if the results always agree, −1 if they always differ:</p><div class="eq"><math display="block"><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>cos</mtext><mspace width=".28em"/><mn>2</mn><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></math></div><p>The best hidden instructions of this simple kind give a straight line instead.</p></div>
+    <div><h3>The score</h3><div class="eq"><math display="block"><mrow><mi>S</mi><mo>=</mo><mi>E</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mi>E</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>E</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>E</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></math></div><p>With instructions, one of B₁ + B₂ and B₂ − B₁ is zero and the other ±2 for every pair, so the average can’t pass 2.</p><div class="eq"><math display="block"><mrow><mo>|</mo><mi>S</mi><mo>|</mo><mo>≤</mo><mn>2</mn><mo>,</mo><mspace width=".28em"/><mspace width=".28em"/><mo>|</mo><mi>S</mi><mo>|</mo><mo>≤</mo><mn>2</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>≈</mo><mn>2.83</mn></mrow></math></div><p>The first limit is Bell’s, in the version by Clauser, Horne, Shimony and Holt from 1969. The second is the quantum one. At 0°, 45°, 22.5° and 67.5° every term is worth 0.707.</p></div>
+  </div></details>
+  <a class="next" href="#settled">A century on, every test has gone quantum theory’s way. So why do physicists still argue about it?<span>Last: what’s settled and what isn’t</span></a>
+</section>
+
+<section id="settled">
+  <h2>What’s settled, and what’s still argued about</h2>
+  <p class="idea">Nobody argues about the numbers. They argue about what the numbers are telling us.</p>
+  <div class="cols three" style="margin-top:18px">
+    <div><span class="tag ok">Established</span><ul><li>Light and matter trade energy in packets, E = hf.</li><li>Matter makes wave patterns, even one particle at a time.</li><li>A record of the path wipes out the stripes.</li><li>Position and momentum can’t both be sharp.</li><li>|ψ|² gives the odds, and waves and matrices give the same answers.</li><li>Entangled pairs beat any local hidden instructions, but can’t carry a message.</li></ul></div>
+    <div><span class="tag open">Open question</span><ul><li>Does the wave really collapse, or does it only seem to? This is the measurement problem.</li><li>Is ψ a real thing, or a summary of what we can know?</li><li>Is there a size where quantum rules stop, or do they go all the way up?</li><li>How to join quantum mechanics with gravity. Relativity and this page don’t fit together yet.</li></ul></div>
+    <div><span class="tag spec">Speculation</span><ul><li>That a conscious mind collapses the wave.</li><li>That thoughts shape matter at a distance through quantum effects. No experiment has held up so far.</li><li>That entanglement links people.</li></ul></div>
+  </div>
+  <h3 style="margin-top:30px">Six ways to read the same equations</h3>
+  <p>All of these can be made to fit the experiments done so far. In a 2025 survey by <em>Nature</em> of more than 1,100 researchers, no view had a majority, and only 24% thought their own favourite was actually correct. <a href="#s24">[24]</a></p>
+  <ul>
+    <li><b>Copenhagen (36%):</b> the theory predicts results of measurements, and asking what happens in between isn’t meaningful.</li>
+    <li><b>Knowledge-based, such as QBism (17%):</b> ψ describes what someone can expect to see, not the thing itself.</li>
+    <li><b>Many worlds (15%):</b> the wave never collapses. Every outcome happens, each in its own branch.</li>
+    <li><b>Pilot wave (7%):</b> particles have real paths, guided by a wave that links distant things at once.</li>
+    <li><b>Objective collapse:</b> collapse is a real event that big things trigger by themselves. This one makes different predictions, so it can be tested.</li>
+    <li><b>Relational:</b> facts exist only between things that interact, and can differ from one viewpoint to another.</li>
+  </ul>
+  <p class="idea" style="margin-top:22px">It started with a formula for the glow of a hot oven. It now runs every chip, laser and MRI scanner, and we still don’t agree on what it means.</p>
+  <details class="src"><summary>Sources</summary><ol>
+    <li id="s1">Sunlight: LASP, University of Colorado, <a href="https://lasp.colorado.edu/lisird/data/tsis1_hsrs_p1nm">TSIS-1 Hybrid Solar Reference Spectrum</a>, averaged into 10 and 40 nm steps. Constants: <a href="https://physics.nist.gov/cuu/Constants/">NIST, CODATA 2022</a>.</li>
+    <li id="s2">Helge Kragh, <a href="https://physicsworld.com/a/max-planck-the-reluctant-revolutionary/">Max Planck: the reluctant revolutionary</a>, Physics World; Wikipedia, <a href="https://en.wikipedia.org/wiki/Ultraviolet_catastrophe">Ultraviolet catastrophe</a>.</li>
+    <li id="s3">Nobel Prize, <a href="https://www.nobelprize.org/prizes/physics/1921/summary/">Physics 1921</a>; Wikipedia, <a href="https://en.wikipedia.org/wiki/Photoelectric_effect">Photoelectric effect</a>.</li>
+    <li id="s4">Wikipedia, <a href="https://en.wikipedia.org/wiki/Rutherford_scattering_experiments">Rutherford scattering experiments</a> and <a href="https://en.wikipedia.org/wiki/Plum_pudding_model">Plum pudding model</a>.</li>
+    <li id="s5">NIST Handbook, <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm">Strong lines of hydrogen</a>.</li>
+    <li id="s6">Wikipedia, <a href="https://en.wikipedia.org/wiki/Bohr_model">Bohr model</a>, on its shortcomings.</li>
+    <li id="s7">Bach, Pope, Liou and Batelaan, <a href="https://arxiv.org/abs/1210.6243">Controlled double-slit electron diffraction</a>, 2013. Slit sizes are from the arXiv version.</li>
+    <li id="s8">Wikipedia, <a href="https://en.wikipedia.org/wiki/Double-slit_experiment">Double-slit experiment</a>, <a href="https://en.wikipedia.org/wiki/Matter_wave">Matter wave</a> and <a href="https://en.wikipedia.org/wiki/Davisson%E2%80%93Germer_experiment">Davisson–Germer experiment</a>.</li>
+    <li id="s9">Hackermüller and others, <a href="https://arxiv.org/abs/quant-ph/0402146">Decoherence of matter waves by thermal emission of radiation</a>, 2004.</li>
+    <li id="s10">Dürr, Nonn and Rempe, <a href="https://ideas.repec.org/a/nat/nature/v395y1998i6697d10.1038_25653.html">Origin of quantum-mechanical complementarity probed by a “which-way” experiment</a>, 1998; Wikipedia, <a href="https://en.wikipedia.org/wiki/Wave%E2%80%93particle_duality_relation">Wave–particle duality relation</a>.</li>
+    <li id="s11">Wikipedia, <a href="https://en.wikipedia.org/wiki/Consciousness_causes_collapse">Consciousness causes collapse</a>, on Wigner’s view and why he dropped it.</li>
+    <li id="s12">Walleczek and von Stillfried, <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01891/full">False-positive effect in the Radin double-slit experiment on observer consciousness</a>, 2019.</li>
+    <li id="s13">Kim and others, <a href="https://arxiv.org/abs/quant-ph/9903047">A delayed choice quantum eraser</a>, 1999; Wikipedia, <a href="https://en.wikipedia.org/wiki/Delayed-choice_quantum_eraser">Delayed-choice quantum eraser</a>, on why the past isn’t changed.</li>
+    <li id="s14">Stanford Encyclopedia of Philosophy, <a href="https://plato.stanford.edu/entries/qt-uncertainty/">The uncertainty principle</a>. Baseball weight: <a href="https://en.wikipedia.org/wiki/Baseball_(ball)">5 to 5.25 oz</a>.</li>
+    <li id="s15">Wikipedia, <a href="https://en.wikipedia.org/wiki/Zero-point_energy">Zero-point energy</a>.</li>
+    <li id="s16">Nobel Prize, <a href="https://www.nobelprize.org/prizes/physics/1954/summary/">Physics 1954</a>.</li>
+    <li id="s17">Nobel Prize, <a href="https://www.nobelprize.org/prizes/physics/2025/press-release/">Physics 2025, press release</a>.</li>
+    <li id="s18">MacTutor, <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/The_Quantum_age_begins/">The quantum age begins</a>; Wikipedia, <a href="https://en.wikipedia.org/wiki/History_of_quantum_mechanics">History of quantum mechanics</a>.</li>
+    <li id="s19">Wikipedia, <a href="https://en.wikipedia.org/wiki/Matrix_mechanics">Matrix mechanics</a>.</li>
+    <li id="s20">Wikipedia, <a href="https://en.wikipedia.org/wiki/No-communication_theorem">No-communication theorem</a>.</li>
+    <li id="s21">Stanford Encyclopedia of Philosophy, <a href="https://plato.stanford.edu/entries/qt-epr/">The Einstein–Podolsky–Rosen argument</a>.</li>
+    <li id="s22">Hensen and others, <a href="https://arxiv.org/abs/1508.05949">Loophole-free violation of a Bell inequality, 1.3 km</a>, 2015; <a href="https://arxiv.org/abs/1511.03190">Giustina and others</a>; <a href="https://arxiv.org/abs/1511.03189">Shalm and others</a>; Stanford Encyclopedia, <a href="https://plato.stanford.edu/entries/bell-theorem/">Bell’s theorem</a>.</li>
+    <li id="s23">Nobel Prize, <a href="https://www.nobelprize.org/prizes/physics/2022/press-release/">Physics 2022, press release</a>.</li>
+    <li id="s24">Scientific American, reprinting Nature, <a href="https://www.scientificamerican.com/article/physicists-divided-on-what-quantum-mechanics-says-about-reality">Physicists divided on what quantum mechanics says about reality</a>, 2025.</li>
+  </ol></details>
+  <p class="small" style="margin-top:18px">Every picture is worked out from the formulas as you watch. The colours of light are close, but no screen can show pure spectral colours.</p>
+</section>
+
+</div>
+<script>
+{
+// Every number on the page comes from here. Plain functions, no DOM, so node can test them.
+const hP = 6.62607015e-34, hbar = hP / (2 * Math.PI), cL = 299792458, kB = 1.380649e-23, qe = 1.602176634e-19, me = 9.1093837139e-31, mp = 1.67262192595e-27, a0 = 5.29177210544e-11, RINF = 10973731.568157;
+
+// 1. Heat radiation. Power per area per metre of wavelength per steradian
+const planck = (l, T) => 2 * hP * cL * cL / l ** 5 / Math.expm1(hP * cL / (l * kB * T));
+const rayleighJeans = (l, T) => 2 * cL * kB * T / l ** 4;
+const WIEN = 2.897771955e-3;
+const packet = (nm, T) => hP * cL / (nm * 1e-9 * kB * T);           // hf / kT
+const share = x => x / Math.expm1(x);                               // Planck's average energy over the classical kT
+const SUN_T = 5772, SUN_K = Math.PI * (6.957e8 / 1.495978707e11) ** 2 * 1e-9;   // radiance to W/m2/nm at Earth
+// Sunlight above the air: TSIS-1 HSRS averaged into bins, [nm, W/m2/nm]
+const SUN = [[210,0.023],[220,0.044],[230,0.045],[240,0.05],[250,0.049],[260,0.119],[270,0.224],[280,0.206],[290,0.433],[300,0.512],[310,0.642],[320,0.712],[330,0.972],[340,0.927],[350,0.986],[360,0.966],[370,1.137],[380,1.084],[390,1.046],[400,1.489],[410,1.743],[420,1.762],[430,1.606],[440,1.863],[450,2.026],[460,2.074],[470,2.049],[480,2.085],[490,1.938],[500,1.961],[510,1.956],[520,1.845],[530,1.904],[540,1.899],[550,1.901],[560,1.858],[570,1.851],[580,1.847],[590,1.792],[600,1.777],[610,1.73],[620,1.677],[630,1.654],[640,1.624],[650,1.585],[660,1.512],[670,1.534],[680,1.499],[690,1.467],[700,1.423],[710,1.394],[720,1.35],[730,1.324],[740,1.283],[750,1.267],[760,1.242],[770,1.202],[780,1.184],[790,1.154],[800,1.131],[810,1.104],[820,1.072],[830,1.05],[840,1.029],[850,0.962],[860,0.982],[870,0.93],[880,0.934],[890,0.919],[900,0.896],[910,0.878],[920,0.852],[930,0.842],[940,0.817],[950,0.805],[960,0.788],[970,0.774],[980,0.761],[990,0.746],[1000,0.728],[1040,0.671],[1080,0.605],[1120,0.564],[1160,0.521],[1200,0.482],[1240,0.452],[1280,0.418],[1320,0.392],[1360,0.367],[1400,0.342],[1440,0.318],[1480,0.298],[1520,0.278],[1560,0.26],[1600,0.242],[1640,0.227],[1680,0.211],[1720,0.194],[1760,0.179],[1800,0.164],[1840,0.152],[1880,0.14],[1920,0.132],[1960,0.121],[2000,0.115],[2040,0.107],[2080,0.1],[2120,0.093],[2160,0.086],[2200,0.081],[2240,0.076],[2280,0.071],[2320,0.067],[2360,0.063],[2400,0.059],[2440,0.056],[2480,0.052],[2520,0.049],[2560,0.046],[2600,0.044],[2640,0.041]];
+// Colour of a wavelength, from fits to the CIE eye curves (Wyman, Sloan & Shirley 2013)
+const bell = (l, m, a, b) => Math.exp(-.5 * ((l - m) / (l < m ? a : b)) ** 2);
+const xyz = l => [1.056 * bell(l, 599.8, 37.9, 31) + .362 * bell(l, 442, 16, 26.7) - .065 * bell(l, 501.1, 20.4, 26.2), .821 * bell(l, 568.8, 46.9, 40.5) + .286 * bell(l, 530.9, 16.3, 31.1), 1.217 * bell(l, 437, 11.8, 36) + .681 * bell(l, 459, 26, 13.8)];
+function rgb([x, y, z], dim = 1) {
+  const l = [3.2406 * x - 1.5372 * y - .4986 * z, -.9689 * x + 1.8758 * y + .0415 * z, .0557 * x - .204 * y + 1.057 * z].map(v => Math.max(0, v)), m = Math.max(...l) || 1;
+  return 'rgb(' + l.map(v => Math.round(255 * (v / m) ** (1 / 2.2) * dim)) + ')';
+}
+const lineColour = nm => rgb(xyz(nm), nm < 380 || nm > 750 ? 0 : Math.min(1, (nm - 372) / 40, (762 - nm) / 60));
+function heatColour(T) { const s = [0, 0, 0]; for (let l = 380; l <= 780; l += 5) { const b = planck(l * 1e-9, T); xyz(l).forEach((v, i) => s[i] += v * b); } return rgb(s); }
+
+// 2. Atoms. An alpha particle crossing one atom of radius 1. D is the closest a head-on hit gets.
+// Both atoms hold the same charge: spread out (Thomson), or in a point with the electrons spread around it (Rutherford).
+function alphaPath(b, model, D = .14, x0 = -1.6) {
+  let x = x0, y = b, vx = 1, vy = 0; const k = D / 2, dt = .002, p = [[x, y]];
+  const acc = (x, y) => { const r = Math.hypot(x, y); if (r >= 1) return [0, 0]; const f = model === 'thomson' ? k : k * (1 / Math.max(r, 1e-6) ** 3 - 1); return [f * x, f * y]; };
+  let [ax, ay] = acc(x, y);
+  for (let i = 0; i < 3000 && Math.hypot(x, y) < 1.9; i++) { vx += ax * dt / 2; vy += ay * dt / 2; x += vx * dt; y += vy * dt; [ax, ay] = acc(x, y); vx += ax * dt / 2; vy += ay * dt / 2; if (i % 10 === 9) p.push([x, y]); }
+  return { p, turn: Math.abs(Math.atan2(vy, vx)) * 180 / Math.PI };
+}
+const RH = RINF / (1 + me / mp), EV_H = hP * cL * RH / qe;           // hydrogen, with the proton's own small wobble
+const levelH = n => -EV_H / (n * n);
+const lineVac = (hi, lo) => 1e9 / (RH * (1 / (lo * lo) - 1 / (hi * hi)));   // nm, in vacuum
+const inAir = nm => { const s = (1e3 / nm) ** 2; return nm / (1 + 5.792105e-2 / (238.0185 - s) + 1.67917e-3 / (57.362 - s)); };
+const lineH = (hi, lo) => { const v = lineVac(hi, lo); return v < 200 ? v : inAir(v); };
+// NIST Handbook wavelengths in nm: vacuum below 200, air above
+const MEASURED = { '2-1': 121.567, '3-2': 656.28, '4-2': 486.135, '5-2': 434.0462, '6-2': 410.174, '4-3': 1875.101 };
+
+// 3 and 4. Two slits, far away. Angles in milliradians, slits in nm, wavelength in pm, so a*th/l needs no conversion.
+const waveOfE = eV => hP / Math.sqrt(2 * me * eV * qe) * 1e12;       // de Broglie, pm
+const EofWave = pm => (hP / (pm * 1e-12)) ** 2 / (2 * me * qe);
+const sinc2 = b => Math.abs(b) < 1e-9 ? 1 : (Math.sin(b) / b) ** 2;
+const phase = (th, s) => 2 * Math.PI * s.d * th / s.l;
+// s = {a: slit width, d: spacing, l: wavelength, two: both open, V: fringe visibility}
+const slit = (th, s) => sinc2(Math.PI * s.a * th / s.l) * (s.two ? (1 + (s.V ?? 1) * Math.cos(phase(th, s))) / 2 : 1);
+const visibility = D => Math.sqrt(1 - D * D);
+// Chance that an erased record reads "plus", for a hit at th
+const erasedPlus = (th, s) => { const c = Math.cos(phase(th, s)), V = s.V; const q = 1 + V * c; return q < 1e-9 ? .5 : (1 + V) * (1 + c) / (2 * q); };
+
+// 5. Uncertainty. Position in nm, wavenumber k = p/hbar in 1/nm. dx is the standard deviation.
+const COSW = Math.sqrt(1 / 12 - 1 / (2 * Math.PI ** 2));             // spread of a half-cosine hump of length 1
+const PACK = {
+  gauss: { psi: (x, s) => (2 * Math.PI * s * s) ** -.25 * Math.exp(-x * x / (4 * s * s)), phi: (k, s) => (2 * s * s / Math.PI) ** .25 * Math.exp(-k * k * s * s), times: 1 },
+  hump: { psi: (x, s) => { const L = s / COSW; return Math.abs(x) < L / 2 ? Math.sqrt(2 / L) * Math.cos(Math.PI * x / L) : 0; }, phi: (k, s) => { const L = s / COSW, q = k * L, d = Math.PI ** 2 - q * q; return Math.sqrt(L / Math.PI) * (Math.abs(d) < 1e-6 ? .5 / 1 : 2 * Math.PI * Math.cos(q / 2) / d) ; }, times: 2 * Math.PI * COSW },
+};
+const minSpeed = (m, dx) => hbar / (2 * m * dx);
+
+// 6. Schrodinger in one dimension, for an electron. nm, fs, eV.
+const HB = hbar / qe * 1e15, H2M = hbar * hbar / me / qe * 1e18;       // hbar in eV fs, hbar^2/m in eV nm^2
+// Crank-Nicolson: every step keeps the total probability exactly
+function solver(N, dx, dt, V) {
+  const re = new Float64Array(N), im = new Float64Array(N), t = -H2M / 2 / (dx * dx), al = dt / (2 * HB), o = al * t;   // off-diagonal is i*o
+  const mr = new Float64Array(N), mi = new Float64Array(N), cr = new Float64Array(N), ci = new Float64Array(N), rr = new Float64Array(N), ri = new Float64Array(N);
+  for (let j = 0; j < N; j++) {
+    let dr = 1, di = al * (V[j] - 2 * t); if (j) { dr += o * ci[j - 1]; di -= o * cr[j - 1]; }
+    const q = dr * dr + di * di; mr[j] = dr / q; mi[j] = -di / q; cr[j] = -o * mi[j]; ci[j] = o * mr[j];
+  }
+  const step = () => {
+    for (let j = 0; j < N; j++) {
+      const L = j ? j - 1 : -1, R = j < N - 1 ? j + 1 : -1, d = V[j] - 2 * t;
+      const hr = d * re[j] + t * ((L < 0 ? 0 : re[L]) + (R < 0 ? 0 : re[R])), hi = d * im[j] + t * ((L < 0 ? 0 : im[L]) + (R < 0 ? 0 : im[R]));
+      let a = re[j] + al * hi, b = im[j] - al * hr; if (j) { a += o * ri[j - 1]; b -= o * rr[j - 1]; }
+      rr[j] = a * mr[j] - b * mi[j]; ri[j] = a * mi[j] + b * mr[j];
+    }
+    re[N - 1] = rr[N - 1]; im[N - 1] = ri[N - 1];
+    for (let j = N - 2; j >= 0; j--) { re[j] = rr[j] - (cr[j] * re[j + 1] - ci[j] * im[j + 1]); im[j] = ri[j] - (cr[j] * im[j + 1] + ci[j] * re[j + 1]); }
+  };
+  const prob = (a = 0, b = N) => { let s = 0; for (let j = a; j < b; j++) s += re[j] ** 2 + im[j] ** 2; return s * dx; };
+  const set = f => { for (let j = 0; j < N; j++) [re[j], im[j]] = f((j + 1) * dx); const n = Math.sqrt(prob()); for (let j = 0; j < N; j++) { re[j] /= n; im[j] /= n; } };
+  return { re, im, step, prob, set, N, dx, dt, V };
+}
+const waveK = E => Math.sqrt(2 * E / H2M);
+const packetAt = (x0, s, k) => x => { const g = Math.exp(-((x - x0) ** 2) / (4 * s * s)); return [g * Math.cos(k * x), g * Math.sin(k * x)]; };
+const boxLevel = (n, L) => (n * Math.PI / L) ** 2 * H2M / 2;
+// Chance that a steady beam of energy E gets through a flat barrier
+function through(E, V0, w) { if (Math.abs(E - V0) < 1e-9) return 1 / (1 + V0 * w * w / (2 * H2M)); const q = Math.sqrt(2 * Math.abs(V0 - E) / H2M) * w, s = E < V0 ? Math.sinh(q) : Math.sin(q); return 1 / (1 + V0 * V0 * s * s / (4 * E * Math.abs(V0 - E))); }
+
+// Hydrogen, distances in Bohr radii
+const fact = n => n < 2 ? 1 : n * fact(n - 1);
+function radial(n, l, r) {
+  const x = 2 * r / n, a = 2 * l + 1, k = n - l - 1; let p = 1, q = 1 + a - x; if (!k) q = p; else for (let i = 1; i < k; i++) [p, q] = [q, ((2 * i + 1 + a - x) * q - (i + a) * p) / (i + 1)];
+  return Math.sqrt((2 / n) ** 3 * fact(k) / (2 * n * fact(n + l))) * Math.exp(-x / 2) * x ** l * q;
+}
+const PI4 = 4 * Math.PI;
+// name: [n, l, angular part on a unit vector]
+const ORB = {
+  '1s': [1, 0, () => Math.sqrt(1 / PI4)], '2s': [2, 0, () => Math.sqrt(1 / PI4)], '2p': [2, 1, (x, y, z) => Math.sqrt(3 / PI4) * z], '3p': [3, 1, (x, y, z) => Math.sqrt(3 / PI4) * z],
+  '3dz': [3, 2, (x, y, z) => Math.sqrt(5 / 4 / PI4) * (3 * z * z - 1)], '3dxy': [3, 2, (x, y) => Math.sqrt(15 / PI4) * x * y], '4dz': [4, 2, (x, y, z) => Math.sqrt(5 / 4 / PI4) * (3 * z * z - 1)], '4f': [4, 3, (x, y, z) => Math.sqrt(105 / PI4) * x * y * z],
+};
+// Points drawn at random with density |psi|^2. Each is [x, y, z, sign of psi]
+function orbitalPoints(name, count, rnd) {
+  const [n, l, Y] = ORB[name], top = 5 * n * n + 12, M = 1500, cdf = [0]; for (let i = 1; i <= M; i++) { const r = (i - .5) / M * top; cdf.push(cdf[i - 1] + (r * radial(n, l, r)) ** 2 * top / M); }
+  let mx = 0; for (let i = 0; i < 4000; i++) { const z = 2 * ((i + .5) / 4000) - 1, a = i * 2.399963, q = Math.sqrt(1 - z * z); mx = Math.max(mx, Y(q * Math.cos(a), q * Math.sin(a), z) ** 2); } mx *= 1.02;
+  const out = []; while (out.length < count) {
+    const z = 2 * rnd() - 1, a = 2 * Math.PI * rnd(), q = Math.sqrt(1 - z * z), x = q * Math.cos(a), y = q * Math.sin(a), v = Y(x, y, z); if (rnd() * mx > v * v) continue;
+    const u = rnd() * cdf[M]; let lo = 0, hi = M; while (hi - lo > 1) { const m = lo + hi >> 1; cdf[m] < u ? lo = m : hi = m; }
+    const r = (lo + (u - cdf[lo]) / (cdf[hi] - cdf[lo])) / M * top; out.push([r * x, r * y, r * z, Math.sign(v * radial(n, l, r)) || 1]);
+  }
+  return out;
+}
+
+// 7. Matrices for a weight on a spring, in units where hbar = m = w = 1. P is i times the real array kept here.
+const matX = N => Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => Math.abs(i - j) === 1 ? Math.sqrt(Math.max(i, j) / 2) : 0));
+const matP = N => Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => j === i + 1 ? -Math.sqrt(j / 2) : j === i - 1 ? Math.sqrt(i / 2) : 0));
+const mul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const add = (A, B, f = 1) => A.map((r, i) => r.map((v, j) => v + f * B[i][j]));
+// Eigenvalues of a symmetric matrix by Jacobi rotations
+function eigen(A) {
+  A = A.map(r => r.slice()); const N = A.length;
+  for (let sweep = 0; sweep < 30; sweep++) {
+    let off = 0; for (let i = 0; i < N; i++) for (let j = 0; j < i; j++) off += A[i][j] ** 2; if (off < 1e-18) break;
+    for (let p = 0; p < N; p++) for (let q = p + 1; q < N; q++) {
+      if (Math.abs(A[p][q]) < 1e-14) continue; const th = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = (th < 0 ? -1 : 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (let k = 0; k < N; k++) { const a = A[k][p], b = A[k][q]; A[k][p] = c * a - s * b; A[k][q] = s * a + c * b; }
+      for (let k = 0; k < N; k++) { const a = A[p][k], b = A[q][k]; A[p][k] = c * a - s * b; A[q][k] = s * a + c * b; }
+    }
+  }
+  return A.map((r, i) => r[i]).sort((a, b) => a - b);
+}
+// Energies of p^2/2 + x^2/2 + g x^4, two ways.
+function levelsMatrix(g, count = 4, N = 44) {                       // Heisenberg: build the matrix, find its eigenvalues
+  const big = N + 8, X = matX(big), P = matP(big), X2 = mul(X, X), H = add(add(X2, mul(P, P), -1).map(r => r.map(v => v / 2)), mul(X2, X2), g);
+  return eigen(H.slice(0, N).map(r => r.slice(0, N))).slice(0, count);
+}
+function levelsWave(g, count = 4) {                                 // Schrodinger: chop up space, count the energies below a guess, close in on each
+  const run = N => { const L = 8, dx = 2 * L / (N + 1), o2 = (1 / (2 * dx * dx)) ** 2, d = Array.from({ length: N }, (_, j) => { const x = -L + (j + 1) * dx; return 1 / (dx * dx) + x * x / 2 + g * x ** 4; });
+    const below = E => { let c = 0, q = 1; for (let j = 0; j < N; j++) { q = d[j] - E - (j ? o2 / q : 0); if (q === 0) q = 1e-300; if (q < 0) c++; } return c; };
+    return Array.from({ length: count }, (_, n) => { let a = 0, b = 60; for (let i = 0; i < 46; i++) { const m = (a + b) / 2; below(m) > n ? b = m : a = m; } return (a + b) / 2; }); };
+  const c = run(399), f = run(799); return f.map((v, i) => v + (v - c[i]) / 3);   // halve the grid, cancel the leading error
+}
+
+// 8. Entangled photon pairs and two polarisers. Angles in radians.
+const eQuantum = d => Math.cos(2 * d);
+const eHidden = d => { d = Math.abs(d) % Math.PI; if (d > Math.PI / 2) d = Math.PI - d; return 1 - 4 * d / Math.PI; };
+function pair(quantum, a, b, rnd) {                                 // returns the two results, +1 or -1
+  if (quantum) { const A = rnd() < .5 ? 1 : -1; return [A, rnd() < Math.cos(a - b) ** 2 ? A : -A]; }
+  const l = rnd() * Math.PI, s = v => Math.cos(2 * (v - l)) >= 0 ? 1 : -1; return [s(a), s(b)];
+}
+const chsh = E => E[0] - E[1] + E[2] + E[3];                        // E for (A1,B1), (A1,B2), (A2,B1), (A2,B2)
+if (typeof module !== 'undefined') module.exports = { hP, hbar, cL, kB, qe, me, mp, a0, RINF, planck, rayleighJeans, WIEN, packet, share, SUN, SUN_T, SUN_K, alphaPath, RH, EV_H, levelH, lineVac, lineH, MEASURED, waveOfE, EofWave, slit, phase, visibility, erasedPlus, PACK, COSW, minSpeed, HB, H2M, solver, waveK, packetAt, boxLevel, through, radial, ORB, orbitalPoints, matX, matP, mul, add, eigen, levelsMatrix, levelsWave, eQuantum, eHidden, pair, chsh };
+
+// ---------- kit ----------
+// ---------- shared kit ----------
+const $ = id => document.getElementById(id), TAU = 2 * Math.PI, { sin, cos, sqrt, PI, min, max, abs, floor, round, hypot } = Math;
+const css = getComputedStyle(document.querySelector('.rel')), C = {};
+for (const k of ['line', 'ink', 'dim', 'mute', 'blue', 'gold', 'dark', 'red', 'low', 'soft', 'acc']) C[k] = css.getPropertyValue('--' + k).trim();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const num = (x, d = 0) => x.toLocaleString('en', { maximumFractionDigits: d, minimumFractionDigits: d });
+const minus = s => s.replace('-', '−');
+// a number in words: 3.4 million
+function big(x) {
+  for (const [n, w] of [[1e12, ' trillion'], [1e9, ' billion'], [1e6, ' million']]) if (x >= n * .9995) { const y = x / n; return num(y, y < 10 || n === 1e9 && y < 100 ? 1 : 0) + w; }
+  return x >= 1000 ? num(Number(x.toPrecision(3))) : x >= 10 ? num(x) : x >= .1 ? num(x, 1) : x === 0 ? '0' : String(Number(x.toPrecision(2)));
+}
+const ICON = { pause: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>', play: '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5v15L16 9z"/></svg>' };
+// A canvas that fits its box, runs only while on screen, and has its own pause button when it moves
+function view(id, draw, moves = true, fps = 60) {
+  const cv = $(id), g = cv.getContext('2d'), v = { cv, W: 0, H: 0, play: moves && !still, seen: false, raf: 0, t: 0 };
+  let last = 0;
+  v.draw = (dt = 0) => { if (!v.W) return; g.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); g.clearRect(0, 0, v.W, v.H); g.lineCap = g.lineJoin = 'round'; draw(g, v.W, v.H, v.t, dt); };
+  const tick = now => { v.raf = 0; if (now - last < 1000 / fps - 4) return go(); const dt = min(.05, (now - last) / 1000 || 0); last = now; v.t += dt; v.draw(dt); go(); };
+  const go = () => { if (v.play && v.seen && !document.hidden && !v.raf) v.raf = requestAnimationFrame(tick); };
+  v.size = () => { const b = cv.getBoundingClientRect(); v.dpr = min(moves ? 2 : 3, devicePixelRatio || 1); v.W = b.width; v.H = b.height; cv.width = b.width * v.dpr; cv.height = b.height * v.dpr; v.draw(); };
+  new ResizeObserver(v.size).observe(cv.parentElement);
+  new IntersectionObserver(e => { v.seen = e.at(-1).isIntersecting; last = performance.now(); go(); }).observe(cv);
+  document.addEventListener('visibilitychange', () => { last = performance.now(); go(); });
+  if (moves) {
+    const b = document.createElement('button'); b.className = 'pp'; b.type = 'button';
+    const show = () => { b.innerHTML = v.play ? ICON.pause : ICON.play; b.setAttribute('aria-label', v.play ? 'Pause' : 'Play'); };
+    v.run = on => { v.play = on; last = performance.now(); show(); go(); }; b.onclick = () => v.run(!v.play); show(); cv.parentElement.append(b);
+  }
+  return v;
+}
+function text(g, s, x, y, col = C.dim, al = 'left', px = 13, w = 500) {
+  g.font = `${w} ${px}px Inter, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle';
+  g.lineWidth = 4; g.strokeStyle = C.low; g.setLineDash([]); g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y);
+}
+const line = (g, p, col, w = 2, dash = []) => { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash); g.stroke(); g.setLineDash([]); };
+const dot = (g, x, y, r, col) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = col; g.fill(); };
+function arrow(g, x, y, X, Y, col, w = 3) { line(g, [[x, y], [X, Y]], col, w); const a = Math.atan2(Y - y, X - x); if (hypot(X - x, Y - y) > 8) line(g, [[X - 11 * cos(a - .45), Y - 11 * sin(a - .45)], [X, Y], [X - 11 * cos(a + .45), Y - 11 * sin(a + .45)]], col, w); }
+// a row of buttons where one is chosen
+function pick(id, key, val, fn) { const bs = [...$(id).children], set = v => { bs.forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === String(v))); fn(v); }; bs.forEach(b => b.onclick = () => set(b.dataset[key])); set(val); return set; }
+function slide(id, fn) { $(id).addEventListener('input', () => fn(+$(id).value)); fn(+$(id).value); }
+function rand(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function drag(cv, fn) {
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); fn(e, 0, 0, true); });
+  cv.addEventListener('pointermove', e => { if (cv.hasPointerCapture(e.pointerId)) fn(e, e.movementX, e.movementY, false); });
+}
+
+// Two slits and a screen that fills up one electron at a time. Used by the double slit and observer chapters.
+// get() returns the slit settings. sort() says whether to colour hits by the erased record.
+function slits(id, get, sort = () => false, onCount = () => {}) {
+  const TH = 1.1, BINS = 84, CAP = 8000, R = rand(11), back = document.createElement('canvas'), fan = document.createElement('canvas');
+  let hits = [], drawn = 0, owed = 0, rate = 4, key = '', bins = new Uint16Array(BINS), plus = new Uint16Array(BINS), pdf = 1;
+  const X = (th, W) => W / 2 + th / TH * (W / 2 - 8);
+  function shot() { const s = get(); let th; do th = (2 * R() - 1) * TH; while (R() > slit(th, s)); const h = [th, R(), R() < erasedPlus(th, { V: 1, ...s })]; hits.push(h); const b = min(BINS - 1, floor((th + TH) / (2 * TH) * BINS)); bins[b]++; if (h[2]) plus[b]++; }
+  const v = view(id, (g, W, H, t, dt) => {
+    const s = get(), srt = sort(), y0 = 26, y1 = H * .3, y2 = H * .64, y3 = H - 26, k = [W, H, JSON.stringify(s)].join();
+    if (k !== key) { // the wave on its way down: brightness at depth q is the far pattern squeezed to that depth
+      key = k; const w = fan.width = 240, h = fan.height = 70, q = fan.getContext('2d'), im = q.createImageData(w, h);
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const z = (j + 1.5) / h, th = ((i + .5) / w * 2 - 1) * TH * W / (W - 16) / z, b = sqrt(slit(th, s)) * (abs(th) > 9 ? 0 : 1), n = (j * w + i) * 4; im.data.set([110, 168, 254, 235 * b], n); } q.putImageData(im, 0, 0);
+      let sum = 0; for (let i = 0; i < 1100; i++) sum += slit((i / 550 - 1) * TH, s) * TH / 550; pdf = 1 / sum;
+    }
+    if (v.play) { owed += dt * rate; let n = min(floor(owed), 400); owed -= floor(owed); while (n-- && hits.length < CAP) shot(); if (hits.length >= CAP) v.run(false); onCount(hits.length); }
+    g.drawImage(fan, 0, y0 + 2, W, y1 - y0 - 2);
+    g.fillStyle = '#8d93a8'; const gap = s.two ? [[W / 2 - 9, 5], [W / 2 + 9, 5]] : [[W / 2, 5]]; let x = 0; for (const [c, w] of gap) { g.fillRect(x, y0 - 5, c - w / 2 - x, 5); x = c + w / 2; } g.fillRect(x, y0 - 5, W - x, 5);
+    text(g, s.two ? 'two slits' : 'one slit', 12, 11, C.dim);
+    if (s.D !== undefined) { // the detector watches the left slit; its beam brightens with its strength
+      const bx = W / 2 - 78, by = y0 + 30; g.globalAlpha = .12 + .75 * s.D; g.beginPath(); g.moveTo(bx + 8, by); g.lineTo(W / 2 - 13, y0 - 2); g.lineTo(W / 2 - 3, y0 + 8); g.fillStyle = C.red; if (s.D) g.fill(); g.globalAlpha = 1; dot(g, bx, by, 12, '#1e2024'); g.beginPath(); g.arc(bx, by, 12, 0, TAU); g.strokeStyle = C.red; g.lineWidth = 2; g.stroke(); dot(g, bx, by, 2 + 5 * s.D, C.red); text(g, s.D ? 'detector' : 'detector off', bx - 18, by, C.red, 'right');
+    }
+    // the screen, kept on its own canvas so old hits cost nothing
+    const px = v.dpr, bw = round(W * px), bh = round((y2 - y1) * px), bk = [bw, bh, srt].join(); if (back.k !== bk) { back.width = bw; back.height = bh; back.k = bk; drawn = 0; }
+    const q = back.getContext('2d'); if (!drawn) q.clearRect(0, 0, bw, bh); const r = hits.length > 2500 && !drawn ? 1.1 : 1.35;
+    for (; drawn < hits.length; drawn++) { const [th, u, p] = hits[drawn]; q.fillStyle = srt ? p ? C.gold : C.blue : '#e8efff'; q.globalAlpha = .85; q.fillRect(X(th, W) * px - r * px / 2, (4 + u * (y2 - y1 - 8)) * px, r * px, r * px); }
+    g.fillStyle = '#05070b'; g.fillRect(0, y1, W, y2 - y1); g.drawImage(back, 0, y1, W, y2 - y1); line(g, [[0, y1], [W, y1]], '#b4c5ff55', 1); line(g, [[0, y2], [W, y2]], '#b4c5ff55', 1);
+    // counts, against the formula
+    const n = hits.length, bwid = (W - 16) / BINS, peak = max(12, n * pdf * 2 * TH / BINS * 1.15), Y = c => y3 - (y3 - y2 - 16) * min(1.1, c / peak);
+    const bars = (a, col) => { g.fillStyle = col; g.beginPath(); a.forEach((c, i) => g.rect(8 + i * bwid, Y(c), bwid - .6, y3 - Y(c))); g.fill(); };
+    if (srt) { g.globalAlpha = .6; bars(plus, C.gold); bars(bins.map((c, i) => c - plus[i]), C.blue); g.globalAlpha = 1; } else bars(bins, '#6ea8fe99');
+    const curve = f => { const p = []; for (let i = 0; i <= 240; i++) { const th = (i / 120 - 1) * TH; p.push([X(th, W), Y(max(n, 1) * pdf * 2 * TH / BINS * slit(th, s) * f(th))]); } return p; };
+    if (n > 20) line(g, curve(() => 1), srt ? '#ffffff' : C.gold, 1.8);
+    line(g, [[8, y3], [W - 8, y3]], '#b4c5ff55', 1); for (const a of [-1, -.5, 0, .5, 1]) text(g, a ? minus(String(a)) : '0', X(a, W), y3 + 13, C.mute, 'center', 12);
+  });
+  v.clear = () => { hits = []; drawn = 0; back.k = ''; owed = 0; bins.fill(0); plus.fill(0); onCount(0); v.draw(); };
+  v.repaint = () => { back.k = ''; v.draw(); };
+  v.rate = r => rate = r;
+  v.add = n => { while (n-- && hits.length < CAP) shot(); onCount(hits.length); v.draw(); };
+  return v;
+}
+// A turning cloud of points, density |psi|². Used by the opener and the Schrodinger chapter.
+function cloud(id, start, opt = {}) {
+  const R = rand(3); let pts = [], reach = 1, slice = false, ax = .35, az = .5, held = false;
+  const v = view(id, (g, W, H, t, dt) => {
+    if (!held) az += dt * .22; const ca = cos(az), sa = sin(az), cb = cos(ax), sb = sin(ax), k = min(W, H) * .47 / reach, ox = W / 2, oy = H / 2; g.globalCompositeOperation = 'lighter';
+    const n = slice ? pts.length : min(pts.length, opt.count || 6500), layers = [[[], []], [[], []], [[], []]];
+    for (let i = 0; i < n; i++) { const p = pts[i], x = ca * p[0] - sa * p[1], y = sa * p[0] + ca * p[1], z = p[2], d = cb * y + sb * z, u = -sb * y + cb * z; if (slice && abs(d) > reach * .05) continue; layers[slice ? 1 : d < -reach * .25 ? 2 : d < reach * .25 ? 1 : 0][p[3] > 0 ? 1 : 0].push(ox + x * k, oy - u * k); }
+    layers.forEach((l, i) => l.forEach((a, s) => { const r = (slice ? 2 : 1.1 + i * .35) * (opt.dot || 1); g.fillStyle = s ? C.gold : C.blue; g.globalAlpha = slice ? .8 : [.3, .45, .6][i]; g.beginPath(); for (let j = 0; j < a.length; j += 2) g.rect(a[j] - r / 2, a[j + 1] - r / 2, r, r); g.fill(); }));
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; dot(g, ox, oy, 2.4, '#fff');
+  }, true, 30);
+  drag(v.cv, (e, dx, dy, first) => { held = true; if (!first) { az += dx * .009; ax = max(-1.5, min(1.5, ax + dy * .009)); v.draw(); } });
+  v.cv.addEventListener('pointerup', () => held = false); v.cv.addEventListener('pointercancel', () => held = false);
+  v.show = name => { pts = orbitalPoints(name, slice ? 24000 : opt.count || 6500, R); const r = pts.map(p => hypot(p[0], p[1], p[2])).sort((a, b) => a - b); reach = r[floor(r.length * .97)]; v.name = name; v.reach = reach; v.draw(); };
+  v.slice = on => { slice = on; v.show(v.name); };
+  v.show(start); return v;
+}
+
+// ---------- open ----------
+cloud('heroC', '4dz', { count: 6000 });
+
+// ---------- packets ----------
+{
+  let T = 4300, w = 300; const L = 2000, kT = () => kB * T / qe;
+  const sun0 = planck(WIEN / SUN_T, SUN_T) * SUN_K;
+  const bb = view('bbC', (g, W, H) => {
+    const x0 = 14, x1 = W - 10, y0 = H - 34, y1 = 40, X = l => x0 + (x1 - x0) * l / L, top = planck(WIEN / T, T), Y = v => y0 - (y0 - y1) * v / 1.28;
+    for (let l = 380; l < 750; l += 3) { g.fillStyle = lineColour(l); g.globalAlpha = .75; g.fillRect(X(l), y0, X(l + 3) - X(l) + .6, 7); } g.globalAlpha = 1;
+    text(g, 'ultraviolet', X(190), y0 + 21, C.mute, 'center'); text(g, 'visible', X(565), y0 + 21, C.dim, 'center'); text(g, 'infrared', X(1350), y0 + 21, C.mute, 'center');
+    const f = l => planck(l * 1e-9, T) / top, p = [], q = []; for (let l = 40; l <= L; l += 6) p.push([X(l), Y(f(l))]);
+    g.beginPath(); g.moveTo(X(40), y0); p.forEach(a => g.lineTo(...a)); g.lineTo(X(L), y0); g.fillStyle = '#f4bf7522'; g.fill();
+    line(g, SUN.filter(d => d[0] <= L).map(d => [X(d[0]), Y(d[1] / sun0)]), '#ffffffb0', 1.6); line(g, p, C.gold, 3);
+    for (let l = L; l > 40; l -= 4) { const v = rayleighJeans(l * 1e-9, T) / top; q.push([X(l), max(y1 - 34, Y(v))]); if (Y(v) < y1 - 34) break; } line(g, q, C.red, 3);
+    const e = q.at(-1); line(g, [[e[0] - 6, e[1] + 10], [e[0], e[1]], [e[0] + 7, e[1] + 9]], C.red, 3); text(g, 'to infinity', e[0] - 12, e[1] + 10, C.red, 'right');
+    line(g, [[X(w), y0], [X(w), y1 + 20]], '#ffffff77', 1, [4, 4]); dot(g, X(w), Y(f(w)), 5, C.gold); const v = Y(rayleighJeans(w * 1e-9, T) / top); if (v > y1 - 30) dot(g, X(w), v, 5, C.red);
+    line(g, [[x0, y0], [x1, y0]], '#b4c5ff66', 1);
+    const G = g.createRadialGradient(W - 42, 42, 2, W - 42, 42, 36), col = heatColour(T); G.addColorStop(0, '#fff'); G.addColorStop(.35, col); G.addColorStop(1, 'transparent'); g.fillStyle = G; g.fillRect(W - 80, 4, 76, 76); text(g, 'its colour', W - 42, 88, C.mute, 'center');
+  }, false);
+  const ru = view('ruC', (g, W, H) => {
+    const x = packet(w, T), y0 = H - 40, top = 30, span = 6.5, Y = e => y0 - (y0 - top) * e / span, wd = W * .34, a = W * .1, b = W * .56;
+    for (let y = top; y < y0; y += 2) { const e = (y0 - y) / (y0 - top) * span; g.fillStyle = C.red; g.globalAlpha = .75; g.fillRect(a, y, wd * Math.exp(-e), 2); } g.globalAlpha = 1;
+    for (let k = 0; k * x <= span && k < 400; k++) { const y = Y(k * x), p = Math.exp(-k * x); line(g, [[b, y], [b + wd, y]], '#b4c5ff33', 1); line(g, [[b, y], [b + max(1, wd * p), y]], C.gold, x < .12 ? 2 : 5); }
+    line(g, [[a, top], [a, y0]], '#b4c5ff66', 1); line(g, [[b, top], [b, y0]], '#b4c5ff66', 1);
+    const m = (l, e, c) => { line(g, [[l - 4, Y(e)], [l + wd, Y(e)]], '#fff', 1.6, [5, 4]); text(g, 'average', l + wd, Y(e) - 11, '#fff', 'right'); };
+    m(a, 1); m(b, share(x)); text(g, 'energy', a - 6, 14, C.mute); text(g, 'Classical', a + wd / 2, H - 18, C.red, 'center', 14); text(g, 'In packets', b + wd / 2, H - 18, C.gold, 'center', 14);
+    if (x > span) { text(g, 'first rung is', b + wd / 2, top + 14, C.dim, 'center'); text(g, 'off the chart', b + wd / 2, top + 32, C.dim, 'center'); }
+  }, false);
+  const show = () => {
+    const x = packet(w, T), s = share(x), r = 1 / s; $('bbO').textContent = num(T) + ' K'; $('bbL').textContent = num(w) + ' nm'; $('bbP').textContent = num(WIEN / T * 1e9) + ' nm'; $('bbX').textContent = r < 1.095 ? '+' + num((r - 1) * 100) + '%' : big(r) + '×';
+    $('ruT').innerHTML = `At ${num(w)} nm one packet is ${num(hP * cL / (w * 1e-9) / qe, 2)} eV. The heat has about ${num(kT(), 2)} eV to spend, so a packet costs <b>${num(x, 1)} times</b> the budget. This vibration holds <b>${s < .001 ? 'under 0.1' : num(s * 100, s < .1 ? 1 : 0)}%</b> of the energy classical physics gives it. Bar length shows how often each energy turns up.`;
+    bb.draw(); ru.draw();
+  };
+  slide('bbW', v => { w = v; show(); }); slide('bbS', v => { T = v; show(); });
+  $('bbSun').onclick = () => { $('bbS').value = SUN_T; T = SUN_T; show(); };
+}
+
+// ---------- atom ----------
+{
+  const SAY = {
+    dalton: ['Dalton, 1808: a solid ball', 'Chemicals combine in fixed ratios, so matter must come in units. Each element has its own atom, with no parts inside.', 'What broke it: in 1897 J. J. Thomson found the electron, a piece much lighter than any atom.'],
+    thomson: ['Thomson, 1904: electrons in a positive cloud', 'The positive charge is spread through the whole atom. It’s remembered as the “plum pudding”, though Thomson never called it that. <a href="#s4">[4]</a>', 'Fire at it: spread-out charge can only nudge a fast alpha particle.'],
+    nucleus: ['Rutherford, 1911: a tiny nucleus', 'Some alpha particles came straight back off thin metal. Only a tiny, heavy, charged centre can do that. The rest is nearly empty.', 'What broke it: orbiting electrons should radiate their energy away and fall in.'],
+    bohr: ['Bohr, 1913: only certain orbits', 'The electron keeps to fixed orbits and radiates only when it jumps between them. It nails hydrogen’s colours.', 'What broke it: it fails for helium, and nobody could say why those orbits.'],
+    cloud: ['Schrödinger and Born, 1926: a cloud of chances', 'The electron has no path. A wave gives the odds of finding it in each place. Every dot here is one possible find.', 'Still standing. The wave is worked out in the Waves chapter.'],
+  };
+  let m = 'thomson', shots = [], fired = 0, back = 0, wait = 0, queue = 0, el = 0; const R = rand(8), dots = orbitalPoints('1s', 2600, R), seeds = Array.from({ length: 12 }, (_, i) => [sqrt((i + .5) / 12) * .88, i * 2.39996]);
+  const at = view('atC', (g, W, H, t, dt) => {
+    const ox = W / 2, oy = H / 2, r = min(H * .42, W * .4), X = x => ox + x * r, Y = y => oy - y * r; el += dt;
+    const ball = (c0, c1) => { const G = g.createRadialGradient(ox - r * .3, oy - r * .35, r * .05, ox, oy, r); G.addColorStop(0, c0); G.addColorStop(1, c1); dot(g, ox, oy, r, G); }, ring = q => { g.beginPath(); g.arc(ox, oy, q, 0, TAU); g.strokeStyle = '#b4c5ff44'; g.lineWidth = 1.3; g.setLineDash([4, 5]); g.stroke(); g.setLineDash([]); };
+    if (m === 'dalton') { ball('#7f8cb4', '#2b3350'); text(g, 'no parts inside', ox, oy, '#fff', 'center', 15); }
+    if (m === 'thomson') { ball('#ee7d6266', '#ee7d6233'); for (const [q, a] of seeds) dot(g, X(q * cos(a + el * .15)), Y(q * sin(a + el * .15)), 5, C.blue); text(g, 'positive charge, spread out', ox, oy + r + 14, C.red, 'center'); }
+    if (m === 'nucleus') { ring(r); dot(g, ox, oy, 5, C.red); for (const [i, k] of [[0, .45], [1, .7], [2, .92]]) { const a = el * (1.6 - i * .4) + i * 2; g.beginPath(); g.ellipse(ox, oy, r * k, r * k * .38, i * 1.05, 0, TAU); g.strokeStyle = '#6ea8fe33'; g.lineWidth = 1; g.stroke(); const x = r * k * cos(a), y = r * k * .38 * sin(a), c = cos(i * 1.05), s = sin(i * 1.05); dot(g, ox + x * c - y * s, oy + x * s + y * c, 4.5, C.blue); } }
+    if (m === 'bohr') { for (const n of [1, 2, 3]) { g.beginPath(); g.arc(ox, oy, r * n * n / 9, 0, TAU); g.strokeStyle = '#b4c5ff66'; g.lineWidth = 1.4; g.stroke(); text(g, 'n = ' + n, ox, oy - r * n * n / 9 - (n < 2 ? 10 : 0), C.dim, 'center'); } dot(g, ox, oy, 5, C.red); const a = el * 1.6; dot(g, ox + r * 4 / 9 * cos(a), oy + r * 4 / 9 * sin(a), 6, C.blue); }
+    if (m === 'cloud') { const k = r / 3.6, a = el * .25; g.fillStyle = C.blue; g.globalAlpha = .55; g.beginPath(); for (const p of dots) g.rect(ox + (p[0] * cos(a) - p[1] * sin(a)) * k, oy - p[2] * k, 1.6, 1.6); g.fill(); g.globalAlpha = 1; dot(g, ox, oy, 3, C.red); }
+    if (queue && (wait -= dt) <= 0) { // aim evenly spreads over the atom
+      wait = .16; queue--; fired++; const b = ((fired * .6180339) % 1 * 2 - 1) * .92, s = alphaPath(b, m, .14, -max(1.6, W / 2 / r)); s.i = 0; if (s.turn > 90) back++; shots.push(s); if (shots.length > 60) shots.shift(); say();
+    }
+    for (const s of shots) { s.i = min(s.p.length, s.i + dt * 85); const n = floor(s.i), p = s.p.slice(0, n).map(q => [X(q[0]), Y(q[1])]); if (n > 1) { const c = s.turn > 90 ? C.gold : '#dfe6ff'; g.globalAlpha = n < s.p.length ? .9 : s.turn > 90 ? .9 : .3; line(g, p, c, s.turn > 90 ? 2.2 : 1.4); g.globalAlpha = 1; if (n < s.p.length) dot(g, ...p.at(-1), 3.5, c); } }
+  });
+  const say = () => { $('atN').textContent = fired; $('atK').textContent = back; };
+  const fire = () => { if (still) { for (let i = 0; i < 20; i++) { fired++; const s = alphaPath(((fired * .6180339) % 1 * 2 - 1) * .92, m); s.i = 1e4; if (s.turn > 90) back++; shots.push(s); } say(); at.draw(); } else { queue = min(60, queue + 20); if (!at.play) at.run(true); } };
+  $('atB').onclick = fire;
+  pick('atM', 'm', 'thomson', k => { m = k; shots = []; fired = back = queue = 0; say(); const s = SAY[k], f = k === 'thomson' || k === 'nucleus'; $('atT').innerHTML = `<h3>${s[0]}</h3><p>${s[1]}</p><p style="margin:0">${s[2]}</p>`; $('atF').hidden = !f; if (f && !still) queue = 20; at.draw(); });
+
+  let hi = 3, lo = 2, u = 0; const col = () => lineH(hi, lo) < 380 ? '#b9a2ff' : lineH(hi, lo) > 750 ? '#ff9c8a' : lineColour(lineH(hi, lo));
+  const bo = view('boC', (g, W, H, t, dt) => {
+    u = (u + dt / 3.6) % 1; if (still && !bo.play) u = .62; const sy = H - 62, ox = W * .5, oy = sy * .5, r = min(W * .5, sy * .5) - 8, rad = n => r * n * n / 36;
+    for (let n = 1; n < 7; n++) { g.beginPath(); g.arc(ox, oy, rad(n), 0, TAU); g.strokeStyle = n === hi || n === lo ? '#ffffffaa' : '#b4c5ff38'; g.lineWidth = n === hi || n === lo ? 1.6 : 1; g.stroke(); if (n > 1) text(g, String(n), ox + rad(n) * .707, oy + rad(n) * .707, n === hi || n === lo ? '#fff' : C.mute, 'center', 13); }
+    dot(g, ox, oy, 2.6, C.red); const j = max(0, min(1, (u - .42) / .06)), a = 2.4 - u * 3.5, q = rad(hi) + (rad(lo) - rad(hi)) * j, x = ox + q * cos(a), y = oy - q * sin(a);
+    if (u > .45) { const f = (u - .45) / .55, a0 = 2.4 - .45 * 3.5, sx = ox + rad(lo) * cos(a0), sy0 = oy - rad(lo) * sin(a0), p = [], d = f * W * .62, wl = 9 + min(26, lineH(hi, lo) / 40); for (let i = 0; i <= 70; i++) { const s = d + i - 35, e = Math.exp(-(((i - 35) / 15) ** 2)); if (s > 0) p.push([sx + s, sy0 + 9 * e * sin(s / wl * TAU)]); } if (p.length > 1) line(g, p, col(), 3); }
+    dot(g, x, y, 6, C.blue);
+    // spectrum
+    const X = l => 16 + (l - 380) / 300 * (W - 32); g.fillStyle = '#05070b'; g.fillRect(0, sy, W, H - sy); g.globalAlpha = .22; for (let l = 380; l < 680; l += 2) { g.fillStyle = lineColour(l); g.fillRect(X(l), sy + 8, X(l + 2) - X(l) + .5, 26); } g.globalAlpha = 1;
+    for (const k of ['3-2', '4-2', '5-2', '6-2']) { const l = MEASURED[k], on = k === hi + '-' + lo; line(g, [[X(l), sy + 8], [X(l), sy + 34]], lineColour(l), on ? 4 : 2); if (on) { g.beginPath(); g.moveTo(X(l), sy + 6); g.lineTo(X(l) - 6, sy - 4); g.lineTo(X(l) + 6, sy - 4); g.fillStyle = '#fff'; g.fill(); } text(g, num(l), X(l), sy + 47, on ? '#fff' : C.mute, k === '6-2' ? 'right' : k === '5-2' ? 'left' : 'center', 12); }
+    if (W > 500) text(g, 'measured lines, nm', X(560), sy + 47, C.mute, 'center', 12);
+  }, true, 40);
+  pick('boJ', 'j', '3-2', k => {
+    [hi, lo] = k.split('-').map(Number); u = .3; const l = lineH(hi, lo), eV = levelH(hi) - levelH(lo), name = { '3-2': 'red', '4-2': 'blue-green', '5-2': 'blue-violet', '6-2': 'violet', '2-1': 'ultraviolet, invisible', '4-3': 'infrared, invisible' }[k];
+    $('boT').innerHTML = `The electron falls from orbit ${hi} to orbit ${lo} and gives up <b>${num(eV, 2)} eV</b>. That packet is <b style="color:${col()}">${name}</b> light.`; $('boP').textContent = num(l, 2) + ' nm'; $('boM').textContent = num(MEASURED[k], 2) + ' nm'; bo.draw();
+  });
+}
+
+// ---------- slits ----------
+{
+  const s = { a: 50, d: 280, l: 50, two: true, V: 1 };
+  const v = slits('slC', () => s, () => false, n => $('slC1').textContent = num(n)); let on = false;
+  const show = () => { $('slLo').textContent = `${s.l} pm, ${num(EofWave(s.l))} eV`; $('slDo').textContent = s.d + ' nm'; $('slAo').textContent = s.a + ' nm'; $('slF').textContent = s.two ? num(s.l / s.d, 2) + ' mm' : 'none'; if (on) { v.clear(); if (!v.play && !still) v.run(true); } if (still) v.add(3000); };
+  slide('slL', x => { s.l = x; show(); }); slide('slD', x => { s.d = x; show(); }); slide('slA', x => { s.a = x; show(); });
+  pick('slN', 'n', 2, n => { s.two = n === '2' || n === 2; show(); }); const rate = pick('slR', 'r', 60, r => { v.rate(+r); });
+  $('slX').onclick = () => { v.clear(); if (!still) v.run(true); }; on = true;
+  $('slE').onclick = () => { Object.assign(s, { a: 50, d: 280, l: 50 }); $('slL').value = 50; $('slD').value = 280; $('slA').value = 50; show(); };
+}
+
+// ---------- observer ----------
+{
+  const s = { a: 50, d: 280, l: 50, two: true, V: .6, D: .8 }; let D = .8, er = false, on = false;
+  const v = slits('obC', () => s, () => er); v.rate(140);
+  const arc = view('obA', (g, W, H) => {
+    const r = H - 58, x = W / 2 - r / 2, y = H - 30; g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, -PI / 2, 0); g.fillStyle = '#6ea8fe22'; g.fill(); g.beginPath(); g.arc(x, y, r, -PI / 2, 0); g.strokeStyle = C.blue; g.lineWidth = 2; g.stroke();
+    line(g, [[x, y - r - 6], [x, y], [x + r + 6, y]], '#b4c5ff66', 1.5); const X = x + r * D, Y = y - r * s.V; line(g, [[x, Y], [X, Y], [X, y]], '#ffffff66', 1, [4, 4]); dot(g, X, Y, 7, C.gold);
+    text(g, 'stripes, V', x - 8, y - r + 4, C.dim, 'right'); text(g, 'path knowledge, D', x + r / 2, y + 16, C.dim, 'center'); text(g, 'not possible', x + r * .82, y - r * .86, C.mute);
+  }, false);
+  const say = () => { $('obT').innerHTML = er ? 'Same dots, same places. <b style="color:var(--gold)">Gold</b> and <b style="color:var(--blue)">blue</b> mark the two ways the erased record can come out. Each colour has full stripes, in opposite places. Add them up and you’re back to the white line.' : D < .02 ? 'No record of the path exists. The stripes are at full contrast.' : D > .98 ? 'The record always names the slit. The stripes are gone, and what’s left is the blur of two single slits added together.' : 'The record is a hint, not proof. Some stripes survive, in step with how much is still unknown.'; };
+  slide('obS', x => { D = s.D = x / 100; s.V = visibility(D); $('obO').textContent = x + '%'; $('obV').textContent = num(s.V * 100) + '%'; $('obG').textContent = num(50 + x / 2) + '%'; say(); arc.draw(); if (on) { v.clear(); if (!still) v.run(true); } v.add(still ? 5000 : 1500); });
+  pick('obE', 'e', 0, e => { er = +e === 1; say(); v.repaint(); }); on = true;
+}
+
+// ---------- uncertainty ----------
+{
+  let s = .12, k = 'gauss'; const K0 = 34;
+  const un = view('unC', (g, W, H) => {
+    const f = PACK[k], h = H / 2, ox = W / 2, xs = (W / 2 - 12) / 1.15, ps = (W / 2 - 12) / 42, dk = f.times / (2 * s);
+    const panel = (y0, amp, top, F, scale, sd, col, name, unit) => {
+      g.fillStyle = col + '22'; g.fillRect(ox - sd * scale, y0 - amp - 6, 2 * sd * scale, amp + 6); const p = []; for (let i = 0; i <= W - 24; i += 1.5) { const u = (i + 12 - ox) / scale; p.push([i + 12, y0 - amp * (F(u) / top) ** 2]); }
+      g.beginPath(); g.moveTo(12, y0); p.forEach(q => g.lineTo(...q)); g.lineTo(W - 12, y0); g.fillStyle = col + '40'; g.fill(); line(g, p, col, 2.6); line(g, [[12, y0], [W - 12, y0]], '#b4c5ff55', 1);
+      const e = min(sd * scale, W / 2 - 14); line(g, [[ox - e, y0 + 8], [ox + e, y0 + 8]], '#fff', 2); for (const q of [-e, e]) line(g, [[ox + q, y0 + 4], [ox + q, y0 + 12]], '#fff', 2);
+      text(g, name, 12, y0 - amp - 16, C.ink, 'left', 14); text(g, unit, W - 12, y0 - amp - 16, '#fff', 'right', 13);
+    };
+    const a = h - 76, y = h - 26, F = u => f.psi(u, s); panel(y, a, F(0), F, xs, s, C.blue, 'Where it is', `Δx = ${num(s, 3)} nm`);
+    const w = []; for (let i = 0; i <= W - 24; i++) { const u = (i + 12 - ox) / xs; w.push([i + 12, y - a / 2 - a * .46 * F(u) / F(0) * cos(K0 * u)]); } g.globalAlpha = .75; line(g, w, '#fff', 1.1); g.globalAlpha = 1;
+    const q = u => f.phi(u, s); panel(H - 26, a, q(0), q, ps, dk, C.gold, 'Its momentum, around the average', `Δp = ${num(dk, 1)} ħ/nm`);
+  }, false);
+  const show = () => { $('unO').textContent = num(s, 2) + ' nm'; $('unV').textContent = big(Number((hbar * PACK[k].times / (2 * s * 1e-9) / me / 1e3).toPrecision(3))) + ' km/s'; $('unP').textContent = num(PACK[k].times, 2); un.draw(); };
+  slide('unS', v => { s = v / 1000; show(); }); pick('unK', 'k', 'gauss', v => { k = v; show(); });
+}
+
+// ---------- waves ----------
+{
+  const HW = .2, V0 = 1.2; let mode = 'box', n = 0, A = 50, B = 6, q, spf = 0, dtShow = 0, owed = 0, t = 0, amp = 1, rest = 0, E = 0;
+  // each scene: grid, step in fs, fs of film per second on screen
+  const build = () => {
+    owed = t = rest = 0; const f = A / 100;
+    if (mode === 'box') { E = n ? boxLevel(n, 3) : .5 + 3.5 * f; const dt = n ? .1 : .01; q = solver(399, 3 / 400, dt, new Float64Array(399)); spf = n ? 16 : 1.6; q.set(n ? x => [sin(n * PI * x / 3), 0] : packetAt(.9, .2, waveK(E))); }
+    if (mode === 'wall') { E = .3 + 1.7 * f; const V = new Float64Array(600); V.fill(V0, 300, 300 + B); q = solver(600, .05, .05, V); spf = 9; q.set(packetAt(8.5, 1.4, waveK(E))); }
+    if (mode === 'well') { const c = 4, sg = sqrt(H2M / HW), V = new Float64Array(399).map((_, j) => .5 * HW * HW / H2M * ((j + 1) * .02 - c) ** 2), d = 2.5 * f; E = n ? (n - .5) * HW : HW / 2 + .5 * HW * HW / H2M * d * d; q = solver(399, .02, .02, V); spf = 5; const He = [() => 1, u => u, u => 2 * u * u - 1]; q.set(n ? x => { const u = (x - c) / sg; return [He[n - 1](u) * Math.exp(-u * u / 2), 0]; } : packetAt(c - d, sg / sqrt(2), 0)); }
+    amp = 0; for (let j = 0; j < q.N; j++) amp = max(amp, q.re[j] ** 2 + q.im[j] ** 2); if (mode === 'box' && !n) amp *= 1.05; if (mode === 'wall') amp *= 1.6;
+  };
+  const wa = view('waC', (g, W, H, tt, dt) => {
+    const done = mode === 'wall' && t > 17 * HB / (waveK(E) * H2M); if (wa.play && !done) { owed = min(owed + dt * spf / q.dt, 12); while (owed >= 1) { q.step(); owed--; t += q.dt; } }
+    const y0 = H * .6, y1 = 40, yw = H * .82, L = (q.N + 1) * q.dx, X = x => 12 + (W - 24) * x / L, a = y0 - y1 - 6;
+    if (mode === 'box') { g.fillStyle = '#8d93a8'; g.fillRect(4, y1 - 14, 8, H - y1 - 4); g.fillRect(W - 12, y1 - 14, 8, H - y1 - 4); text(g, '3 nm', W / 2, H - 12, C.mute, 'center'); }
+    if (mode === 'wall') { const l = X(301 * .05 - .025), r = max(3, X((301 + B) * .05 - .025) - l); g.fillStyle = '#ee7d6255'; g.fillRect(l, y1 - 4, r, H - y1 - 20); text(g, 'barrier', l + r / 2, y1 - 16, C.red, 'center'); text(g, '30 nm across', W / 2, H - 12, C.mute, 'center'); }
+    if (mode === 'well') { const p = []; for (let j = 0; j < q.N; j += 4) { const y = y0 - a * q.V[j] / 2.3; if (y > y1 - 20) p.push([X((j + 1) * q.dx), y]); } line(g, p, '#ee7d62aa', 2); const e = y0 - a * E / 2.3; line(g, [[12, e], [W - 12, e]], '#ee7d6266', 1, [4, 4]); text(g, 'energy', W - 14, e - 10, C.red, 'right'); text(g, '8 nm across', W / 2, H - 12, C.mute, 'center'); }
+    const p = [], w = []; for (let j = 0; j < q.N; j++) { const x = X((j + 1) * q.dx), d = q.re[j] ** 2 + q.im[j] ** 2; p.push([x, y0 - a * min(1.06, d / amp)]); w.push([x, yw - H * .1 * q.re[j] / sqrt(amp)]); }
+    g.beginPath(); g.moveTo(X(0), y0); p.forEach(z => g.lineTo(...z)); g.lineTo(X(L), y0); g.fillStyle = '#6ea8fe55'; g.fill(); line(g, p, C.blue, 2.2); line(g, w, '#fff', 1.3); line(g, [[12, y0], [W - 12, y0]], '#b4c5ff55', 1);
+    text(g, num(t, 1) + ' fs', 16, 14, C.dim);
+    if (tt - dtShow > .15 || !dt) { dtShow = tt; read(); }
+    if (done && wa.play && (rest += dt) > 1.6) build();   // hold the result, then send another
+  });
+  const read = () => {
+    $('waQ').textContent = num(q.prob() * 100, 4) + '%';
+    if (mode === 'wall') { $('waP').textContent = num(q.prob(300 + B) * 100, 1) + '%'; $('waPn').textContent = 'is past the barrier'; } else { $('waP').textContent = num(E, E < 1 ? 3 : 2) + ' eV'; $('waPn').textContent = 'average energy'; }
+  };
+  const say = () => {
+    const w = mode === 'wall'; $('waN').hidden = w; $('waB').hidden = !w; $('waA').hidden = !w && n > 0; $('waAn').textContent = mode === 'well' ? 'Start off-centre by' : 'Energy of the electron'; $('waAo').textContent = mode === 'well' ? num(A * .025, 2) + ' nm' : num(mode === 'box' ? .5 + 3.5 * A / 100 : .3 + 1.7 * A / 100, 2) + ' eV'; $('waBo').textContent = num(B * .05, 2) + ' nm';
+    $('waT').innerHTML = w ? (E < V0 ? `The barrier is ${V0} eV high and the electron has ${num(E, 2)}. A ball would bounce back every time. The wave splits, and part of it <b>tunnels</b> through. For a steady beam the exact answer is ${num(through(E, V0, B * .05) * 100, 1)}%.` : `The electron has ${num(E, 2)} eV, enough to clear the ${V0} eV barrier. A ball always would. The wave still partly bounces.`) + ' The electron itself will be found on one side or the other, never split.'
+      : n ? (mode === 'box' ? `This wave fits the box exactly, with ${n} half-wave${n > 1 ? 's' : ''} across. The odds stand still while the wave underneath turns at a rate set by its energy. These are Bohr’s “fixed levels”, now with a reason: other sizes don’t fit.` : `Level ${n} has ${num((n - .5) * HW, 1)} eV. The levels are evenly spaced, like Planck’s rungs, but the lowest isn’t zero. That’s the zero-point energy.`)
+      : mode === 'box' ? 'A packet is a mix of many levels. It bounces off the walls, spreads, and interferes with its own reflection.' : 'Let go off-centre, this packet swings like a weight on a spring and keeps its shape. It’s the quantum state that looks most like ordinary motion.';
+  };
+  let ready = false; const redo = () => { if (!ready) return; build(); say(); read(); if (still && !wa.play) for (let i = 0; i < (mode === 'wall' ? 500 : 60); i++) { q.step(); t += q.dt; } wa.draw(); };
+  build(); pick('waM', 'm', 'box', v => { mode = v; redo(); }); pick('waN', 'n', 0, v => { n = +v; redo(); });
+  slide('waAs', v => { A = v; redo(); }); slide('waBs', v => { B = v; redo(); }); ready = true; redo();
+
+  const SAY = { '1s': 'The ground state: a round ball, densest at the centre. The single likeliest distance is 0.053 nm, exactly Bohr’s first orbit. He got the size right and the shape wrong.', '2s': 'Also round, but with an empty shell inside where ψ passes through zero. Use the thin slice to see it.', '2p': 'Two lobes, with no chance of finding the electron on the plane between them. It’s still one electron, in one state.', '3p': 'Like 2p with an extra pair of lobes inside. Try the thin slice.', '3dz': 'Two lobes and a ring. Shapes like this give transition metals their colours and magnetism.', '3dxy': 'Four lobes with alternating sign.', '4dz': 'The shape from the top of the page. The slice shows the extra layer inside.', '4f': 'Eight lobes, one in each corner. States like this fill up across the rare-earth metals.' };
+  const or = cloud('orC', '3dz'); pick('orN', 'o', '3dz', o => { or.show(o); const [k, l] = ORB[o]; $('orE').textContent = num(-13.598 / k / k, 2).replace('-', '−') + ' eV'; $('orR').textContent = num((3 * k * k - l * (l + 1)) / 2 * .0529177, 2) + ' nm'; $('orT').textContent = SAY[o]; });
+  pick('orS', 's', 0, v => or.slice(+v === 1));
+}
+
+// ---------- matrices ----------
+{
+  let N = 6, k = 'C', sel = null; const NAME = { X: 'X: position', P: 'P: momentum', XP: 'X times P', PX: 'P times X', C: 'XP − PX', H: 'Energy, ½P² + ½X²' };
+  const ABOUT = { X: 'Each number links two levels. Bigger means a stronger jump between them. Only next-door levels are linked.', P: 'The same pattern, but with i in front, and opposite signs either side of the diagonal.', XP: 'Multiply the tables in this order and keep the result.', PX: 'Now the other order. Compare the diagonal with XP.', C: 'Everything cancels except the diagonal, where i is left each time. That’s the quantum in quantum mechanics. Then look at the last corner.', H: 'Only the diagonal is left, so each level has one definite energy: ½, 1½, 2½ and so on. The last one is wrong, cut off by the edge.' };
+  const calc = () => { const X = matX(N), P = matP(N); return { X: [X, 0], P: [P, 1], XP: [mul(X, P), 1], PX: [mul(P, X), 1], C: [add(mul(X, P), mul(P, X), -1), 1], H: [add(mul(X, X), mul(P, P), -1).map(r => r.map(v => v / 2)), 0] }[k]; };
+  const fmt = (v, im) => { if (abs(v) < 1e-9) return '0'; const a = abs(abs(v) - round(abs(v))) < 1e-9 ? String(round(abs(v))) : num(abs(v), 2).replace(/(\.\d)0$/, '$1'); return (v < 0 ? '−' : '') + (im ? a === '1' ? 'i' : a + 'i' : a); };
+  const say = (M, im) => {
+    let s = `<h3>${NAME[k]}</h3><p>${ABOUT[k]}</p>`; if (sel) { const [i, j] = sel, v = fmt(M[i][j], im), last = i === N - 1 && j === i;
+      s += '<p style="margin:0"><b>Row ' + (i + 1) + ', column ' + (j + 1) + ': ' + v + '.</b> ' + (last && k === 'C' ? `It should be i. The others add up to ${N - 1 > 1 ? N - 1 : ''}i, so this one has to be ${v} to bring the total to zero.` : last && k === 'H' ? `The true value is ${num(N - .5, 1)}. The table is missing the next level, which would supply the rest.` : last && (k === 'XP' || k === 'PX') ? 'This corner is missing a neighbour, so its value is wrong.' : k === 'X' || k === 'P' ? v === '0' ? 'No direct link between these two levels.' : `The link between levels ${i + 1} and ${j + 1}.` : k === 'H' && i === j ? `The energy of level ${i + 1}, in units of ħω.` : k === 'C' && i === j ? 'Exactly iħ, as it should be.' : '') + '</p>'; }
+    $('maT').innerHTML = s;
+  };
+  const show = () => {
+    const [M, im] = calc(), top = max(...M.flat().map(abs)), box = $('maG'); box.style.gridTemplateColumns = `repeat(${N},minmax(0,1fr))`; box.style.maxWidth = '540px'; box.replaceChildren();
+    M.forEach((r, i) => r.forEach((v, j) => { const b = document.createElement('button'), a = abs(v) / top, odd = i === N - 1 && j === i && (k === 'C' || k === 'H'); b.type = 'button'; b.textContent = fmt(v, im); b.style.setProperty('background', abs(v) < 1e-9 ? 'var(--low)' : odd ? '#7a2f22' : v > 0 ? `rgba(30,86,208,${.25 + .75 * a})` : `rgba(196,136,60,${.25 + .6 * a})`, 'important'); if (abs(v) < 1e-9) b.style.setProperty('color', '#7d8194', 'important'); b.setAttribute('aria-pressed', !!sel && sel[0] === i && sel[1] === j); b.setAttribute('aria-label', `row ${i + 1}, column ${j + 1}: ${fmt(v, im)}`); b.onclick = () => { sel = [i, j]; [...box.children].forEach(c => c.setAttribute('aria-pressed', c === b)); say(M, im); }; box.append(b); }));
+    say(M, im);
+  };
+  pick('maK', 'k', 'C', v => { k = v; show(); }); slide('maS', v => { N = v; if (sel) sel = null; $('maO').textContent = `${N} × ${N}`; show(); });
+
+  let G = 0, A = [], B = []; const lv = view('lvC', (g, W, H) => {
+    const y0 = H - 26, y1 = 34, top = 11.5, Y = e => y0 - (y0 - y1) * e / top, xs = W / 11, X = x => W / 2 + x * xs, p = []; for (let x = -5; x <= 5; x += .05) { const e = x * x / 2 + G * x ** 4; if (e < top) p.push([X(x), Y(e)]); } line(g, p, '#ee7d62bb', 2.4);
+    A.forEach((e, i) => { if (e > top) return; let r = 0; while (r * r / 2 + G * r ** 4 < e) r += .01; const l = X(-r), q = X(r); line(g, [[l, Y(e)], [W / 2, Y(e)]], C.blue, 4); line(g, [[W / 2, Y(B[i])], [q, Y(B[i])]], C.gold, 4); text(g, num(e, 2), l - 9, Y(e), C.blue, 'right'); text(g, num(B[i], 2), q + 9, Y(B[i]), C.gold); });
+    text(g, 'Waves', 12, 14, C.blue, 'left', 14); text(g, 'Matrices', W - 12, 14, C.gold, 'right', 14); text(g, 'energy, in units of ħω', W / 2, H - 10, C.mute, 'center');
+  }, false);
+  slide('lvS', v => { G = v / 100; $('lvO').textContent = 'g = ' + num(G, 2); A = levelsWave(G); B = levelsMatrix(G); $('lvT').innerHTML = A.map((e, i) => `<tr><td>${i + 1}</td><td>${num(e, 3)}</td><td>${num(B[i], 3)}</td></tr>`).join(''); lv.draw(); });
+}
+
+// ---------- entangled ----------
+{
+  const D = PI / 180, ang = { a1: 0, a2: 45, b1: 22.5, b2: 67.5 }, R = rand(21); let quantum = true, n, sum, up, tot, side, fly = [], wait = 0, nudge = 0;
+  const reset = () => { n = [0, 0, 0, 0]; sum = [0, 0, 0, 0]; up = [0, 0]; side = [0, 0]; tot = 0; fly = []; }; reset();
+  const run = () => { const i = R() < .5 ? 0 : 1, j = R() < .5 ? 0 : 1, a = ang['a' + (i + 1)], b = ang['b' + (j + 1)], [A, B] = pair(quantum, a * D, b * D, R), k = i * 2 + j; n[k]++; sum[k] += A * B; side[j]++; if (A > 0) up[j]++; tot++; return { i, j, a, b, A, B, u: 0 }; };
+  const E = () => n.map((c, i) => c ? sum[i] / c : 0), S = () => chsh(E()), err = () => sqrt(n.reduce((s, c, i) => s + (c ? (1 - E()[i] ** 2) / c : 1), 0));
+  const en = view('enC', (g, W, H, t, dt) => {
+    if (en.play && (wait -= dt) <= 0) { wait = .62; fly.push(run()); show(); } const y = H * .46, dx = 52, last = fly.at(-1);
+    line(g, [[dx, y], [W - dx, y]], '#b4c5ff22', 1);
+    for (const [x, key, name] of [[dx, 'a', 'Left'], [W - dx, 'b', 'Right']]) {
+      const f = fly.findLast(q => q.u >= 1); g.beginPath(); g.arc(x, y, 34, 0, TAU); g.fillStyle = '#1e2024'; g.fill(); g.strokeStyle = '#b4c5ff66'; g.lineWidth = 1.5; g.stroke();
+      const use = last ? key === 'a' ? last.i : last.j : 0; for (const q of [0, 1]) { const a = ang[key + (q + 1)] * D; line(g, [[x - 28 * cos(a), y + 28 * sin(a)], [x + 28 * cos(a), y - 28 * sin(a)]], q === use ? '#fff' : '#ffffff33', q === use ? 3.5 : 2); }
+      text(g, `${name}, angle ${use + 1}`, x + (key === 'a' ? -36 : 36), y - 50, C.dim, key === 'a' ? 'left' : 'right'); if (f) { const v = key === 'a' ? f.A : f.B; text(g, v > 0 ? '+' : '−', x, y + 58, v > 0 ? C.gold : C.blue, 'center', 28, 600); }
+    }
+    dot(g, W / 2, y, 9, C.dark); text(g, 'source of pairs', W / 2, y + 26, C.dark, 'center');
+    for (const f of fly) { f.u += dt / .75; if (f.u < 1) for (const d of [-1, 1]) { const x = W / 2 + d * f.u * (W / 2 - dx - 34), p = []; for (let i = -14; i <= 14; i++) p.push([x + i, y + 6 * Math.exp(-((i / 7) ** 2)) * sin(i * .9 + t * 9)]); line(g, p, C.dark, 2.2); } } if (fly.length > 4) fly.shift();
+    text(g, tot ? num(tot) + ' pairs' : '', W / 2, H - 16, C.mute, 'center');
+  }, true, 40);
+  const co = view('coC', (g, W, H) => {
+    const x0 = 34, x1 = W - 14, y0 = H - 34, y1 = 34, X = d => x0 + (x1 - x0) * d / 90, Y = e => (y0 + y1) / 2 - (y0 - y1) / 2 * e, c = f => { const p = []; for (let d = 0; d <= 90; d += 1) p.push([X(d), Y(f(d * D))]); return p; };
+    line(g, [[x0, Y(0)], [x1, Y(0)]], '#b4c5ff44', 1); for (const e of [1, 0, -1]) text(g, minus(String(e)), x0 - 8, Y(e), C.mute, 'right'); for (const d of [0, 22.5, 45, 67.5, 90]) text(g, d + '°', X(d), y0 + 18, C.mute, d ? d > 80 ? 'right' : 'center' : 'left', 12);
+    line(g, c(eHidden), C.red, 2.4, [7, 6]); line(g, c(eQuantum), C.gold, 2.8); text(g, 'quantum', X(14) + 10, Y(eQuantum(14 * D)) - 10, C.gold); text(g, 'hidden instructions', X(2), Y(-.16), C.red); text(g, 'how well the sides match, by angle between them', W / 2, 14, C.dim, 'center', W < 420 ? 12 : 13);
+    const e = E(); [[1, 1], [1, 2], [2, 1], [2, 2]].forEach(([i, j], q) => { if (!n[q]) return; let d = abs(ang['a' + i] - ang['b' + j]) % 180; if (d > 90) d = 180 - d; const s = sqrt(max(0, 1 - e[q] ** 2) / n[q]); line(g, [[X(d), Y(min(1, e[q] + s))], [X(d), Y(max(-1, e[q] - s))]], '#fff', 1.5); dot(g, X(d), Y(e[q]), 4.5, '#fff'); });
+  }, false);
+  const ga = view('gaC', (g, W, H) => {
+    const X = s => 14 + (W - 28) * s / 4, y = 40, m = 2 * sqrt(2), s = min(4, abs(S())); g.fillStyle = '#ee7d6266'; g.fillRect(X(0), y, X(2) - X(0), 14); g.fillStyle = '#f4bf7588'; g.fillRect(X(2), y, X(m) - X(2), 14); g.fillStyle = '#1e2024'; g.fillRect(X(m), y, X(4) - X(m), 14);
+    for (const [v, l, a] of [[0, '0', 'left'], [2, '2', 'center'], [m, '2.83', 'center'], [4, '4', 'right']]) { line(g, [[X(v), y], [X(v), y + 18]], '#ffffff88', 1.2); text(g, l, X(v), y + 27, C.dim, a, 12); } if (min(...n) < 1) return; text(g, 'S', X(s), 14, '#fff', 'center', 15, 600); g.beginPath(); g.moveTo(X(s), y + 2); g.lineTo(X(s) - 8, y - 14); g.lineTo(X(s) + 8, y - 14); g.fillStyle = '#fff'; g.fill();
+  }, false);
+  const show = () => {
+    const s = abs(S()), e = err(), few = tot < 400 || min(...n) < 1; $('enS').textContent = min(...n) < 1 ? '…' : `${num(s, 2)} ± ${num(e, 2)}`; $('l1').textContent = side[0] ? num(up[0] / side[0] * 100, 1) + '%' : '…'; $('l2').textContent = side[1] ? num(up[1] / side[1] * 100, 1) + '%' : '…';
+    const best = abs(chsh([[1, 1], [1, 2], [2, 1], [2, 2]].map(([i, j]) => (quantum ? eQuantum : eHidden)((ang['a' + i] - ang['b' + j]) * D))));
+    $('enT').innerHTML = few ? 'Pairs arrive one at a time and each side picks an angle at random. Collect a few thousand to beat the noise.' : quantum ? s - 2 > 3 * e ? `<b>Over the limit.</b> No set of answers carried along by the photons could do this. Theory says ${num(best, 2)} at these angles, give or take the luck of the draw.` : `Theory says ${num(best, 2)} at these angles. Entangled pairs only beat 2 when the angles are well chosen. Try the best ones.` : `Each photon carries a hidden angle, and both sides just read it. The most these can score here is ${num(best, 2)}, and 2 is the ceiling at any angles.`;
+    co.draw(); ga.draw();
+  };
+  const add2 = c => { while (c--) run(); show(); en.draw(); };
+  for (const k in ang) $(k).addEventListener('input', () => { ang[k] = +$(k).value; $(k + 'o').textContent = num(ang[k], ang[k] % 1 ? 1 : 0) + '°'; reset(); show(); en.draw(); });
+  const label = () => { for (const k in ang) { $(k).value = ang[k]; $(k + 'o').textContent = num(ang[k], ang[k] % 1 ? 1 : 0) + '°'; } }; label();
+  $('enB').onclick = () => { Object.assign(ang, { a1: 0, a2: 45, b1: 22.5, b2: 67.5 }); label(); reset(); add2(5000); }; $('enR').onclick = () => add2(5000);
+  pick('enM', 'm', 1, m => { quantum = +m === 1; reset(); add2(5000); });
+}
+
+
+// ---------- nav ----------
+{
+  const a = [...document.querySelectorAll('.toc a')], nav = document.querySelector('.toc');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) a.forEach(l => { const on = l.hash === '#' + e.target.id; if (on) { l.setAttribute('aria-current', 'true'); nav.scrollTo({ left: l.offsetLeft - 60, behavior: still ? 'auto' : 'smooth' }); } else l.removeAttribute('aria-current'); }); }), { rootMargin: '-30% 0px -65% 0px' });
+  a.forEach(l => io.observe($(l.hash.slice(1))));
+  // a source link opens the list first
+  document.querySelectorAll('a[href^="#s"]').forEach(l => { if (/^#s\d/.test(l.hash)) l.addEventListener('click', () => document.querySelector('.src').open = true); });
+}
+document.fonts?.ready.then(() => dispatchEvent(new Event('resize')));
+
+}
+</script>
+{% endraw %}
+
+{% include lab_related.html %}

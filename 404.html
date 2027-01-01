@@ -25,7 +25,7 @@ permalink: 404.html
 <script>
   (function () {
     var urls = [
-      {%- for p in site.html_pages -%}{{ p.url | jsonify }},{%- endfor -%}
+      {%- for p in site.html_pages -%}{%- unless p.noindex -%}{{ p.url | jsonify }},{%- endunless -%}{%- endfor -%}
       {%- for p in site.posts -%}{{ p.url | jsonify }},{%- endfor -%}
     ];
     function norm(path) {

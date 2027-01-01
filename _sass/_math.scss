@@ -955,3 +955,110 @@
 .sw-tri__key .c{height:3px;background:var(--m-acc)}
 @media(max-width:859px){.sw-tri__view,.sw-tri__flat svg{height:300px;min-height:0}.sw-tri__tall{height:400px}}
 @media(prefers-reduced-motion:reduce){.sw-tri__flat .now{animation:none;stroke-dashoffset:0}}
+
+
+// --- Six Simple Machines -------------------------------------------------------
+
+.sw-six {
+  --x-f: #ff7a66;   // friction
+
+  .sw-math__band { scroll-margin-top: 1rem; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--m-pair); outline-offset: 2px; }
+  button.sw-six__go { background-color: var(--m-fill) !important; border-color: var(--m-fill) !important; color: #fff !important; min-width: 132px; }
+
+  &__key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 1.25rem 0 0 !important; font-size: 15px; }
+  &__key span { display: inline-flex; align-items: center; gap: 8px; }
+  &__key i { width: 22px; height: 5px; border-radius: 3px; }
+  &__key .e { background: var(--m-acc); }
+  &__key .l { background: var(--m-pair); }
+  &__key .f { background: var(--x-f); }
+
+  &__view { cursor: default; touch-action: auto; }
+  &__view:active { cursor: default; }
+  svg { display: block; width: 100%; height: auto; }
+
+  svg text { font: 500 19px var(--sw-font-body); fill: var(--m-ink); }
+  svg text.e { fill: var(--m-acc); font-weight: 600; }
+  svg text.l { fill: var(--m-pair); }
+  svg text.n { fill: var(--m-mute); }
+  svg text.on { fill: #14161b; font-weight: 600; }
+  svg text.big { font-size: 30px; }
+  svg text.small { font-size: 16px; fill: var(--m-mute); }
+  svg text.small.e { fill: var(--m-acc); }
+  svg text.tag { font-size: 18px; paint-order: stroke; stroke: var(--m-bg); stroke-width: 7px; }
+
+  .ground { stroke: var(--m-line); stroke-width: 3; }
+  .solid { fill: #2b2f39; stroke: #566; stroke-width: 1.5; }
+  .post { stroke: #5b6070; stroke-width: 7; stroke-linecap: round; }
+  .beam { stroke: #aab2c5; stroke-width: 10; stroke-linecap: round; }
+  .pin { fill: var(--m-ink); }
+  .load { fill: var(--m-pair); }
+  .wheel { fill: rgba(30, 32, 36, .85); stroke: #8f9bb3; stroke-width: 4; }
+  .axle { fill: #5b6070; stroke: #aab2c5; stroke-width: 2; }
+  .spoke { stroke: #5b6070; stroke-width: 3; }
+  .rope { fill: none; stroke: var(--m-ink); stroke-width: 3; }
+  .rope.e { stroke: var(--m-acc); }
+  .wood { fill: #4a3626; stroke: #7b5a3e; stroke-width: 1.5; }
+  .steel { fill: #8f9bb3; stroke: #c9d3e6; stroke-width: 1.5; }
+  .shaft { fill: #6d768a; }
+  .thread { fill: none; stroke: #dfe5f1; stroke-width: 2.5; }
+  .arm { stroke: #aab2c5; stroke-width: 8; stroke-linecap: round; }
+  .knob, .dot { fill: var(--m-acc); }
+
+  .arrow { stroke-width: 5; }
+  .arrow.e { stroke: var(--m-acc); } .head.e { fill: var(--m-acc); }
+  .arrow.l { stroke: var(--m-pair); } .head.l { fill: var(--m-pair); }
+  .arrow.n { stroke: var(--m-mute); } .head.n { fill: var(--m-mute); }
+  .arrow.f { stroke: var(--x-f); } .head.f { fill: var(--x-f); }
+
+  // the invisible handle you drag
+  .grab { fill: transparent; stroke: var(--m-acc); stroke-width: 1.5; stroke-dasharray: 4 5; opacity: .7; cursor: grab; touch-action: none; }
+  .grab:hover { fill: rgba(110, 168, 254, .18); opacity: 1; }
+  .grab:active { cursor: grabbing; }
+
+  &__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  &__nums b { display: block; font-family: var(--sw-font-display); font-weight: 600; font-size: clamp(21px, 3vw, 26px); line-height: 1.15; color: var(--sw-on-surface); font-variant-numeric: tabular-nums; }
+  &__nums small { display: block; font-size: 13px; line-height: 1.35; color: var(--m-mute); }
+
+  .sw-math__ex, &__say { margin: 0; }
+  &__say { min-height: 3.2em; color: var(--sw-on-surface) !important; }
+
+  // the drawing with its chart below it, controls alongside; on a phone the controls come between them
+  @media (min-width: 860px) {
+    .sw-math__stage { grid-template-rows: auto 1fr; }
+    .sw-math__stage > .sw-math__ctl { grid-area: 1 / 2 / 3 / 3; }
+  }
+
+  .cl { fill: var(--m-pair); opacity: .75; }
+  .ce { fill: var(--m-acc); opacity: .75; }
+  .cf { fill: var(--x-f); opacity: .85; }
+  .curve { fill: none; stroke: var(--m-ink); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .7; }
+  .axis { stroke: var(--m-line); stroke-width: 1.5; }
+
+  // plain rows; the site's own tables are boxed and striped
+  &__table { width: 100%; border: 0; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .sw-six__table tr { background: none; border: 0; }
+  .sw-six__table th, .sw-six__table td { padding: 10px 8px 10px 0; text-align: left; vertical-align: top; font-weight: 400; border: 0; border-top: 1px solid rgba(180, 197, 255, .12); }
+  .sw-six__table td { white-space: nowrap; }
+  .sw-six__table thead th { border: 0; font-size: 14px; color: var(--m-mute); vertical-align: bottom; }
+  &__table small { display: block; font-size: 13px; color: var(--m-mute); }
+}
+
+// --- Knee (/lab/knee-tensegrity/) ------------------------------------------
+.sw-knee .k-view{height:min(66vh,560px);min-height:420px;cursor:default;touch-action:auto}.sw-knee .k-view canvas{position:absolute;inset:0}
+.sw-knee .sw-gold__tag--m{color:#f4bf75}.sw-knee .sw-gold__tag--i{color:#c7b1f0}
+.sw-knee .k-nums{margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sw-knee .k-nums b{display:block;font:600 23px/1.15 Sora,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw-knee .k-nums small{display:block;font-size:13px;line-height:1.3;color:#9a9db0}
+.sw-knee .k-ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sw-knee .k-ch svg{display:block;width:100%;height:96px;overflow:visible}
+.sw-knee .k-ch figcaption{font-size:14px;color:#c3c6d6;margin:0 0 4px}
+.sw-knee .k-bars div{grid-template-columns:7.5em minmax(0,1fr) 3.6em}
+.sw-knee .k-row{display:grid;gap:4px 28px;padding:16px 0;border-top:1px solid rgba(180,197,255,.18)}
+.sw-knee .k-row p{margin:0;font-size:16px}.sw-knee .k-row h3{margin:0}
+@media(min-width:760px){.sw-knee .k-row{grid-template-columns:12.5em minmax(0,1fr) minmax(0,1.5fr)}}
+.sw-knee .k-see{border:1px solid rgba(244,191,117,.5);border-radius:12px;padding:20px;margin-top:24px}
+.sw-knee .k-see ul{margin:0 0 .8rem;padding-left:1.2em;color:#c3c6d6}
+.sw-knee .k-big{font:500 clamp(20px,3vw,27px)/1.4 Sora,sans-serif;color:#e2e2e8!important;max-width:34em!important}
+.sw-knee summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#b4c5ff}.sw-knee details ul{margin-top:8px}
+.sw-knee .sw-gold__src small{color:#9a9db0;white-space:nowrap}
+@media(max-width:859px){.sw-knee .sw-math__band p:not(.k-big){font-size:16px}.sw-knee .k-view{height:300px;min-height:0}.sw-knee .k-pin{position:sticky;top:0;z-index:2;background:#111;padding-bottom:8px;margin-bottom:-8px}.sw-knee .k-nums b{font-size:20px}.sw-knee .k-nums small{font-size:13px}.sw-knee .k-stage .sw-math__ctl{gap:8px}.sw-knee .k-stage input[type=range]{display:block;height:40px}}

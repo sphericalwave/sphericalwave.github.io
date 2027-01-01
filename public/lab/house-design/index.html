@@ -44,6 +44,7 @@
   #flow[hidden] { display:none; } #flow b { display:block; } #flow i, #flowRows i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
   #flowRows { margin-top:8px; } #flowRows div { display:flex; justify-content:space-between; gap:8px; padding:2px 0; } #flowRows p { margin:6px 0 0; }
   .tag { font-size:11px; line-height:1.25; text-align:center; background:#ffffffd9; border-radius:4px; padding:1px 4px; color:var(--ink); white-space:nowrap; }
+  #labels.up .tag { margin-top:52px; }  /* clear of the light in the middle of the room */
   .tag div { display:none; } .plan .tag div { display:block; }
   @media (max-width:760px) {  /* phone: model on top, controls scroll below */
     body { flex-direction:column-reverse; }
@@ -70,6 +71,9 @@
   <div id="flowRows" aria-live="polite"></div>
   <h2>Level</h2>
   <div class="views levels" id="levels" role="group" aria-label="Level"></div>
+  <div class="views levels" id="looking" style="margin-top:6px" role="group" aria-label="Look at the floor or the ceiling">
+    <button data-look="floor">Floor</button><button data-look="ceiling">Ceiling</button></div>
+  <div id="lookNote" class="muted" hidden>Looking straight up, street side at the top. Drag to tilt.</div>
   <h2>Show</h2>
   <div id="layers"></div>
   <h2>Cut walls at <span id="cutText"></span></h2>
@@ -107,7 +111,7 @@ const stage = $('stage');
 // What is hidden survives rebuilds and page reloads
 const saved = JSON.parse(localStorage.getItem('two-storey-house') || '{}');
 const inSeason = () => { const m = new Date().getMonth(); return m >= 5 && m <= 8 ? 'summer' : 'winter'; };  // June to September needs cooling
-const ui = { off: new Set(saved.off || []), hidden: new Set(saved.hidden || []), cut: saved.cut ?? null, level: saved.level || 'all', season: new URLSearchParams(location.search).get('season') ?? inSeason() };
+const ui = { off: new Set(saved.off || []), hidden: new Set(saved.hidden || []), cut: saved.cut ?? null, level: saved.level || 'all', season: new URLSearchParams(location.search).get('season') ?? inSeason(), up: false };
 const save = () => localStorage.setItem('two-storey-house', JSON.stringify({ off: [...ui.off], hidden: [...ui.hidden], cut: ui.cut, level: ui.level }));
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true });
@@ -176,8 +180,8 @@ function resize() {
 addEventListener('resize', resize);
 
 const VIEWS = {
-  'Floor plan': { ortho: true, at: [7, 0, -3.4], from: [7, 100, -3.399], fit: [9, 7.6] },
-  'Site plan': { ortho: true, at: [7, 0, -1], from: [7, 100, -0.999], fit: [16, 16] },
+  'Floor plan': { ortho: true, at: [7, 0, -3.4], from: [7, 40, -3.399], fit: [9, 7.6] },
+  'Site plan': { ortho: true, at: [7, 0, -1], from: [7, 40, -0.999], fit: [16, 16] },
   'Front': { at: [7, 1.5, -3], from: [8, 2.5, 20] },
   'Back': { at: [7, 0.5, -8], from: [8, 1, -34] },
   'Garage side': { at: [3, 1, -4], from: [-20, 6, 8] },
@@ -195,6 +199,7 @@ for (const [name, v] of Object.entries(VIEWS)) {
   const b = document.createElement('button');
   b.textContent = name; b.onclick = () => {
     if (v.ortho && ui.cut === null) { ui.cut = 5; refresh(); }  // cut below door height so doorways show
+    if (ui.up) { ui.up = false; refresh(); }
     setView(v);
   };
   $('views').append(b);
@@ -315,14 +320,41 @@ const LEVELS = { all: 'House', second: 'Second', main: 'Main', basement: 'Baseme
 for (const [k, name] of Object.entries(LEVELS)) {
   const b = document.createElement('button');
   b.textContent = name; b.dataset.level = k;
-  b.onclick = () => { ui.level = k; refresh(); };
+  b.onclick = () => { if (k === 'all') lookUp(false); ui.level = k; refresh(); };
   $('levels').append(b);
 }
+
+// Ceiling: from below, with the floor and furniture gone and only the top of the walls left
+const CEILING = {  // what closes each storey from above
+  basement: o => o.name === 'Main floor',
+  main: o => o.name === 'Second floor' || o.name === 'Family wing ceiling' || /^Roof/.test(o.name),
+  second: o => o.name === 'Upstairs ceiling' || /^Roof/.test(o.name),
+};
+let before = null;
+function lookUp(up) {
+  if (up === ui.up) return;
+  ui.up = up;
+  if (up) {
+    before = { view, from: camera.position.clone(), at: controls.target.clone(), zoom: camera.zoom };
+    if (ui.level === 'all') ui.level = 'main';
+    setView({ ortho: true, at: [7, 1, -3.4], from: [7, -30, -3.399], fit: [9, 7.6] });
+  } else if (before) {
+    setView(before.view);
+    camera.position.copy(before.from); controls.target.copy(before.at); camera.zoom = before.zoom;
+    camera.updateProjectionMatrix(); controls.update();
+  }
+}
+for (const b of $('looking').children) b.onclick = () => { lookUp(b.dataset.look === 'ceiling'); refresh(); };
 
 function refresh() {
   if (!model) return;
   const floor = ui.level === 'all' ? 'main' : ui.level;  // the storey that labels and the wall cut belong to
   for (const b of $('levels').children) b.setAttribute('aria-pressed', b.dataset.level === ui.level);
+  for (const b of $('looking').children) b.setAttribute('aria-pressed', (b.dataset.look === 'ceiling') === ui.up);
+  $('lookNote').hidden = !ui.up; $('labels').classList.toggle('up', ui.up); $('flow').hidden = ui.up || !ui.season;
+  const air = LOOKS[ui.season];
+  scene.background.set(ui.up ? '#dfe8eb' : air.sky); scene.fog = air.fog && !ui.up ? new THREE.Fog(air.sky, ...air.fog) : null;
+  sun.intensity = ui.up ? 0 : air.power; skyLight.intensity = ui.up ? 1.5 : air.ambient; skyLight.groundColor.set(ui.up ? '#ffffff' : '#9a9486');
   const max = model.ceilings[floor], cut = Math.min(ui.cut ?? max, max);
   const inside = ui.level !== 'all' || cut < max;  // roofs come off to look in
   const roofBox = document.querySelector('[data-layer=roof]');
@@ -332,13 +364,20 @@ function refresh() {
   for (const o of group.children) {
     const level = o.userData.level;
     if (o === flakes) continue;
-    if (o.isCSS2DObject) { o.visible = inside && !ui.off.has('labels') && !ui.off.has(o.userData.layer) && level === floor; continue; }
+    if (o.isCSS2DObject) { o.visible = inside && !ui.off.has('labels') && !ui.off.has(o.userData.layer) && level === floor && !(ui.up && o.userData.layer); continue; }
     const there = (!level || ui.level === 'all' || level === ui.level) && !(floor === 'main' && level === 'second' && cut < max);  // cut the main floor: lift the one above off
     const mats = looks(o), plane = mats[0].clippingPlanes?.[0];
-    if (plane) plane.constant = cut < max && level === floor ? cut * FT + o.userData.z0 : 1000;
+    if (plane) plane.normal.y = ui.up ? 1 : -1;
+    if (plane && ui.up) plane.constant = -((max - 2.5) * FT + model.floorZ[floor]);
+    else if (plane) plane.constant = cut < max && level === floor ? cut * FT + o.userData.z0 : 1000;
     for (const c of o.children) if (c.userData.ghost) c.visible = ui.level === 'basement';
     const roofOff = o.userData.layer === 'roof' && inside;
     o.visible = there && !roofOff && !ui.off.has(o.userData.layer) && !ui.hidden.has(o.name);
+    o.position.y = ui.up && CEILING[ui.level](o) ? .01 : o.userData.layer === 'floors' ? -.005 : 0;  // no flicker where walls touch a floor or ceiling
+    if (ui.up) {
+      const room = level === ui.level && ['walls_ext', 'walls_int', 'doors', 'glass', 'heat', 'electric'].includes(o.userData.layer);
+      o.visible = !ui.hidden.has(o.name) && (CEILING[ui.level](o) || room && !ui.off.has(o.userData.layer));
+    }
     for (const m of mats) m.emissive.set(selected && o.name === selected.name ? '#1d6480' : o.userData.layer === 'glass' && ui.season === 'winter' ? '#e8851f' : m.userData.glow || '#000000');
   }
   showArrows(inside, floor, cut < max ? cut * FT + model.floorZ[floor] : Infinity);
@@ -448,7 +487,6 @@ function buildScene() {
       } else ghost(g, '#23282b', .45, 5);
     }
     o.name = m.name; o.userData.layer = m.layer; o.userData.level = m.level; o.userData.z0 = m.z0;
-    if (m.layer === 'floors') o.position.y = -0.005;  // else floors flicker against wall bases
     if (m.name === was) selected = o;
     group.add(o);
   }
@@ -558,7 +596,7 @@ function moveArrows() {
 function showArrows(inside, floor, top) {
   if (!arrows) return;
   for (const a of arrows.userData.paths) {
-    a.on = ui.season && (ui.level === 'all' || a.level === ui.level) && !(inside && a.kind === 'roof')
+    a.on = !ui.up && ui.season && (ui.level === 'all' || a.level === ui.level) && !(inside && a.kind === 'roof')
       && !(top < Infinity && (a.level === floor ? a.top > top + .6 && a.kind !== 'out' && a.kind !== 'cool' : ui.level === 'all' && floor === 'main' && a.level === 'second'));
   }
   if (flakes) flakes.visible = ui.season === 'winter' && !inside;
@@ -595,7 +633,7 @@ async function setSeason(s, move) {
   if (ui.season) buildArrows();
   if (ui.season === 'winter') { layDownSnow(); if (!flakes) startFlakes(); }
   showSeason(); refresh();
-  if (move && ui.season) setView(ui.season === 'summer' ? { at: [8, 0, -5], from: [32, 11, -23] } : { at: [7, .3, -3.5], from: [23, 9, 21] });
+  if (move && ui.season && !ui.up) setView(ui.season === 'summer' ? { at: [8, 0, -5], from: [32, 11, -23] } : { at: [7, .3, -3.5], from: [23, 9, 21] });
   if (ui.season && !still) { cancelAnimationFrame(ticking); last = performance.now(); ticking = requestAnimationFrame(tick); }
 }
 for (const b of $('seasons').children) b.onclick = () => setSeason(b.dataset.season, true);
@@ -679,6 +717,7 @@ if (LIVE) setInterval(async () => {
     if (v !== version && !error) await load(); else if (error) status(error);
   } catch { /* shown on the next change */ }
 }, 1500);
+if (model && new URLSearchParams(location.search).get('look') === 'ceiling') { lookUp(true); refresh(); }
 </script>
 </body>
 </html>
