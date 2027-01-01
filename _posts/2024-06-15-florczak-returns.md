@@ -4,7 +4,7 @@ permalink: /notes/florczak-returns/
 published: true
 thumb: /public/lab/florczak.jpg
 description: "Seminar notes from Cam Florczak at Grants Martial Arts: cross ashi, heavy hands, snapdowns, ankle picks and jousting foot sweeps."
-image: /public/2024-06-15_grants_florzack_seminar.jpg
+image: /public/grants_florzack_seminar.jpg
 tags:
  - Jiu-jitsu
 ---

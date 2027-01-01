@@ -1,6 +1,6 @@
 ---
 title: Conical Coil
-image: /public/conicalCoils/2024-06-19 conical coils.png
+image: /public/conicalCoils/conical coils.png
 tags:
   - Magnetism
 ---

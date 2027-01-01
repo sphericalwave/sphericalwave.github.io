@@ -70,7 +70,7 @@ bundle exec jekyll serve --livereload --drafts
 | `_layouts/` | Page templates (`default`, `page`, `post`, `tag_page`) |
 | `_includes/` | Reusable partials (navbar, footer, head, cards, etc.) |
 | `_sass/` | SCSS partials, imported by `styles.scss` |
-| `public/` | Static assets — images, icons, resume PDF |
+| `public/` | Static assets — images and icons |
 | `_config.yml` | Jekyll configuration |
 | `index.md` | Home page |
 
@@ -78,6 +78,13 @@ bundle exec jekyll serve --livereload --drafts
 
 Pushing to the default branch (`master`) triggers the GitHub Pages build
 automatically. The custom domain is set via the `CNAME` file.
+
+## Dates
+
+Post dates set the order but are never published. Keep them in file names and
+front matter only. The deploy strips dates and locations from photos
+(`.github/scripts/strip_photo_metadata.py`), then fails if a post's date shows up
+in the built site (`.github/scripts/check_no_dates.py`).
 
 ## Analytics, email list and privacy
 

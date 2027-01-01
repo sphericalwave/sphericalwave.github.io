@@ -4,7 +4,7 @@ permalink: fitwrench
 published: true
 thumb: /public/lab/fitwrench.jpg
 description: "The app I built to run my own nutrition and training: onboarding, food, water, results and a big workout tracker, mapped module by module."
-image: /public/fitwrench/fw_dev_map_sep20/onboarding.png
+image: /public/fitwrench/fw_dev_map/onboarding.png
 tags:
  - iOS
  - Health
@@ -18,7 +18,7 @@ It has since grown into a family of training apps. See [the apps page](/apps/) f
 
 The first phase of the app sets up a user profile.
 
-<div class="sw-note__wide"><img src="/public/fitwrench/fw_dev_map_sep20/onboarding.png" alt="Map of the onboarding module" loading="lazy"></div>
+<div class="sw-note__wide"><img src="/public/fitwrench/fw_dev_map/onboarding.png" alt="Map of the onboarding module" loading="lazy"></div>
 
 <div class="sw-note__gallery">
   <figure><img src="/public/fitwrench/fw3.png" alt="Welcome" loading="lazy"><figcaption>Welcome</figcaption></figure>
@@ -38,7 +38,7 @@ The first phase of the app sets up a user profile.
 
 With onboarding complete we get into the core of the app.
 
-<div class="sw-note__wide"><img src="/public/fitwrench/fw_dev_map_sep20/food.png" alt="Map of the food module in progress" loading="lazy"></div>
+<div class="sw-note__wide"><img src="/public/fitwrench/fw_dev_map/food.png" alt="Map of the food module in progress" loading="lazy"></div>
 
 <div class="sw-note__gallery">
   <figure><img src="/public/fitwrench/fw15.png" alt="Food dash" loading="lazy"><figcaption>Food dash</figcaption></figure>
@@ -49,11 +49,11 @@ With onboarding complete we get into the core of the app.
 
 ## Water
 
-<div class="sw-note__wide"><img src="/public/fitwrench/fw_dev_map_sep20/water.png" alt="Map of the water module" loading="lazy"></div>
+<div class="sw-note__wide"><img src="/public/fitwrench/fw_dev_map/water.png" alt="Map of the water module" loading="lazy"></div>
 
 ## Results
 
-<div class="sw-note__wide"><img src="/public/fitwrench/fw_dev_map_sep20/suit.png" alt="Map of the results module" loading="lazy"></div>
+<div class="sw-note__wide"><img src="/public/fitwrench/fw_dev_map/suit.png" alt="Map of the results module" loading="lazy"></div>
 
 ## Workouts
 

@@ -80,7 +80,7 @@ description: "Stone patio, modeled in CAD and built by a freelance electrical en
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
       <div class="sw-home__pick-media sw-home__pick-media--photo">
-        <img src="/public/contracting/stone-patio-lines.jpg" alt="Compacted gravel base with string lines and a level" width="1600" height="900" loading="lazy">
+        <img src="/public/contracting/stone-patio-lines.jpg" alt="Compacted gravel base with string lines and a level" width="1600" height="824" loading="lazy">
       </div>
       <span class="sw-home__label">Base</span>
       <h3>String matrix</h3>
@@ -90,7 +90,7 @@ description: "Stone patio, modeled in CAD and built by a freelance electrical en
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
       <div class="sw-home__pick-media sw-home__pick-media--photo">
-        <img src="/public/contracting/stone-patio-matrix.jpg" alt="First rows of pavers laid along the house wall" width="1600" height="900" loading="lazy">
+        <img src="/public/contracting/stone-patio-matrix.jpg" alt="First rows of pavers laid along the house wall" width="1600" height="824" loading="lazy">
       </div>
       <span class="sw-home__label">Laying</span>
       <h3>First rows</h3>
@@ -99,7 +99,7 @@ description: "Stone patio, modeled in CAD and built by a freelance electrical en
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
       <div class="sw-home__pick-media sw-home__pick-media--photo">
-        <img src="/public/contracting/stone-patio-laying.jpg" alt="Pavers spreading across the base under the string grid" width="1600" height="900" loading="lazy">
+        <img src="/public/contracting/stone-patio-laying.jpg" alt="Pavers spreading across the base under the string grid" width="1600" height="824" loading="lazy">
       </div>
       <span class="sw-home__label">Laying</span>
       <h3>Working outward</h3>
@@ -108,7 +108,7 @@ description: "Stone patio, modeled in CAD and built by a freelance electrical en
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
       <div class="sw-home__pick-media sw-home__pick-media--photo">
-        <img src="/public/contracting/stone-patio-progress.jpg" alt="Large area of pavers laid under the deck" width="1600" height="900" loading="lazy">
+        <img src="/public/contracting/stone-patio-progress.jpg" alt="Large area of pavers laid under the deck" width="1600" height="824" loading="lazy">
       </div>
       <span class="sw-home__label">Laying</span>
       <h3>Filling in</h3>

@@ -11,7 +11,6 @@
     {% if post.interactive %}<span class="sw-note-card__play">Interactive</span>{% endif %}
   </a>
   <div class="sw-note-card__body">
-    <time class="sw-home__label" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
     <h3><a href="{{ card_url | relative_url }}">{{ post.title }}</a></h3>
     <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncatewords: 24 }}{% endif %}</p>
     {% if post.interactive and post.build_url %}<a class="sw-note-card__note" href="{{ post.url | relative_url }}">Read the note</a>{% endif %}

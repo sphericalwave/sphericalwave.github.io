@@ -1,6 +1,6 @@
 ---
 title: Blue Basement Playlist
-image: /public/2024-06-21 gifree ho down.png
+image: /public/gifree ho down.png
 tags:
   - AJJ
   - Video

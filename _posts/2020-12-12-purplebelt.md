@@ -19,22 +19,22 @@ permalink: purplebelt
 <div class="row">
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/nov2020purple2.JPG" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple2.JPG" alt="image" class="img-thumbnail">
         Felt like taking a selfie before class the night I was promotoed.
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/nov2020purple.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple_5.jpeg" alt="image" class="img-thumbnail">
         Thanks you Master Scott MacLean!
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/nov2020purple3.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple3.jpeg" alt="image" class="img-thumbnail">
         Blue belt looking haggard
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/nov2020purple4.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple4.jpeg" alt="image" class="img-thumbnail">
         Master Chris!
     </div>
 
@@ -44,12 +44,12 @@ permalink: purplebelt
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/jun292021.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple_4.jpeg" alt="image" class="img-thumbnail">
         First Stripe
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/dec21.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple.jpeg" alt="image" class="img-thumbnail">
         Last Tournament at FitPlus
     </div>
 
@@ -89,37 +89,37 @@ permalink: purplebelt
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/jan2021_cam_flip.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/cam_flip.jpeg" alt="image" class="img-thumbnail">
         Cam Flipping some Brave White Belt
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/aug2022_1.jpg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple_2.jpg" alt="image" class="img-thumbnail">
         A-aron and Big 'Ron
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/aug2022_stripe.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/stripe.jpeg" alt="image" class="img-thumbnail">
         3rd Stripe
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/aug2022.jpg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple.jpg" alt="image" class="img-thumbnail">
         Grants Purples, double silver!
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/jan2022.jpeg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple_2.jpeg" alt="image" class="img-thumbnail">
         TJ, Jake, Brad, Kyle and Barnes 
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/mar2022.jpg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple_3.jpg" alt="image" class="img-thumbnail">
         Leo Seminar
     </div>
 
     <div class="col-lg-4 col-md-6 col-sm-12">
-        <img src="/public/jits/purple/may2022.jpg" alt="image" class="img-thumbnail">
+        <img src="/public/jits/purple/purple_4.jpg" alt="image" class="img-thumbnail">
         Wes' Brown Belt
     </div>
 

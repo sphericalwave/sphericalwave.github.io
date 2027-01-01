@@ -66,6 +66,12 @@ jobs:
           JEKYLL_ENV: production
         run: bundle exec jekyll build --config _config.yml,_config.ci.yml
 
+      - name: Strip dates and locations from photos
+        run: python3 .github/scripts/strip_photo_metadata.py _site
+
+      - name: Check no post dates are published
+        run: python3 .github/scripts/check_no_dates.py _site
+
       - name: Check the build looks sane
         run: |
           test -f _site/index.html || { echo "no index.html"; exit 1; }

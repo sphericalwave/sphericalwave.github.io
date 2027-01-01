@@ -1,6 +1,6 @@
 ---
 title: disprove things
-image: /public/2024-06-18-prove-it.jpeg
+image: /public/prove-it.jpeg
 tags:
   - epistemology
 ---

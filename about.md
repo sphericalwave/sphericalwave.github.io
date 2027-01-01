@@ -3,7 +3,7 @@ layout: page
 title: About Aaron
 permalink: /about/
 description: "sphericalWave is Aaron — a freelance electrical engineer and digital artist who builds websites and business systems for small companies, iOS apps for jiu-jitsu athletes, and the occasional deck."
-image: /public/aaron/2023-12-12 small_headshot.JPG
+image: /public/aaron/small_headshot.JPG
 ---
 
 <div class="sw-home">
@@ -27,7 +27,7 @@ image: /public/aaron/2023-12-12 small_headshot.JPG
 
     <article class="sw-home__glass sw-home__card sw-home__pick">
       <div class="sw-home__pick-media sw-home__pick-media--photo">
-        <img src="/public/aaron/2023-12-12 small_headshot.JPG" alt="Aaron, headshot" width="960" height="960" loading="lazy">
+        <img src="/public/aaron/small_headshot.JPG" alt="Aaron, headshot" width="960" height="960" loading="lazy">
       </div>
       <span class="sw-home__label">Engineer</span>
       <h3>The desk</h3>
