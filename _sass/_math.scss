@@ -1043,3 +1043,22 @@
   .sw-six__table thead th { border: 0; font-size: 14px; color: var(--m-mute); vertical-align: bottom; }
   &__table small { display: block; font-size: 13px; color: var(--m-mute); }
 }
+
+// --- Knee (/lab/knee-tensegrity/) ------------------------------------------
+.sw-knee .k-view{height:min(66vh,560px);min-height:420px;cursor:default;touch-action:auto}.sw-knee .k-view canvas{position:absolute;inset:0}
+.sw-knee .sw-gold__tag--m{color:#f4bf75}.sw-knee .sw-gold__tag--i{color:#c7b1f0}
+.sw-knee .k-nums{margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sw-knee .k-nums b{display:block;font:600 23px/1.15 Sora,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw-knee .k-nums small{display:block;font-size:13px;line-height:1.3;color:#9a9db0}
+.sw-knee .k-ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sw-knee .k-ch svg{display:block;width:100%;height:96px;overflow:visible}
+.sw-knee .k-ch figcaption{font-size:14px;color:#c3c6d6;margin:0 0 4px}
+.sw-knee .k-bars div{grid-template-columns:7.5em minmax(0,1fr) 3.6em}
+.sw-knee .k-row{display:grid;gap:4px 28px;padding:16px 0;border-top:1px solid rgba(180,197,255,.18)}
+.sw-knee .k-row p{margin:0;font-size:16px}.sw-knee .k-row h3{margin:0}
+@media(min-width:760px){.sw-knee .k-row{grid-template-columns:12.5em minmax(0,1fr) minmax(0,1.5fr)}}
+.sw-knee .k-see{border:1px solid rgba(244,191,117,.5);border-radius:12px;padding:20px;margin-top:24px}
+.sw-knee .k-see ul{margin:0 0 .8rem;padding-left:1.2em;color:#c3c6d6}
+.sw-knee .k-big{font:500 clamp(20px,3vw,27px)/1.4 Sora,sans-serif;color:#e2e2e8!important;max-width:34em!important}
+.sw-knee summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#b4c5ff}.sw-knee details ul{margin-top:8px}
+.sw-knee .sw-gold__src small{color:#9a9db0;white-space:nowrap}
+@media(max-width:859px){.sw-knee .sw-math__band p:not(.k-big){font-size:16px}.sw-knee .k-view{height:300px;min-height:0}.sw-knee .k-pin{position:sticky;top:0;z-index:2;background:#111;padding-bottom:8px;margin-bottom:-8px}.sw-knee .k-nums b{font-size:20px}.sw-knee .k-nums small{font-size:13px}.sw-knee .k-stage .sw-math__ctl{gap:8px}.sw-knee .k-stage input[type=range]{display:block;height:40px}}
