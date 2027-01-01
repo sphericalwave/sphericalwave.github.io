@@ -55,6 +55,40 @@ description: "Stone patio, modeled in CAD and built by a freelance electrical en
 
   <hr class="sw-home__wave-line">
 
+  <h2 class="mb-2">The model</h2>
+  <p class="sw-home__lead mb-4">Turn it around, add the deck that stands over it, or pull the layers apart to see what the pavers sit on.</p>
+
+{% include jobModel.html %}
+
+  <hr class="sw-home__wave-line">
+
+  <h2 class="mb-2">The drawings</h2>
+  <p class="sw-home__lead mb-4">Sizes are from the design, to the nearest quarter inch. The model and the drawings come from the same numbers.</p>
+
+  <dl class="sw-job__facts">
+    <div><dt>Patio</dt><dd>22'-6" × 13'-7"</dd></div>
+    <div><dt>Pattern repeat</dt><dd>24" square</dd></div>
+    <div><dt>Base</dt><dd>7" of stone</dd></div>
+    <div><dt>Fall</dt><dd>¼" per foot</dd></div>
+  </dl>
+
+  <div class="sw-job__sheets mt-4">
+    <figure class="sw-job__sheet sw-job__sheet--wide">
+      <div id="plan" data-label="Plan of the patio from above, with overall sizes"></div>
+      <figcaption><strong>Plan</strong>The main field, its border, the curved walkway and the step at the basement door. The three circles are the deck posts; the pavers are cut around them.</figcaption>
+    </figure>
+    <figure class="sw-job__sheet">
+      <div id="unit" data-label="One 24 inch repeat of the paver pattern, showing nine stones"></div>
+      <figcaption><strong>The pattern</strong>Nine stones make one 24" square: four 12×8, four 4×8 and one 8×8 in the middle. It repeats with no cuts until it reaches an edge.</figcaption>
+    </figure>
+    <figure class="sw-job__sheet">
+      <div id="section" data-label="Section through the patio showing pavers, chip stone and compacted base falling away from the house"></div>
+      <figcaption><strong>What is underneath</strong>Two layers of stone carry the pavers and let water through. Heights are drawn four times larger than lengths so the layers show.</figcaption>
+    </figure>
+  </div>
+
+  <hr class="sw-home__wave-line">
+
   <h2 class="mb-2">On site</h2>
   <p class="sw-home__lead mb-4">Laser level and string lines — the design, carried onto the gravel.</p>
 
@@ -115,6 +149,24 @@ description: "Stone patio, modeled in CAD and built by a freelance electrical en
       <p>The main field filling in, row by row.</p>
     </article>
 
+    <article class="sw-home__glass sw-home__card sw-home__pick">
+      <div class="sw-home__pick-media sw-home__pick-media--photo">
+        <img src="/public/contracting/stone-patio-pattern.jpg" alt="Pavers from above, showing the repeating pattern of three sizes" width="1600" height="826" loading="lazy">
+      </div>
+      <span class="sw-home__label">Pattern</span>
+      <h3>Three sizes, one repeat</h3>
+      <p>Large, medium and small pavers turning around each other.</p>
+    </article>
+
+    <article class="sw-home__glass sw-home__card sw-home__pick">
+      <div class="sw-home__pick-media sw-home__pick-media--photo">
+        <img src="/public/contracting/stone-patio-spacers.jpg" alt="White plastic spacer between two pavers" width="1600" height="824" loading="lazy">
+      </div>
+      <span class="sw-home__label">Joints</span>
+      <h3>Spacers</h3>
+      <p>Plastic spacers keep every joint the same width until the sand goes in.</p>
+    </article>
+
   </div>
 
   <hr class="sw-home__wave-line">
@@ -126,8 +178,8 @@ description: "Stone patio, modeled in CAD and built by a freelance electrical en
       <li><strong>Design with the client</strong> — Model the patio in CAD and work through the pattern together.</li>
       <li><strong>Order materials</strong> — Pavers, base, and sand, with quantities from the model.</li>
       <li><strong>Prep the site</strong> — Clear and dig out the area.</li>
-      <li><strong>Compact and level</strong> — Run the compactor and level the base.</li>
-      <li><strong>Brick matrix</strong> — String a grid of lines and lay the bricks to it.</li>
+      <li><strong>Compact and level</strong> — Six inches of ¾" stone, compacted, then an inch of ⅜" chip to set the pavers in, falling ¼" per foot away from the house.</li>
+      <li><strong>Brick matrix</strong> — String a grid of lines and lay the bricks to it, with plastic spacers holding the joints even.</li>
       <li><strong>Cut the walkway</strong> — Saw-cut the pavers to shape the walkway.</li>
       <li><strong>Sand the bricks</strong> — Sweep sand into the joints.</li>
       <li><strong>Topsoil and seed</strong> — Fill in around the edges and seed.</li>
@@ -169,3 +221,4 @@ description: "Stone patio, modeled in CAD and built by a freelance electrical en
 </div>
 
 {% include lightbox.html %}
+{% include jobScript.html file="patio.js" %}

@@ -65,9 +65,9 @@ description: "Websites that bring in customers, the business intelligence behind
       <p>A wireframe for a site, a spreadsheet for the books, a CAD drawing for a porch. You see the finished thing and the price before anything is made. One person, low overhead — you pay for the work.</p>
       <a href="/about/" class="sw-home__btn sw-home__btn--ghost">About me</a>
     </div>
-    <a class="sw-home__glass sw-home__panel sw-home__panel--center sw-home__panel--photo" href="/design-build/38-guy/">
-      <img src="/public/contracting/38-guy.jpg" alt="Cedar front porch and steps at 38 Guy, finished" loading="lazy">
-      <span class="sw-home__label">Latest build · 38 Guy</span>
+    <a class="sw-home__glass sw-home__panel sw-home__panel--center sw-home__panel--photo" href="/design-build/front-porch/">
+      <img src="/public/contracting/front-porch.jpg" alt="Cedar front porch and steps, finished" loading="lazy">
+      <span class="sw-home__label">Latest build</span>
     </a>
   </div>
 
